@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portuguese - Verb Conjugation Trainer</title>
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal-deep:#006060;
+    --teal-bright:#00B4B4;
+    --amber:#B4640A;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#1B2733;
+    --grey:#7A8794;
+    --line:#DBD3C4;
+    --good:#1E7A52;
+    --good-bg:#E4F1EA;
+    --bad:#B4640A;
+    --bad-bg:#FBEEDD;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Lexend Deca",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:18px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+    padding:20px 16px 60px;
+  }
+  .wrap{width:100%;max-width:640px}
+  header{margin-bottom:18px}
+  .eyebrow{
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--teal-deep);font-weight:700;margin:0 0 4px;
+  }
+  h1{
+    font-family:"Space Grotesk","Lexend Deca",sans-serif;
+    font-weight:700;font-size:27px;line-height:1.15;
+    color:var(--navy);margin:0;letter-spacing:-.01em;
+  }
+  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 24px;
+    box-shadow:0 1px 0 rgba(15,28,46,.04),0 8px 30px rgba(15,28,46,.06);
+  }
+
+  /* setup */
+  .field{margin:0 0 18px}
+  .field:last-child{margin-bottom:0}
+  .field > label{
+    display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    font-weight:700;color:var(--grey);margin:0 0 8px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--paper);
+    color:var(--ink);font:inherit;font-size:15px;font-weight:600;
+    padding:9px 14px;border-radius:999px;cursor:pointer;
+    transition:all .12s ease;
+  }
+  .chip:hover{border-color:var(--teal-bright)}
+  .chip[aria-pressed="true"]{
+    background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;
+  }
+  .chip .meta{opacity:.7;font-weight:500;font-size:13px;margin-left:5px}
+
+  .start{
+    margin-top:22px;width:100%;
+    background:var(--navy);color:#fff;border:0;border-radius:12px;
+    font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer;
+    transition:transform .08s ease,background .12s ease;
+  }
+  .start:hover{background:#16273c}
+  .start:active{transform:translateY(1px)}
+  .start:disabled{background:var(--grey);cursor:not-allowed}
+
+  /* quiz */
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:16px;font-size:14px;color:var(--grey);font-weight:600;
+  }
+  .bar .score b{color:var(--teal-deep)}
+  .bar button{
+    background:none;border:0;color:var(--grey);font:inherit;font-size:14px;
+    font-weight:600;cursor:pointer;text-decoration:underline;padding:4px;
+  }
+  .bar button:hover{color:var(--navy)}
+
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .progress > i{display:block;height:100%;background:var(--teal-bright);transition:width .25s ease}
+
+  .prompt{margin-bottom:20px}
+  .verb-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .verb{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:26px;color:var(--navy)}
+  .gloss{color:var(--grey);font-size:16px;font-style:italic}
+  .ask{font-size:15px;color:var(--ink);margin-top:8px}
+  .ask .tense{color:var(--amber);font-weight:700}
+  .ask .pron{color:var(--teal-deep);font-weight:700}
+
+  .answer-row{display:flex;gap:10px;margin-bottom:8px}
+  input[type=text]{
+    flex:1;font:inherit;font-size:21px;padding:13px 15px;
+    border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);
+    transition:border-color .12s ease;
+  }
+  input[type=text]:focus{outline:none;border-color:var(--teal-bright)}
+  input.correct{border-color:var(--good);background:var(--good-bg)}
+  input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .check{
+    background:var(--teal-deep);color:#fff;border:0;border-radius:11px;
+    font:inherit;font-weight:700;font-size:16px;padding:0 20px;cursor:pointer;
+  }
+  .check:hover{background:#007a7a}
+
+  .feedback{min-height:30px;font-size:16px;margin-top:6px}
+  .feedback.ok{color:var(--good);font-weight:600}
+  .feedback.no{color:var(--bad);font-weight:600}
+  .feedback .sol{color:var(--navy);font-weight:700}
+  .feedback .note{display:block;color:var(--grey);font-size:14px;font-weight:400;font-style:italic;margin-top:3px}
+
+  .next{
+    margin-top:14px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;
+    font:inherit;font-weight:700;font-size:17px;padding:13px;cursor:pointer;
+  }
+  .next:hover{background:#16273c}
+
+  /* results */
+  .result h2{font-family:"Space Grotesk",sans-serif;color:var(--navy);font-size:24px;margin:0 0 4px}
+  .result .big{font-size:46px;font-weight:700;color:var(--teal-deep);font-family:"Space Grotesk",sans-serif;line-height:1}
+  .result .big span{font-size:22px;color:var(--grey)}
+  .missed{margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
+  .missed h3{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+  .missed ul{list-style:none;margin:0;padding:0}
+  .missed li{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;
+  }
+  .missed li:last-child{border-bottom:0}
+  .missed .q{color:var(--grey)}
+  .missed .a{font-weight:700;color:var(--navy);font-family:"Space Grotesk",sans-serif}
+
+  .hidden{display:none}
+  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Português de Portugal</p>
+    <h1>Verb Conjugation Trainer</h1>
+    <p class="sub">Pick your verbs and tenses, then fill in the correct form. Builds as you add each session.</p>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup" class="card">
+    <div class="field">
+      <label>Tenses</label>
+      <div class="chips" id="tenseChips"></div>
+    </div>
+    <div class="field">
+      <label>Verb groups</label>
+      <div class="chips" id="groupChips"></div>
+    </div>
+    <div class="field">
+      <label>How far have you studied?</label>
+      <div class="chips" id="scopeChips"></div>
+      <p class="sub" style="margin-top:8px">New to this? Start with the earliest sessions and add more as you learn them.</p>
+    </div>
+    <div class="field">
+      <label>Round length</label>
+      <div class="chips" id="lenChips">
+        <button class="chip" data-len="10" aria-pressed="true">10</button>
+        <button class="chip" data-len="20" aria-pressed="false">20</button>
+        <button class="chip" data-len="0" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <button class="start" id="startBtn">Start round</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="bar">
+      <span class="score">Score <b id="scoreNow">0</b> / <span id="scoreTotal">0</span></span>
+      <span id="counter">1 / 10</span>
+      <button id="quitBtn">End round</button>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+
+    <div class="prompt">
+      <div class="verb-line">
+        <span class="verb" id="qVerb">saber</span>
+        <span class="gloss" id="qGloss">to know</span>
+      </div>
+      <div class="ask">Give the <span class="tense" id="qTense">present</span> form for <span class="pron" id="qPron">eu</span></div>
+    </div>
+
+    <div class="answer-row">
+      <input type="text" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type the form…">
+      <button class="check" id="checkBtn">Check</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next hidden" id="nextBtn">Next</button>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card result hidden">
+    <h2>Round complete</h2>
+    <p class="big"><span id="rPct">0</span>% <span>correct</span></p>
+    <p class="sub" id="rLine">You got 0 of 0.</p>
+    <div class="missed hidden" id="missedWrap">
+      <h3>Worth another look</h3>
+      <ul id="missedList"></ul>
+    </div>
+    <button class="next" id="againBtn">New round</button>
+  </section>
+
+  <p class="footdoc">Portuguese Verb Trainer · European Portuguese · <a href="instructions.html" style="color:var(--teal-deep)">How to use &amp; add verbs</a> · <a href="../../index.html" style="color:var(--teal-deep)">All tools</a></p>
+</div>
+
+<script>
+/* =====================================================================
+   DATA — add new verbs here as sessions progress.
+   Each verb: infinitive, gloss, group ('ar'|'er'|'ir'|'irregular'),
+   and a `forms` object keyed by tense. Each tense lists the 6 forms in
+   order: eu, tu, ele/ela/você, nós, eles/elas/vocês.
+   The imperative uses tu and você forms only (see IMP keys).
+   Accents: type answers without accents and they still count (we strip).
+   ===================================================================== */
+const PRONOUNS = ["eu","tu","ele/ela/você","nós","eles/elas/vocês"];
+
+const VERBS = [
+  // ---- regular -ar ----
+  { inf:"morar", session:1, gloss:"to live (reside)", group:"ar", forms:{
+      present:["moro","moras","mora","moramos","moram"],
+      preterite:["morei","moraste","morou","morámos","moraram"] } },
+  { inf:"trabalhar", session:1, gloss:"to work", group:"ar", forms:{
+      present:["trabalho","trabalhas","trabalha","trabalhamos","trabalham"],
+      preterite:["trabalhei","trabalhaste","trabalhou","trabalhámos","trabalharam"] } },
+  { inf:"apanhar", session:3, gloss:"to catch / take (transport)", group:"ar", forms:{
+      present:["apanho","apanhas","apanha","apanhamos","apanham"],
+      preterite:["apanhei","apanhaste","apanhou","apanhámos","apanharam"] } },
+
+  // ---- regular -er ----
+  { inf:"comer", session:1, gloss:"to eat", group:"er", forms:{
+      present:["como","comes","come","comemos","comem"],
+      preterite:["comi","comeste","comeu","comemos","comeram"] } },
+  { inf:"levantar-se", session:2, gloss:"to get up", group:"ar", forms:{
+      present:["levanto-me","levantas-te","levanta-se","levantamo-nos","levantam-se"],
+      preterite:["levantei-me","levantaste-te","levantou-se","levantámo-nos","levantaram-se"] } },
+
+  // ---- regular -ir ----
+  { inf:"partir", session:3, gloss:"to leave / depart", group:"ir", forms:{
+      present:["parto","partes","parte","partimos","partem"],
+      preterite:["parti","partiste","partiu","partimos","partiram"] } },
+
+  // ---- irregular ----
+  { inf:"saber", session:8, gloss:"to know (a fact)", group:"irregular", forms:{
+      present:["sei","sabes","sabe","sabemos","sabem"],
+      preterite:["soube","soubeste","soube","soubemos","souberam"] } },
+  { inf:"ser", session:1, gloss:"to be (permanent)", group:"irregular", forms:{
+      present:["sou","és","é","somos","são"],
+      preterite:["fui","foste","foi","fomos","foram"] } },
+  { inf:"estar", session:1, gloss:"to be (state/location)", group:"irregular", forms:{
+      present:["estou","estás","está","estamos","estão"],
+      preterite:["estive","estiveste","esteve","estivemos","estiveram"] } },
+  { inf:"ir", session:2, gloss:"to go", group:"irregular", forms:{
+      present:["vou","vais","vai","vamos","vão"],
+      preterite:["fui","foste","foi","fomos","foram"] } },
+  { inf:"ter", session:1, gloss:"to have", group:"irregular", forms:{
+      present:["tenho","tens","tem","temos","têm"],
+      preterite:["tive","tiveste","teve","tivemos","tiveram"] } },
+  { inf:"fazer", session:2, gloss:"to do / make", group:"irregular", forms:{
+      present:["faço","fazes","faz","fazemos","fazem"],
+      preterite:["fiz","fizeste","fez","fizemos","fizeram"] } },
+
+  { inf:"vir", session:2, gloss:"to come", group:"irregular", forms:{
+      present:["venho","vens","vem","vimos","vêm"],
+      preterite:["vim","vieste","veio","viemos","vieram"] } },
+  { inf:"ver", session:2, gloss:"to see", group:"irregular", forms:{
+      present:["vejo","vês","vê","vemos","veem"],
+      preterite:["vi","viste","viu","vimos","viram"] } },
+  { inf:"ler", session:2, gloss:"to read", group:"irregular", forms:{
+      present:["leio","lês","lê","lemos","leem"],
+      preterite:["li","leste","leu","lemos","leram"] } },
+  { inf:"sair", session:2, gloss:"to leave / go out", group:"irregular", forms:{
+      present:["saio","sais","sai","saímos","saem"],
+      preterite:["saí","saíste","saiu","saímos","saíram"] } },
+  { inf:"dormir", session:2, gloss:"to sleep", group:"irregular", forms:{
+      present:["durmo","dormes","dorme","dormimos","dormem"],
+      preterite:["dormi","dormiste","dormiu","dormimos","dormiram"] } },
+  { inf:"dar", session:2, gloss:"to give", group:"irregular", forms:{
+      present:["dou","dás","dá","damos","dão"],
+      preterite:["dei","deste","deu","demos","deram"] } },
+  { inf:"poder", session:7, gloss:"can / to be able to", group:"irregular", forms:{
+      present:["posso","podes","pode","podemos","podem"],
+      preterite:["pude","pudeste","pôde","pudemos","puderam"] } },
+  { inf:"querer", session:7, gloss:"to want", group:"irregular", forms:{
+      present:["quero","queres","quer","queremos","querem"],
+      preterite:["quis","quiseste","quis","quisemos","quiseram"] } },
+  { inf:"dizer", session:7, gloss:"to say / tell", group:"irregular", forms:{
+      present:["digo","dizes","diz","dizemos","dizem"],
+      preterite:["disse","disseste","disse","dissemos","disseram"] } },
+  { inf:"dever", session:7, gloss:"should / ought to", group:"er", forms:{
+      present:["devo","deves","deve","devemos","devem"],
+      preterite:["devi","deveste","deveu","devemos","deveram"] } },
+  { inf:"ficar", session:7, gloss:"to stay / to fit, suit", group:"ar", forms:{
+      present:["fico","ficas","fica","ficamos","ficam"],
+      preterite:["fiquei","ficaste","ficou","ficámos","ficaram"] } },
+  { inf:"precisar", session:7, gloss:"to need (precisar de)", group:"ar", forms:{
+      present:["preciso","precisas","precisa","precisamos","precisam"],
+      preterite:["precisei","precisaste","precisou","precisámos","precisaram"] } },
+
+  // ---- imperative (tu + você forms only) ----
+  // forms.imperative = [tu, você]  e.g. "Fala!" / "Fale!"
+  { inf:"falar", session:8, gloss:"to speak", group:"ar", imperativeOnly:true, forms:{
+      imperative:["fala","fale"] } },
+  { inf:"esperar", session:3, gloss:"to wait", group:"ar", imperativeOnly:true, forms:{
+      imperative:["espera","espere"] } },
+  { inf:"abrir", session:8, gloss:"to open", group:"ir", imperativeOnly:true, forms:{
+      imperative:["abre","abra"] } },
+];
+
+const TENSES = [
+  { key:"present",    label:"Present" },
+  { key:"preterite",  label:"Past (pretérito)" },
+  { key:"imperative", label:"Imperative" },
+];
+
+/* ===================== ENGINE ===================== */
+const $ = id => document.getElementById(id);
+const norm = s => s.toLowerCase().trim()
+  .replace(/[áàâã]/g,"a").replace(/[éèê]/g,"e").replace(/[íì]/g,"i")
+  .replace(/[óòôõ]/g,"o").replace(/[úù]/g,"u").replace(/[ç]/g,"c")
+  .replace(/\s+/g," ");
+
+let sel = { tenses:new Set(["present"]), groups:new Set(["all"]), len:10, maxSession:3 };
+let round=[], idx=0, score=0, missed=[];
+
+// build tense chips
+TENSES.forEach((t,i)=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.textContent=t.label;
+  b.setAttribute("aria-pressed", i===0?"true":"false");
+  b.dataset.tense=t.key;
+  b.onclick=()=>toggle(b,sel.tenses,t.key);
+  $("tenseChips").appendChild(b);
+});
+
+// build group chips
+const GROUPS=[
+  {key:"all",label:"All"},
+  {key:"irregular",label:"Irregular"},
+  {key:"ar",label:"-ar"},
+  {key:"er",label:"-er"},
+  {key:"ir",label:"-ir"},
+];
+GROUPS.forEach((g,i)=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.textContent=g.label;
+  b.setAttribute("aria-pressed", g.key==="all"?"true":"false");
+  b.dataset.group=g.key;
+  b.onclick=()=>toggleGroup(b,g.key);
+  $("groupChips").appendChild(b);
+});
+
+// build scope chips — "up to session N" plus All
+const maxAvailable = Math.max(...VERBS.map(v=>v.session||1));
+const SCOPES=[
+  {key:3,label:"Sessions 1–3"},
+  {key:6,label:"Up to 6"},
+  {key:8,label:"Up to 8"},
+  {key:999,label:"All"},
+];
+// only show scope options that make sense for the current bank
+SCOPES.filter(s=>s.key>=Math.min(3,maxAvailable)).forEach(s=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.textContent=s.label;
+  const isDefault = s.key===3;
+  b.setAttribute("aria-pressed", isDefault?"true":"false");
+  if(isDefault) sel.maxSession=3;
+  b.dataset.scope=s.key;
+  b.onclick=()=>{
+    $("scopeChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    sel.maxSession=s.key;
+  };
+  $("scopeChips").appendChild(b);
+});
+
+// length chips
+$("lenChips").querySelectorAll(".chip").forEach(b=>{
+  b.onclick=()=>{
+    $("lenChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    sel.len=+b.dataset.len;
+  };
+});
+
+function toggle(btn,set,key){
+  if(set.has(key)){ if(set.size>1){set.delete(key);btn.setAttribute("aria-pressed","false");} }
+  else { set.add(key); btn.setAttribute("aria-pressed","true"); }
+}
+function toggleGroup(btn,key){
+  const chips=$("groupChips").querySelectorAll(".chip");
+  if(key==="all"){
+    sel.groups=new Set(["all"]);
+    chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.group==="all"?"true":"false"));
+    return;
+  }
+  sel.groups.delete("all");
+  $("groupChips").querySelector('[data-group="all"]').setAttribute("aria-pressed","false");
+  if(sel.groups.has(key)){ sel.groups.delete(key); btn.setAttribute("aria-pressed","false"); }
+  else { sel.groups.add(key); btn.setAttribute("aria-pressed","true"); }
+  if(sel.groups.size===0){
+    sel.groups.add("all");
+    $("groupChips").querySelector('[data-group="all"]').setAttribute("aria-pressed","true");
+  }
+}
+
+function buildPool(){
+  const pool=[];
+  VERBS.forEach(v=>{
+    const groupOk = sel.groups.has("all") || sel.groups.has(v.group);
+    if(!groupOk) return;
+    const sessionOk = (v.session||1) <= sel.maxSession;
+    if(!sessionOk) return;
+    sel.tenses.forEach(tk=>{
+      const f=v.forms[tk];
+      if(!f) return;
+      if(tk==="imperative"){
+        // two prompts: tu and você
+        pool.push({v,tense:tk,pron:"tu",answer:f[0]});
+        pool.push({v,tense:tk,pron:"você",answer:f[1]});
+      } else {
+        f.forEach((ans,i)=> pool.push({v,tense:tk,pron:PRONOUNS[i],answer:ans}));
+      }
+    });
+  });
+  return pool;
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+$("startBtn").onclick=()=>{
+  let pool=shuffle(buildPool());
+  if(pool.length===0){return;}
+  if(sel.len>0) pool=pool.slice(0,sel.len);
+  round=pool; idx=0; score=0; missed=[];
+  $("setup").classList.add("hidden");
+  $("results").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  $("scoreTotal").textContent=round.length;
+  showQ();
+};
+
+const tenseLabel = k => (TENSES.find(t=>t.key===k)||{}).label || k;
+
+function showQ(){
+  const q=round[idx];
+  $("qVerb").textContent=q.v.inf;
+  $("qGloss").textContent=q.v.gloss;
+  $("qTense").textContent=tenseLabel(q.tense).toLowerCase();
+  $("qPron").textContent=q.pron;
+  $("counter").textContent=`${idx+1} / ${round.length}`;
+  $("scoreNow").textContent=score;
+  $("progBar").style.width=`${(idx/round.length)*100}%`;
+  const a=$("answer");
+  a.value=""; a.className=""; a.disabled=false; a.focus();
+  $("feedback").className="feedback"; $("feedback").innerHTML="";
+  $("checkBtn").classList.remove("hidden");
+  $("nextBtn").classList.add("hidden");
+}
+
+function check(){
+  const q=round[idx], a=$("answer");
+  if(a.disabled) return;
+  const ok = norm(a.value)===norm(q.answer);
+  a.disabled=true;
+  a.classList.add(ok?"correct":"wrong");
+  const fb=$("feedback");
+  if(ok){
+    score++; $("scoreNow").textContent=score;
+    fb.className="feedback ok"; fb.innerHTML="Certo! ✓";
+  } else {
+    fb.className="feedback no";
+    fb.innerHTML=`Not quite — it is <span class="sol">${q.answer}</span>`;
+    missed.push(q);
+  }
+  // note for imperative politeness
+  if(q.tense==="imperative"){
+    fb.innerHTML+=`<span class="note">${q.pron==="tu"?"informal (tu)":"polite (você / o senhor, a senhora)"}</span>`;
+  }
+  $("checkBtn").classList.add("hidden");
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").focus();
+}
+
+function next(){
+  idx++;
+  if(idx>=round.length){ showResults(); return; }
+  showQ();
+}
+
+function showResults(){
+  $("quiz").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  const pct=Math.round((score/round.length)*100);
+  $("rPct").textContent=pct;
+  $("rLine").textContent=`You got ${score} of ${round.length}.`;
+  const wrap=$("missedWrap"), list=$("missedList");
+  list.innerHTML="";
+  if(missed.length){
+    wrap.classList.remove("hidden");
+    missed.forEach(q=>{
+      const li=document.createElement("li");
+      li.innerHTML=`<span class="q">${q.v.inf} · ${tenseLabel(q.tense).toLowerCase()} · ${q.pron}</span><span class="a">${q.answer}</span>`;
+      list.appendChild(li);
+    });
+  } else { wrap.classList.add("hidden"); }
+}
+
+$("checkBtn").onclick=check;
+$("nextBtn").onclick=next;
+$("answer").addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+$("nextBtn").addEventListener("keydown",e=>{ if(e.key==="Enter") next(); });
+$("quitBtn").onclick=()=>{ showResults(); };
+$("againBtn").onclick=()=>{
+  $("results").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+};
+</script>
+</body>
+</html>

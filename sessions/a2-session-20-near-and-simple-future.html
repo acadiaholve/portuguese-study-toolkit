@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A2. Session 20. Near and Simple Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --amber:#C85200;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#14202E;
+    --grey:#4A5A66;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:#FFFFFF;
+    color:var(--ink);
+    font-family:"Lexend Deca",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    padding:0 18px 60px;
+  }
+  .wrap{max-width:860px;margin:0 auto;}
+
+  h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--navy);line-height:1.2;}
+  h1{font-size:1.7rem;margin:0 0 4px;}
+  h2{font-size:1.3rem;margin:2.4rem 0 .7rem;padding-bottom:.25rem;border-bottom:1px solid var(--line);}
+  h3{font-size:1.06rem;margin:1.5rem 0 .4rem;color:var(--teal);}
+
+  /* Header: white, navy text, teal bottom rule. No navy block. */
+  header.hero{
+    background:var(--paper);
+    border-bottom:3px solid var(--teal);
+    padding:18px 0 14px;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    font-size:.86rem;font-weight:600;color:var(--navy);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;
+  }
+  .eyebrow .count strong{color:var(--teal);}
+  .eyebrow .vdiv{width:1px;height:1em;background:var(--line);display:inline-block;}
+  .lede{color:var(--grey);font-size:1rem;margin:.4rem 0 0;max-width:64ch;}
+
+  a{color:var(--teal);}
+
+  /* Cards: transparent, 1px line border, 4px teal left edge. */
+  .card{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    background:transparent;
+    padding:14px 16px;
+    margin:1rem 0;
+    border-radius:2px;
+  }
+  .card.amber{border-left-color:var(--amber);}
+  .card h3{margin-top:0;}
+  .card p:last-child{margin-bottom:0;}
+
+  /* Inline meaning cues */
+  .pt{color:var(--teal);font-weight:600;}            /* Portuguese form to learn */
+  .en{color:var(--navy);font-weight:700;}            /* emphasised English term */
+  .hint{color:var(--grey);font-style:italic;}        /* pronunciation hint */
+
+  /* BR pill: outlined amber, BR prefix via ::before for colorblind safety */
+  .brz{
+    display:inline-block;border:1px solid var(--amber);color:var(--amber);
+    border-radius:999px;padding:.02em .55em;font-size:.82rem;font-weight:600;
+    white-space:nowrap;line-height:1.5;
+  }
+  .brz::before{content:"BR ";font-weight:700;}
+
+  /* generic outlined pill */
+  .pill{
+    display:inline-block;border:1px solid var(--teal);color:var(--teal);
+    border-radius:999px;padding:.02em .55em;font-size:.82rem;font-weight:600;
+    white-space:nowrap;line-height:1.5;
+  }
+
+  /* Tables: transparent, navy header text, 2px teal bottom border, no fill/zebra */
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.96rem;}
+  thead th{
+    text-align:left;color:var(--navy);font-family:"Space Grotesk",system-ui,sans-serif;
+    font-weight:600;border-bottom:2px solid var(--teal);padding:8px 10px;background:transparent;
+  }
+  td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;}
+  td:first-child{white-space:nowrap;}
+
+  /* Examples list */
+  .ex{
+    border-left:3px solid var(--line);padding:.15rem 0 .15rem 12px;margin:.55rem 0;
+  }
+  .ex .gloss{color:var(--grey);font-size:.93rem;}
+
+  /* Legend box: transparent, outline only, swatches with distinct borders */
+  .legend{border:1px solid var(--line);border-radius:2px;padding:12px 16px;margin:1rem 0;}
+  .legend h3{margin-top:0;}
+  .legend ul{list-style:none;margin:.4rem 0 0;padding:0;}
+  .legend li{display:flex;align-items:center;gap:12px;margin:.4rem 0;font-size:.93rem;}
+  .sw{width:20px;height:20px;flex:0 0 20px;border-radius:3px;background:transparent;}
+  .sw-teal{border:2px solid var(--teal);}                 /* solid */
+  .sw-amber{border:2px dashed var(--amber);}              /* dashed */
+  .sw-navy{border:2px dotted var(--navy);}                /* dotted */
+  .sw-grey{border:2px solid var(--grey);border-style:double;} /* double */
+
+  /* Tools note: transparent, teal left edge, teal heading */
+  .tools-note{
+    border:1px solid var(--line);border-left:4px solid var(--teal);
+    background:transparent;padding:14px 16px;margin:1.6rem 0;border-radius:2px;
+  }
+  .tools-note h3{margin-top:0;color:var(--teal);}
+  .tools-note p:last-child{margin-bottom:0;}
+
+  /* Answer key */
+  details.answer{
+    border:1px solid var(--line);border-radius:2px;padding:0 14px;margin:.7rem 0;
+  }
+  details.answer summary{
+    cursor:pointer;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;
+    color:var(--navy);padding:10px 0;
+  }
+  details.answer[open]{padding-bottom:10px;}
+  .quiz-item{margin:.55rem 0;}
+  ol.quiz{margin:.4rem 0 0;padding-left:1.3rem;}
+  ol.quiz li{margin:.5rem 0;}
+
+  .ref-hint{
+    color:var(--teal);font-size:.86rem;font-style:italic;margin:.2rem 0 .4rem;
+  }
+  .ref-hint::before{content:"\1F5A8  ";font-style:normal;}
+
+  footer.pagefoot{
+    margin-top:3rem;border-top:1px solid var(--line);padding-top:14px;
+    color:var(--grey);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px;
+    justify-content:space-between;
+  }
+  footer.pagefoot strong{color:var(--navy);}
+
+  .print-footer{display:none;}
+
+  @media print{
+    @page{margin:14mm 14mm 18mm 14mm;}
+    body{font-size:10.5pt;line-height:1.5;padding:0;color:#000;}
+    a{color:#000;text-decoration:none;}
+    header.hero{padding:6px 0;margin-bottom:4px;}
+    .lede{font-size:9.5pt;}
+    h2{margin:14pt 0 4pt;}
+    h3{margin:9pt 0 3pt;}
+    .card,.tools-note,.legend{padding:7px 9px;margin:7pt 0;}
+    td,thead th{padding:4px 6px;}
+    .ref-hint{display:none;}
+    details.answer{padding:0 9px;}
+    details.answer summary{display:none;}
+    details.answer[open]{padding:6px 9px;}
+    details.answer:not([open]){padding:6px 9px;}
+    .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid;}
+    tr,.ex{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    thead{display:table-header-group;}
+    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .print-footer{
+      display:block;position:fixed;bottom:0;left:0;right:0;
+      font-size:8.5pt;color:#000;border-top:.5pt solid #000;padding-top:3px;text-align:center;
+    }
+    footer.pagefoot{display:none;}
+  }
+  details.answer{}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">
+    <span class="count">Session 20 <strong>/ 24</strong></span>
+    <span class="vdiv" aria-hidden="true"></span>
+    <span>European Portuguese &middot; A2 toward CIPLE</span>
+  </div>
+  <h1>Near and Simple Future, Expressing Plans</h1>
+  <p class="lede">Three ways to talk about what is coming. The everyday near future you will use in
+  speech, the present tense Portugal uses for timetables, and the simple future you must recognise in
+  writing and on the exam. Plus the language of plans, intentions, and obligations.</p>
+</header>
+
+<section id="howto">
+  <h2>How to use this guide</h2>
+  <p>Read each grammar point, study the worked examples, then test yourself at the end. The single most
+  important habit for this session: in European Portuguese the near future takes <span class="pt">no
+  preposition</span>. You say <span class="pt">vou comer</span>, not <span class="brz">vou a
+  comer</span>. If your first language is Spanish, this is the trap to watch, because Spanish forces the
+  <em>a</em>. Portuguese drops it.</p>
+
+  <div class="legend" role="note" aria-label="What the colors mean">
+    <h3>What the colors mean</h3>
+    <ul>
+      <li><span class="sw sw-teal" aria-hidden="true"></span>
+        <span><span class="pt">Teal text</span> is the Portuguese form to learn and use.</span></li>
+      <li><span class="sw sw-amber" aria-hidden="true"></span>
+        <span>An amber pill with a BR tag, like <span class="brz">vou a comer</span>, is a Brazilian or
+        non-Portugal form. Recognise it, do not use it.</span></li>
+      <li><span class="sw sw-navy" aria-hidden="true"></span>
+        <span><span class="en">Bold navy</span> marks an emphasised English term.</span></li>
+      <li><span class="sw sw-grey" aria-hidden="true"></span>
+        <span><span class="hint">Grey italic</span> is a pronunciation hint for an American English
+        ear.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="near-future">
+  <h2>1. The near future: <span class="pt">ir</span> + infinitive</h2>
+  <p>This is the workhorse. It matches the English <span class="en">going to</span>. You conjugate
+  <span class="pt">ir</span> in the present tense, then add a second verb in its plain infinitive form.
+  The second verb never changes.</p>
+
+  <table>
+    <thead>
+      <tr><th>Pronoun</th><th>ir (present)</th><th>Example</th><th>English</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>eu</td><td><span class="pt">vou</span></td><td>vou estudar</td><td>I am going to study</td></tr>
+      <tr><td>tu</td><td><span class="pt">vais</span></td><td>vais comer</td><td>you are going to eat</td></tr>
+      <tr><td>ele / ela / você</td><td><span class="pt">vai</span></td><td>vai partir</td><td>he/she is going to leave</td></tr>
+      <tr><td>nós</td><td><span class="pt">vamos</span></td><td>vamos visitar</td><td>we are going to visit</td></tr>
+      <tr><td>eles / elas / vocês</td><td><span class="pt">vão</span></td><td>vão chegar</td><td>they are going to arrive</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card amber">
+    <h3>Two errors to avoid</h3>
+    <p><strong>No <em>a</em>.</strong> Write <span class="pt">vou comprar pão</span>, not
+    <span class="brz">vou a comprar pão</span>. The Portugal form has no preposition between
+    <em>ir</em> and the infinitive.</p>
+    <p><strong>No <span class="pt">vou ir</span>.</strong> You never use <em>ir</em> as the second verb.
+    For <span class="en">I am going to go to Lisbon</span> say <span class="pt">vou a Lisboa</span> with
+    just a destination, not <span class="brz">vou ir a Lisboa</span>. The same holds for
+    <em>vir</em> (to come).</p>
+  </div>
+
+  <h3>Worked examples</h3>
+  <div class="ex">
+    <div><span class="pt">Amanhã vou comprar os bilhetes para o comboio.</span></div>
+    <div class="gloss">Tomorrow I am going to buy the tickets for the train.
+    <span class="hint">ah-MAH-nyah voh kohm-PRAR oosh bee-LYEH-tsh</span></div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">No sábado vamos visitar os meus pais.</span></div>
+    <div class="gloss">On Saturday we are going to visit my parents.
+    <span class="hint">noo SAH-bah-doo VAH-moosh vee-zee-TAR</span></div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">Eles vão chegar daqui a uma hora.</span></div>
+    <div class="gloss">They are going to arrive in an hour.
+    <span class="hint">AY-lush vowng shuh-GAR dah-KEE ah OO-mah OH-rah</span></div>
+  </div>
+
+  <h3>Where the pronoun goes</h3>
+  <p>When the second verb is reflexive, like <span class="pt">deitar-se</span> (to go to bed) or
+  <span class="pt">levantar-se</span> (to get up), Portugal gives you two correct positions. You may
+  attach the pronoun to the auxiliary or to the main verb. Both are right.</p>
+  <div class="ex">
+    <div><span class="pt">Vou-me deitar cedo.</span> &nbsp;/&nbsp;
+    <span class="pt">Vou deitar-me cedo.</span></div>
+    <div class="gloss">I am going to bed early. (Both forms are standard in Portugal.)</div>
+  </div>
+  <div class="card amber">
+    <p><strong>The Brazilian pattern to avoid.</strong> Brazil places a bare pronoun before the main
+    verb with no hyphen, as in <span class="brz">vou me deitar</span>. In Portugal that loose
+    placement is wrong. Keep the hyphen and attach the pronoun to one of the two verbs.</p>
+  </div>
+  <p>A direct object pronoun works the same way. Note that when it attaches to the infinitive, the verb
+  drops its <span class="en">final r</span> and takes an accent: <span class="pt">vou comprá-lo</span>,
+  I am going to buy it. You will meet this spelling in reading; you do not need to produce it freely
+  yet.</p>
+</section>
+
+<section id="present-future">
+  <h2>2. The third way: the present tense for fixed times</h2>
+  <p>For anything on a timetable or a fixed schedule, Portugal uses the plain present tense, even though
+  the event is in the future. This is <span class="en">more common in Portugal</span> than in English
+  or in Brazil. Using the simple future here would sound stiff. You will hear this constantly in station
+  and clinic announcements, so it matters for the CIPLE listening part.</p>
+  <div class="ex">
+    <div><span class="pt">O comboio parte às nove.</span></div>
+    <div class="gloss">The train leaves at nine.
+    <span class="hint">oo kohm-BOY-oo PAR-tuh ahsh NOH-vuh</span></div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">Amanhã tenho consulta no dentista.</span></div>
+    <div class="gloss">Tomorrow I have a dentist appointment.</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">O museu abre às dez da manhã.</span></div>
+    <div class="gloss">The museum opens at ten in the morning.</div>
+  </div>
+  <p>So you now have three ways to point at the future: the near future for plans
+  (<span class="pt">vou fazer</span>), the present for timetables (<span class="pt">faço, parte,
+  abre</span>), and the simple future for formal writing and predictions
+  (<span class="pt">farei</span>), covered next.</p>
+</section>
+
+<section id="simple-future">
+  <h2>3. The simple future: one word, formal and written</h2>
+  <p>This is the form English shows with <span class="en">will</span>. In Portugal it sounds formal, so
+  in speech the near future above is more common. You still must know it, because the CIPLE reading and
+  listening parts draw on notices, news, and official text where the simple future appears. Portugal
+  also uses it in speech more than Brazil does, so do not skip it.</p>
+
+  <p>Building it is easy. For almost every verb you take the <span class="en">whole infinitive</span>
+  and add one ending. The endings are the same for <em>-ar</em>, <em>-er</em>, and <em>-ir</em> verbs.</p>
+
+  <table>
+    <thead>
+      <tr><th>Pronoun</th><th>Ending</th><th>falar</th><th>comer</th><th>partir</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>eu</td><td>-ei</td><td><span class="pt">falarei</span></td><td>comerei</td><td>partirei</td></tr>
+      <tr><td>tu</td><td>-ás</td><td>falarás</td><td>comerás</td><td>partirás</td></tr>
+      <tr><td>ele / ela / você</td><td>-á</td><td>falará</td><td>comerá</td><td>partirá</td></tr>
+      <tr><td>nós</td><td>-emos</td><td>falaremos</td><td>comeremos</td><td>partiremos</td></tr>
+      <tr><td>eles / elas / vocês</td><td>-ão</td><td>falarão</td><td>comerão</td><td>partirão</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <h3>The three irregular stems</h3>
+    <p>Only three common verbs change the stem. The endings stay exactly the same. Learn these three and
+    the simple future holds no more surprises.</p>
+  </div>
+
+  <table class="ref-table">
+    <caption style="text-align:left;color:var(--grey);font-size:.9rem;padding:0 0 .4rem;">
+      The three irregular simple-future stems</caption>
+    <thead>
+      <tr><th>Verb</th><th>Stem</th><th>eu</th><th>tu</th><th>ele</th><th>nós</th><th>eles</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>dizer (to say)</td><td><span class="pt">dir-</span></td><td>direi</td><td>dirás</td><td>dirá</td><td>diremos</td><td>dirão</td></tr>
+      <tr><td>fazer (to do, make)</td><td><span class="pt">far-</span></td><td>farei</td><td>farás</td><td>fará</td><td>faremos</td><td>farão</td></tr>
+      <tr><td>trazer (to bring)</td><td><span class="pt">trar-</span></td><td>trarei</td><td>trarás</td><td>trará</td><td>traremos</td><td>trarão</td></tr>
+    </tbody>
+  </table>
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+
+  <h3>Worked examples</h3>
+  <div class="ex">
+    <div><span class="pt">Falaremos sobre isto na próxima reunião.</span></div>
+    <div class="gloss">We will talk about this at the next meeting.
+    <span class="hint">fah-lah-REH-moosh SOH-bruh EESH-too</span></div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">Amanhã farei os trabalhos de casa.</span></div>
+    <div class="gloss">Tomorrow I will do the homework.
+    <span class="hint">ah-MAH-nyah fah-RAY oosh trah-BAH-lyoosh</span></div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">O médico chegará às nove horas.</span></div>
+    <div class="gloss">The doctor will arrive at nine.
+    <span class="hint">oo MEH-dee-koo shuh-gah-RAH ahsh NOH-vuh OH-rahsh</span></div>
+  </div>
+</section>
+
+<section id="probability">
+  <h2>4. The future for guessing: recognise this</h2>
+  <p>The simple future has a second job. It can mark a <span class="en">supposition</span>, a guess
+  about something happening now. English does this with <span class="en">must be</span> or
+  <span class="en">probably</span>. You do not have to produce this yet, but you must understand it when
+  you read or hear it.</p>
+  <div class="ex">
+    <div><span class="pt">Serão oito horas.</span></div>
+    <div class="gloss">It must be around eight in the evening.</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">Será que ela vem hoje?</span></div>
+    <div class="gloss">I wonder whether she is coming today.</div>
+  </div>
+  <p>For an everyday guess in speech, most people instead use <span class="pt">dever</span> (should,
+  ought to): <span class="pt">Ele deve chegar amanhã</span> means <span class="en">he will probably
+  arrive tomorrow</span>.</p>
+</section>
+
+<section id="mesoclisis">
+  <h2>5. A formal pattern to recognise, not produce</h2>
+  <p>When an object pronoun joins a simple-future verb in formal Portugal writing, the pronoun lands in
+  the middle of the word: <span class="pt">dir-te-ei a verdade</span> means <span class="en">I will tell
+  you the truth</span>. This is called mesoclisis. You will meet it in careful written text, so know
+  what it is. In everyday speech and writing a learner reaches A2 without producing it. When a negative
+  or another trigger is present the pronoun simply moves to the front and the verb returns to its whole
+  form: <span class="pt">não te direi nada</span>, <span class="en">I will not tell you anything</span>.</p>
+</section>
+
+<section id="plans">
+  <h2>6. The language of plans and intentions</h2>
+  <p>To talk about plans you pair the future forms above with a small set of verbs and time markers.
+  These are tested directly in the CIPLE writing task, where you are often asked what you are going to
+  do.</p>
+
+  <table class="ref-table">
+    <caption style="text-align:left;color:var(--grey);font-size:.9rem;padding:0 0 .4rem;">
+      Plan and intention vocabulary</caption>
+    <thead>
+      <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Note</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pt">tencionar</span></td><td>to intend to</td><td><span class="hint">ten-syoo-NAR</span></td><td>tenciono ir = I intend to go</td></tr>
+      <tr><td><span class="pt">ter a intenção de</span></td><td>to have the intention of</td><td><span class="hint">ter ah een-ten-SOWNG duh</span></td><td>followed by infinitive</td></tr>
+      <tr><td><span class="pt">pensar em</span></td><td>to be thinking of</td><td><span class="hint">pen-SAR eng</span></td><td>penso em viajar = I am thinking of travelling</td></tr>
+      <tr><td><span class="pt">planear</span></td><td>to plan</td><td><span class="hint">plah-nee-AR</span></td><td><span class="brz">planejar</span> is the Brazilian spelling</td></tr>
+      <tr><td><span class="pt">gostava de</span></td><td>I would like to</td><td><span class="hint">goosh-TAH-vah duh</span></td><td>softer than quero; very common in Portugal</td></tr>
+      <tr><td><span class="pt">se calhar</span></td><td>maybe, perhaps</td><td><span class="hint">suh kah-LYAR</span></td><td>Portugal favourite; <span class="brz">talvez</span> is also used</td></tr>
+      <tr><td><span class="pt">de certeza</span></td><td>definitely, for sure</td><td><span class="hint">duh ser-TEH-zah</span></td><td>marks confidence</td></tr>
+      <tr><td><span class="pt">amanhã</span></td><td>tomorrow</td><td><span class="hint">ah-MAH-nyah</span></td><td></td></tr>
+      <tr><td><span class="pt">depois de amanhã</span></td><td>the day after tomorrow</td><td><span class="hint">duh-POYSH dee ah-MAH-nyah</span></td><td></td></tr>
+      <tr><td><span class="pt">para a semana</span></td><td>next week</td><td><span class="hint">PAH-rah ah suh-MAH-nah</span></td><td>Portugal phrasing; <span class="brz">na próxima semana</span> also fine</td></tr>
+      <tr><td><span class="pt">para o ano</span></td><td>next year</td><td><span class="hint">PAH-rah oo AH-noo</span></td><td></td></tr>
+      <tr><td><span class="pt">daqui a</span></td><td>in, from now</td><td><span class="hint">dah-KEE ah</span></td><td>daqui a uma hora = in an hour</td></tr>
+      <tr><td><span class="pt">logo</span></td><td>later today, soon</td><td><span class="hint">LOH-goo</span></td><td>até logo = see you later</td></tr>
+    </tbody>
+  </table>
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+
+  <h3>Worked examples</h3>
+  <div class="ex">
+    <div><span class="pt">Para a semana penso em começar um curso de português.</span></div>
+    <div class="gloss">Next week I am thinking of starting a Portuguese course.</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">Gostava de visitar o Porto, mas se calhar fica para o ano.</span></div>
+    <div class="gloss">I would like to visit Porto, but maybe it will have to wait until next year.</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">De certeza que vou estar lá às oito.</span></div>
+    <div class="gloss">I will definitely be there at eight.</div>
+  </div>
+
+  <h3>Future obligation and being about to</h3>
+  <p>Three more patterns round out how Portugal talks about what is coming. The first is the everyday way
+  to say <span class="en">have to</span>.</p>
+  <table>
+    <thead>
+      <tr><th>Pattern</th><th>Meaning</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pt">ter de</span> + infinitive</td>
+        <td>have to, must (everyday obligation)</td>
+        <td><span class="pt">Amanhã tenho de ir ao banco.</span> Tomorrow I have to go to the bank.</td>
+      </tr>
+      <tr>
+        <td><span class="pt">haver de</span> + infinitive</td>
+        <td>I shall, I am determined to (Portugal, slightly literary)</td>
+        <td><span class="pt">Hei de visitar o Porto um dia.</span> I shall visit Porto one day.</td>
+      </tr>
+      <tr>
+        <td><span class="pt">estar para</span> + infinitive</td>
+        <td>to be about to</td>
+        <td><span class="pt">O filme está para começar.</span> The film is about to start.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Use <span class="pt">ter de</span> freely; it is one of the most common verbs of daily planning.
+  Note the Portugal form is <span class="pt">ter de</span>, not <span class="brz">ter que</span>.
+  Recognise <span class="pt">haver de</span> and <span class="pt">estar para</span> when you read or
+  hear them.</p>
+</section>
+
+<section id="writing">
+  <h2>7. Writing task tie-in</h2>
+  <p>The CIPLE short writing task asks for 25 to 35 words, the longer one for 60 to 80 words. A common
+  prompt is to describe your plans, for a weekend, a trip, or a holiday. Reach for the near future plus
+  a time marker plus one plan verb, and count your words so you land inside the range. A reliable shape:
+  state the plan, give one detail, add a wish with <span class="pt">gostava de</span>, close with a time
+  marker.</p>
+  <div class="card">
+    <p><span class="pt">No próximo fim de semana vou a Lisboa com a minha família. Vamos visitar o
+    castelo e comer num restaurante típico. Gostava de andar de elétrico. Para a semana volto ao
+    trabalho.</span></p>
+    <p class="gloss" style="color:var(--grey);">Next weekend I am going to Lisbon with my family. We are
+    going to visit the castle and eat at a traditional restaurant. I would like to ride the tram. Next
+    week I go back to work. <em>(33 words, inside the short-task range.)</em></p>
+  </div>
+</section>
+
+<section id="selfcheck">
+  <h2>Self-check</h2>
+  <p>Try each item before opening the answer key.</p>
+
+  <div class="quiz-item">
+    <p><strong>A. Fix the Portugal form.</strong> Each sentence has a non-Portugal error. Rewrite it.</p>
+    <ol class="quiz">
+      <li>Amanhã vou a estudar para o exame.</li>
+      <li>No domingo vou ir à praia.</li>
+      <li>Para a semana eu planejo descansar.</li>
+      <li>Esta noite vou me deitar cedo.</li>
+    </ol>
+  </div>
+
+  <div class="quiz-item">
+    <p><strong>B. Put the verb in the simple future.</strong></p>
+    <ol class="quiz">
+      <li>Nós ______ (falar) com o senhor diretor amanhã.</li>
+      <li>Eu ______ (fazer) o jantar logo.</li>
+      <li>Eles ______ (dizer) a verdade.</li>
+    </ol>
+  </div>
+
+  <div class="quiz-item">
+    <p><strong>C. Choose the natural form.</strong> The train timetable says the train to Faro leaves at
+    08:15. Which sentence sounds right in Portugal, and why: <span class="pt">O comboio partirá às oito
+    e quinze</span> or <span class="pt">O comboio parte às oito e quinze</span>?</p>
+  </div>
+
+  <div class="quiz-item">
+    <p><strong>D. Applied.</strong> Write one sentence of 8 to 12 words about a real plan you have for
+    next week. Use the near future, a time marker, and one plan verb from Section 6.</p>
+  </div>
+
+  <details class="answer">
+    <summary>Answer key</summary>
+    <p><strong>A.</strong></p>
+    <ol class="quiz">
+      <li><span class="pt">Amanhã vou estudar para o exame.</span> (Drop the <em>a</em>. The near future
+      takes no preposition in Portugal.)</li>
+      <li><span class="pt">No domingo vou à praia.</span> (You do not say <em>vou ir</em>. With a
+      destination, plain <em>vou</em> already carries the meaning.)</li>
+      <li><span class="pt">Para a semana eu planeio descansar.</span> (Portugal spelling is
+      <em>planear</em>, so the form is <em>planeio</em>, not the Brazilian <em>planejo</em>.)</li>
+      <li><span class="pt">Esta noite vou-me deitar cedo.</span> or <span class="pt">vou deitar-me
+      cedo.</span> (Portugal attaches the pronoun with a hyphen to one of the two verbs. The bare
+      <em>vou me deitar</em> is the Brazilian pattern.)</li>
+    </ol>
+    <p><strong>B.</strong></p>
+    <ol class="quiz">
+      <li><span class="pt">falaremos</span></li>
+      <li><span class="pt">farei</span> (irregular stem far-)</li>
+      <li><span class="pt">dirão</span> (irregular stem dir-)</li>
+    </ol>
+    <p><strong>C.</strong> <span class="pt">O comboio parte às oito e quinze.</span> Portugal uses the
+    present tense for fixed timetables. The simple future <em>partirá</em> is grammatical but sounds
+    stiff for a scheduled departure.</p>
+    <p><strong>D.</strong> A model answer: <span class="pt">Para a semana penso em visitar um museu no
+    sábado de manhã.</span> Next week I am thinking of visiting a museum on Saturday morning.
+    (11 words.)</p>
+  </details>
+</section>
+
+<div class="tools-note">
+  <h3>Which tools drill this session</h3>
+  <p>Use <strong>verb-trainer</strong> and <strong>conjugation-guide</strong> for the simple-future
+  forms and the three irregular stems, and <strong>situational-phrases</strong> for the plan,
+  intention, and obligation vocabulary in real exchanges. <strong>sentence-builder</strong> reinforces
+  the near future with time markers and pronoun placement, <strong>numbers-time-dates</strong> backs
+  the present-tense timetable patterns, and <strong>ciple-reading-writing</strong> covers the short
+  writing task on plans. No new tool is required for this session.</p>
+</div>
+
+<footer class="pagefoot">
+  <span>Session 20 / 24 &middot; European Portuguese</span>
+  <span><strong>Built by Acadia and Alora Holve</strong></span>
+</footer>
+
+</div>
+
+<div class="print-footer">European Portuguese &middot; Session 20 / 24 &middot; Near and Simple Future, Expressing Plans</div>
+
+</body>
+</html>

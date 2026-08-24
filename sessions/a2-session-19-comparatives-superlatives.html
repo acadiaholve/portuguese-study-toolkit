@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A2. Session 19. Comparatives and superlatives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E; --teal:#006060; --amber:#C85200; --cream:#F6F2E9;
+  --paper:#FBF9F4; --ink:#14202E; --grey:#4A5A66; --line:#DCD6C7;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; background:#fff; color:var(--ink);
+  font-family:"Lexend Deca",system-ui,sans-serif;
+  font-size:17px; line-height:1.62;
+}
+.wrap{max-width:860px; margin:0 auto; padding:0 22px 64px;}
+
+/* Header: white, navy text, teal bottom rule */
+header.hero{
+  background:#fff; border-bottom:3px solid var(--teal);
+  padding:30px 22px 22px; margin-bottom:30px;
+}
+.hero-inner{max-width:860px; margin:0 auto;}
+.eyebrow{
+  display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  font-family:"Space Grotesk",sans-serif; font-weight:600;
+  font-size:.82rem; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--grey); margin:0 0 12px;
+}
+.eyebrow .count{color:var(--navy);}
+.eyebrow .count .slash{color:var(--teal);}
+.eyebrow .divider{width:1px; height:15px; background:var(--line); display:inline-block;}
+h1{
+  font-family:"Space Grotesk",sans-serif; font-weight:700;
+  color:var(--navy); font-size:2.05rem; line-height:1.16; margin:0 0 8px;
+}
+.hero-sub{color:var(--grey); margin:0; font-size:1.02rem;}
+
+h2{
+  font-family:"Space Grotesk",sans-serif; font-weight:700; color:var(--navy);
+  font-size:1.5rem; margin:42px 0 6px; padding-bottom:6px;
+  border-bottom:1px solid var(--line);
+}
+h3{
+  font-family:"Space Grotesk",sans-serif; font-weight:600; color:var(--teal);
+  font-size:1.16rem; margin:26px 0 8px;
+}
+p{margin:0 0 14px;}
+strong.en{color:var(--navy); font-weight:600;}
+.hint{color:var(--grey); font-style:italic;}
+.pt{color:var(--teal); font-weight:600;}
+
+/* outlined pills */
+.pill{
+  display:inline-block; border:1.5px solid var(--teal); color:var(--teal);
+  border-radius:20px; padding:1px 10px; font-size:.86rem; font-weight:500;
+  line-height:1.5;
+}
+.brz{
+  border:1.5px dashed var(--amber); color:var(--amber);
+  display:inline-block; border-radius:20px; padding:1px 10px;
+  font-size:.86rem; font-weight:500; line-height:1.5;
+}
+.brz::before{content:"BR ";}
+
+/* wrong-form marker: not Brazilian, just incorrect. Dotted underline + label survives grayscale. */
+.wrong{
+  color:var(--grey); text-decoration:line-through;
+  text-decoration-color:var(--amber); text-decoration-thickness:1.5px;
+}
+.wrong::after{content:" \2717"; color:var(--amber); text-decoration:none; font-weight:600;}
+
+/* cards: transparent, 1px border, 4px left edge */
+.card{
+  border:1px solid var(--line); border-left:4px solid var(--teal);
+  border-radius:4px; padding:14px 18px; margin:16px 0;
+  background:transparent;
+}
+.card.amber{border-left-color:var(--amber);}
+.card h3{margin-top:0;}
+
+/* legend */
+.legend{
+  border:1px solid var(--line); border-radius:4px; padding:14px 18px;
+  margin:16px 0; background:transparent;
+}
+.legend h3{margin-top:0; color:var(--navy);}
+.legend ul{list-style:none; margin:0; padding:0;}
+.legend li{display:flex; align-items:center; gap:12px; margin:8px 0; flex-wrap:wrap;}
+.swatch{width:34px; height:18px; border-radius:3px; flex:0 0 auto;}
+.sw-teal{border:2px solid var(--teal);}
+.sw-amber{border:2px dashed var(--amber);}
+.sw-navy{border:2px dotted var(--navy);}
+.sw-grey{border:2px solid var(--grey); border-style:double;}
+
+/* tables */
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.98rem;}
+thead{display:table-header-group;}
+th{
+  text-align:left; font-family:"Space Grotesk",sans-serif; color:var(--navy);
+  font-weight:600; border-bottom:2px solid var(--teal); padding:8px 10px;
+  background:transparent;
+}
+td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+.ref-hint{
+  color:var(--grey); font-size:.9rem; font-style:italic; margin:18px 0 2px;
+}
+.ref-hint::before{content:"\1F5A8  "; font-style:normal;}
+
+/* worked examples */
+.ex{
+  border-left:3px solid var(--line); padding:4px 0 4px 14px; margin:10px 0;
+}
+.ex .pt{display:block;}
+.ex .gloss{color:var(--grey); font-size:.95rem;}
+
+/* self-check */
+.quiz-item{
+  border:1px solid var(--line); border-radius:4px; padding:12px 16px; margin:12px 0;
+}
+details.answer{margin-top:8px;}
+details.answer summary{
+  cursor:pointer; color:var(--teal); font-weight:600; font-size:.94rem;
+}
+details.answer[open] summary{margin-bottom:6px;}
+.answer-body{color:var(--ink); font-size:.96rem;}
+
+/* tools note */
+.tools-note{
+  border:1px solid var(--line); border-left:4px solid var(--teal);
+  border-radius:4px; padding:14px 18px; margin:26px 0 0; background:transparent;
+}
+.tools-note h3{margin-top:0; color:var(--teal);}
+
+footer.foot{
+  margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
+  color:var(--grey); font-size:.92rem;
+  display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+}
+.print-footer{display:none;}
+a{color:var(--teal);}
+
+@media (max-width:560px){
+  body{font-size:16px;}
+  h1{font-size:1.7rem;}
+}
+
+@media print{
+  @page{margin:14mm 14mm 18mm 14mm;}
+  body{font-size:10.5pt; line-height:1.5; color:#000;}
+  header.hero{padding:8px 0 8px; margin-bottom:14px;}
+  .wrap{padding:0;}
+  h2{margin:16px 0 4px;}
+  h3{margin:12px 0 4px;}
+  .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid; padding:8px 12px; margin:10px 0;}
+  tr,.ex{page-break-inside:avoid;}
+  td,th{padding:5px 8px;}
+  h2,h3{page-break-after:avoid;}
+  thead{display:table-header-group;}
+  details.answer{display:block;}
+  details.answer summary{display:none;}
+  .ref-hint{display:none;}
+  .ref-table{page-break-before:always; page-break-inside:avoid;}
+  .print-footer{
+    display:block; position:fixed; bottom:0; left:0; right:0;
+    font-size:8.5pt; color:#000; border-top:.5pt solid #000; padding-top:3px;
+  }
+  footer.foot{border-top:.5pt solid #000;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">
+      <span class="count">Session 19 <span class="slash">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese &middot; A2 toward CIPLE</span>
+    </p>
+    <h1>Comparatives and superlatives</h1>
+    <p class="hero-sub">Saying more, less, the same, and the most. With the four irregulars the exam loves to catch.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>How to use this guide</h2>
+<p>Read each grammar point, then read the worked examples aloud, then do the self-check at the end and uncover the answers. The one rule that earns or loses you marks on the CIPLE is the set of four irregular comparatives. They sit in their own reference table near the end. Print that table on its own and keep it where you study.</p>
+
+<div class="legend">
+  <h3>What the colors mean</h3>
+  <ul>
+    <li><span class="swatch sw-teal"></span> <span class="pt">teal word</span> = the Portuguese form to learn and use.</li>
+    <li><span class="swatch sw-amber"></span> <span class="brz">tão... quanto</span> = a Brazilian form to recognise but not use on the CIPLE.</li>
+    <li><span class="swatch sw-navy"></span> <strong class="en">bold navy</strong> = an emphasised English term.</li>
+    <li><span class="swatch sw-grey"></span> <span class="hint">mysh kuh</span> = a pronunciation hint for an American English ear.</li>
+  </ul>
+</div>
+
+<h2>1. The three comparisons</h2>
+<p>Portuguese builds comparison around three frames. Each one wraps the adjective in a fixed pair of words.</p>
+
+<table>
+  <thead>
+    <tr><th>Meaning</th><th>Frame</th><th>Example</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong class="en">more than</strong> (superiority)</td>
+      <td><span class="pt">mais</span> + adjective + <span class="pt">do que</span></td>
+      <td><span class="pt">O Porto é mais frio do que Lisboa.</span><br><span class="hint">oo POR-too eh maaysh FREE-oo doo kuh leezh-BO-uh</span></td>
+    </tr>
+    <tr>
+      <td><strong class="en">less than</strong> (inferiority)</td>
+      <td><span class="pt">menos</span> + adjective + <span class="pt">do que</span></td>
+      <td><span class="pt">Este quarto é menos caro do que o outro.</span><br><span class="hint">ESH-tuh KWAR-too eh MEH-noosh KAH-roo doo kuh oo OH-troo</span></td>
+    </tr>
+    <tr>
+      <td><strong class="en">as ... as</strong> (equality)</td>
+      <td><span class="pt">tão</span> + adjective + <span class="pt">como</span></td>
+      <td><span class="pt">Ela é tão alta como o irmão.</span><br><span class="hint">EH-luh eh tow AHL-tuh KOH-moo oo eer-MOW</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h3>The "than" word</h3>
+  <p>In Portugal the standard comparative uses <span class="pt">do que</span>. You will also hear plain <span class="pt">que</span> in speech, and it is accepted, but write <span class="pt">do que</span> in the exam. It is never wrong.</p>
+  <p>For equality, Portugal says <span class="pt">tão... como</span>. The form <span class="brz">tão... quanto</span> is common in Brazil. Recognise it, but use <span class="pt">como</span>.</p>
+</div>
+
+<h3>Worked examples</h3>
+<div class="ex">
+  <span class="pt">O comboio é mais rápido do que o autocarro.</span>
+  <span class="gloss">The train is faster than the bus. Note the Portugal words <span class="pt">comboio</span> and <span class="pt">autocarro</span>.</span>
+</div>
+<div class="ex">
+  <span class="pt">Hoje está menos vento do que ontem.</span>
+  <span class="gloss">Today it is less windy than yesterday.</span>
+</div>
+<div class="ex">
+  <span class="pt">O meu telemóvel é tão caro como o teu.</span>
+  <span class="gloss">My mobile phone is as expensive as yours.</span>
+</div>
+
+<h2>2. The relative superlative ("the most", "the least")</h2>
+<p>To say something is the most or the least of a group, put a definite article in front of the comparative. The article must agree in gender and number with the noun.</p>
+
+<table>
+  <thead>
+    <tr><th>Pattern</th><th>Example</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="pt">o / a / os / as</span> + <span class="pt">mais</span> + adjective (+ <span class="pt">de</span>)</td>
+      <td><span class="pt">Lisboa é a cidade mais bonita de Portugal.</span><br><span class="gloss">Lisbon is the most beautiful city in Portugal.</span></td>
+    </tr>
+    <tr>
+      <td><span class="pt">o / a / os / as</span> + <span class="pt">menos</span> + adjective (+ <span class="pt">de</span>)</td>
+      <td><span class="pt">Este é o quarto menos caro do hotel.</span><br><span class="gloss">This is the least expensive room in the hotel.</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="card amber">
+  <h3>Watch the "in"</h3>
+  <p>English says "the most beautiful city <strong class="en">in</strong> Portugal." Portuguese uses <span class="pt">de</span>, not <span class="pt">em</span>, for the group you are comparing within. Say <span class="pt">de Portugal</span>, not <span class="pt">em Portugal</span>. And remember <span class="pt">de</span> contracts with the article: <span class="pt">de + o = do</span>, <span class="pt">de + a = da</span>.</p>
+</div>
+
+<h2>3. The four irregular comparatives</h2>
+<p>This is the single highest-value point in the session. Four very common adjectives do not use <span class="pt">mais</span>. Saying <span class="pt">mais bom</span> or <span class="pt">mais grande</span> is the error that marks a learner out. Learn these four as fixed words.</p>
+
+<p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+<table class="ref-table">
+  <thead>
+    <tr><th>Adjective</th><th>Comparative (do not say <span class="pt">mais</span> + ...)</th><th>Superlative</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="pt">bom / boa</span> <span class="hint">(good)</span></td>
+      <td><span class="pt">melhor</span> <span class="hint">meh-LYOR</span> &mdash; better. Not <span class="wrong">mais bom</span>.</td>
+      <td><span class="pt">o melhor / a melhor</span> &mdash; the best</td>
+    </tr>
+    <tr>
+      <td><span class="pt">mau / má</span> <span class="hint">(bad)</span></td>
+      <td><span class="pt">pior</span> <span class="hint">pee-OR</span> &mdash; worse. Not <span class="wrong">mais mau</span>.</td>
+      <td><span class="pt">o pior / a pior</span> &mdash; the worst</td>
+    </tr>
+    <tr>
+      <td><span class="pt">grande</span> <span class="hint">(big)</span></td>
+      <td><span class="pt">maior</span> <span class="hint">my-OR</span> &mdash; bigger. Not <span class="wrong">mais grande</span>.</td>
+      <td><span class="pt">o maior / a maior</span> &mdash; the biggest</td>
+    </tr>
+    <tr>
+      <td><span class="pt">pequeno / pequena</span> <span class="hint">(small)</span></td>
+      <td><span class="pt">menor</span> <span class="hint">muh-NOR</span> &mdash; smaller. <span class="pt">Mais pequeno</span> also correct in Portugal.*</td>
+      <td><span class="pt">o menor / a menor</span> &mdash; the smallest</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h3>One honest exception worth knowing</h3>
+  <p>The asterisk on <span class="pt">pequeno</span> is real. In Portugal, <span class="pt">mais pequeno</span> is normal and correct everyday speech for "smaller." <span class="pt">Menor</span> is also correct and a touch more formal. Both are safe on the exam. This is the one place where <span class="pt">mais</span> + the adjective is accepted. For <span class="pt">bom</span>, <span class="pt">mau</span>, and <span class="pt">grande</span>, there is no such freedom: use <span class="pt">melhor</span>, <span class="pt">pior</span>, <span class="pt">maior</span>.</p>
+</div>
+
+<div class="card amber">
+  <h3>Older and younger are not maior and menor</h3>
+  <p>For a person's age, do not use <span class="pt">maior</span> or <span class="pt">menor</span>. Say <span class="pt">mais velho</span> <span class="hint">maaysh VEH-lyoo</span> (older) and <span class="pt">mais novo</span> <span class="hint">maaysh NOH-voo</span> (younger). Example: <span class="pt">A minha irmã é mais velha do que eu.</span> My sister is older than me.</p>
+</div>
+
+<h3>Worked examples</h3>
+<div class="ex">
+  <span class="pt">Este restaurante é melhor do que o outro.</span>
+  <span class="gloss">This restaurant is better than the other one.</span>
+</div>
+<div class="ex">
+  <span class="pt">O trânsito hoje está pior do que ontem.</span>
+  <span class="gloss">The traffic today is worse than yesterday.</span>
+</div>
+<div class="ex">
+  <span class="pt">Esta é a maior praça da cidade.</span>
+  <span class="gloss">This is the biggest square in the city. Note <span class="pt">da</span> = de + a.</span>
+</div>
+
+<h2>4. Comparing nouns and verbs, not just qualities</h2>
+<p>Everything above compared a quality: tall, expensive, good. When you compare a quantity of things, or how much an action happens, the words change. This is the trap that catches learners who only memorised <span class="pt">tão... como</span>. Use this one decision rule.</p>
+
+<div class="card">
+  <h3>The one rule that decides it</h3>
+  <p>Look at the word right after the equality marker. If it is an adjective or an adverb, use <span class="pt">tão</span>. If it is a noun, use <span class="pt">tanto</span>, and make <span class="pt">tanto</span> agree with that noun in gender and number.</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th>You are comparing</th><th>Superiority / inferiority</th><th>Equality</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>a quality (adjective or adverb)</td>
+      <td><span class="pt">mais / menos</span> + word + <span class="pt">do que</span></td>
+      <td><span class="pt">tão</span> + word + <span class="pt">como</span></td>
+    </tr>
+    <tr>
+      <td>a quantity of a noun</td>
+      <td><span class="pt">mais / menos</span> + noun + <span class="pt">do que</span></td>
+      <td><span class="pt">tanto / tanta / tantos / tantas</span> + noun + <span class="pt">como</span></td>
+    </tr>
+    <tr>
+      <td>how much an action happens (verb)</td>
+      <td>verb + <span class="pt">mais / menos do que</span></td>
+      <td>verb + <span class="pt">tanto como</span> (invariable)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Worked examples</h3>
+<div class="ex">
+  <span class="pt">Tenho tantos livros como tu.</span>
+  <span class="gloss">I have as many books as you. <span class="pt">Livros</span> is masculine plural, so <span class="pt">tantos</span>.</span>
+</div>
+<div class="ex">
+  <span class="pt">Ela tem tanta paciência como a mãe.</span>
+  <span class="gloss">She has as much patience as her mother. <span class="pt">Paciência</span> is feminine singular, so <span class="pt">tanta</span>.</span>
+</div>
+<div class="ex">
+  <span class="pt">Eu trabalho tanto como tu.</span>
+  <span class="gloss">I work as much as you. Here <span class="pt">tanto</span> follows a verb, so it never changes.</span>
+</div>
+
+<div class="card amber">
+  <h3>The equality word: Portugal versus Brazil</h3>
+  <p>For equality, the Portugal default is <span class="pt">como</span>: <span class="pt">tão... como</span>, <span class="pt">tanto... como</span>. The form <span class="brz">tão... quanto</span> and <span class="brz">tanto... quanto</span> are heard more in Brazil. Both <span class="pt">quanto</span> and <span class="pt">como</span> are grammatical, but write <span class="pt">como</span> on the CIPLE.</p>
+</div>
+
+<h2>5. Comparing numbers: a separate rule</h2>
+<p>When the thing after the comparison is a number, Portuguese does not use <span class="pt">do que</span>. It uses <span class="pt">de</span>.</p>
+
+<div class="card">
+  <h3>Numbers take <span class="pt">mais de</span> and <span class="pt">menos de</span></h3>
+  <p>Say <span class="pt">mais de</span> or <span class="pt">menos de</span> before a number, never <span class="pt">mais do que</span> or <span class="pt">menos do que</span>.</p>
+</div>
+
+<div class="ex">
+  <span class="pt">Havia mais de cem pessoas na praça.</span>
+  <span class="gloss">There were more than a hundred people in the square. (Not <span class="pt">mais do que cem</span>.)</span>
+</div>
+<div class="ex">
+  <span class="pt">O bilhete custou menos de vinte euros.</span>
+  <span class="gloss">The ticket cost less than twenty euros.</span>
+</div>
+<div class="ex">
+  <span class="pt">A viagem demora mais de três horas.</span>
+  <span class="gloss">The journey takes more than three hours.</span>
+</div>
+
+<h2>6. The absolute superlative ("very", "extremely")</h2>
+<p>The relative superlative compares within a group. The absolute superlative just says something is extremely so, with no group. You already know one way: <span class="pt">muito</span> + adjective. The form the exam rewards is the <span class="pt">-íssimo</span> ending.</p>
+
+<table>
+  <thead>
+    <tr><th>Base</th><th>Plain way</th><th>-íssimo form</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="pt">bonito</span></td><td><span class="pt">muito bonito</span></td><td><span class="pt">bonitíssimo</span> <span class="hint">boo-nee-TEE-soo</span></td></tr>
+    <tr><td><span class="pt">caro</span></td><td><span class="pt">muito caro</span></td><td><span class="pt">caríssimo</span> <span class="hint">kuh-REE-soo</span></td></tr>
+    <tr><td><span class="pt">lindo</span></td><td><span class="pt">muito lindo</span></td><td><span class="pt">lindíssimo</span> <span class="hint">leen-DEE-soo</span></td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h3>The spelling shifts that trip people up</h3>
+  <p>Drop the final vowel, then add <span class="pt">-íssimo</span>. A few endings change spelling to keep the sound:</p>
+  <table>
+    <thead>
+      <tr><th>Base</th><th>Change</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pt">rico</span> (rich)</td><td>c becomes qu before i</td><td><span class="pt">riquíssimo</span></td></tr>
+      <tr><td><span class="pt">feliz</span> (happy)</td><td>z becomes c</td><td><span class="pt">felicíssimo</span></td></tr>
+      <tr><td><span class="pt">fácil</span> (easy)</td><td>drop -il, add -ílimo</td><td><span class="pt">facílimo</span></td></tr>
+      <tr><td><span class="pt">bom</span> (good)</td><td>irregular</td><td><span class="pt">ótimo</span> <span class="hint">(excellent)</span></td></tr>
+      <tr><td><span class="pt">mau</span> (bad)</td><td>irregular</td><td><span class="pt">péssimo</span> <span class="hint">(terrible)</span></td></tr>
+    </tbody>
+  </table>
+  <p>The agreement still applies. A feminine noun takes <span class="pt">-íssima</span>: <span class="pt">uma casa caríssima</span>.</p>
+</div>
+
+<h2>7. Putting it to work (CIPLE register)</h2>
+<p>The writing tasks reward you for varying how you compare. A short text describing two places, two products, or two routines is a natural place for these structures. Aim for one comparative and one superlative inside the word count rather than repeating <span class="pt">mais... mais... mais</span>.</p>
+
+<div class="card">
+  <h3>One bonus pattern for reading: <span class="pt">quanto mais... mais</span></h3>
+  <p>You will meet this in A2 reading texts. <span class="pt">Quanto mais... mais</span> means "the more... the more", and <span class="pt">quanto menos... menos</span> means "the less... the less". Example: <span class="pt">Quanto mais estudo, mais aprendo.</span> The more I study, the more I learn. Recognise it. You do not need to produce it to pass.</p>
+</div>
+
+<div class="ex">
+  <span class="pt">O apartamento novo é mais pequeno do que o antigo, mas é muito mais luminoso. Para mim, é a melhor casa onde já vivi.</span>
+  <span class="gloss">The new flat is smaller than the old one, but it is much brighter. For me, it is the best home I have ever lived in. (28 words, inside the short-task range.)</span>
+</div>
+
+<h2>Self-check</h2>
+
+<div class="quiz-item">
+  <p>1. Fill the gap: <span class="pt">A Maria é ____ alta ____ a Joana.</span> (Maria is taller than Joana.)</p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">mais ... do que</span>. <span class="pt">A Maria é mais alta do que a Joana.</span></div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>2. Correct the error: <span class="pt">Este livro é mais bom do que o outro.</span></p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">Este livro é melhor do que o outro.</span> <span class="pt">Bom</span> never takes <span class="pt">mais</span>.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>3. Correct the error: <span class="pt">O Brasil é mais grande que Portugal.</span></p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">O Brasil é maior do que Portugal.</span> <span class="pt">Grande</span> takes <span class="pt">maior</span>, and write <span class="pt">do que</span>.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>4. Say "the most interesting museum in the city" in European Portuguese.</p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">o museu mais interessante da cidade.</span> Note <span class="pt">da</span> = de + a, not <span class="pt">em</span>.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>5. Equality, Portugal form: "This coffee is as good as the other." (Careful: "good" is irregular only in the comparative, not the equality frame.)</p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">Este café é tão bom como o outro.</span> Equality uses <span class="pt">tão... como</span> with the plain adjective <span class="pt">bom</span>. The irregular <span class="pt">melhor</span> is only for "better", not "as good as". Avoid the Brazilian <span class="brz">tão... quanto</span>.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>6. Fill the gap: <span class="pt">Tenho ____ paciência ____ a minha mãe.</span> (I have as much patience as my mother. <span class="pt">Paciência</span> is feminine singular.)</p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">tanta ... como</span>. <span class="pt">Tenho tanta paciência como a minha mãe.</span> The word after the equality marker is a noun, so use <span class="pt">tanta</span>, agreeing feminine singular, not <span class="pt">tão</span>.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>7. Correct the error: <span class="pt">A festa teve mais do que duzentos convidados.</span></p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">A festa teve mais de duzentos convidados.</span> Before a number, use <span class="pt">mais de</span>, not <span class="pt">mais do que</span>.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>8. Applied. Write one sentence of 12 to 18 words comparing two cities you know, using one comparative and one superlative.</p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body">Sample: <span class="pt">O Porto é mais pequeno do que Lisboa, mas para mim é a cidade mais bonita do país.</span> (17 words.) Your own answer is right if the comparative frame is complete, the superlative carries an agreeing article, and the irregulars are correct.</div>
+  </details>
+</div>
+
+<div class="quiz-item">
+  <p>9. Turn <span class="pt">caro</span> into the -íssimo absolute superlative for a feminine noun: <span class="pt">uma viagem ____</span>.</p>
+  <details class="answer"><summary>Show answer</summary>
+    <div class="answer-body"><span class="pt">uma viagem caríssima.</span> Drop the -o, add -íssima to agree with the feminine noun.</div>
+  </details>
+</div>
+
+<div class="tools-note">
+  <h3>Practice tools for this session</h3>
+  <p>For agreement of the article and adjective in superlatives, and for the agreement of <span class="pt">tanto</span> with nouns, use <strong class="en">gender-agreement</strong>. To assemble full comparative sentences, use <strong class="en">sentence-builder</strong>. There is no dedicated <strong class="en">comparatives</strong> tool yet. See the build note below for what it should drill.</p>
+</div>
+
+<footer class="foot">
+  <span>Session 19 / 24</span>
+  <span>Built by Acadia and Alora Holve</span>
+</footer>
+
+</div>
+
+<div class="print-footer">European Portuguese &middot; Session 19 / 24 &middot; Comparatives and superlatives</div>
+
+</body>
+</html>

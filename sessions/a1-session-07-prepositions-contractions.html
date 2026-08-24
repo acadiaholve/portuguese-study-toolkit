@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 7. Prepositions and the Contractions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Lexend+Deca:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --ink: #14202E;
+    --deep-teal: #006060;
+    --amber: #C85200;
+    --cream: #F6F2E9;
+    --paper: #FBF9F4;
+    --grey: #4A5A66;
+    --line: #DCD6C7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.65;
+    padding: 0 0 4rem;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 1.4rem; }
+
+  /* Header: white with navy text and a 3px deep-teal bottom rule */
+  header.hero {
+    border-bottom: 3px solid var(--deep-teal);
+    padding: 2.4rem 0 1.6rem;
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.76rem;
+    color: var(--navy);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .eyebrow .count { color: var(--navy); }
+  .eyebrow .count .total { color: var(--deep-teal); }
+  .eyebrow .divider {
+    width: 1px;
+    height: 0.9em;
+    background: var(--line);
+    display: inline-block;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 2.05rem;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+  }
+  .hero p { color: var(--grey); max-width: 62ch; font-size: 0.98rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--deep-teal);
+    margin: 2.6rem 0 0.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 1.12rem;
+    color: var(--amber);
+    margin: 1.7rem 0 0.5rem;
+  }
+  p { margin-bottom: 0.9rem; }
+  .lead { font-size: 1.05rem; }
+  strong { font-weight: 600; }
+
+  /* Live colour cues */
+  .pt { color: var(--deep-teal); font-weight: 600; }       /* the form to learn */
+  .emph { color: var(--navy); font-weight: 600; }          /* emphasised English term */
+  .pron { color: var(--grey); font-style: italic; }        /* pronunciation hint */
+  .brz {
+    display: inline-block;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    padding: 0.02rem 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .brz::before { content: "BR "; font-weight: 700; }
+
+  /* Tables: transparent, navy text, 2px deep-teal bottom border on header, no fill, no zebra */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.1rem 0 1.6rem;
+    font-size: 0.92rem;
+  }
+  caption {
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    color: var(--deep-teal);
+    padding-bottom: 0.5rem;
+    font-size: 0.96rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.84rem;
+    border-bottom: 2px solid var(--deep-teal);
+  }
+  .grid th, .grid td { text-align: center; }
+  .grid td:first-child, .grid th:first-child { text-align: left; font-weight: 600; }
+  .grid tbody td { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--deep-teal); }
+
+  /* Cards: transparent, 1px line border, 4px colored left edge */
+  .card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--deep-teal);
+    padding: 0.95rem 1.2rem;
+    margin: 1.3rem 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .card.amber { border-left-color: var(--amber); }
+  .card .tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--deep-teal);
+    display: block;
+    margin-bottom: 0.45rem;
+  }
+  .card.amber .tag { color: var(--amber); }
+
+  /* Worked examples: outlined */
+  .ex {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--deep-teal);
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .ex .pt-line { font-weight: 600; color: var(--navy); }
+  .ex .en-line { color: var(--deep-teal); font-size: 0.92rem; }
+  .ex .note-line { color: var(--grey); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* Colour legend: the only place besides swatches that is allowed an outline box */
+  .legend {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.4rem 0;
+  }
+  .legend h3 { color: var(--navy); margin: 0 0 0.6rem; font-size: 1rem; }
+  .legend ul { list-style: none; display: grid; gap: 0.5rem; }
+  .legend li { display: flex; align-items: baseline; gap: 0.6rem; font-size: 0.9rem; }
+  .swatch {
+    width: 1.05rem; height: 1.05rem; flex: 0 0 auto;
+    border-radius: 3px; margin-top: 0.18rem;
+    background: transparent;
+  }
+  /* swatches distinguishable in grayscale via border pattern, not hue alone */
+  .sw-teal  { border: 3px solid var(--deep-teal); }            /* solid */
+  .sw-amber { border: 3px dashed var(--amber); }               /* dashed */
+  .sw-navy  { border: 3px dotted var(--navy); }                /* dotted */
+  .sw-grey  { border: 3px double var(--grey); }                /* double */
+
+  /* Self-check */
+  ol.self-check { margin: 0.6rem 0 0.6rem 1.3rem; }
+  .quiz-item { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+  .blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--amber); }
+
+  /* Answer box: transparent, outline only */
+  details.answer {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--deep-teal);
+    border-radius: 0 6px 6px 0;
+    padding: 0.85rem 1.2rem;
+    margin-top: 1rem;
+  }
+  details.answer summary {
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    color: var(--deep-teal);
+    list-style: none;
+  }
+  details.answer summary::-webkit-details-marker { display: none; }
+  details.answer summary::before { content: "▸ "; }
+  details.answer[open] summary::before { content: "▾ "; }
+  details.answer ol { margin: 0.9rem 0 0.2rem 1.3rem; }
+  details.answer li { margin-bottom: 0.45rem; font-size: 0.92rem; }
+
+  /* Tools note: transparent, deep-teal left edge, deep-teal heading */
+  .tools-note {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--deep-teal);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.3rem;
+    margin-top: 2.2rem;
+    font-size: 0.93rem;
+  }
+  .tools-note h3 { color: var(--deep-teal); margin: 0 0 0.5rem; }
+
+  .ref-hint {
+    font-size: 0.82rem;
+    color: var(--grey);
+    font-style: italic;
+    margin-bottom: 0.4rem;
+  }
+  .ref-hint::before { content: "\1F5A8  "; font-style: normal; }
+
+  footer {
+    text-align: center;
+    color: var(--grey);
+    font-size: 0.83rem;
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .print-footer { display: none; }
+
+  /* ---------- PRINT ---------- */
+  @page { margin: 14mm 14mm 18mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; line-height: 1.5; color: #000; padding: 0; }
+    header.hero { padding: 0.6rem 0 0.5rem; margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; }
+    h2 { margin: 1.3rem 0 0.4rem; padding-top: 0.7rem; }
+    h3 { margin: 1rem 0 0.35rem; }
+    .card, .ex, .tools-note, .legend { padding: 0.55rem 0.8rem; margin: 0.7rem 0; }
+    th, td { padding: 0.35rem 0.5rem; }
+    h2, h3 { page-break-after: avoid; }
+    .card, .quiz-item, .tools-note, .legend, tr, .ex { page-break-inside: avoid; }
+    thead { display: table-header-group; }
+    details.answer { page-break-inside: avoid; }
+    details.answer summary { display: none; }
+    details.answer[open] > *, details.answer > * { display: revert; }
+    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-hint { display: none; }
+    .print-footer {
+      display: block;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      font-size: 8.5pt;
+      color: #000;
+      border-top: 0.5pt solid #000;
+      padding-top: 2pt;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">
+      <span class="count">Session 7 <span class="total">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese &middot; A1 Foundation</span>
+    </p>
+    <h1>Prepositions and the Contractions</h1>
+    <p class="lead">This session teaches the four prepositions that merge with articles in European Portuguese, why those mergers are not optional, and the two contraction patterns that mark a sentence as Portugal Portuguese rather than Brazilian.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>How to use this guide</h2>
+  <p>Read each grammar point, study the worked examples, then test yourself with the self-check at the end. The colors carry meaning, so here is what each one signals.</p>
+
+  <div class="legend">
+    <h3>What the colors mean</h3>
+    <ul>
+      <li><span class="swatch sw-teal"></span><span><span class="pt">Teal</span> is the Portuguese form to learn, for example <span class="pt">no parque</span>.</span></li>
+      <li><span class="swatch sw-amber"></span><span>An amber pill tagged <span class="brz">trem</span> is a Brazilian form to recognise but not use.</span></li>
+      <li><span class="swatch sw-navy"></span><span>Bold navy marks an <span class="emph">emphasised</span> English term.</span></li>
+      <li><span class="swatch sw-grey"></span><span>Grey italic is a pronunciation hint for an American ear, for example <span class="pron">guh-VEH-tuh</span>.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag">The whole session in one line</span>
+    <p style="margin:0">Four prepositions swallow the article that follows them, so <span class="pt">de o</span> becomes <span class="pt">do</span> and <span class="pt">em a</span> becomes <span class="pt">na</span>. Portugal also keeps <span class="pt">num</span>, <span class="pt">numa</span>, <span class="pt">até ao</span>, and <span class="pt">até à</span>, where Brazil often does not.</p>
+  </div>
+
+  <p>You can use this guide on its own. You do not need the earlier sessions to follow it. The one thing to know first is that Portuguese marks every noun with a small word, <span class="pt">o</span>, <span class="pt">a</span>, <span class="pt">os</span>, or <span class="pt">as</span> (the), and it is that small word the preposition merges with.</p>
+
+  <h2>What you will be able to do</h2>
+  <p>By the end of this session you will form the contracted prepositions <span class="pt">de</span>, <span class="pt">em</span>, <span class="pt">a</span>, and <span class="pt">por</span> correctly with the definite articles, know the common nouns that take no article and so do not contract, use the fused <span class="pt">com</span> + pronoun forms such as <span class="pt">comigo</span> and <span class="pt">connosco</span>, choose between <span class="pt">a</span> and <span class="pt">para</span> for movement, and write the two Portugal-only patterns that examiners reward: <span class="pt">num</span> / <span class="pt">numa</span> and <span class="pt">até ao</span> / <span class="pt">até à</span>.</p>
+
+  <h2>1. Why prepositions contract</h2>
+  <p>A preposition is a small connecting word that places a noun in space, time, or relation: <span class="emph">in</span> the house, <span class="emph">to</span> the market, <span class="emph">of</span> my father. Portuguese uses these words even more often than English does.</p>
+  <p>The point that surprises most learners is this: when one of four prepositions meets a definite article, the two words merge into one, and the merge is required. You cannot write <span class="pt">de o</span> or <span class="pt">em a</span>. Those forms are simply wrong in modern European Portuguese. A native reader hears an uncontracted preposition the way an English reader sees "I are going." It marks the writer instantly as a non-native.</p>
+  <p>The four contracting prepositions are <span class="pt">de</span> (of, from), <span class="pt">em</span> (in, on, at), <span class="pt">a</span> (to, at), and <span class="pt">por</span> (through, by, for). One preposition you will use constantly, <span class="pt">com</span> (with), never merges with an article, which makes it simpler. It does fuse with pronouns, though, and that small set is covered in section 5 below.</p>
+
+  <h2>2. The four contraction patterns</h2>
+  <p>Each preposition follows one simple rule. Learn the rule, not forty separate forms.</p>
+
+  <h3>de : add a "d"</h3>
+  <table class="grid">
+    <caption>de (of, from) + the definite articles</caption>
+    <thead><tr><th>de +</th><th>o</th><th>a</th><th>os</th><th>as</th></tr></thead>
+    <tbody><tr><td>becomes</td><td>do</td><td>da</td><td>dos</td><td>das</td></tr></tbody>
+  </table>
+  <div class="ex">
+    <div class="pt-line">O livro <strong>do</strong> meu pai está na gaveta.</div>
+    <div class="en-line">The book belonging to my father is in the drawer.</div>
+    <div class="note-line">de + o pai. Portuguese shows possession with de, so this contraction appears in almost every sentence about belonging.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Eu gosto <strong>do</strong> café da manhã cedo.</div>
+    <div class="en-line">I like early morning coffee.</div>
+    <div class="note-line">The verb gostar always takes de, so gostar + o becomes gosto do.</div>
+  </div>
+
+  <h3>em : add an "n"</h3>
+  <table class="grid">
+    <caption>em (in, on, at) + the definite articles</caption>
+    <thead><tr><th>em +</th><th>o</th><th>a</th><th>os</th><th>as</th></tr></thead>
+    <tbody><tr><td>becomes</td><td>no</td><td>na</td><td>nos</td><td>nas</td></tr></tbody>
+  </table>
+  <div class="ex">
+    <div class="pt-line">As chaves estão <strong>na</strong> gaveta, <strong>ao</strong> lado do telemóvel.</div>
+    <div class="en-line">The keys are in the drawer, next to the phone.</div>
+    <div class="note-line">em + a gaveta. Note telemóvel, the Portugal word for mobile phone.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Vivemos <strong>no</strong> Porto há três anos.</div>
+    <div class="en-line">We have lived in Porto for three years.</div>
+    <div class="note-line">em + o Porto. Most country names and some city names carry an article, so they contract. Plain city names without an article do not, which is why it is Vou a Lisboa, not Vou à Lisboa.</div>
+  </div>
+
+  <div class="card amber">
+    <span class="tag">Important exception &middot; nouns with no article</span>
+    <p style="margin:0 0 0.5rem">The contraction only happens when an article is present. A few very common nouns are normally used without one, so there is nothing to merge with. The big two are <span class="pt">casa</span> (home) and <span class="pt">trabalho</span> (work).</p>
+    <p style="margin:0">Write <span class="pt">estou em casa</span>, <span class="pt">vou a casa</span>, <span class="pt">vou para casa</span>, <span class="pt">vou ao trabalho</span>. When you mean your own home, the forms <span class="emph">à casa</span> and <span class="emph">na casa</span> are simply wrong, not a regional variant. The form <span class="pt">na casa</span> is correct only when an article belongs there, for example <span class="pt">na casa da Ana</span> (at the house of Ana). This trips up learners who apply the contraction rule too eagerly, and <span class="pt">em casa</span> is one of the phrases you will use most.</p>
+  </div>
+
+  <h3>a : merge, with an accent on the feminine</h3>
+  <table class="grid">
+    <caption>a (to, at) + the definite articles</caption>
+    <thead><tr><th>a +</th><th>o</th><th>a</th><th>os</th><th>as</th></tr></thead>
+    <tbody><tr><td>becomes</td><td>ao</td><td>&agrave;</td><td>aos</td><td>&agrave;s</td></tr></tbody>
+  </table>
+  <div class="card amber">
+    <span class="tag">Do not drop the accent</span>
+    <p style="margin:0">The grave accent on <span class="pt">à</span> and <span class="pt">às</span> is not decoration. It is the only thing that separates the contraction a + a (to the) from the bare article a (the). Writing <span class="pt">a</span> where you need <span class="pt">à</span> changes the grammar and loses a mark.</p>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Vou <strong>ao</strong> supermercado e depois passo <strong>na</strong> farmácia.</div>
+    <div class="en-line">I am going to the supermarket and then stopping by the pharmacy.</div>
+    <div class="note-line">a + o supermercado.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">A aula começa <strong>às</strong> nove horas.</div>
+    <div class="en-line">The class starts at nine in the morning.</div>
+    <div class="note-line">a + as horas. Clock times use às, which is why the accent matters every single day.</div>
+  </div>
+
+  <h3>por : becomes "pel-"</h3>
+  <table class="grid">
+    <caption>por (through, by, for) + the definite articles</caption>
+    <thead><tr><th>por +</th><th>o</th><th>a</th><th>os</th><th>as</th></tr></thead>
+    <tbody><tr><td>becomes</td><td>pelo</td><td>pela</td><td>pelos</td><td>pelas</td></tr></tbody>
+  </table>
+  <div class="ex">
+    <div class="pt-line">Caminhámos <strong>pela</strong> praia ao fim da tarde.</div>
+    <div class="en-line">We walked along the beach in the late afternoon.</div>
+    <div class="note-line">por + a praia.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Esta carta foi escrita <strong>pelo</strong> diretor.</div>
+    <div class="en-line">This letter was written by the director.</div>
+    <div class="note-line">por + o diretor. por marks the agent in a passive sentence.</div>
+  </div>
+  <p>The form <span class="pt">pelo</span> is easy. Knowing when to reach for <span class="pt">por</span> takes a little more. It carries three everyday senses worth recognising now: the route or path (<span class="pt">pela praia</span>, along the beach), the agent or cause (<span class="pt">escrito pelo diretor</span>, written by the director; <span class="pt">por isso</span>, for that reason), and rate or exchange (<span class="pt">duas vezes por semana</span>, twice a week; <span class="pt">obrigado por tudo</span>, thank you for everything).</p>
+  <div class="card">
+    <span class="tag">A preview, not a full lesson</span>
+    <p style="margin:0"><span class="pt">por</span> and <span class="pt">para</span> can both translate as "for," and telling them apart is a known stumbling point that a later A2 session covers in full. The short version for now: <span class="pt">para</span> points forward to a goal, recipient, or destination (<span class="pt">um presente para ti</span>, a gift for you), while <span class="pt">por</span> looks at the cause, the means, or the exchange behind something (<span class="pt">obrigado por vires</span>, thank you for coming). You do not need to master this at A1; just notice that the two are not interchangeable.</p>
+  </div>
+
+  <h2>3. The Portugal-only contractions to master</h2>
+  <p>Two patterns separate Portugal Portuguese from Brazilian on the page. Examiners notice both, and the CIPLE rewards Portugal forms.</p>
+
+  <div class="card">
+    <span class="tag">PT-PT pattern 1 &middot; em + a/an</span>
+    <p>In European Portuguese, <span class="pt">em</span> also contracts with the indefinite articles, and here the contraction is obligatory in writing. You cannot write <span class="pt">em um</span> or <span class="pt">em uma</span>. Write <span class="pt">num</span> and <span class="pt">numa</span>.</p>
+    <table class="grid" style="margin-bottom:0">
+      <thead><tr><th>em +</th><th>um</th><th>uma</th><th>uns</th><th>umas</th></tr></thead>
+      <tbody><tr><td>becomes</td><td>num</td><td>numa</td><td>nuns</td><td>numas</td></tr></tbody>
+    </table>
+  </div>
+  <div class="ex">
+    <div class="pt-line">O recibo deve estar <strong>numa</strong> gaveta da cozinha.</div>
+    <div class="en-line">The receipt must be in a kitchen drawer.</div>
+    <div class="note-line">em + uma gaveta. Brazilian Portuguese often leaves this as em uma; Portugal requires numa.</div>
+  </div>
+  <p>A small caution so you do not over-generalise: <span class="pt">de</span> can also join the indefinite articles, giving <span class="pt">dum</span> and <span class="pt">duma</span>, but with <span class="pt">de</span> this is optional and the full <span class="pt">de um</span> and <span class="pt">de uma</span> are equally correct and very common in writing. Only the <span class="pt">em</span> forms (<span class="pt">num</span>, <span class="pt">numa</span>) are the obligatory ones to lock in.</p>
+
+  <div class="card">
+    <span class="tag">PT-PT pattern 2 &middot; até ao / até à</span>
+    <p>The preposition <span class="pt">até</span> (until, as far as) carries the full contracted <span class="pt">a + o</span> or <span class="pt">a + a</span> in Portugal when an article is present. Write <span class="pt">até ao</span> and <span class="pt">até à</span>. Brazilian Portuguese drops the a and says <span class="brz">até o</span> or <span class="brz">até a</span>. If you are writing for the CIPLE, always include the <span class="pt">ao</span> or <span class="pt">à</span>.</p>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Fui <strong>até ao</strong> Porto de comboio.</div>
+    <div class="en-line">I went as far as Porto by train.</div>
+    <div class="note-line">Note comboio, the Portugal word for train, not trem.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Fica aqui <strong>até à</strong> meia-noite.</div>
+    <div class="en-line">Stay here until midnight.</div>
+    <div class="note-line">até + a meia-noite.</div>
+  </div>
+
+  <h2>4. a or para : choosing the movement word</h2>
+  <p>Both <span class="pt">a</span> and <span class="pt">para</span> can translate as "to" for movement, and English gives no clue which to pick. European Portuguese leans on how long the stay is meant to last.</p>
+  <table>
+    <thead><tr><th>Use</th><th>When</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="pt">a</span></td>
+        <td>Short or temporary visit. The stay is brief and you will move on or come back soon.</td>
+        <td><span class="pt">Vou a Lisboa amanhã.</span><br><span class="note-line" style="color:var(--grey);font-size:0.85rem">a short visit</span></td>
+      </tr>
+      <tr>
+        <td><span class="pt">para</span></td>
+        <td>Longer or lasting move, or when the focus is the destination you are heading to.</td>
+        <td><span class="pt">Mudei-me para Portugal.</span><br><span class="note-line" style="color:var(--grey);font-size:0.85rem">a lasting move</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Treat this as a reliable guide, not an iron law. The split is about duration and focus, not literally "round trip versus permanent." Everyday repeated actions can still take <span class="pt">para</span> when the destination is the point, as in <span class="pt">Vou para o trabalho de manhã</span> (heading to work in the morning). When you are unsure at A1, <span class="pt">a</span> for a quick errand and <span class="pt">para</span> for going somewhere to stay will serve you well.</p>
+
+  <div class="card">
+    <span class="tag">Reminder &middot; casa and trabalho take no article</span>
+    <p style="margin:0">Both movement words follow the no-article rule from section 2. It is <span class="pt">vou a casa</span> and <span class="pt">vou para casa</span>, <span class="pt">vou ao trabalho</span> and <span class="pt">vou para o trabalho</span>. Note that <span class="pt">trabalho</span> does take the article (ao, para o), but <span class="pt">casa</span> does not.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Common Brazilian-influence error</span>
+    <p style="margin:0">Do not use <span class="pt">em</span> for movement. <span class="pt">em</span> tells you where you are, not where you are going. Write <span class="pt">Vou ao médico</span>, never <span class="brz">Vou no médico</span>. The form with em is Brazilian and loses a mark.</p>
+  </div>
+  <p>Note one more thing about <span class="pt">para</span>: in casual speech and texting you will hear it shortened to <span class="brz">pra</span>. That shortening is informal only. Never write <span class="pt">pra</span> in the CIPLE writing tasks; write the full <span class="pt">para</span>.</p>
+
+  <h3>Saying how you travel</h3>
+  <p>For the means of transport, Portugal uses <span class="pt">de</span> with no article for the general vehicle, and switches to a contracted <span class="pt">em</span> only when the vehicle is a specific one.</p>
+  <div class="ex">
+    <div class="pt-line">Vou para o trabalho <strong>de</strong> comboio.</div>
+    <div class="en-line">I go to work by train.</div>
+    <div class="note-line">de comboio, de autocarro, de carro, a pé (on foot). No article for the general case.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Vim <strong>no</strong> comboio das oito.</div>
+    <div class="en-line">I came on the eight a.m. train.</div>
+    <div class="note-line">em + o comboio. A specific, identified train takes em and contracts. Note autocarro, the Portugal word for bus, not ônibus.</div>
+  </div>
+
+  <h2>5. com : the one that fuses with pronouns</h2>
+  <p>You met <span class="pt">com</span> (with) as the preposition that never touches an article. There is one place it does merge: with the personal pronouns. These five fused forms are obligatory, so you never write <span class="emph">com mim</span> or <span class="emph">com ti</span>. You memorise the set.</p>
+  <table class="grid">
+    <caption>com + pronoun</caption>
+    <thead><tr><th>With</th><th>Form</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>eu</td><td>comigo</td><td>with me</td></tr>
+      <tr><td>tu</td><td>contigo</td><td>with you (informal)</td></tr>
+      <tr><td>o senhor / si</td><td>consigo</td><td>with you (formal), with himself or herself</td></tr>
+      <tr><td>nós</td><td>connosco</td><td>with us</td></tr>
+      <tr><td>vós</td><td>convosco</td><td>with you (plural, formal or older)</td></tr>
+    </tbody>
+  </table>
+  <div class="ex">
+    <div class="pt-line">Queres vir <strong>comigo</strong> ao mercado?</div>
+    <div class="en-line">Do you want to come with me to the market?</div>
+    <div class="note-line">Never com eu or com mim here. The fused comigo is the only correct form.</div>
+  </div>
+  <div class="ex">
+    <div class="pt-line">Eles vão <strong>connosco</strong> de autocarro.</div>
+    <div class="en-line">They are coming with us by bus.</div>
+    <div class="note-line">connosco is the Portugal spelling. Brazil writes conosco, with one n.</div>
+  </div>
+  <div class="card">
+    <span class="tag">Where the fusion stops</span>
+    <p style="margin:0">For "with him," "with her," and "with them," Portuguese does not fuse. It uses the plain pronoun after com: <span class="pt">com ele</span>, <span class="pt">com ela</span>, <span class="pt">com eles</span>, <span class="pt">com elas</span>. So the fused set covers me, you, us, and the formal or reflexive third person only.</p>
+  </div>
+
+  <h2>6. Vocabulary for this session</h2>
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <table class="ref-table">
+    <caption>Prepositions and place words</caption>
+    <thead>
+      <tr><th>Portuguese</th><th>English</th><th>Say it (American ear)</th><th>Brazil contrast</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="pt">de</td><td>of, from</td><td class="pron">duh (often barely voiced)</td><td>same</td></tr>
+      <tr><td class="pt">em</td><td>in, on, at</td><td class="pron">ayñ (nasal)</td><td>same word, used less for movement in PT</td></tr>
+      <tr><td class="pt">a</td><td>to, at</td><td class="pron">ah</td><td>same</td></tr>
+      <tr><td class="pt">por</td><td>through, by, for</td><td class="pron">poor</td><td>same</td></tr>
+      <tr><td class="pt">para</td><td>to, for (lasting)</td><td class="pron">PAH-ruh</td><td>same; <span class="brz">pra</span> used more freely</td></tr>
+      <tr><td class="pt">com</td><td>with</td><td class="pron">koñ (nasal)</td><td>same; never contracts with articles</td></tr>
+      <tr><td class="pt">comigo</td><td>with me</td><td class="pron">koo-MEE-goo</td><td>same</td></tr>
+      <tr><td class="pt">connosco</td><td>with us</td><td class="pron">koo-NOSH-koo</td><td><span class="brz">conosco</span> (one n)</td></tr>
+      <tr><td class="pt">sem</td><td>without</td><td class="pron">sayñ (nasal)</td><td>same</td></tr>
+      <tr><td class="pt">sobre</td><td>on, about</td><td class="pron">SOH-bruh</td><td>same</td></tr>
+      <tr><td class="pt">entre</td><td>between</td><td class="pron">EN-truh</td><td>same</td></tr>
+      <tr><td class="pt">até</td><td>until, as far as</td><td class="pron">ah-TEH</td><td>PT keeps até ao / até à; BR drops the a</td></tr>
+      <tr><td class="pt">ao lado de</td><td>next to</td><td class="pron">ow LAH-doo duh</td><td>same</td></tr>
+      <tr><td class="pt">em cima de</td><td>on top of</td><td class="pron">ayñ SEE-muh duh</td><td>same</td></tr>
+      <tr><td class="pt">debaixo de</td><td>underneath</td><td class="pron">duh-BY-shoo duh</td><td>same; everyday form, sob is formal only</td></tr>
+      <tr><td class="pt">à frente de</td><td>in front of</td><td class="pron">ah FREN-tuh duh</td><td>same</td></tr>
+      <tr><td class="pt">gaveta</td><td>drawer</td><td class="pron">guh-VEH-tuh</td><td>same</td></tr>
+      <tr><td class="pt">comboio</td><td>train</td><td class="pron">kohm-BOY-oo</td><td><span class="brz">trem</span></td></tr>
+      <tr><td class="pt">autocarro</td><td>bus</td><td class="pron">ow-toh-KAH-rroo</td><td><span class="brz">ônibus</span></td></tr>
+      <tr><td class="pt">telemóvel</td><td>mobile phone</td><td class="pron">tl-MOH-vel (te-le reduced)</td><td><span class="brz">celular</span></td></tr>
+      <tr><td class="pt">casa</td><td>home, house</td><td class="pron">KAH-zuh</td><td>same; no article in em casa, a casa</td></tr>
+      <tr><td class="pt">trabalho</td><td>work</td><td class="pron">truh-BAH-lyoo</td><td>same</td></tr>
+      <tr><td class="pt">a pé</td><td>on foot</td><td class="pron">uh PEH</td><td>same</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How to hear any of these words</h3>
+  <p>The grey hints after each word are your core reading aid. To hear a word spoken, search the word together with <span class="emph">European Portuguese pronunciation</span>. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--deep-teal)">Wiktionary Portuguese pronunciation appendix</a>.</p>
+
+  <h2>7. Self-check</h2>
+  <p>Part A asks you to fill each blank with the correct contracted form. Watch item 9: not every blank takes a contraction. Part B asks you to write your own sentences, which is the skill the CIPLE writing tasks reward. Answers are below. No peeking until you have written them all.</p>
+  <p style="font-weight:600;color:var(--navy);margin-bottom:0.4rem">Part A : fill the blank</p>
+  <ol class="self-check">
+    <li class="quiz-item">O carro <span class="blank"></span> meu irmão é azul. <span class="pron">(de + o)</span></li>
+    <li class="quiz-item">As crianças estão <span class="blank"></span> parque. <span class="pron">(em + o)</span></li>
+    <li class="quiz-item">Vou <span class="blank"></span> farmácia comprar um xarope. <span class="pron">(a + a)</span></li>
+    <li class="quiz-item">O comboio passa <span class="blank"></span> ponte velha. <span class="pron">(por + a)</span></li>
+    <li class="quiz-item">O telemóvel está <span class="blank"></span> mochila. <span class="pron">(em + uma, PT form)</span></li>
+    <li class="quiz-item">Caminhámos <span class="blank"></span> praça central. <span class="pron">(até + a, PT form)</span></li>
+    <li class="quiz-item">A reunião começa <span class="blank"></span> dez horas. <span class="pron">(a + as)</span></li>
+    <li class="quiz-item">Este ano mudámo-nos <span class="blank"></span> Lisboa para ficar. <span class="pron">(a or para? say why)</span></li>
+    <li class="quiz-item">Depois do trabalho, vou <span class="blank"></span> casa descansar. <span class="pron">(careful: does casa take an article?)</span></li>
+  </ol>
+
+  <p style="font-weight:600;color:var(--navy);margin:1.2rem 0 0.4rem">Part B : write your own</p>
+  <ol class="self-check" start="10">
+    <li class="quiz-item">Write one sentence saying where you live, using at least one contraction. <span class="pron">(for example, with no, na, or do)</span></li>
+    <li class="quiz-item">Write one sentence saying where you are going this week and how you travel there, using <span class="pt">a</span> or <span class="pt">para</span> and a <span class="pt">de</span> + transport phrase.</li>
+  </ol>
+
+  <details class="answer">
+    <summary>Show answer key</summary>
+    <ol>
+      <li><span class="pt">do</span> : O carro do meu irmão é azul.</li>
+      <li><span class="pt">no</span> : As crianças estão no parque.</li>
+      <li><span class="pt">à</span> : Vou à farmácia. (the accent is required)</li>
+      <li><span class="pt">pela</span> : O comboio passa pela ponte velha.</li>
+      <li><span class="pt">numa</span> : O telemóvel está numa mochila. (not em uma)</li>
+      <li><span class="pt">até à</span> : Caminhámos até à praça central. (Portugal keeps the à)</li>
+      <li><span class="pt">às</span> : A reunião começa às dez horas.</li>
+      <li><span class="pt">para</span> : Mudámo-nos para Lisboa. The move is lasting, so it takes para, not a.</li>
+      <li><span class="pt">a</span> (no contraction) : vou a casa. The word casa takes no article here, so there is nothing to merge. Vou para casa is equally correct. The form à casa would be wrong.</li>
+    </ol>
+    <p style="margin:0.8rem 0 0.3rem;font-weight:600;color:var(--navy)">Part B : sample answers</p>
+    <p style="margin:0 0 0.5rem;font-size:0.9rem">These are models, not the only correct answers. If your sentence uses the contractions correctly and follows the Portugal rules, it is right even if it differs from these.</p>
+    <ol start="10">
+      <li><span class="pt">Moro num apartamento no centro do Porto.</span> (em + um = num, em + o = no, de + o = do, three contractions in one sentence)</li>
+      <li><span class="pt">Esta semana vou a Lisboa de comboio.</span> (a for the short visit, de comboio for the means, no article on either)</li>
+    </ol>
+  </details>
+
+  <div class="tools-note">
+    <h3>Practice tools for this session</h3>
+    <p>Drill what this guide teaches with these tools already in the toolkit:</p>
+    <p><strong>prepositions</strong> : the core preposition meanings and choices (a vs para, em vs movement).<br>
+    <strong>contractions-possessives</strong> : the de / em / a / por contraction grids, plus num and numa.<br>
+    <strong>sentence-builder</strong> : assemble full sentences so the contractions become automatic in context.</p>
+    <p>One part of this session has no dedicated drill yet: the <span class="pt">com</span> + pronoun set (comigo, contigo, consigo, connosco, convosco). Practise these inside sentence-builder for now. A small fused-pronoun trainer would strengthen this if one is built later.</p>
+  </div>
+
+  <footer>
+    European Portuguese &middot; Session 7 / 24 &middot; Built by Acadia and Alora Holve
+  </footer>
+
+</div>
+
+<div class="print-footer">European Portuguese &middot; Session 7 / 24 &middot; Prepositions and the Contractions</div>
+
+</body>
+</html>

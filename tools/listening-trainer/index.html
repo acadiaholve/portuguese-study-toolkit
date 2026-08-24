@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Trainer — European Portuguese</title>
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --bright:#00B4B4;
+    --amber:#B4640A;
+    --cream:#F7F3EA;
+    --ink:#0F1C2E;
+    --line:rgba(15,28,46,.14);
+    --good:#006060;
+    --warn:#B4640A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Lexend Deca",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:"Space Grotesk",Georgia,serif}
+  header{
+    background:var(--navy);
+    color:var(--cream);
+    padding:28px 20px 30px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--bright);margin:0 0 8px;font-weight:600;
+  }
+  h1{font-family:"Space Grotesk",Georgia,serif;font-weight:700;
+     font-size:clamp(1.6rem,4vw,2.3rem);margin:0;line-height:1.1}
+  .sub{margin:10px 0 0;color:rgba(247,243,234,.78);max-width:54ch}
+  main{padding:26px 0 60px}
+
+  .voicebar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;margin:0 0 22px;font-size:.86rem;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--line)}
+  .dot.ok{background:var(--good)}
+  .dot.bad{background:var(--warn)}
+  .voicebar .label{font-weight:600}
+  .voicebar .muted{color:rgba(15,28,46,.6)}
+
+  .tabs{display:flex;gap:6px;margin:0 0 22px;flex-wrap:wrap}
+  .tab{
+    font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:9px 16px;border-radius:999px;
+  }
+  .tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+  .tab:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .panel{display:none}
+  .panel.on{display:block}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px;margin:0 0 18px;
+  }
+  .lead{font-family:"Space Grotesk",Georgia,serif;font-weight:600;
+        font-size:1.15rem;margin:0 0 6px}
+  .count{font-size:.8rem;color:rgba(15,28,46,.55);margin:0 0 18px}
+
+  .hear{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin:0 0 18px;
+  }
+  .play{
+    font:inherit;font-weight:700;cursor:pointer;border:none;
+    background:var(--teal);color:#fff;border-radius:12px;
+    padding:14px 22px;font-size:1rem;display:inline-flex;align-items:center;gap:10px;
+  }
+  .play:hover{background:#00787a}
+  .play:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .play .ico{font-size:1.1rem;line-height:1}
+  .slow{
+    font:inherit;font-weight:600;cursor:pointer;background:#fff;
+    border:1px solid var(--line);color:var(--ink);border-radius:12px;
+    padding:13px 16px;font-size:.9rem;
+  }
+  .slow:hover{border-color:var(--teal)}
+  .slow:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .prompt-q{font-weight:600;margin:0 0 12px}
+  .opts{display:grid;gap:10px;margin:0 0 6px}
+  .opt{
+    font:inherit;text-align:left;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:13px 16px;font-size:1rem;
+  }
+  .opt:hover{border-color:var(--teal)}
+  .opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .opt.correct{border-color:var(--good);background:rgba(0,96,96,.08);font-weight:600}
+  .opt.wrong{border-color:var(--warn);background:rgba(180,100,10,.08)}
+  .opt[disabled]{cursor:default}
+
+  .reveal{
+    margin:18px 0 0;padding:16px;border-radius:12px;
+    background:var(--cream);border:1px solid var(--line);display:none;
+  }
+  .reveal.on{display:block}
+  .reveal .written{font-family:"Space Grotesk",Georgia,serif;font-size:1.15rem;margin:0 0 4px}
+  .reveal .said{color:var(--teal);font-weight:600;margin:0 0 10px}
+  .reveal .note{font-size:.9rem;margin:0;color:rgba(15,28,46,.8)}
+  .reveal .en{font-size:.86rem;color:rgba(15,28,46,.6);margin:8px 0 0}
+
+  .next{
+    font:inherit;font-weight:700;cursor:pointer;border:none;margin:16px 0 0;
+    background:var(--amber);color:#fff;border-radius:12px;padding:12px 20px;font-size:.95rem;
+  }
+  .next:hover{background:#9a560a}
+  .next:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .score{font-size:.85rem;color:rgba(15,28,46,.6);margin:0 0 4px}
+
+  /* Learn panel */
+  .rule{border-bottom:1px solid var(--line);padding:16px 0}
+  .rule:last-child{border-bottom:none}
+  .rule h3{font-family:"Space Grotesk",Georgia,serif;margin:0 0 6px;font-size:1.05rem}
+  .rule p{margin:0 0 8px}
+  .pair{display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+  .pair .w{font-family:"Space Grotesk",Georgia,serif;font-weight:600}
+  .pair .arrow{color:var(--amber);font-weight:700}
+  .pair .s{color:var(--teal);font-weight:600}
+  .listen-inline{
+    font:inherit;font-weight:600;cursor:pointer;background:#fff;
+    border:1px solid var(--line);color:var(--teal);border-radius:8px;
+    padding:4px 10px;font-size:.8rem;margin-left:6px;
+  }
+  .listen-inline:hover{border-color:var(--teal)}
+  .listen-inline:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .pt-tag{
+    display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(0,180,180,.14);color:var(--teal);font-weight:700;
+    padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;
+  }
+  footer{padding:24px 0 50px;color:rgba(15,28,46,.5);font-size:.8rem}
+  a{color:var(--teal)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">European Portuguese Toolkit</p>
+    <h1>Listening Trainer</h1>
+    <p class="sub">Train your ear for how Portugal Portuguese is actually spoken: swallowed vowels, sh-endings, and run-together words. Listen, then read what you heard.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="voicebar" id="voicebar" role="status" aria-live="polite">
+      <span class="dot" id="vdot"></span>
+      <span class="label">Voice:</span>
+      <span id="vname" class="muted">checking your device…</span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true">Learn the sounds</button>
+      <button class="tab" role="tab" id="tab-drill" aria-controls="panel-drill" aria-selected="false">Drill: what did you hear?</button>
+    </div>
+
+    <!-- LEARN -->
+    <section class="panel on" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
+      <div class="card">
+        <p class="lead">How spoken Portugal Portuguese differs from the page</p>
+        <p class="count">Press <strong>Hear it</strong> on any line to compare the written word with the sound. Read each example aloud after.</p>
+
+        <div class="rule">
+          <h3>Final and unstressed vowels get swallowed</h3>
+          <p>Vowels you see written almost vanish in speech, especially at the end of a word and the unstressed "e".</p>
+          <div class="pair"><span class="w">que</span><span class="arrow">→</span><span class="s">"k"</span>
+            <button class="listen-inline" data-say="que">Hear it</button></div><br>
+          <div class="pair"><span class="w">de</span><span class="arrow">→</span><span class="s">"d"</span>
+            <button class="listen-inline" data-say="de">Hear it</button></div><br>
+          <div class="pair"><span class="w">pequeno</span><span class="arrow">→</span><span class="s">"p'kenu"</span>
+            <button class="listen-inline" data-say="pequeno">Hear it</button></div>
+        </div>
+
+        <div class="rule">
+          <h3>"s" at the end of a syllable becomes "sh"</h3>
+          <p>A defining marker of the Portugal accent. Final -s and -z turn into a soft sh sound.</p>
+          <div class="pair"><span class="w">os livros</span><span class="arrow">→</span><span class="s">"oosh leevrosh"</span>
+            <button class="listen-inline" data-say="os livros">Hear it</button></div><br>
+          <div class="pair"><span class="w">português</span><span class="arrow">→</span><span class="s">"portuguesh"</span>
+            <button class="listen-inline" data-say="português">Hear it</button></div>
+        </div>
+
+        <div class="rule">
+          <h3>Words run together</h3>
+          <p>Speakers link words, so a phrase lands as one block of sound rather than separate pieces.</p>
+          <div class="pair"><span class="w">está a</span><span class="arrow">→</span><span class="s">"tá"</span>
+            <button class="listen-inline" data-say="está a">Hear it</button></div><br>
+          <div class="pair"><span class="w">não é</span><span class="arrow">→</span><span class="s">"naõé"</span>
+            <button class="listen-inline" data-say="não é">Hear it</button></div><br>
+          <div class="pair"><span class="w">de água</span><span class="arrow">→</span><span class="s">"dágua"</span>
+            <button class="listen-inline" data-say="de água">Hear it</button></div>
+        </div>
+
+        <div class="rule">
+          <h3>Nasal sounds (ão, ã, õe)</h3>
+          <p>The sound goes through the nose with no hard "n" or "m" at the end.</p>
+          <div class="pair"><span class="w">não</span><span class="arrow">→</span><span class="s">"nãoũ"</span>
+            <button class="listen-inline" data-say="não">Hear it</button></div><br>
+          <div class="pair"><span class="w">pão</span><span class="arrow">→</span><span class="s">"pãoũ"</span>
+            <button class="listen-inline" data-say="pão">Hear it</button></div><br>
+          <div class="pair"><span class="w">obrigações</span><span class="arrow">→</span><span class="s">"obrigasõesh"</span>
+            <button class="listen-inline" data-say="obrigações">Hear it</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRILL -->
+    <section class="panel" id="panel-drill" role="tabpanel" aria-labelledby="tab-drill">
+      <div class="card">
+        <p class="score" id="score">Heard: 0 · Correct: 0</p>
+        <p class="lead" id="qlead">Listen, then pick what was said</p>
+        <p class="count" id="qcount"></p>
+
+        <div class="hear">
+          <button class="play" id="playBtn"><span class="ico">▶</span> Hear it</button>
+          <button class="slow" id="slowBtn">Slower</button>
+        </div>
+
+        <p class="prompt-q">Which did you hear?</p>
+        <div class="opts" id="opts"></div>
+
+        <div class="reveal" id="reveal" aria-live="polite">
+          <p class="written" id="rWritten"></p>
+          <p class="said" id="rSaid"></p>
+          <p class="note" id="rNote"></p>
+          <p class="en" id="rEn"></p>
+          <button class="next" id="nextBtn">Next →</button>
+        </div>
+      </div>
+      <div class="card" id="noVoiceNote" style="display:none">
+        <p class="lead" style="font-size:1rem">No Portugal voice on this device</p>
+        <p class="count" style="margin:0">Audio is off because this device has no European Portuguese (pt-PT) voice installed, and a Brazilian or English voice would teach the wrong accent. The written breakdown still works. To turn on sound, install a Portugal voice in your device's speech settings, then reload.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    European Portuguese only. Brazilian forms are not used here. Audio uses your device's built-in pt-PT voice when available; quality varies by device.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- Voice detection (European Portuguese only) ----
+  var ptVoice = null, voicesReady = false;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    var vs = window.speechSynthesis.getVoices();
+    if(!vs.length) return;
+    // strict pt-PT first
+    ptVoice = vs.find(function(v){return /pt[-_]PT/i.test(v.lang);}) || null;
+    // named Portugal voices as backup
+    if(!ptVoice){
+      ptVoice = vs.find(function(v){return /pt/i.test(v.lang) && /joana|catarina|maria|madalena|portug/i.test(v.name);}) || null;
+    }
+    voicesReady = true;
+    paintVoice();
+  }
+  function paintVoice(){
+    var dot=document.getElementById("vdot"), name=document.getElementById("vname");
+    if(ptVoice){
+      dot.className="dot ok";
+      name.className="";
+      name.textContent = ptVoice.name + " — Portugal (pt-PT)";
+    }else{
+      dot.className="dot bad";
+      name.className="muted";
+      name.textContent = "no Portugal voice found. Audio off, text breakdown still works";
+      document.getElementById("noVoiceNote").style.display="block";
+    }
+  }
+  if("speechSynthesis" in window){
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+    setTimeout(pickVoice, 350);
+  }else{
+    document.getElementById("vdot").className="dot bad";
+    document.getElementById("vname").textContent="this browser has no speech support. Text breakdown still works";
+    document.getElementById("noVoiceNote").style.display="block";
+  }
+
+  function say(text, rate){
+    if(!ptVoice || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.voice = ptVoice; u.lang = "pt-PT"; u.rate = rate || 0.95;
+    window.speechSynthesis.speak(u);
+  }
+
+  // ---- Tabs ----
+  var tabs = [["tab-learn","panel-learn"],["tab-drill","panel-drill"]];
+  tabs.forEach(function(t){
+    document.getElementById(t[0]).addEventListener("click",function(){
+      tabs.forEach(function(o){
+        var sel = o[0]===t[0];
+        document.getElementById(o[0]).setAttribute("aria-selected", sel?"true":"false");
+        document.getElementById(o[1]).classList.toggle("on", sel);
+      });
+    });
+  });
+
+  // ---- Inline "Hear it" buttons on the Learn panel ----
+  document.querySelectorAll(".listen-inline").forEach(function(b){
+    b.addEventListener("click",function(){ say(b.getAttribute("data-say")); });
+  });
+
+  // ---- Drill data ----
+  // said = full phrase spoken; written = correct text; distractors = near-miss spellings.
+  var ITEMS = [
+    {written:"os livros", en:"the books", note:"Final -s becomes sh: \"oosh leevrosh.\"",
+     opts:["os livros","os livres","o livro"]},
+    {written:"está a chover", en:"it is raining", note:"Runs together to \"tá chuvêr\"; the first vowels drop.",
+     opts:["está a chover","esta achovar","estou a chover"]},
+    {written:"não é caro", en:"it is not expensive", note:"\"Não é\" links into one nasal block: \"naõé caru.\"",
+     opts:["não é caro","nada é caro","não há carro"]},
+    {written:"quanto custa", en:"how much does it cost", note:"Unstressed vowels thin out: \"kwantu cushta.\"",
+     opts:["quanto custa","quando gosta","quanto gosta"]},
+    {written:"um café, por favor", en:"a coffee, please", note:"\"por favor\" lands as \"p'r favôr.\"",
+     opts:["um café, por favor","um chá, por favor","um café, se faz favor"]},
+    {written:"onde é a casa de banho", en:"where is the bathroom", note:"\"de banho\" links: \"ondé a caza d'banhu.\"",
+     opts:["onde é a casa de banho","onde há uma casa de banho","quando é a casa de banho"]},
+    {written:"obrigada pela ajuda", en:"thank you for the help (f.)", note:"\"pela ajuda\" runs together: \"p'la ajuda.\"",
+     opts:["obrigada pela ajuda","obrigado pela ajuda","obrigada pela aluda"]},
+    {written:"queria pagar com cartão", en:"I would like to pay by card", note:"Nasal -ão ends \"cartão\" with no hard n: \"cartãoũ.\"",
+     opts:["queria pagar com cartão","queria pagar com dinheiro","quero pagar o cartão"]},
+    {written:"falo só um pouco", en:"I speak only a little", note:"\"só um\" links: \"só ũ pôcu\"; final vowel is barely there.",
+     opts:["falo só um pouco","falo sou um pouco","falo só um bocado"]},
+    {written:"pode repetir, por favor", en:"can you repeat, please", note:"\"pode\" loses its final e: \"pód' repetir.\"",
+     opts:["pode repetir, por favor","podes repetir, por favor","pode resistir, por favor"]}
+  ];
+
+  var order = [], oi = 0, heard = 0, correct = 0, answered = false, lastRate = 0.95;
+
+  function shuffle(a){var c=a.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}return c;}
+  function newOrder(){ order = shuffle(ITEMS.map(function(_,i){return i;})); oi = 0; }
+  newOrder();
+
+  var optsBox=document.getElementById("opts"),
+      reveal=document.getElementById("reveal"),
+      score=document.getElementById("score"),
+      qcount=document.getElementById("qcount");
+
+  function render(){
+    answered=false; lastRate=0.95;
+    reveal.classList.remove("on");
+    var item = ITEMS[order[oi]];
+    qcount.textContent = "Item " + (oi+1) + " of " + order.length;
+    score.textContent = "Heard: " + heard + " · Correct: " + correct;
+    var choices = shuffle(item.opts);
+    optsBox.innerHTML = "";
+    choices.forEach(function(c){
+      var b=document.createElement("button");
+      b.className="opt"; b.textContent=c;
+      b.addEventListener("click",function(){ choose(b, c, item); });
+      optsBox.appendChild(b);
+    });
+    // auto-play the prompt
+    say(item.written, lastRate);
+  }
+
+  function choose(btn, value, item){
+    if(answered) return;
+    answered = true;
+    heard++;
+    var ok = value === item.written;
+    if(ok) correct++;
+    Array.prototype.forEach.call(optsBox.children,function(b){
+      b.setAttribute("disabled","disabled");
+      if(b.textContent===item.written) b.classList.add("correct");
+      else if(b===btn) b.classList.add("wrong");
+    });
+    document.getElementById("rWritten").textContent = item.written;
+    document.getElementById("rSaid").textContent = item.note ? "" : "";
+    document.getElementById("rSaid").style.display="none";
+    document.getElementById("rNote").textContent = item.note;
+    document.getElementById("rEn").textContent = "“" + item.en + "”";
+    score.textContent = "Heard: " + heard + " · Correct: " + correct;
+    reveal.classList.add("on");
+  }
+
+  document.getElementById("playBtn").addEventListener("click",function(){
+    say(ITEMS[order[oi]].written, lastRate);
+  });
+  document.getElementById("slowBtn").addEventListener("click",function(){
+    lastRate = 0.7;
+    say(ITEMS[order[oi]].written, lastRate);
+  });
+  document.getElementById("nextBtn").addEventListener("click",function(){
+    oi++;
+    if(oi>=order.length){ newOrder(); }
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

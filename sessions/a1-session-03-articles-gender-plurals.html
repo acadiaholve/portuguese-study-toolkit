@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PT. A1. Session 3. Articles, Gender, Noun Plurals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --teal: #006060;
+    --amber: #C85200;
+    --cream: #F6F2E9;
+    --paper: #FBF9F4;
+    --ink: #14202E;
+    --muted: #4A5A66;
+    --line: #DCD6C7;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: "Lexend Deca", system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 840px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header: white, navy text, 3px deep-teal bottom rule ---------- */
+  header.top {
+    background: #fff;
+    color: var(--navy);
+    padding: 40px 0 26px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .eyebrow {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .eyebrow .counter { color: var(--navy); font-weight: 600; }
+  .eyebrow .counter .total { color: var(--teal); }
+  .eyebrow .divider { width: 1px; height: 14px; background: var(--line); display: inline-block; }
+  header.top h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+  header.top p.lead {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink);
+    font-size: 1.02rem;
+  }
+  .pillrow { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    background: transparent;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .kicker {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+  }
+  .kicker .num {
+    display: inline-grid;
+    place-items: center;
+    width: 25px; height: 25px;
+    border-radius: 6px;
+    border: 1.5px solid var(--teal);
+    color: var(--teal);
+    font-size: 0.8rem;
+  }
+  h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    color: var(--navy);
+    margin: 4px 0 16px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--teal);
+    margin: 28px 0 9px;
+  }
+  p { margin: 0 0 13px; }
+  strong { font-weight: 600; color: var(--navy); }
+
+  /* Live cues */
+  .pt { font-weight: 500; color: var(--teal); font-style: normal; }
+  .en-emph { font-weight: 600; color: var(--navy); }
+  .hint { color: var(--muted); font-size: 0.86rem; font-style: italic; }
+  .brz {
+    display: inline-block;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    padding: 1px 10px;
+    background: transparent;
+  }
+  .brz::before { content: "BR "; font-weight: 600; }
+
+  /* ---------- Cards: transparent, 1px border, 4px left edge ---------- */
+  .card {
+    background: transparent;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 18px 0;
+  }
+  .card.amber { border-left-color: var(--amber); }
+  .card .label {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .card.amber .label { color: var(--teal); }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    background: transparent;
+  }
+  .legend h3 { margin: 0 0 12px; color: var(--navy); font-size: 1rem; }
+  .legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .legend li { display: flex; align-items: baseline; gap: 12px; font-size: 0.94rem; }
+  .swatch {
+    flex: none;
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    background: transparent;
+    position: relative;
+    top: 3px;
+  }
+  .swatch.teal { border: 2px solid var(--teal); }
+  .swatch.amber { border: 2px dashed var(--amber); }
+  .swatch.navy { border: 2px dotted var(--navy); }
+  .swatch.grey { border: 2px solid var(--muted); border-style: double; }
+
+  /* ---------- Tables: transparent, navy text, 2px teal bottom border on head ---------- */
+  .tablewrap { overflow-x: auto; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; background: transparent; }
+  caption {
+    text-align: left;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 0 0 8px;
+    font-size: 1rem;
+  }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    background: transparent;
+    color: var(--navy);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid var(--teal);
+  }
+  tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+  td.ptcell { font-weight: 500; color: var(--teal); white-space: nowrap; }
+  .formtable td:first-child { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--navy); }
+
+  .ref-hint {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 8px;
+  }
+  .ref-hint::before { content: "\1F5A8  "; font-style: normal; }
+
+  /* worked examples */
+  .ex { margin: 9px 0; padding-left: 15px; border-left: 3px solid var(--teal); }
+  .ex .ptline { font-weight: 500; color: var(--teal); }
+  .ex .en { color: var(--muted); font-size: 0.92rem; }
+
+  /* self-check */
+  .quiz-item { margin: 0 0 6px; }
+  .quiz ol { margin: 0 0 14px; padding-left: 22px; }
+  .quiz li { margin: 8px 0; }
+  details.answer {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    padding: 2px 18px;
+  }
+  details.answer summary {
+    cursor: pointer;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 12px 0;
+    list-style: none;
+  }
+  details.answer summary::-webkit-details-marker { display: none; }
+  details.answer summary::before { content: "\25B8  "; color: var(--teal); }
+  details.answer[open] summary::before { content: "\25BE  "; }
+  details.answer ol { padding-left: 22px; margin: 4px 0 14px; }
+  details.answer li { margin: 5px 0; }
+
+  /* tools note: transparent, deep-teal left edge + heading */
+  .tools-note {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    background: transparent;
+  }
+  .tools-note h3 { margin: 0 0 10px; color: var(--teal); }
+  .tools-note .tool-row { display: flex; align-items: baseline; gap: 12px; margin: 8px 0; }
+  .tools-note .tool-name {
+    font-family: "Space Grotesk", sans-serif; font-weight: 600; text-decoration: none;
+    color: var(--teal); white-space: nowrap;
+  }
+  .tools-note .tool-what { color: var(--ink); font-size: 0.93rem; }
+
+  .thread { margin: 0 0 10px; font-size: 0.95rem; }
+  .thread:last-child { margin-bottom: 0; }
+  .thread-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  footer.bottom {
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  footer.bottom .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+  footer.bottom strong { color: var(--navy); font-weight: 600; }
+
+  a { color: var(--teal); }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+
+  .print-footer { display: none; }
+
+  @media (max-width: 560px) {
+    section { padding: 30px 0; }
+    header.top { padding: 30px 0 22px; }
+  }
+
+  /* ---------- Print ---------- */
+  @page { margin: 14mm 14mm 18mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; line-height: 1.5; color: #000; }
+    .wrap { max-width: none; padding: 0; }
+    header.top { padding: 0 0 10px; border-bottom: 2px solid var(--teal); }
+    header.top h1 { font-size: 18pt; }
+    header.top p.lead { font-size: 10.5pt; }
+    .pillrow { display: none; }
+    section { padding: 14px 0; }
+    h2 { font-size: 13pt; page-break-after: avoid; }
+    h3 { font-size: 11pt; page-break-after: avoid; }
+    .card, .quiz-item, .tools-note, .legend, .ex { page-break-inside: avoid; }
+    tr { page-break-inside: avoid; }
+    thead { display: table-header-group; }
+    details.answer { page-break-inside: avoid; }
+    details.answer[open] summary, details.answer summary { display: none; }
+    details.answer { border: none; padding: 0; }
+    details.answer ol { margin-top: 0; }
+    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-hint { display: none; }
+    footer.bottom { border-top: 1px solid #999; }
+    .print-footer {
+      display: block;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      font-size: 8pt;
+      color: #555;
+      text-align: center;
+      border-top: 0.5pt solid #ccc;
+      padding-top: 3px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">
+      <span class="counter">Session 3 <span class="total">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese &middot; A1 Foundation</span>
+    </p>
+    <h1>Articles, Gender, and Noun Plurals</h1>
+    <p class="lead">Every Portuguese noun carries a gender, and that gender decides the words around it. This session gives you the four article forms, the patterns that signal gender, and a complete map of how singular nouns turn plural.</p>
+    <div class="pillrow">
+      <span class="pill">European Portuguese</span>
+      <span class="pill">Builds toward CIPLE A2</span>
+      <span class="pill">Learn, then practice</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOW TO USE + LEGEND -->
+  <section>
+    <p class="kicker"><span class="num">i</span> How to use this guide</p>
+    <h2>Before you start</h2>
+    <p>In Portuguese, a noun never travels alone. The article in front of it, and later the adjectives around it, must agree with two things: its <span class="en-emph">gender</span> (masculine or feminine) and its <span class="en-emph">number</span> (singular or plural). Get the noun wrong and a whole sentence tilts with it.</p>
+    <p>Session 2 gave you <span class="pt">ser</span> and <span class="pt">estar</span> and subject pronouns. This session adds the machinery that lets you name things correctly. Read the explanations first, work the examples, then open the practice tools named at the end.</p>
+
+    <div class="legend">
+      <h3>What the colors mean</h3>
+      <ul>
+        <li><span class="swatch teal" aria-hidden="true"></span><span><span class="pt">o livro</span>: teal is the Portuguese form to learn.</span></li>
+        <li><span class="swatch amber" aria-hidden="true"></span><span><span class="brz">ônibus</span>: amber with a BR tag is a Brazilian form to recognize but not use.</span></li>
+        <li><span class="swatch navy" aria-hidden="true"></span><span><span class="en-emph">gender</span>: bold navy is an emphasized English term.</span></li>
+        <li><span class="swatch grey" aria-hidden="true"></span><span><span class="hint">LEE-vroo</span>: grey italic is a pronunciation hint for an American ear.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="label">Learning habit</span>
+      Learn every new noun together with its article. Do not store <span class="pt">livro</span>. Store <span class="pt">o livro</span>. The article is part of the word, and it is the cheapest way to lock gender in from the first contact.
+    </div>
+  </section>
+
+  <!-- GRAMMAR 1: ARTICLES -->
+  <section>
+    <p class="kicker"><span class="num">1</span> Grammar</p>
+    <h2>The four article forms</h2>
+    <p>English has one definite article, <em>the</em>, and one indefinite pair, <em>a / an</em>. Portuguese has four of each, because the article changes to match the gender and number of the noun.</p>
+
+    <h3>Definite articles (the)</h3>
+    <p>Use these when both you and the listener know which specific thing you mean.</p>
+    <div class="tablewrap">
+      <table class="formtable">
+        <caption>Definite article: &ldquo;the&rdquo;</caption>
+        <thead><tr><th></th><th>Singular</th><th>Plural</th></tr></thead>
+        <tbody>
+          <tr><td>Masculine</td><td class="ptcell">o <span class="hint">(oo)</span></td><td class="ptcell">os <span class="hint">(oosh)</span></td></tr>
+          <tr><td>Feminine</td><td class="ptcell">a <span class="hint">(ah)</span></td><td class="ptcell">as <span class="hint">(ash)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ex"><div class="ptline">o carro / os carros</div><div class="en">the car / the cars</div></div>
+    <div class="ex"><div class="ptline">a mesa / as mesas</div><div class="en">the table / the tables</div></div>
+
+    <div class="card">
+      <span class="label">European habit</span>
+      Portuguese uses the definite article far more than English does, including before possessives and often before first names in informal speech. You will say <span class="pt">o meu carro</span> (literally &ldquo;the my car&rdquo;) and, among people who know each other, <span class="pt">a Maria</span>. That name-with-article habit is friendly and informal; in formal address you drop it and use <span class="pt">a senhora Maria</span>. A handful of fixed expressions also drop the article, such as <span class="pt">em casa</span> (at home). Possessives arrive in Session 6, so for now just notice the pattern.
+    </div>
+
+    <div class="card amber">
+      <span class="label">Heads-up: the article often hides inside another word</span>
+      Very soon you will read words like <span class="pt">do</span>, <span class="pt">da</span>, <span class="pt">no</span>, and <span class="pt">na</span>, as in <span class="pt">Sou do Porto</span> (I am from Porto) and <span class="pt">Estou na cidade</span> (I am in the city). These are a preposition fused with the article you just learned: <span class="pt">de + o = do</span>, <span class="pt">de + a = da</span>, <span class="pt">em + o = no</span>, <span class="pt">em + a = na</span>. You do not have to produce them yet. Just recognize that the <span class="pt">o</span> or <span class="pt">a</span> is still in there. Session 7 teaches the full set.
+    </div>
+
+    <h3>Indefinite articles (a / an / some)</h3>
+    <p>Use these for something non-specific, or something mentioned for the first time. The plural forms translate roughly as <em>some</em> or <em>a few</em>.</p>
+    <div class="tablewrap">
+      <table class="formtable">
+        <caption>Indefinite article: &ldquo;a / an / some&rdquo;</caption>
+        <thead><tr><th></th><th>Singular</th><th>Plural</th></tr></thead>
+        <tbody>
+          <tr><td>Masculine</td><td class="ptcell">um <span class="hint">(oong)</span></td><td class="ptcell">uns <span class="hint">(oonsh)</span></td></tr>
+          <tr><td>Feminine</td><td class="ptcell">uma <span class="hint">(OO-mah)</span></td><td class="ptcell">umas <span class="hint">(OO-mash)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ex"><div class="ptline">um livro / uns livros</div><div class="en">a book / some books</div></div>
+    <div class="ex"><div class="ptline">uma casa / umas casas</div><div class="en">a house / some houses</div></div>
+    <div class="ex"><div class="ptline">Tenho uma pergunta.</div><div class="en">I have a question.</div></div>
+
+    <div class="card amber">
+      <span class="label">Listen for the plural -s</span>
+      In European Portuguese the plural <span class="en-emph">-s</span> on <span class="pt">os</span>, <span class="pt">as</span>, <span class="pt">uns</span>, <span class="pt">umas</span> is usually pronounced like English <em>sh</em> at the end of a phrase or before a voiceless consonant. Before a vowel or a voiced consonant it softens toward a <em>z</em> or <em>zh</em> sound, so <span class="pt">as amigas</span> links as &ldquo;ah-z-ah-MEE-gash&rdquo;. That <em>sh</em> and <em>zh</em> family of sounds is one of the clearest signals that you are hearing Portugal Portuguese, not Brazilian.
+    </div>
+
+    <div class="card">
+      <span class="label">How to hear any word</span>
+      The grey hints after each word are your core reading aid. To hear a word spoken, search it together with the phrase &ldquo;European Portuguese pronunciation&rdquo;. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For the phonetic symbols themselves, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a> is a reading reference.
+    </div>
+  </section>
+
+  <!-- GRAMMAR 2: GENDER -->
+  <section>
+    <p class="kicker"><span class="num">2</span> Grammar</p>
+    <h2>Gender of nouns</h2>
+    <p>Every noun is masculine or feminine, including objects and ideas that have nothing to do with people. A table is feminine, a book is masculine, and there is no deeper reason. There are reliable patterns, though, and they cover most of what you will meet early.</p>
+
+    <h3>The reliable patterns</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>Endings that usually signal gender</caption>
+        <thead><tr><th>Ending</th><th>Usually</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">-o</td><td>masculine</td><td class="ptcell">o livro, o carro, o dedo</td></tr>
+          <tr><td class="ptcell">-a</td><td>feminine</td><td class="ptcell">a mesa, a casa, a porta</td></tr>
+          <tr><td class="ptcell">-agem</td><td>feminine</td><td class="ptcell">a viagem, a garagem</td></tr>
+          <tr><td class="ptcell">-dade</td><td>feminine</td><td class="ptcell">a cidade, a verdade</td></tr>
+          <tr><td class="ptcell">-&ccedil;&atilde;o</td><td>feminine</td><td class="ptcell">a esta&ccedil;&atilde;o, a na&ccedil;&atilde;o</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The exceptions worth memorizing now</h3>
+    <p>A small set of common words ends in <span class="pt">-a</span> but is masculine, mostly words of Greek origin. These come up often, so learn them as a fixed list.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>Masculine despite the -a ending</caption>
+        <thead><tr><th>Portuguese</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">o problema</td><td>the problem</td></tr>
+          <tr><td class="ptcell">o sistema</td><td>the system</td></tr>
+          <tr><td class="ptcell">o programa</td><td>the program</td></tr>
+          <tr><td class="ptcell">o mapa</td><td>the map</td></tr>
+          <tr><td class="ptcell">o dia</td><td>the day</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nouns ending in <span class="pt">-e</span> or in a consonant give no reliable signal, so you must learn each one with its article. Examples: <span class="pt">o nome</span> (the name), <span class="pt">a noite</span> (the night), <span class="pt">o pa&iacute;s</span> (the country), and <span class="pt">a flor</span> (the flower).</p>
+
+    <div class="card">
+      <span class="label">When in doubt</span>
+      Do not guess from meaning. Guess from the ending if it is <span class="pt">-o</span> or <span class="pt">-a</span>, otherwise look the word up and store it with its article. A dictionary marks gender as <em>m.</em> or <em>f.</em>
+    </div>
+
+    <h3>Words for people: where gender is not arbitrary</h3>
+    <p>For objects, gender is just a fact to memorize. For words that name a person, gender follows the actual person, and that makes it predictable and useful. There are two patterns.</p>
+    <p>Many of these words <strong>change form</strong>, usually swapping <span class="pt">-o</span> for <span class="pt">-a</span>, or adding <span class="pt">-a</span>:</p>
+    <div class="ex"><div class="ptline">o aluno / a aluna</div><div class="en">the (male) student / the (female) student</div></div>
+    <div class="ex"><div class="ptline">o professor / a professora</div><div class="en">the (male) teacher / the (female) teacher</div></div>
+    <div class="ex"><div class="ptline">o amigo / a amiga</div><div class="en">the (male) friend / the (female) friend</div></div>
+
+    <p>Others keep <strong>one single form</strong> for both, and only the article changes. Words ending in <span class="pt">-ista</span>, <span class="pt">-ente</span>, <span class="pt">-ante</span>, and many in <span class="pt">-e</span> work this way. This is where the article you learned in Section 1 does the gender work on its own.</p>
+    <div class="ex"><div class="ptline">o estudante / a estudante</div><div class="en">the (male) student / the (female) student</div></div>
+    <div class="ex"><div class="ptline">o turista / a turista</div><div class="en">the (male) tourist / the (female) tourist</div></div>
+    <div class="ex"><div class="ptline">o colega / a colega</div><div class="en">the (male) colleague / the (female) colleague</div></div>
+    <div class="card">
+      <span class="label">Why this is good news</span>
+      Once you know a person-word is invariable, you can use it for anyone straight away and let <span class="pt">o</span> or <span class="pt">a</span> carry the meaning. No second form to memorize.
+    </div>
+  </section>
+
+  <!-- GRAMMAR 3: PLURALS -->
+  <section>
+    <p class="kicker"><span class="num">3</span> Grammar</p>
+    <h2>Making nouns plural</h2>
+    <p>The plural pattern depends entirely on how the singular word ends. There are six cases. The first one covers most nouns you will use.</p>
+
+    <h3>Case 1 &mdash; ends in a vowel: add -s</h3>
+    <div class="ex"><div class="ptline">o gato &rarr; os gatos</div><div class="en">the cat &rarr; the cats</div></div>
+    <div class="ex"><div class="ptline">a chave &rarr; as chaves</div><div class="en">the key &rarr; the keys</div></div>
+
+    <h3>Case 2 &mdash; ends in -r, -z, or stressed -s: add -es</h3>
+    <div class="ex"><div class="ptline">a flor &rarr; as flores</div><div class="en">the flower &rarr; the flowers</div></div>
+    <div class="ex"><div class="ptline">a luz &rarr; as luzes</div><div class="en">the light &rarr; the lights</div></div>
+    <p>Words ending in unstressed <span class="pt">-s</span> do not change: <span class="pt">o l&aacute;pis &rarr; os l&aacute;pis</span> (the pencil / the pencils).</p>
+
+    <h3>Case 3 &mdash; ends in -m: change to -ns</h3>
+    <div class="ex"><div class="ptline">o homem &rarr; os homens</div><div class="en">the man &rarr; the men</div></div>
+    <div class="ex"><div class="ptline">o jardim &rarr; os jardins</div><div class="en">the garden &rarr; the gardens</div></div>
+
+    <h3>Case 4 &mdash; ends in -l: drop -l, add -is</h3>
+    <p>This holds for <span class="pt">-al</span>, <span class="pt">-el</span>, <span class="pt">-ol</span>, and <span class="pt">-ul</span>.</p>
+    <div class="ex"><div class="ptline">o hotel &rarr; os hot&eacute;is</div><div class="en">the hotel &rarr; the hotels</div></div>
+    <div class="ex"><div class="ptline">o animal &rarr; os animais</div><div class="en">the animal &rarr; the animals</div></div>
+    <p>Words ending in <span class="pt">-il</span> split by stress. If the stress is on the final syllable, replace <span class="pt">-il</span> with <span class="pt">-is</span>: <span class="pt">o funil &rarr; os funis</span>. If the stress is earlier, replace <span class="pt">-il</span> with <span class="pt">-eis</span>: <span class="pt">o f&aacute;cil &rarr; os f&aacute;ceis</span>.</p>
+
+    <h3>Case 5 &mdash; ends in -&atilde;o: three possible plurals</h3>
+    <p>This is the one to slow down on. A word ending in <span class="pt">-&atilde;o</span> takes one of three plurals, and you have to learn which per word. The first pattern is by far the most common.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>The three -&atilde;o plurals</caption>
+        <thead><tr><th>Plural pattern</th><th>Example</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">-&otilde;es <span class="hint">(most common)</span></td><td class="ptcell">a li&ccedil;&atilde;o &rarr; as li&ccedil;&otilde;es</td><td>the lesson &rarr; the lessons</td></tr>
+          <tr><td class="ptcell">-&atilde;es</td><td class="ptcell">o p&atilde;o &rarr; os p&atilde;es</td><td>the bread &rarr; the breads</td></tr>
+          <tr><td class="ptcell">-&atilde;os</td><td class="ptcell">a m&atilde;o &rarr; as m&atilde;os</td><td>the hand &rarr; the hands</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <span class="label">Practical rule</span>
+      When you meet a new <span class="pt">-&atilde;o</span> noun, default to <span class="pt">-&otilde;es</span>, because most follow it. The small <span class="pt">-&atilde;os</span> group has a useful signal: it covers words where the <span class="pt">-&atilde;o</span> is <strong>not</strong> the stressed syllable, which is why they carry an accent mark earlier in the word, such as <span class="pt">o &oacute;rg&atilde;o &rarr; os &oacute;rg&atilde;os</span> (organ) and <span class="pt">o s&oacute;t&atilde;o &rarr; os s&oacute;t&atilde;os</span> (attic). A few stressed words join them as plain exceptions to memorize, mainly <span class="pt">a m&atilde;o &rarr; as m&atilde;os</span> and <span class="pt">o irm&atilde;o &rarr; os irm&atilde;os</span> (brother). The <span class="pt">-&atilde;es</span> group is the smallest, with everyday words like <span class="pt">p&atilde;o &rarr; p&atilde;es</span>, <span class="pt">c&atilde;o &rarr; c&atilde;es</span> (dog), and <span class="pt">alem&atilde;o &rarr; alem&atilde;es</span> (German).
+    </div>
+
+    <h3>Case 6 &mdash; agreement carries through</h3>
+    <p>When a noun goes plural, its article goes plural too, and so will any adjective once you reach descriptions in Session 8. Everything in the noun phrase moves together.</p>
+    <div class="ex"><div class="ptline">a li&ccedil;&atilde;o dif&iacute;cil &rarr; as li&ccedil;&otilde;es dif&iacute;ceis</div><div class="en">the difficult lesson &rarr; the difficult lessons</div></div>
+  </section>
+
+  <!-- EUROPEAN FOCUS -->
+  <section>
+    <p class="kicker"><span class="num">4</span> European focus</p>
+    <h2>Where Brazilian Portuguese differs</h2>
+    <p>The rules for articles, gender, and plurals are shared across both varieties, so there is little to unlearn here. The real differences in this session are sound and a few vocabulary items that happen to appear in the examples.</p>
+    <div class="card amber">
+      <span class="label">Contrast: pronunciation</span>
+      The same plural <span class="en-emph">-s</span> covered in Section 1 marks the variety. Portugal softens it to that <em>sh</em> and <em>zh</em> family of sounds, while most of Brazil keeps a hard <em>s</em> (<span class="pt">os livros</span> is &ldquo;oosh LEE-vroosh&rdquo; in Portugal, &ldquo;ohs LEE-vrohs&rdquo; in Brazil). Train your ear to the Portugal sound, because the CIPLE listening section uses it.
+    </div>
+    <div class="card amber">
+      <span class="label">Contrast: vocabulary</span>
+      Some everyday nouns differ by country. Use the Portugal word and recognize the Brazilian one only as a contrast: <span class="pt">o autocarro</span> not <span class="brz">ônibus</span> (bus), <span class="pt">o comboio</span> not <span class="brz">trem</span> (train), <span class="pt">o telem&oacute;vel</span> not <span class="brz">celular</span> (mobile phone). Note that <span class="pt">o telem&oacute;vel</span> pluralises by Case 4: <span class="pt">os telem&oacute;veis</span>.
+    </div>
+  </section>
+
+  <!-- VOCABULARY (ref-table) -->
+  <section>
+    <p class="kicker"><span class="num">5</span> Vocabulary</p>
+    <h2>Session words</h2>
+    <p>Each noun is given with its article so you store the gender from the start. The pronunciation hint targets an American English ear and is approximate. The plural column shows which case from Section 3 applies.</p>
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="tablewrap ref-table">
+      <table>
+        <caption>Session 3 core vocabulary</caption>
+        <thead>
+          <tr><th>Portuguese</th><th>English</th><th>Sounds like</th><th>Plural</th><th>Brazil contrast</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ptcell">o livro</td><td>book</td><td><span class="hint">LEE-vroo</span></td><td class="ptcell">os livros</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a mesa</td><td>table</td><td><span class="hint">MEH-zah</span></td><td class="ptcell">as mesas</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a casa</td><td>house</td><td><span class="hint">KAH-zah</span></td><td class="ptcell">as casas</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o carro</td><td>car</td><td><span class="hint">KAH-rroo</span></td><td class="ptcell">os carros</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a chave</td><td>key</td><td><span class="hint">SHAH-vuh</span></td><td class="ptcell">as chaves</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a flor</td><td>flower</td><td><span class="hint">flor</span></td><td class="ptcell">as flores</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a luz</td><td>light</td><td><span class="hint">loosh</span></td><td class="ptcell">as luzes</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o homem</td><td>man</td><td><span class="hint">OH-mang</span></td><td class="ptcell">os homens</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o jardim</td><td>garden</td><td><span class="hint">zhar-DEENG</span></td><td class="ptcell">os jardins</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o hotel</td><td>hotel</td><td><span class="hint">oh-TEL</span></td><td class="ptcell">os hot&eacute;is</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o animal</td><td>animal</td><td><span class="hint">ah-nee-MAHL</span></td><td class="ptcell">os animais</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o funil</td><td>funnel</td><td><span class="hint">foo-NEEL</span></td><td class="ptcell">os funis</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a li&ccedil;&atilde;o</td><td>lesson</td><td><span class="hint">lee-SOWNG</span></td><td class="ptcell">as li&ccedil;&otilde;es</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o p&atilde;o</td><td>bread</td><td><span class="hint">powng</span></td><td class="ptcell">os p&atilde;es</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a m&atilde;o</td><td>hand</td><td><span class="hint">mowng</span></td><td class="ptcell">as m&atilde;os</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">a cidade</td><td>city</td><td><span class="hint">see-DAHD</span></td><td class="ptcell">as cidades</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o problema</td><td>problem</td><td><span class="hint">proo-BLEH-mah</span></td><td class="ptcell">os problemas</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o dia</td><td>day</td><td><span class="hint">DEE-ah</span></td><td class="ptcell">os dias</td><td>&ndash;</td></tr>
+          <tr><td class="ptcell">o autocarro</td><td>bus</td><td><span class="hint">ow-toh-KAH-rroo</span></td><td class="ptcell">os autocarros</td><td><span class="brz">ônibus</span></td></tr>
+          <tr><td class="ptcell">o comboio</td><td>train</td><td><span class="hint">kom-BOY-oo</span></td><td class="ptcell">os comboios</td><td><span class="brz">trem</span></td></tr>
+          <tr><td class="ptcell">o telem&oacute;vel</td><td>mobile phone</td><td><span class="hint">teh-leh-MOH-vel</span></td><td class="ptcell">os telem&oacute;veis</td><td><span class="brz">celular</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker"><span class="num">&middot;</span> Cultural note</p>
+    <h2>Why the article sits in front of a name</h2>
+    <div class="card">
+      <p class="pt" style="margin:0 0 10px;">Em Portugal, o nome tem artigo. Falamos da Maria e do Jo&atilde;o. O artigo n&atilde;o &eacute; formal; &eacute; familiar. Uma pessoa sem artigo &eacute; uma pessoa distante.</p>
+      <p class="hint" style="margin:0 0 10px;">In Portugal, a name takes an article. We speak of &ldquo;the Maria&rdquo; and &ldquo;the Jo&atilde;o&rdquo;. The article is not formal; it is familiar. A person without the article is a person at a distance.</p>
+      <p style="margin:0;">English speakers often hear this as clumsy and drop it, which is the one habit that marks a foreigner fastest in ordinary conversation. Saying <span class="pt">a Maria</span> is what a neighbour says. Saying <span class="pt">Maria</span> alone sounds like a teacher reading a register, or like someone who does not know her. Brazilians use the article less, and in some regions barely at all, so a learner who picked it up from Brazilian media will sound distant in Lisbon without meaning to. Drop the article only where the name is doing work rather than naming a person you know: in formal address with <span class="pt">a senhora Maria</span>, and in fixed expressions.</p>
+    </div>
+  </section>
+
+  <!-- SELF CHECK -->
+  <section>
+    <p class="kicker"><span class="num">6</span> Self-check</p>
+    <h2>Test yourself</h2>
+    <div class="card amber">
+      <span class="label">On the exam</span>
+      This session is quietly load-bearing for the CIPLE. In the writing tasks, gender and number agreement errors (wrong article, plural that does not match) are among the easiest marks to lose, and they read as basic mistakes to an examiner. In the reading task, tracking <span class="pt">o, a, os, as</span> is how you follow which noun a sentence is talking about. Getting this automatic now pays off in every later part.
+    </div>
+    <div class="quiz">
+      <div class="quiz-item">
+        <p><strong>Part A.</strong> Put the correct definite article (<span class="pt">o, a, os, as</span>) in front of each noun.</p>
+        <ol>
+          <li>____ mesa</li>
+          <li>____ livros</li>
+          <li>____ problema</li>
+          <li>____ cidade</li>
+          <li>____ dia</li>
+        </ol>
+        <details class="answer"><summary>Show Part A answers</summary>
+          <ol>
+          <li>a mesa</li>
+          <li>os livros</li>
+          <li>o problema <span class="hint">(masculine despite -a)</span></li>
+          <li>a cidade</li>
+          <li>o dia <span class="hint">(masculine despite -a)</span></li>
+        </ol>
+        </details>
+      
+      </div>
+      <div class="quiz-item">
+        <p><strong>Part B.</strong> Write the plural of each noun phrase.</p>
+        <ol start="6">
+          <li>o hotel</li>
+          <li>a flor</li>
+          <li>o homem</li>
+          <li>a li&ccedil;&atilde;o</li>
+          <li>o p&atilde;o</li>
+        </ol>
+        <details class="answer"><summary>Show Part B answers</summary>
+          <ol start="6">
+          <li>os hot&eacute;is <span class="hint">(Case 4: drop -l, add -is)</span></li>
+          <li>as flores <span class="hint">(Case 2: add -es)</span></li>
+          <li>os homens <span class="hint">(Case 3: -m becomes -ns)</span></li>
+          <li>as li&ccedil;&otilde;es <span class="hint">(Case 5: -&atilde;o becomes -&otilde;es)</span></li>
+          <li>os p&atilde;es <span class="hint">(Case 5 exception: -&atilde;o becomes -&atilde;es)</span></li>
+        </ol>
+        </details>
+      
+      </div>
+      <div class="quiz-item">
+        <p><strong>Part C.</strong> Choose the correct indefinite article (<span class="pt">um, uma, uns, umas</span>).</p>
+        <ol start="11">
+          <li>Tenho ____ pergunta. <span class="hint">(I have a question.)</span></li>
+          <li>Vejo ____ animais. <span class="hint">(I see some animals.)</span></li>
+          <li>&Eacute; ____ problema. <span class="hint">(It is a problem.)</span></li>
+        </ol>
+        <details class="answer"><summary>Show Part C answers</summary>
+          <ol start="11">
+          <li>uma pergunta</li>
+          <li>uns animais</li>
+          <li>um problema</li>
+        </ol>
+        </details>
+      
+      </div>
+      <div class="quiz-item">
+        <p><strong>Part D, applied.</strong> Read this short notice aloud, then write the plural of each underlined noun. <span class="hint">Say each plural before you write it, so you train the sound as well as the spelling.</span></p>
+        <p style="padding-left:15px;border-left:3px solid var(--teal);"><em>Na cidade h&aacute; um <u>hotel</u>, um <u>jardim</u> e uma <u>esta&ccedil;&atilde;o</u> de <u>comboio</u>.</em><br><span class="hint">In the city there is a hotel, a garden, and a train station.</span></p>
+        <details class="answer"><summary>Show Part D answers</summary>
+          <ol start="14">
+          <li>hotel &rarr; <span class="pt">hot&eacute;is</span> (Case 4)</li>
+          <li>jardim &rarr; <span class="pt">jardins</span> (Case 3)</li>
+          <li>esta&ccedil;&atilde;o &rarr; <span class="pt">esta&ccedil;&otilde;es</span> (Case 5)</li>
+          <li>comboio &rarr; <span class="pt">comboios</span> (Case 1)</li>
+        </ol>
+        </details>
+      </div>
+      <div class="quiz-item">
+        <p><strong>Part E.</strong> Add the correct article (<span class="pt">o</span> or <span class="pt">a</span>) for the gender shown, and give the feminine form only where the word changes.</p>
+        <ol start="18">
+          <li>____ aluno (male) &rarr; feminine form?</li>
+          <li>____ estudante (female) &rarr; does the word change?</li>
+          <li>____ turista (male) &rarr; does the word change?</li>
+          <li>____ professora (female) &rarr; masculine form?</li>
+        </ol>
+        <details class="answer"><summary>Show Part E answers</summary>
+          <ol start="18">
+          <li>o aluno &rarr; feminine <span class="pt">a aluna</span> (word changes, -o to -a)</li>
+          <li>a estudante &rarr; no change; only the article marks gender</li>
+          <li>o turista &rarr; no change; only the article marks gender</li>
+          <li>a professora &rarr; masculine <span class="pt">o professor</span> (word changes)</li>
+        </ol>
+        </details>
+      
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section>
+    <p class="kicker"><span class="num">7</span> Practice</p>
+    <h2>Which tools drill this session</h2>
+    <div class="tools-note">
+      <h3>Open these after one read-through</h3>
+      <div class="tool-row"><a class="tool-name" href="../tools/gender-agreement/">gender-agreement</a><span class="tool-what">Drills picking the right article for a noun and matching gender across the noun phrase. The core tool for this session.</span></div>
+      <div class="tool-row"><a class="tool-name" href="../tools/sentence-builder/">sentence-builder</a><span class="tool-what">Lets you assemble article plus noun phrases and see agreement work in a full sentence.</span></div>
+      <div class="tool-row"><a class="tool-name" href="../tools/pronunciation/">pronunciation</a><span class="tool-what">Trains the European plural -s as a soft sh, the sound that marks Portugal Portuguese in the listening exam.</span></div>
+    </div>
+    <div class="card amber">
+      <span class="label">Flagged gap</span>
+      The toolkit has no dedicated drill for the six plural-formation cases by ending. The <span class="pt">gender-agreement</span> tool covers gender and article choice well, but the <span class="pt">-&atilde;o</span> and <span class="pt">-l</span> plural patterns deserve their own targeted practice.
+    </div>
+  </section>
+
+  <!-- THREADS TO COME -->
+  <section>
+    <p class="kicker"><span class="num">&rarr;</span> Threads to come</p>
+    <h2>Loose ends this session leaves open</h2>
+    <p>A few things touched here are taught properly later. If they catch your eye now, that is normal. They are not forgotten, just sequenced.</p>
+    <div class="card">
+      <p class="thread"><span class="thread-name">Articles inside words.</span> <span class="pt">do, da, no, na</span> and the rest of the preposition-plus-article contractions: Session 7.</p>
+      <p class="thread"><span class="thread-name">Articles with countries.</span> Why Portuguese says <span class="pt">a Fran&ccedil;a</span> and <span class="pt">o Brasil</span> but plain <span class="pt">Portugal</span> and <span class="pt">Angola</span>: countries and nationalities begin in Session 2, and the contracted forms (<span class="pt">em Portugal</span> versus <span class="pt">no Brasil</span>) come with Session 7.</p>
+      <p class="thread"><span class="thread-name">The word <span class="pt">h&aacute;</span>.</span> Seen in the Part D notice for &ldquo;there is / there are&rdquo;: Session 12, with location.</p>
+      <p class="thread"><span class="thread-name">Formal address.</span> The <span class="pt">tu</span>, <span class="pt">voc&ecirc;</span>, and <span class="pt">o senhor / a senhora</span> ladder, which decides how you speak to someone: already taught in Session 2, and used again wherever address matters.</p>
+      <p class="thread"><span class="thread-name">Adjective agreement.</span> Making describing words match gender and number, the natural next step after this session: Session 8.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span><strong>Session 3 / 24</strong> &middot; Articles, Gender, Noun Plurals</span>
+    <span>Built by Acadia and Alora Holve</span>
+  </div>
+</footer>
+
+<div class="print-footer">European Portuguese &middot; Session 3 / 24 &middot; Articles, Gender, Noun Plurals</div>
+
+</body>
+</html>

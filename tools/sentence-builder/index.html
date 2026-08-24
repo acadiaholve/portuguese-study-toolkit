@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Builder — European Portuguese Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;
+  --cream:#F5F1E6;--cream-deep:#ECE5D2;--ink:#0F1C2E;
+  --line:rgba(15,28,46,.14);--shadow:0 10px 40px rgba(15,28,46,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(0,180,180,.07), transparent 55%),
+    radial-gradient(100% 70% at 0% 100%, rgba(180,100,10,.06), transparent 55%),
+    var(--cream);
+  color:var(--ink);font-family:"Lexend Deca",system-ui,sans-serif;
+  font-weight:400;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,32px) 80px}
+
+header.top{margin-bottom:28px}
+.eyebrow{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.04;letter-spacing:-.01em;color:var(--navy)}
+.lede{margin-top:12px;max-width:56ch;color:rgba(15,28,46,.74);font-weight:300;font-size:1.02rem}
+
+/* Topic tabs */
+.topics{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
+.topic-btn{
+  font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.84rem;
+  padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);
+  background:rgba(255,255,255,.5);color:var(--navy);cursor:pointer;transition:all .16s ease;
+  display:flex;align-items:center;gap:7px;
+}
+.topic-btn:hover{border-color:var(--teal)}
+.topic-btn[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.topic-btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.topic-btn .n{font-size:.7rem;opacity:.7}
+
+/* Teach panel */
+details.teach{
+  margin-bottom:22px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,rgba(0,180,180,.05),rgba(0,96,96,.03));overflow:hidden;
+}
+details.teach summary{
+  cursor:pointer;padding:15px 20px;font-family:"Space Grotesk",sans-serif;
+  font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px;
+}
+details.teach summary::-webkit-details-marker{display:none}
+details.teach summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
+details.teach[open] summary::before{transform:rotate(90deg)}
+details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+.teach-body{padding:0 20px 18px;font-size:.94rem;color:rgba(15,28,46,.8);font-weight:300}
+.teach-body p{margin-bottom:9px}
+.teach-body strong{color:var(--navy);font-weight:600}
+.teach-body .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
+.teach-body .rule{margin-top:12px;padding:11px 14px;background:rgba(255,255,255,.55);border-left:3px solid var(--bright);border-radius:9px;font-size:.9rem}
+.teach-body .br{margin-top:10px;padding:9px 13px;background:rgba(180,100,10,.07);border-left:3px solid var(--amber);border-radius:9px;font-size:.86rem}
+
+/* Build card */
+.card{
+  background:linear-gradient(180deg,#fff,#fffdf7);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,4vw,32px);
+  position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--bright))}
+.task-tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.progress{margin-left:auto;font-size:.74rem;color:rgba(15,28,46,.5);letter-spacing:.04em;text-transform:none}
+
+.prompt{margin-bottom:18px}
+.prompt-label{font-size:.78rem;color:rgba(15,28,46,.55);margin-bottom:6px;font-weight:500}
+.prompt-en{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(1.15rem,3.4vw,1.45rem);color:var(--navy);line-height:1.28}
+
+/* Drop zone (ordering tasks) */
+.assembly{
+  min-height:62px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:14px;border:1.5px dashed var(--line);border-radius:12px;background:var(--cream-deep);
+  margin-bottom:14px;transition:border-color .15s ease;
+}
+.assembly.empty::before{content:"Tap words below to build the sentence";color:rgba(15,28,46,.4);font-size:.9rem;font-weight:300}
+.assembly.over{border-color:var(--bright)}
+
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{
+  font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:1rem;
+  padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);
+  background:#fff;color:var(--navy);cursor:pointer;transition:all .13s ease;user-select:none;
+}
+.chip:hover{border-color:var(--bright);transform:translateY(-1px)}
+.chip:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.chip.in-sentence{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.used{opacity:.32;pointer-events:none}
+
+/* Fill-the-connector tasks */
+.fill-line{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(1.1rem,3.2vw,1.35rem);color:var(--navy);line-height:1.5;margin-bottom:16px}
+.blank{display:inline-block;min-width:84px;border-bottom:2.5px solid var(--amber);text-align:center;color:var(--amber);padding:0 6px}
+.conn-opts{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+.conn{
+  font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1rem;padding:9px 16px;
+  border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:all .13s ease;
+}
+.conn:hover:not(:disabled){border-color:var(--bright);transform:translateY(-1px)}
+.conn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.conn:disabled{cursor:default}
+.conn.correct{background:rgba(0,96,96,.1);border-color:var(--teal);color:var(--teal)}
+.conn.wrong{background:rgba(180,100,10,.1);border-color:var(--amber)}
+
+/* Feedback */
+.feedback{margin-top:8px;font-size:.92rem;min-height:1.3em;line-height:1.45}
+.feedback.ok{color:var(--teal)}
+.feedback.no{color:var(--amber)}
+.feedback .answer{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
+.feedback .lit{display:block;margin-top:4px;font-size:.84rem;color:rgba(15,28,46,.6);font-weight:300}
+
+/* Controls */
+.controls{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+.btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.92rem;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;transition:all .15s ease}
+.btn-primary{background:var(--navy);color:var(--cream)}
+.btn-primary:hover:not(:disabled){background:#1a2d44}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--teal)}
+.btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.tip{font-size:.82rem;color:rgba(15,28,46,.55);margin-left:auto}
+
+details.guide{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.5);overflow:hidden}
+details.guide summary{cursor:pointer;padding:16px 20px;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
+details.guide[open] summary::before{transform:rotate(90deg)}
+details.guide summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+.guide-body{padding:0 20px 20px;font-size:.94rem;color:rgba(15,28,46,.78);font-weight:300}
+.guide-body p{margin-bottom:10px}
+.guide-body strong{color:var(--navy);font-weight:600}
+
+footer{margin-top:40px;text-align:center;font-size:.8rem;color:rgba(15,28,46,.45);font-weight:300}
+footer a{color:var(--teal);text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media (max-width:520px){.tip{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">European Portuguese Toolkit</div>
+    <h1>Sentence Builder</h1>
+    <p class="lede">The step from knowing words to saying things. Build sentences in order, turn them into questions, make them negative, and join ideas with connectors.</p>
+  </header>
+
+  <div class="topics" role="group" aria-label="Choose a skill">
+    <button class="topic-btn" data-topic="order" aria-pressed="true">Word order <span class="n"></span></button>
+    <button class="topic-btn" data-topic="question" aria-pressed="false">Questions <span class="n"></span></button>
+    <button class="topic-btn" data-topic="negative" aria-pressed="false">Negatives <span class="n"></span></button>
+    <button class="topic-btn" data-topic="connector" aria-pressed="false">Connectors <span class="n"></span></button>
+  </div>
+
+  <details class="teach" id="teach">
+    <!-- filled by JS per topic -->
+  </details>
+
+  <div class="card" id="card" aria-live="polite">
+    <!-- filled by JS -->
+  </div>
+
+  <details class="guide">
+    <summary>How to use this tool</summary>
+    <div class="guide-body">
+      <p>Pick a skill at the top. Open <strong>the short lesson</strong> first if the pattern is new, then work the cards.</p>
+      <p><strong>Word order, questions, and negatives</strong> give you an English sentence and a bank of Portuguese words. Tap the words in the right order to build the sentence. Tap a placed word to take it back.</p>
+      <p><strong>Connectors</strong> give you a sentence with one word missing. Choose the connector that fits the meaning: porque for cause, mas for contrast, quando for time, se for condition.</p>
+      <p>Feedback shows the correct sentence and a literal gloss so you see how the Portuguese is put together, not only whether you got it.</p>
+    </div>
+  </details>
+
+  <footer>
+    European Portuguese study toolkit · aligned to CEFR A1/A2 · <a href="../../index.html">back to all tools</a>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   TEACHING NOTES per topic
+===================================================================== */
+const TEACH = {
+  order:{
+    title:"How Portuguese sentences are ordered",
+    html:`
+      <p>Portuguese follows the same basic order as English: <strong>subject, verb, the rest</strong>. <span class="pt">Eu como pão</span> is I eat bread, word for word.</p>
+      <p>The subject pronoun is often <strong>dropped</strong>, because the verb ending already shows who. <span class="pt">Como pão</span> alone still means I eat bread. Keep the pronoun when you want to stress who, or to avoid confusion.</p>
+      <div class="rule"><strong>Adjectives usually follow the noun.</strong> Not “red car” but car-red: <span class="pt">o carro vermelho</span>. The article comes first, then noun, then adjective.</div>
+      <p>Object pronouns (me, te, o, a) attach to the verb with a hyphen in simple statements: <span class="pt">chamo-me Ana</span>, I call-myself Ana.</p>
+      <div class="br"><strong>Portugal vs Brazil:</strong> Brazil tends to put the pronoun before the verb (<span style="font-weight:600">me chamo</span>), Portugal attaches it after (<span style="font-weight:600">chamo-me</span>) in plain statements.</div>`
+  },
+  question:{
+    title:"Making questions",
+    html:`
+      <p>The easiest questions in Portuguese use <strong>the same words as a statement</strong>, only with the intonation rising. <span class="pt">Falas inglês?</span> is just “You speak English?” with a question mark. No extra do/does as in English.</p>
+      <div class="rule"><strong>No helper verb.</strong> English adds “do you…”. Portuguese does not. Drop the “do” entirely: “Do you have…” is simply <span class="pt">Tens…?</span></div>
+      <p>For specific questions, start with a question word: <span class="pt">o que</span> (what), <span class="pt">quem</span> (who), <span class="pt">onde</span> (where), <span class="pt">quando</span> (when), <span class="pt">porque</span> (why), <span class="pt">como</span> (how), <span class="pt">quanto</span> (how much).</p>
+      <p><span class="pt">Onde fica a estação?</span> means Where is the station? The question word comes first, then verb, then the rest.</p>`
+  },
+  negative:{
+    title:"Making sentences negative",
+    html:`
+      <p>One word does it: <strong>não</strong>, placed <strong>right before the verb</strong>. <span class="pt">Não falo francês</span> means I do not speak French. There is no “do not” helper to wrestle with.</p>
+      <div class="rule"><strong>não</strong> goes before the verb, not after. Statement: <span class="pt">Tenho tempo</span>. Negative: <span class="pt">Não tenho tempo</span>.</div>
+      <p>Portuguese uses <strong>double negatives</strong> on purpose. “I do not want anything” is <span class="pt">Não quero nada</span>, literally not-want-nothing. Both negatives stay. The same with <span class="pt">ninguém</span> (nobody) and <span class="pt">nunca</span> (never): <span class="pt">Não vejo ninguém</span>.</p>
+      <p>To answer “no,” the word is also <span class="pt">não</span>: <span class="pt">Não, obrigado.</span></p>`
+  },
+  connector:{
+    title:"Joining ideas with connectors",
+    html:`
+      <p>Connectors turn two short sentences into one. The core set:</p>
+      <p><span class="pt">e</span> and · <span class="pt">mas</span> but · <span class="pt">porque</span> because · <span class="pt">quando</span> when · <span class="pt">se</span> if · <span class="pt">também</span> also · <span class="pt">por isso</span> so/therefore</p>
+      <div class="rule"><strong>porque vs porquê.</strong> One word <span class="pt">porque</span> answers and joins (“because”). The question “why?” on its own is <span class="pt">porquê?</span> with the accent. In a full question it is <span class="pt">Porque…?</span></div>
+      <p><span class="pt">também</span> (also) usually sits before the verb or at the end: <span class="pt">Eu também quero</span> means I also want.</p>
+      <p>Match the connector to the meaning: cause needs <span class="pt">porque</span>, contrast needs <span class="pt">mas</span>, a time link needs <span class="pt">quando</span>, a condition needs <span class="pt">se</span>.</p>`
+  }
+};
+
+/* =====================================================================
+   ITEMS
+   Ordering tasks: tokens[] is the CORRECT order. Bank is shuffled.
+   Connector tasks: pre / post text around a blank, options, answer.
+   Verify forms against session vocabulary before publishing.
+===================================================================== */
+const ITEMS = {
+  order:[
+    {en:"I eat bread.", tokens:["Eu","como","pão"], lit:"I eat bread."},
+    {en:"She drinks water.", tokens:["Ela","bebe","água"], lit:"She drinks water."},
+    {en:"We live in Porto.", tokens:["Nós","vivemos","no","Porto"], lit:"We live in-the Porto."},
+    {en:"The red car is big.", tokens:["O","carro","vermelho","é","grande"], lit:"The car red is big."},
+    {en:"My name is Ana.", tokens:["Chamo-me","Ana"], lit:"[I] call-myself Ana."},
+    {en:"They have two children.", tokens:["Eles","têm","dois","filhos"], lit:"They have two children."},
+    {en:"The house is white.", tokens:["A","casa","é","branca"], lit:"The house is white."},
+    {en:"I want a coffee.", tokens:["Eu","quero","um","café"], lit:"I want a coffee."},
+  ],
+  question:[
+    {en:"Do you speak English?", tokens:["Falas","inglês"], lit:"[You] speak English?", q:true},
+    {en:"Where is the station?", tokens:["Onde","fica","a","estação"], lit:"Where is the station?", q:true},
+    {en:"What do you want?", tokens:["O","que","queres"], lit:"What [you] want?", q:true},
+    {en:"How much does it cost?", tokens:["Quanto","custa"], lit:"How-much costs?", q:true},
+    {en:"Do you have time?", tokens:["Tens","tempo"], lit:"[You] have time?", q:true},
+    {en:"When does the bus arrive?", tokens:["Quando","chega","o","autocarro"], lit:"When arrives the bus?", q:true},
+    {en:"Who is that?", tokens:["Quem","é"], lit:"Who is [that]?", q:true},
+  ],
+  negative:[
+    {en:"I do not speak French.", tokens:["Não","falo","francês"], lit:"Not [I]-speak French."},
+    {en:"She does not have time.", tokens:["Ela","não","tem","tempo"], lit:"She not has time."},
+    {en:"I do not want anything.", tokens:["Não","quero","nada"], lit:"Not [I]-want nothing."},
+    {en:"We do not live here.", tokens:["Não","vivemos","aqui"], lit:"Not [we]-live here."},
+    {en:"I never drink coffee.", tokens:["Nunca","bebo","café"], lit:"Never [I]-drink coffee."},
+    {en:"There is nobody here.", tokens:["Não","está","ninguém","aqui"], lit:"Not is nobody here."},
+  ],
+  connector:[
+    {pre:"Quero café", post:"não tenho dinheiro.", answer:"mas",
+     options:["mas","porque","quando"], lit:"I want coffee but I have no money.",
+     why:"Contrast between wanting and not having calls for mas (but)."},
+    {pre:"Fico em casa", post:"está a chover.", answer:"porque",
+     options:["porque","mas","também"], lit:"I stay home because it is raining.",
+     why:"The rain is the cause, so porque (because)."},
+    {pre:"Ligo-te", post:"chegar a casa.", answer:"quando",
+     options:["quando","mas","se"], lit:"I will call you when I get home.",
+     why:"A time link between two actions: quando (when)."},
+    {pre:"Vou à praia", post:"fizer sol.", answer:"se",
+     options:["se","porque","e"], lit:"I will go to the beach if it is sunny.",
+     why:"A condition, not a certainty, so se (if)."},
+    {pre:"Gosto de chá", post:"de café.", answer:"e",
+     options:["e","mas","porque"], lit:"I like tea and coffee.",
+     why:"Two things both liked, joined by e (and)."},
+    {pre:"Ela fala inglês e eu", post:"falo.", answer:"também",
+     options:["também","mas","se"], lit:"She speaks English and I also speak.",
+     why:"Adding the same fact about yourself: também (also)."},
+    {pre:"Está frio,", post:"levo o casaco.", answer:"por isso",
+     options:["por isso","mas","quando"], lit:"It is cold, so I take the coat.",
+     why:"Cold is the reason for the result, so por isso (therefore)."},
+  ]
+};
+
+/* ---------------- state ---------------- */
+let topic="order";
+let pool=[];
+let idx=0;
+
+const card=document.getElementById("card");
+const teach=document.getElementById("teach");
+
+/* counts on tabs */
+document.querySelectorAll(".topic-btn").forEach(b=>{
+  const t=b.dataset.topic;
+  b.querySelector(".n").textContent=ITEMS[t].length;
+});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+document.querySelectorAll(".topic-btn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    topic=b.dataset.topic;
+    document.querySelectorAll(".topic-btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.topic===topic?"true":"false"));
+    renderTeach(); buildPool(); render();
+  });
+});
+
+function renderTeach(){
+  const t=TEACH[topic];
+  teach.innerHTML=`<summary>The short lesson — ${t.title}</summary><div class="teach-body">${t.html}</div>`;
+}
+
+function buildPool(){pool=shuffle(ITEMS[topic]);idx=0;}
+
+const TOPIC_LABEL={order:"Word order",question:"Questions",negative:"Negatives",connector:"Connectors"};
+
+function render(){
+  if(!pool.length)buildPool();
+  const item=pool[idx];
+  const counter=`${idx+1} / ${pool.length}`;
+  if(topic==="connector") renderConnector(item,counter);
+  else renderOrder(item,counter);
+}
+
+/* ---------- ordering renderer ---------- */
+function renderOrder(item,counter){
+  const bank=shuffle(item.tokens.map((t,i)=>({t,i})));
+  card.innerHTML=`
+    <div class="task-tag">${TOPIC_LABEL[topic]}<span class="progress">${counter}</span></div>
+    <div class="prompt">
+      <div class="prompt-label">Build this in Portuguese</div>
+      <div class="prompt-en">${item.en}</div>
+    </div>
+    <div class="assembly empty" id="assembly" aria-label="Your sentence"></div>
+    <div class="bank" id="bank">
+      ${bank.map(o=>`<button class="chip" data-i="${o.i}">${o.t}</button>`).join("")}
+    </div>
+    <div class="feedback" id="fb" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn btn-primary" id="check" disabled>Check</button>
+      <button class="btn btn-ghost" id="clear">Clear</button>
+      <button class="btn btn-ghost" id="next" style="display:none">Next</button>
+      <span class="tip">Tap words in order. Tap a placed word to remove it.</span>
+    </div>`;
+  const assembly=document.getElementById("assembly");
+  const fb=document.getElementById("fb");
+  const checkBtn=document.getElementById("check");
+  let placed=[]; // {token, bankIndex}
+
+  function refresh(){
+    assembly.classList.toggle("empty",placed.length===0);
+    assembly.innerHTML=placed.map((p,k)=>`<button class="chip in-sentence" data-k="${k}">${p.token}</button>`).join("");
+    document.querySelectorAll("#bank .chip").forEach(c=>{
+      c.classList.toggle("used", placed.some(p=>p.bankIndex===+c.dataset.i));
+    });
+    checkBtn.disabled = placed.length!==item.tokens.length;
+    // re-bind placed removers
+    assembly.querySelectorAll(".chip").forEach(c=>{
+      c.addEventListener("click",()=>{
+        placed.splice(+c.dataset.k,1); refresh();
+        fb.textContent=""; fb.className="feedback";
+      });
+    });
+  }
+  document.querySelectorAll("#bank .chip").forEach(c=>{
+    c.addEventListener("click",()=>{
+      if(c.classList.contains("used"))return;
+      placed.push({token:c.textContent,bankIndex:+c.dataset.i});
+      refresh();
+    });
+  });
+  document.getElementById("clear").addEventListener("click",()=>{placed=[];refresh();fb.textContent="";fb.className="feedback";});
+  checkBtn.addEventListener("click",()=>{
+    const built=placed.map(p=>p.token).join(" ");
+    const correct=item.tokens.join(" ");
+    if(built===correct){
+      fb.className="feedback ok";
+      fb.innerHTML=`Correto. <span class="lit">${item.lit}</span>`;
+      lockAndAdvance();
+    } else {
+      fb.className="feedback no";
+      fb.innerHTML=`Not yet. The order is <span class="answer">${correct}</span><span class="lit">${item.lit}</span>`;
+      lockAndAdvance();
+    }
+  });
+  function lockAndAdvance(){
+    document.querySelectorAll("#bank .chip, #assembly .chip").forEach(c=>c.style.pointerEvents="none");
+    checkBtn.style.display="none";
+    document.getElementById("clear").style.display="none";
+    const n=document.getElementById("next");
+    n.style.display="inline-block";
+    n.addEventListener("click",advance);
+  }
+  refresh();
+}
+
+/* ---------- connector renderer ---------- */
+function renderConnector(item,counter){
+  const opts=shuffle(item.options);
+  card.innerHTML=`
+    <div class="task-tag">Connectors<span class="progress">${counter}</span></div>
+    <div class="prompt"><div class="prompt-label">Choose the connector that fits</div></div>
+    <div class="fill-line">${item.pre} <span class="blank" id="blank">?</span> ${item.post}</div>
+    <div class="conn-opts" id="opts">
+      ${opts.map(o=>`<button class="conn" data-v="${o}">${o}</button>`).join("")}
+    </div>
+    <div class="feedback" id="fb" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn btn-primary" id="next" style="display:none">Next</button>
+      <span class="tip">Match the connector to the meaning.</span>
+    </div>`;
+  const fb=document.getElementById("fb");
+  const blank=document.getElementById("blank");
+  let answered=false;
+  document.querySelectorAll("#opts .conn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(answered)return;answered=true;
+      const ok=btn.dataset.v===item.answer;
+      blank.textContent=item.answer;
+      document.querySelectorAll("#opts .conn").forEach(b=>{
+        b.disabled=true;
+        if(b.dataset.v===item.answer)b.classList.add("correct");
+      });
+      if(!ok)btn.classList.add("wrong");
+      fb.className="feedback "+(ok?"ok":"no");
+      fb.innerHTML=(ok?"Correto. ":"Not quite. ")+item.why+`<span class="lit">${item.lit}</span>`;
+      const n=document.getElementById("next");
+      n.style.display="inline-block";
+      n.addEventListener("click",advance);
+    });
+  });
+}
+
+function advance(){idx++;if(idx>=pool.length)buildPool();render();}
+
+/* init */
+renderTeach(); buildPool(); render();
+</script>
+</body>
+</html>

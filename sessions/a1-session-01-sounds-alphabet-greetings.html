@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 1. Sounds, Alphabet, Sound Rules, Greetings, Classroom Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --teal: #006060;
+    --teal-bright: #00B4B4;
+    --amber: #C85200;
+    --cream: #F6F2E9;
+    --paper: #FBF9F4;
+    --ink: #14202E;
+    --muted: #4A5A66;
+    --line: #DCD6C7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px 96px; }
+
+  /* Header */
+  header.hero {
+    background: var(--paper);
+    color: var(--navy);
+    padding: 44px 22px 26px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--teal);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .session-count {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+    color: var(--navy);
+  }
+  .session-count .of {
+    color: var(--teal);
+    font-weight: 500;
+  }
+  .eyebrow .divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--line);
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 2.3rem;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+    color: var(--navy);
+  }
+  .hero-sub {
+    font-weight: 300;
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 640px;
+  }
+  .track-tag {
+    display: inline-block;
+    margin-top: 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--teal);
+    background: transparent;
+    border: 1px solid var(--teal);
+    padding: 5px 13px;
+    border-radius: 3px;
+  }
+
+  /* Section structure */
+  section { margin-top: 52px; }
+  .sec-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--teal);
+    margin: 30px 0 10px;
+  }
+  p { margin-bottom: 14px; }
+  p.lead { font-size: 1.05rem; color: var(--muted); }
+  strong { font-weight: 600; color: var(--navy); }
+  .pt { font-weight: 500; color: var(--teal); font-style: normal; }
+
+  /* Callout cards */
+  .card {
+    background: transparent;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 5px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .card.amber { border-left-color: var(--amber); }
+  .card.amber .card-label { color: var(--teal); }
+
+  /* Color legend: teaches the reader the meaning of each color once */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 18px 0 4px;
+    padding: 14px 16px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .legend-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .legend-swatch.teal { background: var(--teal); border-style: solid; }
+  .legend-swatch.amber { background: transparent; border: 2px dashed var(--amber); }
+  .legend-swatch.navy { background: var(--navy); border-style: solid; }
+  .legend-swatch.muted { background: transparent; border: 2px dotted var(--muted); }
+  .legend-item strong { color: var(--navy); }
+  .card-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; margin: 20px 0; border-radius: 6px; border: 1px solid var(--line); }
+  .ref-hint {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 16px 0 -8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ref-hint::before {
+    content: "⎙";
+    font-size: 0.95rem;
+    color: var(--teal);
+  }
+  table { width: 100%; border-collapse: collapse; background: transparent; font-size: 0.95rem; min-width: 560px; }
+  thead th {
+    background: transparent;
+    color: var(--navy);
+    border-bottom: 2px solid var(--teal);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 11px 14px;
+  }
+  tbody td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.pt-cell { font-weight: 500; color: var(--teal); white-space: nowrap; }
+  td.hint { color: var(--muted); font-style: italic; }
+  .brz {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--amber);
+    background: transparent;
+    border: 1px solid var(--amber);
+    padding: 0 6px;
+    border-radius: 3px;
+    margin-top: 3px;
+  }
+  .brz::before {
+    content: "BR ";
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Examples */
+  .examples { margin: 14px 0; }
+  .ex {
+    display: flex;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ex:last-child { border-bottom: none; }
+  .ex-pt { font-weight: 500; color: var(--teal); flex: 1; }
+  .ex-en { color: var(--muted); flex: 1; }
+
+  /* Self check */
+  .quiz-item { margin: 16px 0; }
+  .quiz-q { font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .quiz-q .qn {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--teal);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  details.answer {
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0;
+    overflow: hidden;
+  }
+  details.answer summary {
+    cursor: pointer;
+    padding: 9px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--teal);
+    list-style: none;
+    user-select: none;
+  }
+  details.answer summary::-webkit-details-marker { display: none; }
+  details.answer summary::before { content: "Show answer  +"; }
+  details.answer[open] summary::before { content: "Hide answer  −"; }
+  details.answer .ans-body { padding: 0 14px 12px; color: var(--ink); font-size: 0.95rem; }
+
+  /* Tools note */
+  .tools-note {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-top: 40px;
+  }
+  .tools-note h3 { color: var(--teal); margin-top: 0; }
+  .tools-note a { color: var(--teal); font-weight: 500; }
+  .tool-pill {
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    color: var(--teal);
+    background: transparent;
+    border: 1px solid var(--teal);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 4px 6px 4px 0;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.75rem; }
+    body { font-size: 16px; }
+    .ex { flex-direction: column; gap: 2px; }
+    .ex-en { font-size: 0.92rem; }
+  }
+
+  /* Print: save paper, keep numbering. Browser inserts page numbers in the footer margin. */
+  .print-footer { display: none; }
+  @media print {
+    @page {
+      margin: 14mm 14mm 18mm 14mm;
+    }
+    body {
+      font-size: 10.5pt;
+      line-height: 1.5;
+      background: #fff;
+      color: #000;
+    }
+    .wrap { padding-bottom: 0; }
+    /* Tighter vertical rhythm in print to reduce stranded part-pages */
+    section { margin-top: 24px; }
+    h2 { margin-bottom: 10px; padding-bottom: 8px; }
+    h3 { margin: 16px 0 6px; }
+    p { margin-bottom: 9px; }
+    .card { padding: 12px 16px; margin: 12px 0; }
+    .legend { margin: 12px 0; padding: 10px 14px; }
+    .table-scroll { margin: 12px 0; }
+    tbody td, thead th { padding: 6px 12px; }
+    .ex { padding: 6px 0; }
+    .quiz-item { margin: 10px 0; }
+    .tools-note { margin-top: 24px; padding: 14px 18px; }
+    /* Compact hero so it does not waste a full inked page */
+    header.hero {
+      background: #fff !important;
+      color: var(--navy) !important;
+      border-bottom: 2px solid var(--teal);
+      padding: 0 0 12px;
+      margin-bottom: 8px;
+    }
+    .hero-sub { color: var(--muted) !important; }
+    .session-count { color: var(--navy) !important; }
+    .session-count .of { color: var(--teal) !important; }
+    .eyebrow .divider { background: var(--line); }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .track-tag {
+      background: #fff !important;
+      color: var(--teal) !important;
+      border: 1px solid var(--teal);
+      margin-top: 10px;
+    }
+    /* Open every answer so the printed key is complete */
+    details.answer { border: 1px solid var(--line); }
+    details.answer .ans-body { display: block !important; padding: 4px 14px 10px; }
+    details.answer summary { display: none; }
+    /* Keep small blocks whole; let long tables and example lists flow to fill pages */
+    .card, .quiz-item, .tools-note, .legend { page-break-inside: avoid; }
+    /* Repeat the header row when a long table continues onto the next page */
+    thead { display: table-header-group; }
+    tr, .ex { page-break-inside: avoid; }
+    /* Reference tables print whole on their own page so a learner can pull a single sheet */
+    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-hint { display: none; }
+    /* Never strand a heading at the foot of a page */
+    h2, h3 { page-break-after: avoid; }
+    h2 { page-break-before: auto; }
+    /* Cards print white inside but keep the thin colored left edge that signals their meaning */
+    .card { background: #fff !important; border: 1px solid var(--line); border-left: 4px solid var(--teal); }
+    .card.amber { border-left-color: var(--amber) !important; }
+    .tools-note { background: #fff !important; color: var(--navy) !important; border: 1px solid var(--teal); }
+    .tools-note h3 { color: var(--teal) !important; }
+    .tools-note a, .tool-pill { color: var(--navy) !important; }
+    .tool-pill { border-color: var(--teal); background: transparent; }
+    thead th {
+      background: transparent !important;
+      color: var(--navy) !important;
+      border-bottom: 2px solid var(--teal);
+    }
+    /* Running session label at the foot of every printed page */
+    .print-footer {
+      display: block;
+      position: fixed;
+      bottom: 4mm;
+      left: 0;
+      right: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8pt;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-align: left;
+    }
+  }</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">
+      <span class="session-count">Session 1 <span class="of">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese · A1 Foundation</span>
+    </div>
+    <h1>Sounds, Alphabet, Sound Rules, Greetings &amp; Classroom Language</h1>
+    <p class="hero-sub">The starting point. By the end of this session you can name the letters, read most words aloud with the correct Portugal sounds, greet people for any time of day, and use the handful of phrases that keep a lesson running.</p>
+    <span class="track-tag">A1 Foundation</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="how">
+    <div class="sec-num">How to use this guide</div>
+    <h2>Learn, then practice</h2>
+    <p class="lead">Each part gives a short explanation, a few worked examples, and a place to test yourself. Read a part, say the examples out loud, then move on. The self-check at the end tells you what to revisit.</p>
+    <div class="card amber">
+      <div class="card-label">Portugal Portuguese only</div>
+      <p>Everything here is European Portuguese, the variety the CIPLE exam tests. Where a Brazilian form differs, it is flagged in amber so you learn the Portugal word and recognize the contrast. Brazilian forms lose marks on the exam.</p>
+    </div>
+    <h3>What the colors mean</h3>
+    <p>The same color always carries the same kind of information, so you only learn the code once.</p>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-swatch teal"></span><span><strong>Teal text</strong>, like <span class="pt">olá</span> · the Portuguese word or form to learn</span></div>
+      <div class="legend-item"><span class="legend-swatch amber"></span><span><strong>Amber, tagged</strong> <span class="brz">você</span> · a Brazilian form, marked BR, to recognize but not use</span></div>
+      <div class="legend-item"><span class="legend-swatch navy"></span><span><strong>Bold navy</strong> · an English term being emphasized</span></div>
+      <div class="legend-item"><span class="legend-swatch muted"></span><span><strong>Grey italic</strong> · a pronunciation hint for an American ear</span></div>
+    </div>
+  </section>
+
+  <!-- PART 1: ALPHABET -->
+  <section id="alphabet">
+    <div class="sec-num">Part 1 · The alphabet</div>
+    <h2>Naming the letters</h2>
+    <p>The Portuguese alphabet uses the same 26 Latin letters as English. The letters <span class="pt">K</span>, <span class="pt">W</span>, and <span class="pt">Y</span> appear almost only in foreign names and loanwords, so you will rarely write them.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+      <table>
+        <thead>
+          <tr><th>Letter</th><th>Name (Portugal)</th><th>Sounds like, to an American ear</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pt-cell">A</td><td>á</td><td class="hint">"ah", as in father</td></tr>
+          <tr><td class="pt-cell">B</td><td>bê</td><td class="hint">"beh" (not "bee")</td></tr>
+          <tr><td class="pt-cell">C</td><td>cê</td><td class="hint">"seh"</td></tr>
+          <tr><td class="pt-cell">D</td><td>dê</td><td class="hint">"deh"</td></tr>
+          <tr><td class="pt-cell">E</td><td>é</td><td class="hint">"eh", open, as in met</td></tr>
+          <tr><td class="pt-cell">F</td><td>efe</td><td class="hint">"EH-fuh"</td></tr>
+          <tr><td class="pt-cell">G</td><td>gê</td><td class="hint">"zheh", like the s in measure</td></tr>
+          <tr><td class="pt-cell">H</td><td>agá</td><td class="hint">"uh-GAH"</td></tr>
+          <tr><td class="pt-cell">I</td><td>i</td><td class="hint">"ee", as in see</td></tr>
+          <tr><td class="pt-cell">J</td><td>jota</td><td class="hint">"ZHO-tuh"</td></tr>
+          <tr><td class="pt-cell">K</td><td>capa</td><td class="hint">"KAH-puh"</td></tr>
+          <tr><td class="pt-cell">L</td><td>ele</td><td class="hint">"EH-luh"</td></tr>
+          <tr><td class="pt-cell">M</td><td>eme</td><td class="hint">"EH-muh"</td></tr>
+          <tr><td class="pt-cell">N</td><td>ene</td><td class="hint">"EH-nuh"</td></tr>
+          <tr><td class="pt-cell">O</td><td>ó</td><td class="hint">"aw", open, as in or</td></tr>
+          <tr><td class="pt-cell">P</td><td>pê</td><td class="hint">"peh"</td></tr>
+          <tr><td class="pt-cell">Q</td><td>quê</td><td class="hint">"keh"</td></tr>
+          <tr><td class="pt-cell">R</td><td>erre</td><td class="hint">"EH-rruh", rolled r</td></tr>
+          <tr><td class="pt-cell">S</td><td>esse</td><td class="hint">"EH-suh"</td></tr>
+          <tr><td class="pt-cell">T</td><td>tê</td><td class="hint">"teh"</td></tr>
+          <tr><td class="pt-cell">U</td><td>u</td><td class="hint">"oo", as in moon</td></tr>
+          <tr><td class="pt-cell">V</td><td>vê</td><td class="hint">"veh"</td></tr>
+          <tr><td class="pt-cell">W</td><td>dâblio</td><td class="hint">"DAH-blee-oo"</td></tr>
+          <tr><td class="pt-cell">X</td><td>xis</td><td class="hint">"sheesh"</td></tr>
+          <tr><td class="pt-cell">Y</td><td>ípsilon</td><td class="hint">"EEP-see-lon"</td></tr>
+          <tr><td class="pt-cell">Z</td><td>zê</td><td class="hint">"zeh"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Worth knowing</div>
+      <p>The consonant letter names mostly end in a clear "eh" sound: <span class="pt">bê, cê, dê, pê, tê, vê, zê</span>. Group them and the list gets much shorter to learn. The five vowels are simply their own sounds: <span class="pt">a, e, i, o, u</span>.</p>
+    </div>
+  </section>
+
+  <!-- PART 2: SOUND RULES -->
+  <section id="sounds">
+    <div class="sec-num">Part 2 · Sound rules</div>
+    <h2>Reading Portuguese aloud</h2>
+    <p>Portuguese spelling is fairly regular. Once you know a handful of rules, you can read most words correctly the first time. These are the rules that matter most for a beginner, and they are the ones where Portugal differs most clearly from Brazil.</p>
+
+    <div class="card">
+      <div class="card-label">Hear it, do not just read it</div>
+      <p>The written hints after each word show you the sounds, but to hear a real voice, look the word up. Search the word together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When a word offers both a Portugal and a Brazil recording, choose the Portugal voice, since that is the accent the exam tests. For the phonetic symbols themselves, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" target="_blank" rel="noopener">Wiktionary Portuguese pronunciation guide</a> explains each one.</p>
+    </div>
+
+    <h3>The cedilha: ç</h3>
+    <p>The mark under the <span class="pt">ç</span> is called a <em>cedilha</em>. A <span class="pt">ç</span> is always an "s" sound, never a "k". It only appears before <strong>a, o, u</strong>. Compare <span class="pt">caça</span> (hunt), said "KAH-suh", with <span class="pt">casa</span> (house), said "KAH-zuh".</p>
+
+    <h3>C before a vowel</h3>
+    <p>A plain <span class="pt">c</span> is "k" before <strong>a, o, u</strong> (as in <span class="pt">casa</span>) and "s" before <strong>e, i</strong> (as in <span class="pt">cidade</span>, city). This is why the cedilha exists: it lets you write an "s" sound before a, o, u.</p>
+
+    <h3>The digraphs: ch, lh, nh</h3>
+    <p>Three letter pairs each make a single sound:</p>
+    <div class="examples">
+      <div class="ex"><span class="ex-pt">ch → "sh"</span><span class="ex-en"><span class="pt">chave</span> (key), <span class="pt">chá</span> (tea)</span></div>
+      <div class="ex"><span class="ex-pt">lh → "ly"</span><span class="ex-en"><span class="pt">filho</span> (son), like the lli in million</span></div>
+      <div class="ex"><span class="ex-pt">nh → "ny"</span><span class="ex-en"><span class="pt">vinho</span> (wine), like the ñ in Spanish señor</span></div>
+    </div>
+
+    <h3>The Portugal "sh" rule for S and Z</h3>
+    <p>This is the single most recognizable feature of the Portugal accent. An <span class="pt">s</span> or <span class="pt">z</span> at the end of a word, or an <span class="pt">s</span> before a voiceless consonant such as p, t, c, f or s, is said as "sh". Before a voiced consonant such as b, d, g, m or n, the same letter softens to the "zh" of measure: <span class="pt">mesmo</span> (same) is "MEZH-moo".</p>
+    <div class="examples">
+      <div class="ex"><span class="ex-pt">Portuguê<strong>s</strong></span><span class="ex-en">"por-too-GESH"</span></div>
+      <div class="ex"><span class="ex-pt">do<strong>is</strong></span><span class="ex-en">"doysh" (two)</span></div>
+      <div class="ex"><span class="ex-pt">feli<strong>z</strong></span><span class="ex-en">"fuh-LEESH" (happy)</span></div>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Portugal vs Brazil</div>
+      <p>In most of Brazil that final s is a plain "s" sound ("por-too-GES"). In Portugal it is "sh". Between two vowels, an s is a "z" sound in both varieties: <span class="pt">casa</span> is "KAH-zuh".</p>
+    </div>
+
+    <h3>The R</h3>
+    <p>A single <span class="pt">r</span> between vowels is a light tap, close to the tt in American "butter": <span class="pt">caro</span> (expensive). A double <span class="pt">rr</span>, or an <span class="pt">r</span> at the start of a word, is a strong throaty sound made at the back: <span class="pt">carro</span> (car), <span class="pt">rua</span> (street).</p>
+
+    <h3>Unstressed vowels go quiet</h3>
+    <p>A defining trait of Portugal Portuguese: vowels you do not stress are reduced, sometimes almost swallowed. A final <span class="pt">e</span> often nearly disappears. <span class="pt">Cidade</span> (city) lands close to "see-DAHD". This is why spoken Portugal Portuguese can sound clipped compared with Brazilian.</p>
+
+    <h3>Where the stress falls</h3>
+    <p>Most Portuguese words follow one default, and once you know it you can place the stress on almost any word without being told. The default depends on the last letter.</p>
+    <p>If a word ends in <strong>a, e, o</strong> (including a final s or m on those, as in -am, -em, -ens), the stress falls on the second-to-last syllable. So <span class="pt">casa</span> is KA-sa, <span class="pt">janela</span> (window) is ja-NE-la, <span class="pt">falam</span> (they speak) is FA-lam.</p>
+    <p>If a word ends in any other consonant, or in <strong>i, u</strong>, or a nasal vowel <strong>ã, ão</strong>, the stress falls on the last syllable. So every verb infinitive lands on its ending: <span class="pt">falar</span> is fa-LAR, <span class="pt">comer</span> is co-MER. The same holds for <span class="pt">Portugal</span> (por-tu-GAL), <span class="pt">rapaz</span> (ruh-PASH, boy) and <span class="pt">jardim</span> (zhar-DEENG, garden).</p>
+    <div class="card amber">
+      <div class="card-label">Why the accent marks exist</div>
+      <p>A written accent appears on a word exactly when the stress does not fall where the default predicts. The accent is telling you: do not apply the default here, stress this syllable instead. That is why <span class="pt">café</span> (ca-FÉ) and <span class="pt">médico</span> (MÉ-di-co) carry marks, while the thousands of regular words do not. The accent marks the surprise.</p>
+    </div>
+
+    <h3>Nasal sounds: ã, õ, m and n at the end</h3>
+    <p>The tilde (<span class="pt">~</span>) makes a vowel nasal, sent partly through the nose. <span class="pt">Pão</span> (bread) and <span class="pt">não</span> (no) end in a nasal "ow" glide. A vowel before a final <span class="pt">m</span> is also nasal: <span class="pt">bom</span> (good), <span class="pt">sim</span> (yes).</p>
+
+    <div class="card">
+      <div class="card-label">The accent marks, at a glance</div>
+      <p><strong>á é í ó ú</strong> (acute): marks the stressed syllable, and on a or e or o makes the vowel open. <strong>â ê ô</strong> (circumflex): marks stress and a closed vowel. <strong>ã õ</strong> (tilde): nasal. <strong>à</strong> (grave): only marks a contraction, such as <span class="pt">a + a → à</span>. The <strong>ç</strong> cedilha gives an "s" sound before a, o, u.</p>
+    </div>
+  </section>
+
+  <!-- PART 3: GREETINGS -->
+  <section id="greetings">
+    <div class="sec-num">Part 3 · Greetings</div>
+    <h2>Saying hello, asking how someone is, saying goodbye</h2>
+    <p>Portuguese greetings are tied to the time of day far more than English ones. Match the greeting to the clock, then add a "how are you" question.</p>
+
+    <h3>Time-of-day greetings</h3>
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+      <table>
+        <thead>
+          <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pt-cell">Olá</td><td>Hello / Hi</td><td class="hint">"oh-LAH"</td><td>any time, neutral</td></tr>
+          <tr><td class="pt-cell">Bom dia</td><td>Good morning</td><td class="hint">"bom DEE-uh"</td><td>until midday</td></tr>
+          <tr><td class="pt-cell">Boa tarde</td><td>Good afternoon</td><td class="hint">"BOH-uh TAR-duh"</td><td>midday to dusk</td></tr>
+          <tr><td class="pt-cell">Boa noite</td><td>Good evening / Good night</td><td class="hint">"BOH-uh NOY-tuh"</td><td>after dark</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label">Note</div>
+      <p>Portuguese does not split "evening" from "night". <span class="pt">Boa noite</span> covers both, as a greeting after dark and as a goodbye when you leave for the night. <span class="pt">Olá</span> works at any hour and pairs naturally with a time greeting: <span class="pt">Olá, bom dia</span>.</p>
+    </div>
+
+    <h3>Asking and answering "how are you"</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Register</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pt-cell">Tudo bem?</td><td>All good? / How are you?</td><td class="hint">"TOO-doo BENG"</td><td>everyday, friendly</td></tr>
+          <tr><td class="pt-cell">Como está?</td><td>How are you?</td><td class="hint">"KOH-moo shtah"</td><td>polite / formal</td></tr>
+          <tr><td class="pt-cell">Como estás?</td><td>How are you?</td><td class="hint">"KOH-moo shtahsh"</td><td>informal, to one person</td></tr>
+          <tr><td class="pt-cell">Estou bem, obrigado</td><td>I am well, thank you (man speaking)</td><td class="hint">"shtoh beng oh-bree-GAH-doo"</td><td>reply</td></tr>
+          <tr><td class="pt-cell">Estou bem, obrigada</td><td>I am well, thank you (woman speaking)</td><td class="hint">"...oh-bree-GAH-duh"</td><td>reply</td></tr>
+          <tr><td class="pt-cell">E tu?</td><td>And you? (informal)</td><td class="hint">"ee TOO"</td><td>follow-up</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Portugal vs Brazil</div>
+      <p>In Portugal, the friendly "you" is <span class="pt">tu</span>, with verb forms such as <span class="pt">estás</span> and <span class="pt">e tu?</span>. The Brazilian default <span class="brz">você</span> can sound cold or even rude in Portugal between friends, so favor <span class="pt">tu</span> in casual speech. Brazilians also say <span class="brz">oi</span> for "hi"; in Portugal use <span class="pt">olá</span>.</p>
+    </div>
+
+    <h3>Which "you" to use, and when</h3>
+    <p>Portuguese has more than one word for "you", and choosing the right one is about respect and distance, not just grammar. Get this ladder straight early, because the exam and real life both judge it.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Form</th><th>Use it with</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pt-cell">tu</td><td>friends, family, children, peers your own age</td><td>warm and informal; the normal choice between people who are close</td></tr>
+          <tr><td class="pt-cell">você</td><td>someone you do not know well, at a careful distance</td><td>polite but cooler; in Portugal use it with care, as it can feel distant between friends</td></tr>
+          <tr><td class="pt-cell">o senhor / a senhora</td><td>elders, officials, shopkeepers, anyone you show respect to</td><td>formal and respectful; the safe choice with a stranger who is older or in a position of authority</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-label">A simple rule for now</div>
+      <p>When in doubt with an adult you do not know, use <span class="pt">o senhor</span> or <span class="pt">a senhora</span>; it is never rude to be too polite. With a friend, use <span class="pt">tu</span>. You will hear the verb change to match: <span class="pt">Como estás?</span> for <span class="pt">tu</span>, and <span class="pt">Como está?</span> for <span class="pt">o senhor</span>, <span class="pt">a senhora</span>, or <span class="pt">você</span>.</p>
+    </div>
+
+    <h3>Saying thank you and goodbye</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pt-cell">Obrigado / Obrigada</td><td>Thank you (man / woman speaking)</td><td class="hint">"oh-bree-GAH-doo / -duh"</td></tr>
+          <tr><td class="pt-cell">Por favor</td><td>Please</td><td class="hint">"poor fuh-VOR"</td></tr>
+          <tr><td class="pt-cell">De nada</td><td>You are welcome</td><td class="hint">"duh NAH-duh"</td></tr>
+          <tr><td class="pt-cell">Desculpe</td><td>Sorry / Excuse me</td><td class="hint">"dush-KOOL-puh"</td></tr>
+          <tr><td class="pt-cell">Adeus</td><td>Goodbye</td><td class="hint">"uh-DEH-oosh"</td></tr>
+          <tr><td class="pt-cell">Até logo</td><td>See you later</td><td class="hint">"uh-TEH LOH-goo"</td></tr>
+          <tr><td class="pt-cell">Até amanhã</td><td>See you tomorrow</td><td class="hint">"uh-TEH ah-muh-NYANG"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card amber">
+      <div class="card-label">Watch the register</div>
+      <p>The thank-you word agrees with the speaker, not the listener: a man always says <span class="pt">obrigado</span>, a woman always <span class="pt">obrigada</span>. And <span class="pt">adeus</span> carries real finality in Portugal, closer to "farewell". For an ordinary "bye" reach for <span class="pt">até logo</span> or <span class="pt">até já</span> ("uh-TEH ZHAH", see you shortly). The Brazilian <span class="brz">tchau</span> is heard but is not the Portugal default.</p>
+    </div>
+
+    <h3>Worked examples: a full small exchange</h3>
+    <div class="examples">
+      <div class="ex"><span class="ex-pt">Olá, bom dia! Tudo bem?</span><span class="ex-en">Hi, good morning! How are you?</span></div>
+      <div class="ex"><span class="ex-pt">Tudo bem, obrigada. E tu?</span><span class="ex-en">All good, thank you. And you?</span></div>
+      <div class="ex"><span class="ex-pt">Estou bem. Até logo!</span><span class="ex-en">I am well. See you later!</span></div>
+    </div>
+  </section>
+
+  <!-- PART 4: CLASSROOM -->
+  <section id="classroom">
+    <div class="sec-num">Part 4 · Classroom language</div>
+    <h2>Phrases that keep a lesson running</h2>
+    <p>When you study, you need to ask for repetition, admit you did not catch something, and ask how to say or spell a word. Learn these now and use them in every later session.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+      <table>
+        <thead>
+          <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pt-cell">Não percebo</td><td>I do not understand</td><td class="hint">"nowng pur-SEH-boo"</td></tr>
+          <tr><td class="pt-cell">Pode repetir, por favor?</td><td>Can you repeat, please?</td><td class="hint">"POH-duh ruh-puh-TEER..."</td></tr>
+          <tr><td class="pt-cell">Mais devagar, por favor</td><td>Slower, please</td><td class="hint">"maish duh-vuh-GAR..."</td></tr>
+          <tr><td class="pt-cell">Como se diz... em português?</td><td>How do you say... in Portuguese?</td><td class="hint">"KOH-moo suh DEESH..."</td></tr>
+          <tr><td class="pt-cell">Como se escreve?</td><td>How is it spelled?</td><td class="hint">"KOH-moo suh shKREH-vuh"</td></tr>
+          <tr><td class="pt-cell">O que significa?</td><td>What does it mean?</td><td class="hint">"oo kuh sig-nee-FEE-kuh"</td></tr>
+          <tr><td class="pt-cell">Não sei</td><td>I do not know</td><td class="hint">"nowng SAY"</td></tr>
+          <tr><td class="pt-cell">Outra vez, por favor</td><td>Again, please</td><td class="hint">"OH-truh VESH..."</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card amber">
+      <div class="card-label">A useful Portugal verb</div>
+      <p>For "I understand", Portugal favors <span class="pt">perceber</span> ("Não percebo" for "I do not understand"). Brazil leans on <span class="brz">entender</span>. Both are understood, but <span class="pt">perceber</span> marks you as a Portugal learner, which is what you want for the CIPLE.</p>
+    </div>
+  </section>
+
+  <!-- SELF CHECK -->
+  <section id="check">
+    <div class="sec-num">Self-check</div>
+    <h2>Test yourself</h2>
+    <p>Answer out loud or on paper, then reveal the key. If you miss two or more in a part, reread that part before moving on.</p>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">1</span>Spell your first initial out loud using the Portuguese letter name. What is the name of the letter <strong>J</strong>?</p>
+      <details class="answer"><summary></summary><div class="ans-body">The letter J is named <span class="pt">jota</span> ("ZHO-tuh"). Its sound in words is the "zh" of measure, as in <span class="pt">jardim</span> (garden).</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">2</span>How is the final <strong>s</strong> in <span class="pt">português</span> pronounced in Portugal, and how does that differ from Brazil?</p>
+      <details class="answer"><summary></summary><div class="ans-body">In Portugal it is "sh": "por-too-GESH". In most of Brazil it is a plain "s": "por-too-GES".</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">3</span>Say the difference in sound between <span class="pt">caça</span> and <span class="pt">casa</span>.</p>
+      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">caça</span> (hunt) has the ç, an "s" sound: "KAH-suh". <span class="pt">casa</span> (house) has an s between vowels, a "z" sound: "KAH-zuh".</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">4</span>It is 4 in the afternoon. Which greeting do you use?</p>
+      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">Boa tarde</span>. It runs from around midday until dusk.</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">5</span>A woman wants to say "I am well, thank you". What does she say, and what would a man say instead?</p>
+      <details class="answer"><summary></summary><div class="ans-body">She says <span class="pt">Estou bem, obrigada</span>. A man says <span class="pt">Estou bem, obrigado</span>. The thank-you word agrees with the speaker.</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">6</span>You are chatting casually with a friend in Portugal. Do you ask <span class="pt">Como está?</span> or <span class="pt">Como estás?</span>, and why?</p>
+      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">Como estás?</span>. With a friend you use the informal <span class="pt">tu</span> form. <span class="pt">Como está?</span> is the polite or formal version.</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">7</span>Translate: "Can you repeat, please?"</p>
+      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">Pode repetir, por favor?</span></div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">8</span>Which Portugal verb means "to understand", and what is the Brazilian preference?</p>
+      <details class="answer"><summary></summary><div class="ans-body">Portugal favors <span class="pt">perceber</span> (<span class="pt">Não percebo</span> = "I do not understand"). Brazil prefers <span class="brz">entender</span>.</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">9</span>Spell the word <span class="pt">olá</span> out loud using the Portuguese letter names, as if giving it on the phone.</p>
+      <details class="answer"><summary></summary><div class="ans-body">ó, ele, á, with the acute accents on the o and the a. Said as the letter names: "ó, EH-luh, á". Spelling a real word aloud is the practical test of knowing the alphabet.</div></details>
+    </div>
+
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qn">10</span>Without any accent mark, where does the stress fall in <span class="pt">janela</span> (window) and in <span class="pt">falar</span> (to speak)? Why?</p>
+      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">janela</span> is stressed on the second-to-last syllable (ja-NE-la) because it ends in -a. <span class="pt">falar</span> is stressed on the last syllable (fa-LAR) because it ends in a consonant. Neither needs an accent, because both follow the default.</div></details>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <div class="tools-note">
+    <h3>Practice tools for this session</h3>
+    <p>Drill what you just read with these tools in the toolkit:</p>
+    <p>
+      <a class="tool-pill" href="../tools/pronunciation/">pronunciation</a>
+      <a class="tool-pill" href="../tools/listening-trainer/">listening-trainer</a>
+      <a class="tool-pill" href="../tools/situational-phrases/">situational-phrases</a>
+    </p>
+    <p style="margin-bottom:0;">The <strong>pronunciation</strong> trainer covers the letter names, the ç and digraph rules, and the Portugal "sh" sound. The <strong>listening-trainer</strong> builds your ear for those reduced vowels. The <strong>situational-phrases</strong> tool drills the greetings, the "how are you" exchange, and the classroom phrases in context.</p>
+  </div>
+
+  <footer>
+    <p>European Portuguese self-study · Session 1 / 24 · A1 Foundation. Built by Acadia and Alora Holve. Free and open. All forms are Portugal Portuguese, checked against Portugal-specific sources. Not yet reviewed by a native European Portuguese speaker.</p>
+  </footer>
+
+</div>
+
+<!-- Print-only running footer. The browser adds the page number in the page margin alongside this label. -->
+<div class="print-footer">European Portuguese · Session 1 / 24 · Sounds, Alphabet, Sound Rules, Greetings, Classroom Language</div>
+
+</body>
+</html>

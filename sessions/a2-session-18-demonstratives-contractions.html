@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A2. Session 18. Demonstratives and their contractions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --teal: #006060;
+    --amber: #C85200;
+    --cream: #F6F2E9;
+    --paper: #FBF9F4;
+    --ink: #14202E;
+    --grey: #4A5A66;
+    --line: #DCD6C7;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: #FFFFFF; }
+
+  body {
+    font-family: 'Lexend Deca', system-ui, sans-serif;
+    color: var(--ink);
+    background: #FFFFFF;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0 20px 60px;
+    font-size: 16px;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    background: var(--paper);
+    border-bottom: 3px solid var(--teal);
+    padding: 28px 24px 22px;
+    margin: 0 -20px 32px;
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; }
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 12px;
+  }
+  .counter-total { color: var(--teal); }
+  .divider {
+    display: inline-block;
+    width: 1px;
+    height: 14px;
+    background: var(--line);
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.95rem;
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 0;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--grey);
+    margin-top: 8px;
+  }
+
+  /* Sections */
+  section { margin-bottom: 38px; }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--navy);
+    border-bottom: 2px solid var(--teal);
+    padding-bottom: 6px;
+    margin: 0 0 16px;
+  }
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+
+  /* Inline cues */
+  .pt { color: var(--teal); font-weight: 600; }
+  .brz { color: var(--amber); font-weight: 600; }
+  .brz::before { content: "BR "; font-weight: 700; }
+  .eng { color: var(--navy); font-weight: 600; }
+  .hint { color: var(--grey); font-style: italic; }
+
+  /* Legend */
+  .legend {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 18px 0;
+  }
+  .legend h3 { margin: 0 0 12px; font-size: 1rem; }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px 22px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+  .swatch {
+    flex: none;
+    width: 22px;
+    height: 14px;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  .sw-teal { border: 2px solid var(--teal); }
+  .sw-amber { border: 2px dashed var(--amber); }
+  .sw-navy { border: 2px dotted var(--navy); }
+  .sw-grey { border: 1px solid var(--grey); }
+
+  /* Cards */
+  .card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .card.amber { border-left-color: var(--amber); }
+  .card h3 { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; margin: 16px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+  th {
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--navy);
+    border-bottom: 2px solid var(--teal);
+    padding: 8px 12px;
+    background: none;
+  }
+  td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+    vertical-align: top;
+  }
+  td.pt-cell { color: var(--teal); font-weight: 600; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--navy);
+    padding-bottom: 8px;
+  }
+
+  .ref-hint {
+    font-size: 0.85rem;
+    color: var(--grey);
+    font-style: italic;
+    margin: 18px 0 4px;
+  }
+  .ref-hint::before { content: "\1F5A8  "; font-style: normal; }
+
+  /* Examples */
+  .ex {
+    margin: 10px 0;
+    padding-left: 14px;
+    border-left: 2px solid var(--line);
+  }
+  .ex .por { color: var(--teal); font-weight: 600; }
+  .ex .gloss { color: var(--grey); font-size: 0.92rem; }
+
+  /* Worked-example block */
+  ul.worked { list-style: none; padding: 0; margin: 0; }
+  ul.worked li { margin: 8px 0; padding-left: 14px; border-left: 2px solid var(--line); }
+
+  /* Quiz */
+  .quiz-item { margin: 14px 0; }
+  .quiz-item p { margin: 0 0 6px; font-weight: 500; }
+  details.answer {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0;
+    margin-top: 6px;
+  }
+  details.answer summary {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--teal);
+    list-style: none;
+  }
+  details.answer summary::-webkit-details-marker { display: none; }
+  details.answer summary::before { content: "\25B8  "; }
+  details.answer[open] summary::before { content: "\25BE  "; }
+  details.answer .answer-body {
+    padding: 0 14px 12px;
+    font-size: 0.94rem;
+  }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  /* Tools note */
+  .tools-note {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 28px 0 0;
+  }
+  .tools-note h3 { color: var(--teal); margin-top: 0; }
+  .tools-note p:last-child { margin-bottom: 0; }
+
+  /* Footer */
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--grey);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: space-between;
+  }
+  .credit { font-weight: 600; color: var(--navy); }
+
+  a { color: var(--teal); }
+
+  /* Print */
+  .print-footer { display: none; }
+
+  @media print {
+    @page { margin: 14mm 14mm 18mm 14mm; }
+    body { font-size: 10.5pt; line-height: 1.5; padding: 0; }
+    header { margin: 0 0 14px; padding: 12px 0; }
+    .wrap { max-width: none; }
+    section { margin-bottom: 20px; }
+    h2 { font-size: 1.15rem; }
+    .card, .quiz-item, .tools-note, .legend { page-break-inside: avoid; padding: 10px 12px; }
+    tr, .ex { page-break-inside: avoid; }
+    td, th { padding: 5px 8px; }
+    h2, h3 { page-break-after: avoid; }
+    details.answer { page-break-inside: avoid; }
+    details.answer[open] summary { display: none; }
+    details.answer .answer-body { padding-top: 8px; }
+    thead { display: table-header-group; }
+    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-hint { display: none; }
+    .print-footer {
+      display: block;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      font-size: 8pt;
+      color: var(--grey);
+      border-top: 0.5pt solid var(--line);
+      padding-top: 3px;
+    }
+    footer { margin-top: 24px; }
+    a { color: var(--ink); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">
+      <span>Session 18 <span class="counter-total">/ 24</span></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span>European Portuguese · A2 toward CIPLE</span>
+    </div>
+    <h1>Demonstratives and their contractions</h1>
+    <p class="subtitle">The three-distance system (este, esse, aquele), the neuter forms, and the de / em / a contractions the exam rewards.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>How to use this guide</h2>
+    <p>Demonstratives are the words that point: <span class="pt">este livro</span> (this book), <span class="pt">aquela casa</span> (that house over there). Portuguese splits "this" and "that" into three distances, not two, and then fuses most of them with the small words <span class="pt">de</span> and <span class="pt">em</span>. The fused forms are not optional. Writing <span class="hint">de este</span> instead of <span class="pt">deste</span> reads as a mistake on the CIPLE, so this session treats the contractions as the main event, not a footnote.</p>
+    <p>Work through the explanations first, study the two reference tables, then do the self-check at the end and grade yourself against the key.</p>
+
+    <div class="legend">
+      <h3>What the colors mean</h3>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <span class="swatch sw-teal" aria-hidden="true"></span>
+          <span><span class="pt">teal</span> = the Portuguese form to learn</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch sw-amber" aria-hidden="true"></span>
+          <span><span class="brz">isso aqui</span> = a Brazilian form to recognise, not use</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch sw-navy" aria-hidden="true"></span>
+          <span><span class="eng">bold navy</span> = an emphasised English term</span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch sw-grey" aria-hidden="true"></span>
+          <span><span class="hint">grey italic</span> = a pronunciation hint for an American ear</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Three distances, not two</h2>
+    <p>English has a two-way split: <span class="eng">this</span> (near me) and <span class="eng">that</span> (everything else). Portuguese has a three-way split, and it tracks the same logic as the <span class="pt">tu / você / o senhor</span> ladder from earlier sessions: who is the thing close to?</p>
+
+    <table>
+      <thead>
+        <tr><th>Form</th><th>Distance</th><th>Rough English</th><th>Anchor word</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pt-cell">este</td><td>near the speaker</td><td>this (here by me)</td><td>pairs with <span class="pt">aqui</span> (here)</td></tr>
+        <tr><td class="pt-cell">esse</td><td>near the listener</td><td>that (there by you)</td><td>pairs with <span class="pt">aí</span> (there by you)</td></tr>
+        <tr><td class="pt-cell">aquele</td><td>far from both</td><td>that (over there)</td><td>pairs with <span class="pt">ali / lá</span> (over there)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h3>The European split is real and tested</h3>
+      <p>In spoken Brazilian Portuguese the <span class="pt">este / esse</span> distinction is often collapsed, with <span class="brz">esse</span> used for things near the speaker too. European Portuguese keeps all three distances apart, and the CIPLE expects them. Use <span class="pt">este</span> for what is by you, <span class="pt">esse</span> for what is by the person you are talking to, and <span class="pt">aquele</span> for what is away from both of you.</p>
+    </div>
+
+    <p>Each of the three agrees with the noun in <span class="eng">gender</span> and <span class="eng">number</span>, the same four-way pattern you already know from articles and adjectives.</p>
+
+    <div class="card">
+      <h3>Pair the demonstrative with its anchor adverb</h3>
+      <p>Portuguese very often reinforces the demonstrative by adding the matching place adverb after the noun. This is natural, common, and useful when you want to point clearly: <span class="pt">este livro aqui</span> (this book here, by me), <span class="pt">esse copo aí</span> (that glass there, by you), <span class="pt">aquele quadro ali</span> (that painting over there). Keep the pairing consistent. Mixing a near-speaker demonstrative with a near-listener adverb, such as <span class="hint">este livro aí</span>, is an error, because <span class="pt">este</span> places the object by you while <span class="pt">aí</span> places it by the listener.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. The agreement forms</h2>
+    <p>Every demonstrative has a masculine singular, feminine singular, masculine plural, and feminine plural form. Learn the shape once and it repeats across all three distances.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll">
+    <table class="ref-table">
+      <caption>The three demonstratives, all four agreement forms</caption>
+      <thead>
+        <tr><th>Distance</th><th>Masc. sing.</th><th>Fem. sing.</th><th>Masc. plur.</th><th>Fem. plur.</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>near speaker</td>
+          <td class="pt-cell">este</td>
+          <td class="pt-cell">esta</td>
+          <td class="pt-cell">estes</td>
+          <td class="pt-cell">estas</td>
+        </tr>
+        <tr>
+          <td>near listener</td>
+          <td class="pt-cell">esse</td>
+          <td class="pt-cell">essa</td>
+          <td class="pt-cell">esses</td>
+          <td class="pt-cell">essas</td>
+        </tr>
+        <tr>
+          <td>far from both</td>
+          <td class="pt-cell">aquele</td>
+          <td class="pt-cell">aquela</td>
+          <td class="pt-cell">aqueles</td>
+          <td class="pt-cell">aquelas</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="card amber">
+      <h3>Pronunciation warning: este versus esta</h3>
+      <p>The masculine <span class="pt">este</span> sounds like <span class="hint">ESH-tuh</span> with a closed first vowel, while the feminine <span class="pt">esta</span> sounds like <span class="hint">ESH-tah</span> with an open one. The difference is the final vowel: the masculine ends in a muted <span class="hint">uh</span>, the feminine in a clear <span class="hint">ah</span>. The same closed-versus-open contrast separates <span class="pt">esse</span> (<span class="hint">EH-suh</span>) from <span class="pt">essa</span> (<span class="hint">EH-sah</span>).</p>
+    </div>
+
+    <h3>Worked examples</h3>
+    <ul class="worked">
+      <li><span class="pt">Este livro é meu.</span> <span class="gloss">: This book (by me) is mine.</span></li>
+      <li><span class="pt">Essa cadeira está livre?</span> <span class="gloss">: Is that chair (by you) free?</span></li>
+      <li><span class="pt">Aqueles edifícios são antigos.</span> <span class="gloss">: Those buildings (over there) are old.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. The neuter forms: isto, isso, aquilo</h2>
+    <p>When you point at something you have not named yet, or at a whole idea or situation rather than a specific noun, Portuguese uses a fixed <span class="eng">neuter</span> form. These three never change for gender or number.</p>
+
+    <table>
+      <thead>
+        <tr><th>Neuter form</th><th>Distance</th><th>Use it for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pt-cell">isto</td><td>near speaker</td><td>this thing / this idea (by me)</td></tr>
+        <tr><td class="pt-cell">isso</td><td>near listener</td><td>that thing / that point (by you)</td></tr>
+        <tr><td class="pt-cell">aquilo</td><td>far from both</td><td>that thing over there / that whole matter</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h3>When to reach for the neuter</h3>
+      <p>Use the neuter when there is no noun attached. <span class="pt">O que é isto?</span> means "What is this?" because you do not yet know what the thing is, so you cannot pick a gender. Once it is named, you switch to the agreeing form: <span class="pt">Isto é uma caneta. Esta caneta é minha.</span> ("This is a pen. This pen is mine.") You also use the neuter to point at a whole statement: <span class="pt">Isso não é verdade.</span> ("That is not true.")</p>
+    </div>
+
+    <div class="card amber">
+      <h3>European spelling to keep straight</h3>
+      <p>The neuter is <span class="pt">isto</span>, not <span class="brz">isto aqui</span> tacked together, and the far form is <span class="pt">aquilo</span>. A common slip is writing <span class="hint">aqu<strong>e</strong>lo</span>; the neuter ends in <span class="pt">-ilo</span>, the masculine adjective form ends in <span class="pt">-ele</span> (<span class="pt">aquele</span>). Keep the two apart.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Contractions with de and em (the exam core)</h2>
+    <p>This is the part the CIPLE rewards. When <span class="pt">de</span> (of, from) or <span class="pt">em</span> (in, on) lands in front of any demonstrative, the two words fuse into one. This is obligatory, the same way <span class="pt">de + o</span> always becomes <span class="pt">do</span> from Session 7. You may not write the words apart.</p>
+
+    <h3>How the fusion works</h3>
+    <p>The pattern is simple once you see it. <span class="pt">De</span> drops its <span class="eng">e</span> and joins on: <span class="pt">de + este = deste</span>. <span class="pt">Em</span> turns its <span class="eng">em</span> into <span class="eng">n</span> and joins on: <span class="pt">em + este = neste</span>. Every agreement form and every neuter form contracts.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll">
+    <table class="ref-table">
+      <caption>Contractions of de and em with every demonstrative</caption>
+      <thead>
+        <tr><th>Base form</th><th>+ de (of / from)</th><th>+ em (in / on)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pt-cell">este</td><td class="pt-cell">deste</td><td class="pt-cell">neste</td></tr>
+        <tr><td class="pt-cell">esta</td><td class="pt-cell">desta</td><td class="pt-cell">nesta</td></tr>
+        <tr><td class="pt-cell">estes</td><td class="pt-cell">destes</td><td class="pt-cell">nestes</td></tr>
+        <tr><td class="pt-cell">estas</td><td class="pt-cell">destas</td><td class="pt-cell">nestas</td></tr>
+        <tr><td class="pt-cell">esse</td><td class="pt-cell">desse</td><td class="pt-cell">nesse</td></tr>
+        <tr><td class="pt-cell">essa</td><td class="pt-cell">dessa</td><td class="pt-cell">nessa</td></tr>
+        <tr><td class="pt-cell">esses</td><td class="pt-cell">desses</td><td class="pt-cell">nesses</td></tr>
+        <tr><td class="pt-cell">essas</td><td class="pt-cell">dessas</td><td class="pt-cell">nessas</td></tr>
+        <tr><td class="pt-cell">aquele</td><td class="pt-cell">daquele</td><td class="pt-cell">naquele</td></tr>
+        <tr><td class="pt-cell">aquela</td><td class="pt-cell">daquela</td><td class="pt-cell">naquela</td></tr>
+        <tr><td class="pt-cell">aqueles</td><td class="pt-cell">daqueles</td><td class="pt-cell">naqueles</td></tr>
+        <tr><td class="pt-cell">aquelas</td><td class="pt-cell">daquelas</td><td class="pt-cell">naquelas</td></tr>
+        <tr><td class="pt-cell">isto</td><td class="pt-cell">disto</td><td class="pt-cell">nisto</td></tr>
+        <tr><td class="pt-cell">isso</td><td class="pt-cell">disso</td><td class="pt-cell">nisso</td></tr>
+        <tr><td class="pt-cell">aquilo</td><td class="pt-cell">daquilo</td><td class="pt-cell">naquilo</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Worked examples</h3>
+    <ul class="worked">
+      <li><span class="pt">Gosto deste restaurante.</span> <span class="gloss">: I like this restaurant. (de + este)</span></li>
+      <li><span class="pt">Moro nesta rua.</span> <span class="gloss">: I live on this street. (em + esta)</span></li>
+      <li><span class="pt">Não me lembro disso.</span> <span class="gloss">: I do not remember that. (de + isso)</span></li>
+      <li><span class="pt">Pensa naquilo com calma.</span> <span class="gloss">: Think about that matter calmly. (em + aquilo)</span></li>
+    </ul>
+
+    <h3>The same fusion with the place adverbs</h3>
+    <p>The contraction habit extends to the place adverbs <span class="pt">aqui</span>, <span class="pt">aí</span>, and <span class="pt">ali</span>. With <span class="pt">de</span> they fuse the same way: <span class="pt">de + aqui = daqui</span>, <span class="pt">de + aí = daí</span>, <span class="pt">de + ali = dali</span>. One high-use idiom rides on this: <span class="pt">daqui a</span> plus a time word means "in X time from now."</p>
+    <ul class="worked">
+      <li><span class="pt">A estação fica longe daqui.</span> <span class="gloss">: The station is far from here. (de + aqui)</span></li>
+      <li><span class="pt">Sai daí, está molhado.</span> <span class="gloss">: Get away from there, it is wet. (de + aí)</span></li>
+      <li><span class="pt">Daqui a dez minutos estou em casa.</span> <span class="gloss">: I will be home in ten minutes. (daqui a + time)</span></li>
+    </ul>
+    <p class="hint" style="margin-top:-6px;">Note the contrast: <span class="pt">de</span> does not fuse with <span class="pt">lá</span>. You write <span class="pt">de lá</span> as two words ("from way over there"), so do not invent a form like <span class="hint">dlá</span>.</p>
+
+    <div class="card amber">
+      <h3>The over-correction trap: when NOT to contract</h3>
+      <p>Once the obligatory rule is learned, the common next mistake is contracting in a spot where the words must stay apart. The contraction is blocked when the word that follows <span class="pt">de</span> is the subject of an infinitive that comes next, not an object of <span class="pt">de</span> itself. Compare: <span class="pt">antes de o filme começar</span> ("before the film starts"), not <span class="hint">antes do filme começar</span>; <span class="pt">apesar de a chuva ter parado</span> ("despite the rain having stopped"), not <span class="hint">apesar da chuva...</span>. Here <span class="pt">o filme</span> and <span class="pt">a chuva</span> are the subjects doing the action, so they stay separate from <span class="pt">de</span>. Also remember from earlier work that <span class="pt">de</span> and <span class="pt">em</span> never contract with the pronouns <span class="pt">mim</span>, <span class="pt">ti</span>, <span class="pt">nós</span>, <span class="pt">vós</span>, or <span class="pt">você</span>: write <span class="pt">perto de mim</span> and <span class="pt">a seguir a si</span>, never a fused form.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. The a contractions: only with the aquele family</h2>
+    <p>There is one more set, and it is narrow on purpose. The preposition <span class="pt">a</span> (to, at) contracts with demonstratives <span class="eng">only in the far family</span>, the <span class="pt">aquele</span> series plus <span class="pt">aquilo</span>. When it does, it takes the <span class="eng">grave accent</span> (à), the crase, which marks the two fused <span class="eng">a</span> sounds.</p>
+
+    <table>
+      <thead>
+        <tr><th>Base form</th><th>+ a (to / at)</th><th>Sound hint</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pt-cell">aquele</td><td class="pt-cell">àquele</td><td class="hint">ah-KEH-luh</td></tr>
+        <tr><td class="pt-cell">aquela</td><td class="pt-cell">àquela</td><td class="hint">ah-KEH-lah</td></tr>
+        <tr><td class="pt-cell">aqueles</td><td class="pt-cell">àqueles</td><td class="hint">ah-KEH-lush</td></tr>
+        <tr><td class="pt-cell">aquelas</td><td class="pt-cell">àquelas</td><td class="hint">ah-KEH-lush</td></tr>
+        <tr><td class="pt-cell">aquilo</td><td class="pt-cell">àquilo</td><td class="hint">ah-KEE-loo</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h3>Why there is no àeste or àesse</h3>
+      <p>The <span class="pt">este</span> and <span class="pt">esse</span> families begin with <span class="eng">e</span>, not <span class="eng">a</span>, so the preposition <span class="pt">a</span> simply sits in front without fusing: you write <span class="pt">a este</span> and <span class="pt">a esse</span> as two words. The crase appears only where an <span class="eng">a</span> meets another <span class="eng">a</span>, which is why the <span class="pt">aquele</span> family is the only one that contracts with <span class="pt">a</span>.</p>
+    </div>
+
+    <h3>Worked examples</h3>
+    <ul class="worked">
+      <li><span class="pt">Dei o livro àquela senhora.</span> <span class="gloss">: I gave the book to that lady (over there). (a + aquela)</span></li>
+      <li><span class="pt">Volto àquele café amanhã.</span> <span class="gloss">: I am going back to that café tomorrow. (a + aquele)</span></li>
+      <li><span class="pt">Refiro-me àquilo que disseste.</span> <span class="gloss">: I am referring to that thing you said. (a + aquilo)</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Putting it to work</h2>
+    <p>On the CIPLE writing tasks, demonstratives and their contractions show up constantly because you are describing scenes, photos, and situations: <span class="pt">Nesta foto vejo...</span> ("In this photo I see..."), <span class="pt">Gosto muito deste sítio.</span> ("I really like this place."). Getting the contraction right is a quiet marker of control that graders notice. In speaking, the three-distance system lets you point clearly without gesturing.</p>
+
+    <div class="card">
+      <h3>A reliable pattern for the photo-description task</h3>
+      <p>Open a description with <span class="pt">Nesta imagem...</span> or <span class="pt">Nesta fotografia...</span> ("In this image / photo..."), which is <span class="pt">em + esta</span>. It is correct, natural, and saves words inside the strict 25-to-35 and 60-to-80 word limits. Memorise it as a unit.</p>
+    </div>
+
+    <h3>Fixed phrases to memorise as whole units</h3>
+    <p>A handful of contracted forms appear so often in CIPLE reading and listening that you should learn them as blocks, not assemble them each time. Recognising them on the listening section is worth real marks.</p>
+    <table>
+      <thead>
+        <tr><th>Phrase</th><th>Meaning</th><th>Built from</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pt-cell">neste momento</td><td>right now, at the moment</td><td>em + este</td></tr>
+        <tr><td class="pt-cell">nesta altura</td><td>at this point, at this time of year</td><td>em + esta</td></tr>
+        <tr><td class="pt-cell">desta vez</td><td>this time</td><td>de + esta</td></tr>
+        <tr><td class="pt-cell">naquele tempo</td><td>back then, in those days</td><td>em + aquele</td></tr>
+        <tr><td class="pt-cell">naquele dia</td><td>on that day</td><td>em + aquele</td></tr>
+        <tr><td class="pt-cell">nisso / nisto</td><td>on that point / on this point (in discussion)</td><td>em + isso / isto</td></tr>
+      </tbody>
+    </table>
+    <p>The neuter pair <span class="pt">nisto</span> and <span class="pt">nisso</span> turns up after the verbs <span class="pt">pensar</span> (to think), <span class="pt">acreditar</span> (to believe), <span class="pt">concordar</span> (to agree), and <span class="pt">insistir</span> (to insist), since all four take <span class="pt">em</span>: <span class="pt">Nisso concordo contigo.</span> ("On that I agree with you.")</p>
+  </section>
+
+  <section>
+    <h2>Self-check</h2>
+    <p>Answer each, then open the key. The last item is applied: build a real sentence, not just a single word.</p>
+
+    <div class="quiz-item">
+      <p>1. Choose the right demonstrative: a book that is in your own hands right now. <span class="pt">____ livro</span> (este / esse / aquele)?</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body"><span class="pt">este livro</span>. The book is near the speaker, so the near-speaker form is correct.</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>2. Contract: <span class="pt">de + aquela</span> = ?</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body"><span class="pt">daquela</span>. The far-family form keeps the <span class="pt">aqu-</span> opening and de drops its e.</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>3. Contract: <span class="pt">em + isto</span> = ?</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body"><span class="pt">nisto</span>. <span class="pt">Em</span> becomes <span class="pt">n</span> and joins the neuter form.</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>4. True or false: <span class="pt">a + este</span> contracts to <span class="pt">àeste</span>.</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body">False. The <span class="pt">a</span> contraction happens only with the <span class="pt">aquele</span> family. With <span class="pt">este</span> you write two separate words: <span class="pt">a este</span>.</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>5. Fill the blank with a neuter form: <span class="pt">O que é ____?</span> (You are pointing at an unidentified object on the table in front of you.)</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body"><span class="pt">isto</span>. The object is unnamed, so you use the neuter, and it is near you, so the near-speaker neuter <span class="pt">isto</span> fits. (<span class="pt">isso</span> would be right if the object were by the listener.)</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>6. Applied: write one full European Portuguese sentence that begins a photo description, using <span class="pt">em + esta</span> correctly.</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body">A model answer: <span class="pt">Nesta fotografia vejo uma praia com muitas pessoas.</span> ("In this photo I see a beach with many people.") Any correct sentence opening with the contracted <span class="pt">Nesta...</span> and a verb such as <span class="pt">vejo</span> or <span class="pt">há</span> earns the point.</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>7. Contract if required, or mark as separate: <span class="pt">de + aqui</span>, and then <span class="pt">de + lá</span>.</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body"><span class="pt">de + aqui = daqui</span> (obligatory). <span class="pt">de + lá</span> stays as two words: <span class="pt">de lá</span>. The place adverbs <span class="pt">aqui</span>, <span class="pt">aí</span>, and <span class="pt">ali</span> contract with <span class="pt">de</span>, but <span class="pt">lá</span> does not.</div>
+      </details>
+    </div>
+
+    <div class="quiz-item">
+      <p>8. Which is correct: <span class="pt">antes de o filme começar</span> or <span class="pt">antes do filme começar</span>?</p>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div class="answer-body"><span class="pt">antes de o filme começar</span>. The contraction is blocked because <span class="pt">o filme</span> is the subject of the infinitive <span class="pt">começar</span>, not an object of <span class="pt">de</span>. This is the over-correction trap: the obligatory rule does not apply here, so the words stay separate.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="tools-note">
+    <h3>Which tools drill this session</h3>
+    <p>For listening discrimination of the closed-versus-open vowel pairs (<span class="pt">este / esta</span>, <span class="pt">esse / essa</span>), use <span class="pill">listening-trainer</span>. For building full sentences with the contracted forms, use <span class="pill">sentence-builder</span>. The dedicated drill for this grammar, a <span class="pill">demonstratives</span> trainer, does not exist yet and is flagged below for a separate build.</p>
+  </div>
+
+  <div class="card amber">
+    <h3>Pronunciation: how to hear any word</h3>
+    <p>The grey hints after each word are your core reading aid. To hear a word spoken, search it together with the phrase "European Portuguese pronunciation". Good places to listen are <a href="https://forvo.com/">Forvo</a> and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
+  </div>
+
+  <footer>
+    <span>Session 18 / 24 · European Portuguese · A2 toward CIPLE</span>
+    <span class="credit">Built by Acadia and Alora Holve</span>
+  </footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 18 / 24 · Demonstratives and their contractions</div>
+
+</body>
+</html>

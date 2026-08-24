@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Exam — CIPLE A2 Format</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;--cream:#F7F3EA;
+    --ink:#0F1C2E;--line:rgba(15,28,46,.14);--good:#006060;--warn:#B4640A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Lexend Deca",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:var(--cream);padding:28px 20px 30px}
+  header .wrap{padding:0}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bright);
+           margin:0 0 8px;font-weight:600}
+  h1{font-family:"Space Grotesk",Georgia,serif;font-weight:700;
+     font-size:clamp(1.6rem,4vw,2.3rem);margin:0;line-height:1.1}
+  .sub{margin:10px 0 0;color:rgba(247,243,234,.78);max-width:58ch}
+
+  main{padding:26px 0 60px}
+  .note{font-size:.85rem;background:rgba(0,180,180,.08);border:1px solid var(--line);
+        border-radius:10px;padding:11px 13px;margin:0 0 18px}
+
+  .voicebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;
+            border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:.86rem}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--line)}
+  .dot.ok{background:var(--good)}.dot.bad{background:var(--warn)}
+  .voicebar .vlabel{font-weight:600}.voicebar .muted{color:rgba(15,28,46,.6)}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;
+       font-size:.82rem;color:rgba(15,28,46,.55)}
+  .nav button{font:inherit;font-weight:600;cursor:pointer;background:#fff;border:1px solid var(--line);
+              color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.82rem}
+  .nav button:hover{border-color:var(--teal)}
+  .nav button:disabled{opacity:.4;cursor:default}
+  .nav button:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 18px}
+  .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 12px}
+
+  .player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+  .play{font:inherit;font-weight:700;cursor:pointer;border:none;background:var(--teal);color:#fff;
+        border-radius:12px;padding:14px 22px;font-size:1rem;display:inline-flex;align-items:center;gap:10px}
+  .play:hover{background:#00787a}
+  .play:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .play[disabled]{opacity:.5;cursor:default}
+  .play .ico{font-size:1rem}
+  .slow{font:inherit;font-weight:600;cursor:pointer;background:#fff;border:1px solid var(--line);
+        color:var(--ink);border-radius:12px;padding:13px 16px;font-size:.9rem}
+  .slow:hover{border-color:var(--teal)}.slow:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .slow[disabled]{opacity:.5;cursor:default}
+  .plays-left{font-size:.82rem;color:rgba(15,28,46,.55)}
+
+  .exam-hint{font-size:.84rem;color:rgba(15,28,46,.6);margin:6px 0 16px}
+
+  .q{border-top:1px solid var(--line);padding:16px 0 4px}
+  .q:first-of-type{border-top:none;padding-top:4px}
+  .qtype{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 6px}
+  .qtext{font-weight:500;margin:0 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);
+       color:var(--ink);border-radius:10px;padding:11px 14px;font-size:.98rem}
+  .opt:hover{border-color:var(--teal)}.opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .opt.sel{border-color:var(--teal)}
+  .opt.correct{border-color:var(--good);background:rgba(0,96,96,.08);font-weight:600}
+  .opt.wrong{border-color:var(--warn);background:rgba(180,100,10,.08)}
+  .opt[disabled]{cursor:default}
+
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+  .btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;padding:12px 20px;font-size:.95rem}
+  .btn.primary{background:var(--teal);color:#fff}.btn.primary:hover{background:#00787a}
+  .btn.amber{background:var(--amber);color:#fff}.btn.amber:hover{background:#9a560a}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--teal)}
+  .btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .result{font-family:"Space Grotesk",Georgia,serif;font-weight:600;font-size:1.05rem;margin:16px 0 0;display:none}
+  .result.on{display:block}
+
+  .transcript{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none}
+  .transcript.on{display:block}
+  .transcript .head{background:var(--cream);padding:10px 14px;font-weight:600;font-size:.9rem;
+                    font-family:"Space Grotesk",Georgia,serif}
+  .transcript .body{padding:14px;font-size:.96rem}
+  .transcript .line{margin:0 0 6px}
+  .transcript .who{font-weight:600;color:var(--teal)}
+  .transcript .en{font-size:.85rem;color:rgba(15,28,46,.6);margin:10px 0 0;font-style:italic}
+
+  footer{padding:24px 0 50px;color:rgba(15,28,46,.5);font-size:.8rem}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">European Portuguese Toolkit · CIPLE A2</p>
+    <h1>Listening Exam</h1>
+    <p class="sub">Comprehension practice in CIPLE format: hear a short dialogue or announcement at natural speed, played twice, then answer. The transcript stays hidden until you have answered.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="note">
+      Listening is 30% of the CIPLE and the section that catches the most prepared candidates. On the real exam, audio plays over speakers, usually twice, sometimes with background noise. This tool plays each clip up to twice by default to match that, then unlocks the transcript so you can see what you missed.
+    </div>
+
+    <div class="voicebar" id="voicebar" role="status" aria-live="polite">
+      <span class="dot" id="vdot"></span>
+      <span class="vlabel">Voice:</span>
+      <span id="vname" class="muted">checking your device…</span>
+    </div>
+
+    <div class="nav">
+      <button id="prevItem" disabled>← Previous</button>
+      <span id="itemLabel"></span>
+      <button id="nextItem">Next clip →</button>
+    </div>
+
+    <div class="card" id="examCard"><!-- filled by JS --></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    European Portuguese throughout. Audio uses your device's built-in pt-PT voice when available; a synthetic voice is cleaner than the real exam, so treat this as a floor, not a ceiling. Practice format only; not affiliated with CAPLE and no scores are issued.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- Voice detection (European Portuguese only) ----------
+  var ptVoice=null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    var vs=window.speechSynthesis.getVoices();
+    if(!vs.length) return;
+    ptVoice = vs.find(function(v){return /pt[-_]PT/i.test(v.lang);}) ||
+              vs.find(function(v){return /pt/i.test(v.lang) && /joana|catarina|maria|madalena|portug/i.test(v.name);}) || null;
+    paintVoice();
+  }
+  function paintVoice(){
+    var dot=document.getElementById("vdot"), name=document.getElementById("vname");
+    if(ptVoice){ dot.className="dot ok"; name.className=""; name.textContent=ptVoice.name+" — Portugal (pt-PT)"; }
+    else{ dot.className="dot bad"; name.className="muted";
+          name.textContent="no Portugal voice found. Audio off, use the transcript to read instead"; }
+    render(); // refresh play buttons enabled state
+  }
+  if("speechSynthesis" in window){
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged=pickVoice;
+    setTimeout(pickVoice,350);
+  }else{
+    document.getElementById("vdot").className="dot bad";
+    document.getElementById("vname").textContent="this browser has no speech support. Use the transcript to read instead";
+  }
+
+  // speak a sequence of lines with small gaps, optional rate
+  var speaking=false;
+  function speakSequence(lines,rate,done){
+    if(!ptVoice || !("speechSynthesis" in window)){ if(done) done(); return; }
+    window.speechSynthesis.cancel();
+    speaking=true;
+    var i=0;
+    function nextLine(){
+      if(i>=lines.length){ speaking=false; if(done) done(); return; }
+      var u=new SpeechSynthesisUtterance(lines[i].text);
+      u.voice=ptVoice; u.lang="pt-PT"; u.rate=rate||0.95;
+      u.onend=function(){ i++; setTimeout(nextLine,250); };
+      window.speechSynthesis.speak(u);
+    }
+    nextLine();
+  }
+
+  // ---------- Exam data (European Portuguese) ----------
+  var ITEMS=[
+    {
+      kind:"Anúncio público (announcement)",
+      lines:[{who:"Anúncio",text:"Atenção, senhores passageiros. O comboio das dez horas com destino ao Porto vai partir da linha quatro, e não da linha dois. Pedimos desculpa pelo incómodo."}],
+      en:"Attention passengers. The ten o'clock train to Porto will leave from platform four, not platform two. We apologise for the inconvenience.",
+      qs:[
+        {type:"Multiple choice",q:"De que linha vai partir o comboio?",
+         opts:["Da linha dois","Da linha quatro","Da linha dez"],a:1,
+         why:"\"vai partir da linha quatro, e não da linha dois.\""},
+        {type:"Multiple choice",q:"Para onde vai o comboio?",
+         opts:["Para Lisboa","Para o Porto","Para Coimbra"],a:1,
+         why:"\"com destino ao Porto.\""}
+      ]
+    },
+    {
+      kind:"Diálogo no café (dialogue)",
+      lines:[
+        {who:"Empregado",text:"Boa tarde. O que deseja?"},
+        {who:"Cliente",text:"Boa tarde. Queria um café e uma torrada, por favor."},
+        {who:"Empregado",text:"Com manteiga ou com compota?"},
+        {who:"Cliente",text:"Com manteiga. E também um sumo de laranja."},
+        {who:"Empregado",text:"São quatro euros e cinquenta."}
+      ],
+      en:"Waiter: Good afternoon, what would you like? Customer: I'd like a coffee and a piece of toast, please. Waiter: With butter or jam? Customer: With butter. And an orange juice too. Waiter: That's four euros fifty.",
+      qs:[
+        {type:"Multiple choice",q:"O que pede o cliente para beber?",
+         opts:["Um chá e um sumo","Um café e um sumo de laranja","Só um café"],a:1,
+         why:"\"Queria um café ...\" and later \"também um sumo de laranja.\" In Lisbon an espresso is a bica, in Porto a cimbalino, but um café is understood everywhere."},
+        {type:"Multiple choice",q:"Como quer a torrada?",
+         opts:["Com manteiga","Com compota","Sem nada"],a:0,
+         why:"When asked, the customer says \"Com manteiga.\""},
+        {type:"True / false",q:"A conta é de quatro euros e cinquenta.",
+         opts:["Verdadeiro","Falso"],a:0,
+         why:"\"São quatro euros e cinquenta.\""}
+      ]
+    },
+    {
+      kind:"Mensagem de voz (voicemail)",
+      lines:[{who:"Mensagem",text:"Olá, é da clínica do Doutor Sousa. Ligamos para confirmar a sua consulta de quinta-feira às onze horas. Se não puder vir, por favor telefone até quarta-feira. Obrigada."}],
+      en:"Hello, this is Doctor Sousa's clinic. We're calling to confirm your appointment on Thursday at eleven. If you can't come, please call by Wednesday. Thank you.",
+      qs:[
+        {type:"Multiple choice",q:"Quando é a consulta?",
+         opts:["Quarta-feira às onze","Quinta-feira às onze","Quinta-feira às dez"],a:1,
+         why:"\"a sua consulta de quinta-feira às onze horas.\""},
+        {type:"Multiple choice",q:"O que deve fazer a pessoa se não puder ir?",
+         opts:["Telefonar até quarta-feira","Ir na mesma","Enviar um e-mail"],a:0,
+         why:"\"Se não puder vir, por favor telefone até quarta-feira.\""}
+      ]
+    },
+    {
+      kind:"Diálogo na rua (dialogue)",
+      lines:[
+        {who:"Turista",text:"Desculpe, sabe onde fica a estação de comboios?"},
+        {who:"Senhora",text:"Sim. Siga em frente e vire à direita no segundo semáforo. Fica ao lado dos correios."},
+        {who:"Turista",text:"É longe daqui?"},
+        {who:"Senhora",text:"Não, são uns cinco minutos a pé."}
+      ],
+      en:"Tourist: Excuse me, do you know where the train station is? Lady: Yes. Go straight ahead and turn right at the second traffic light. It's next to the post office. Tourist: Is it far? Lady: No, about five minutes on foot.",
+      qs:[
+        {type:"Multiple choice",q:"Onde deve virar à direita?",
+         opts:["No primeiro semáforo","No segundo semáforo","Nos correios"],a:1,
+         why:"\"vire à direita no segundo semáforo.\""},
+        {type:"Multiple choice",q:"Ao lado de que fica a estação?",
+         opts:["Dos correios","Do café","Do banco"],a:0,
+         why:"\"Fica ao lado dos correios.\""},
+        {type:"True / false",q:"A estação fica a cerca de cinco minutos a pé.",
+         opts:["Verdadeiro","Falso"],a:0,
+         why:"\"são uns cinco minutos a pé.\""}
+      ]
+    }
+  ];
+
+  var idx=0, playsLeft=2, picked={}, checked=false;
+  var examCard=document.getElementById("examCard");
+  var itemLabel=document.getElementById("itemLabel");
+
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function render(){
+    var I=ITEMS[idx];
+    itemLabel.textContent="Clip "+(idx+1)+" of "+ITEMS.length+" · "+I.kind;
+    document.getElementById("prevItem").disabled = idx===0;
+    document.getElementById("nextItem").disabled = idx===ITEMS.length-1;
+
+    var canPlay = !!ptVoice;
+    var html='<p class="label">'+esc(I.kind)+'</p>';
+    html+='<div class="player">'+
+            '<button class="play" id="playBtn"'+(canPlay&&playsLeft>0?'':' disabled')+'><span class="ico">▶</span> Play clip</button>'+
+            '<button class="slow" id="slowBtn"'+(canPlay?'':' disabled')+'>Slower</button>'+
+            '<span class="plays-left" id="playsLeft"></span>'+
+          '</div>';
+    html+='<p class="exam-hint">Listen up to twice before answering, like the real exam. Then check, and the transcript unlocks.</p>';
+
+    I.qs.forEach(function(q,qi){
+      html+='<div class="q"><p class="qtype">'+esc(q.type)+'</p><p class="qtext">'+esc(q.q)+'</p>';
+      html+='<div class="opts" data-q="'+qi+'">';
+      q.opts.forEach(function(o,oi){
+        html+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>';
+      });
+      html+='</div></div>';
+    });
+
+    html+='<div class="actions">'+
+          '<button class="btn primary" id="checkBtn">Check answers</button>'+
+          '<button class="btn ghost" id="replayReset" disabled>Reset clip</button>'+
+          '</div>';
+    html+='<p class="result" id="result" aria-live="polite"></p>';
+
+    // transcript (hidden until checked)
+    html+='<div class="transcript" id="transcript"><div class="head">Transcript</div><div class="body">';
+    I.lines.forEach(function(l){
+      html+='<p class="line"><span class="who">'+esc(l.who)+':</span> '+esc(l.text)+'</p>';
+    });
+    html+='<p class="en">'+esc(I.en)+'</p></div></div>';
+
+    examCard.innerHTML=html;
+    updatePlaysLeft();
+    wire();
+  }
+
+  function updatePlaysLeft(){
+    var el=document.getElementById("playsLeft");
+    if(!el) return;
+    if(!ptVoice){ el.textContent="audio unavailable on this device"; return; }
+    el.textContent = playsLeft>0 ? (playsLeft+" play"+(playsLeft===1?"":"s")+" left") : "no plays left (check to see the transcript)";
+  }
+
+  function wire(){
+    var I=ITEMS[idx];
+
+    var playBtn=document.getElementById("playBtn");
+    if(playBtn){
+      playBtn.addEventListener("click",function(){
+        if(speaking || playsLeft<=0 || !ptVoice) return;
+        playsLeft--;
+        updatePlaysLeft();
+        playBtn.disabled=true;
+        speakSequence(I.lines,0.95,function(){
+          if(playsLeft>0 && !checked) playBtn.disabled=false;
+          updatePlaysLeft();
+        });
+      });
+    }
+    var slowBtn=document.getElementById("slowBtn");
+    if(slowBtn){
+      slowBtn.addEventListener("click",function(){
+        if(speaking || !ptVoice) return;
+        speakSequence(I.lines,0.7,null); // slow replay does not consume a play
+      });
+    }
+
+    Array.prototype.forEach.call(examCard.querySelectorAll(".opt"),function(b){
+      b.addEventListener("click",function(){
+        if(checked) return;
+        var qi=b.getAttribute("data-q");
+        var box=examCard.querySelector('.opts[data-q="'+qi+'"]');
+        Array.prototype.forEach.call(box.children,function(c){c.classList.remove("sel");});
+        b.classList.add("sel");
+        picked[qi]=parseInt(b.getAttribute("data-o"),10);
+      });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click",function(){
+      if(checked) return;
+      checked=true;
+      var correct=0, total=I.qs.length, all=true;
+      I.qs.forEach(function(q,qi){
+        var box=examCard.querySelector('.opts[data-q="'+qi+'"]');
+        if(picked[qi]===undefined) all=false;
+        Array.prototype.forEach.call(box.children,function(c,oi){
+          c.setAttribute("disabled","disabled"); c.classList.remove("sel");
+          if(oi===q.a) c.classList.add("correct");
+          else if(oi===picked[qi]) c.classList.add("wrong");
+        });
+        if(picked[qi]===q.a) correct++;
+      });
+      var r=document.getElementById("result");
+      r.textContent = (all? "You got " : "You got ")+correct+" of "+total+
+                      (all? " right on this clip." : " (blanks count as wrong on the exam).");
+      r.classList.add("on");
+      document.getElementById("transcript").classList.add("on");
+      // disable play, enable reset
+      var pb=document.getElementById("playBtn"); if(pb) pb.disabled=true;
+      document.getElementById("replayReset").disabled=false;
+    });
+
+    document.getElementById("replayReset").addEventListener("click",function(){
+      picked={}; checked=false; playsLeft=2;
+      render();
+    });
+  }
+
+  document.getElementById("prevItem").addEventListener("click",function(){
+    if(idx>0){ idx--; picked={}; checked=false; playsLeft=2; window.speechSynthesis&&window.speechSynthesis.cancel(); render(); }
+  });
+  document.getElementById("nextItem").addEventListener("click",function(){
+    if(idx<ITEMS.length-1){ idx++; picked={}; checked=false; playsLeft=2; window.speechSynthesis&&window.speechSynthesis.cancel(); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

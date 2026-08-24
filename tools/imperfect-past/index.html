@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imperfect Past — European Portuguese</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;--cream:#F7F3EA;
+    --ink:#0F1C2E;--line:rgba(15,28,46,.14);--good:#006060;--warn:#B4640A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Lexend Deca",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:var(--cream);padding:28px 20px 30px}
+  header .wrap{padding:0}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bright);
+           margin:0 0 8px;font-weight:600}
+  h1{font-family:"Space Grotesk",Georgia,serif;font-weight:700;
+     font-size:clamp(1.6rem,4vw,2.3rem);margin:0;line-height:1.1}
+  .sub{margin:10px 0 0;color:rgba(247,243,234,.78);max-width:56ch}
+  main{padding:26px 0 60px}
+
+  .tabs{display:flex;gap:6px;margin:0 0 22px;flex-wrap:wrap}
+  .tab{font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;
+       border:1px solid var(--line);background:#fff;color:var(--ink);
+       padding:9px 16px;border-radius:999px}
+  .tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+  .tab:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .panel{display:none}.panel.on{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 18px}
+  .lead{font-family:"Space Grotesk",Georgia,serif;font-weight:600;font-size:1.15rem;margin:0 0 6px}
+  .count{font-size:.8rem;color:rgba(15,28,46,.55);margin:0 0 18px}
+
+  .rule{border-bottom:1px solid var(--line);padding:18px 0}
+  .rule:first-of-type{padding-top:4px}
+  .rule:last-child{border-bottom:none;padding-bottom:4px}
+  .rule h3{font-family:"Space Grotesk",Georgia,serif;margin:0 0 8px;font-size:1.05rem}
+  .rule p{margin:0 0 10px}
+
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0 4px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:600;color:var(--teal);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  td.end{font-family:"Space Grotesk",Georgia,serif;color:var(--amber);font-weight:600}
+  td.form{font-family:"Space Grotesk",Georgia,serif;font-weight:600}
+  caption{caption-side:top;text-align:left;font-weight:600;margin:0 0 6px;color:var(--ink)}
+
+  .contrast{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);
+            border-radius:12px;overflow:hidden;margin:8px 0 4px}
+  .contrast > div{padding:14px 16px}
+  .contrast .imp{background:rgba(0,180,180,.08)}
+  .contrast .pret{background:rgba(180,100,10,.07);border-left:1px solid var(--line)}
+  .contrast .h{font-weight:700;font-family:"Space Grotesk",Georgia,serif;margin:0 0 6px}
+  .contrast .imp .h{color:var(--teal)}
+  .contrast .pret .h{color:var(--amber)}
+  .contrast .ex{font-family:"Space Grotesk",Georgia,serif;margin:0 0 2px}
+  .contrast .en{font-size:.84rem;color:rgba(15,28,46,.65);margin:0 0 10px}
+  .contrast p:last-child{margin-bottom:0}
+  @media(max-width:520px){.contrast{grid-template-columns:1fr}.contrast .pret{border-left:none;border-top:1px solid var(--line)}}
+
+  .pt-note{font-size:.85rem;background:rgba(0,180,180,.08);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+
+  /* Drill */
+  .modeswitch{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+  .mode{font:inherit;font-weight:600;font-size:.82rem;cursor:pointer;border:1px solid var(--line);
+        background:#fff;color:var(--ink);padding:7px 13px;border-radius:999px}
+  .mode[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .mode:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .score{font-size:.85rem;color:rgba(15,28,46,.6);margin:0 0 4px}
+  .qcount{font-size:.8rem;color:rgba(15,28,46,.5);margin:0 0 14px}
+  .stem-q{font-size:1.15rem;margin:0 0 4px;font-weight:500}
+  .stem-q .blank{font-family:"Space Grotesk",Georgia,serif;font-weight:700;color:var(--teal);
+                 border-bottom:2px dashed var(--teal);padding:0 18px}
+  .cue{font-size:.9rem;color:rgba(15,28,46,.6);margin:0 0 18px}
+
+  .typed{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+  .typed input{font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);
+               border-radius:12px;flex:1;min-width:180px;background:#fff}
+  .typed input:focus-visible{outline:3px solid var(--bright);outline-offset:1px;border-color:var(--teal)}
+  .check{font:inherit;font-weight:700;cursor:pointer;border:none;background:var(--teal);color:#fff;
+         border-radius:12px;padding:12px 20px;font-size:.95rem}
+  .check:hover{background:#00787a}
+  .check:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .opts{display:grid;gap:10px;margin:0 0 6px}
+  .opt{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);
+       color:var(--ink);border-radius:12px;padding:13px 16px;font-size:1rem}
+  .opt:hover{border-color:var(--teal)}
+  .opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .opt.correct{border-color:var(--good);background:rgba(0,96,96,.08);font-weight:600}
+  .opt.wrong{border-color:var(--warn);background:rgba(180,100,10,.08)}
+  .opt[disabled]{cursor:default}
+
+  .reveal{margin:18px 0 0;padding:16px;border-radius:12px;background:var(--cream);
+          border:1px solid var(--line);display:none}
+  .reveal.on{display:block}
+  .reveal .answer{font-family:"Space Grotesk",Georgia,serif;font-size:1.15rem;margin:0 0 4px}
+  .reveal .ok{color:var(--good);font-weight:700}
+  .reveal .no{color:var(--warn);font-weight:700}
+  .reveal .why{font-size:.9rem;margin:8px 0 0;color:rgba(15,28,46,.8)}
+  .reveal .en{font-size:.86rem;color:rgba(15,28,46,.6);margin:6px 0 0}
+  .next{font:inherit;font-weight:700;cursor:pointer;border:none;margin:16px 0 0;background:var(--amber);
+        color:#fff;border-radius:12px;padding:12px 20px;font-size:.95rem}
+  .next:hover{background:#9a560a}
+  .next:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  footer{padding:24px 0 50px;color:rgba(15,28,46,.5);font-size:.8rem}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">European Portuguese Toolkit · A2</p>
+    <h1>Imperfect Past</h1>
+    <p class="sub">The "was doing" and "used to do" past: for habits, descriptions, and background. Learn the endings and the four irregulars, then drill form and when to use it.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true">Learn the tense</button>
+      <button class="tab" role="tab" id="tab-drill" aria-controls="panel-drill" aria-selected="false">Drill</button>
+    </div>
+
+    <!-- LEARN -->
+    <section class="panel on" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
+      <div class="card">
+        <p class="lead">What the imperfect is for</p>
+        <p class="count">English says it three ways: "I was eating," "I used to eat," "I would eat (back then)." All three are the imperfect in Portuguese.</p>
+
+        <div class="rule">
+          <h3>The two ending sets</h3>
+          <p>Drop the -ar, -er, or -ir and add the endings below. The -er and -ir groups share one set, so there are really only two patterns to learn.</p>
+          <table>
+            <caption>-AR verbs (falar, to speak)</caption>
+            <thead><tr><th>Person</th><th>Ending</th><th>Form</th></tr></thead>
+            <tbody>
+              <tr><td>eu</td><td class="end">-ava</td><td class="form">falava</td></tr>
+              <tr><td>tu</td><td class="end">-avas</td><td class="form">falavas</td></tr>
+              <tr><td>ele / ela / você</td><td class="end">-ava</td><td class="form">falava</td></tr>
+              <tr><td>nós</td><td class="end">-ávamos</td><td class="form">falávamos</td></tr>
+              <tr><td>eles / elas / vocês</td><td class="end">-avam</td><td class="form">falavam</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>-ER and -IR verbs (comer, to eat · partir, to leave)</caption>
+            <thead><tr><th>Person</th><th>Ending</th><th>Form</th></tr></thead>
+            <tbody>
+              <tr><td>eu</td><td class="end">-ia</td><td class="form">comia · partia</td></tr>
+              <tr><td>tu</td><td class="end">-ias</td><td class="form">comias · partias</td></tr>
+              <tr><td>ele / ela / você</td><td class="end">-ia</td><td class="form">comia · partia</td></tr>
+              <tr><td>nós</td><td class="end">-íamos</td><td class="form">comíamos · partíamos</td></tr>
+              <tr><td>eles / elas / vocês</td><td class="end">-iam</td><td class="form">comiam · partiam</td></tr>
+            </tbody>
+          </table>
+          <p class="pt-note">The eu and the ele/ela/você forms are always identical. Context tells you who is meant. The nós form always carries a written accent (falávamos, comíamos), which marks the stress.</p>
+        </div>
+
+        <div class="rule">
+          <h3>The four irregulars</h3>
+          <p>The imperfect is one of the most regular tenses in Portuguese. Only four verbs break the pattern, and each just swaps in one stem, then takes the same endings (-a, -as, -a, -amos, -am).</p>
+          <table>
+            <thead><tr><th>Verb</th><th>eu / ele</th><th>tu</th><th>nós</th><th>eles</th></tr></thead>
+            <tbody>
+              <tr><td>ser (to be)</td><td class="form">era</td><td>eras</td><td>éramos</td><td>eram</td></tr>
+              <tr><td>ter (to have)</td><td class="form">tinha</td><td>tinhas</td><td>tínhamos</td><td>tinham</td></tr>
+              <tr><td>vir (to come)</td><td class="form">vinha</td><td>vinhas</td><td>vínhamos</td><td>vinham</td></tr>
+              <tr><td>pôr (to put)</td><td class="form">punha</td><td>punhas</td><td>púnhamos</td><td>punham</td></tr>
+            </tbody>
+          </table>
+          <p class="pt-note">ter and vir are twins: tinh- and vinh-, same endings. Learn one, you have both.</p>
+        </div>
+
+        <div class="rule">
+          <h3>Imperfect vs preterite: the real decision</h3>
+          <p>Both translate as "was" or the simple past in English, but they mark different kinds of past. The imperfect sets the scene; the preterite reports a finished event.</p>
+          <div class="contrast">
+            <div class="imp">
+              <p class="h">Imperfect — background, habit, ongoing</p>
+              <p class="ex">Quando era criança, comia muito pão.</p>
+              <p class="en">When I was a child, I used to eat a lot of bread.</p>
+              <p class="ex">Estava a chover.</p>
+              <p class="en">It was raining. (setting the scene)</p>
+            </div>
+            <div class="pret">
+              <p class="h">Preterite — one finished event</p>
+              <p class="ex">Ontem comi muito pão.</p>
+              <p class="en">Yesterday I ate a lot of bread. (one occasion)</p>
+              <p class="ex">Começou a chover.</p>
+              <p class="en">It started to rain. (a single moment)</p>
+            </div>
+          </div>
+          <p class="pt-note">Test: if you can slip in "always" or "used to" and it still works, use the imperfect. A single completed moment takes the preterite. The two often pair up: <strong>Lia</strong> um livro quando o telefone <strong>tocou</strong>, meaning I was reading (imperfect, ongoing) when the phone rang (preterite, the interruption).</p>
+        </div>
+
+        <div class="rule">
+          <h3>The polite use worth knowing now</h3>
+          <p>The imperfect of querer softens a request. In a café, "queria um café" lands as "I would like a coffee," gentler than the blunt present "quero."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRILL -->
+    <section class="panel" id="panel-drill" role="tabpanel" aria-labelledby="tab-drill">
+      <div class="card">
+        <div class="modeswitch" role="group" aria-label="Drill mode">
+          <button class="mode" id="m-form" aria-pressed="true">Form: type the verb</button>
+          <button class="mode" id="m-choice" aria-pressed="false">Choice: imperfect or preterite?</button>
+        </div>
+
+        <p class="score" id="score">Done: 0 · Correct: 0</p>
+        <p class="qcount" id="qcount"></p>
+
+        <!-- FORM mode -->
+        <div id="formMode">
+          <p class="stem-q" id="formStem"></p>
+          <p class="cue" id="formCue"></p>
+          <div class="typed">
+            <input type="text" id="formInput" autocomplete="off" autocapitalize="off"
+                   spellcheck="false" placeholder="type the imperfect form" aria-label="imperfect form">
+            <button class="check" id="formCheck">Check</button>
+          </div>
+        </div>
+
+        <!-- CHOICE mode -->
+        <div id="choiceMode" style="display:none">
+          <p class="stem-q" id="choiceStem"></p>
+          <p class="cue" id="choiceCue"></p>
+          <div class="opts" id="choiceOpts"></div>
+        </div>
+
+        <div class="reveal" id="reveal" aria-live="polite">
+          <p class="answer" id="rAnswer"></p>
+          <p class="why" id="rWhy"></p>
+          <p class="en" id="rEn"></p>
+          <button class="next" id="nextBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    European Portuguese only. Forms follow the Portugal standard (vós omitted as archaic; vocês uses the third person plural).
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- Tabs ----
+  var tabs=[["tab-learn","panel-learn"],["tab-drill","panel-drill"]];
+  tabs.forEach(function(t){
+    document.getElementById(t[0]).addEventListener("click",function(){
+      tabs.forEach(function(o){
+        var sel=o[0]===t[0];
+        document.getElementById(o[0]).setAttribute("aria-selected",sel?"true":"false");
+        document.getElementById(o[1]).classList.toggle("on",sel);
+      });
+    });
+  });
+
+  function shuffle(a){var c=a.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}return c;}
+
+  // ---- FORM drill data: conjugate a given verb in a given person ----
+  // person index: 0 eu, 1 tu, 2 ele/ela/você, 3 nós, 4 eles/elas/vocês
+  var PEOPLE=["eu","tu","ele","nós","eles"];
+  var PERSON_LABEL=["eu","tu","ele / ela / você","nós","eles / elas / vocês"];
+  // regular endings by group then person
+  var END={ar:["ava","avas","ava","ávamos","avam"], er:["ia","ias","ia","íamos","iam"], ir:["ia","ias","ia","íamos","iam"]};
+  var REG=[
+    {inf:"falar",grp:"ar",en:"to speak"},{inf:"morar",grp:"ar",en:"to live"},
+    {inf:"trabalhar",grp:"ar",en:"to work"},{inf:"gostar",grp:"ar",en:"to like"},
+    {inf:"comer",grp:"er",en:"to eat"},{inf:"beber",grp:"er",en:"to drink"},
+    {inf:"viver",grp:"er",en:"to live"},{inf:"partir",grp:"ir",en:"to leave"},
+    {inf:"abrir",grp:"ir",en:"to open"},{inf:"dormir",grp:"ir",en:"to sleep"}
+  ];
+  var IRR={
+    ser:["era","eras","era","éramos","eram"],
+    ter:["tinha","tinhas","tinha","tínhamos","tinham"],
+    vir:["vinha","vinhas","vinha","vínhamos","vinham"],
+    "pôr":["punha","punhas","punha","púnhamos","punham"]
+  };
+  var IRR_EN={ser:"to be",ter:"to have",vir:"to come","pôr":"to put"};
+
+  function conj(item,p){
+    if(item.irr){ return IRR[item.inf][p]; }
+    var stem=item.inf.slice(0,-2);
+    return stem+END[item.grp][p];
+  }
+  function buildFormQueue(){
+    var q=[];
+    REG.forEach(function(v){ for(var p=0;p<5;p++) q.push({inf:v.inf,en:v.en,p:p,irr:false,grp:v.grp}); });
+    Object.keys(IRR).forEach(function(inf){ for(var p=0;p<5;p++) q.push({inf:inf,en:IRR_EN[inf],p:p,irr:true}); });
+    return shuffle(q);
+  }
+
+  // ---- CHOICE drill data: pick imperfect vs preterite by context ----
+  var CHOICE=[
+    {sent:"Quando ___ criança, brincava na rua todos os dias.",cue:"ser · every day as a child",
+     imp:"era",pret:"fui",answer:"imp",
+     why:"Habitual background across childhood, so imperfect.",en:"When I was a child, I played in the street every day."},
+    {sent:"Ontem ___ ao mercado e comprei peixe.",cue:"ir · one trip yesterday",
+     imp:"ia",pret:"fui",answer:"pret",
+     why:"A single finished trip with a clear time, so preterite.",en:"Yesterday I went to the market and bought fish."},
+    {sent:"___ a chover quando saímos de casa.",cue:"estar · scene as we left",
+     imp:"Estava",pret:"Esteve",answer:"imp",
+     why:"Ongoing weather setting the scene, so imperfect.",en:"It was raining when we left the house."},
+    {sent:"Ela ___ dez anos quando aprendeu a nadar.",cue:"ter · age in the past",
+     imp:"tinha",pret:"teve",answer:"imp",
+     why:"Age is a background state, always imperfect with ter.",en:"She was ten when she learned to swim."},
+    {sent:"Nós ___ o jantar às oito horas em ponto.",cue:"acabar · last night, finished",
+     imp:"acabávamos",pret:"acabámos",answer:"pret",
+     why:"One completed event at a set time, so preterite.",en:"We finished dinner at eight on the dot."},
+    {sent:"Todos os verões ___ para o Algarve.",cue:"viajar · every summer",
+     imp:"viajávamos",pret:"viajámos",answer:"imp",
+     why:"\"Every summer\" signals a repeated habit, so imperfect.",en:"Every summer we used to travel to the Algarve."},
+    {sent:"Eu ___ um livro quando o telefone tocou.",cue:"ler · interrupted action",
+     imp:"lia",pret:"li",answer:"imp",
+     why:"The ongoing action that gets interrupted takes the imperfect; the interruption (tocou) is preterite.",en:"I was reading a book when the phone rang."},
+    {sent:"No domingo passado ___ um bolo para a festa.",cue:"fazer · one occasion",
+     imp:"fazia",pret:"fiz",answer:"pret",
+     why:"A single completed action last Sunday, so preterite.",en:"Last Sunday I made a cake for the party."},
+    {sent:"A casa ___ branca e tinha um jardim grande.",cue:"ser · description",
+     imp:"era",pret:"foi",answer:"imp",
+     why:"Describing how something was, so imperfect.",en:"The house was white and had a big garden."},
+    {sent:"De repente, ela ___ a porta e entrou.",cue:"abrir · sudden moment",
+     imp:"abria",pret:"abriu",answer:"pret",
+     why:"\"De repente\" marks a single sharp moment, so preterite.",en:"Suddenly, she opened the door and came in."}
+  ];
+
+  // ---- State ----
+  var mode="form";
+  var formQ=buildFormQueue(), fi=0;
+  var choiceQ=shuffle(CHOICE.slice()), ci=0;
+  var done=0, correct=0, answered=false;
+
+  var score=document.getElementById("score"), qcount=document.getElementById("qcount"),
+      reveal=document.getElementById("reveal");
+
+  function setMode(m){
+    mode=m;
+    document.getElementById("m-form").setAttribute("aria-pressed",m==="form"?"true":"false");
+    document.getElementById("m-choice").setAttribute("aria-pressed",m==="choice"?"true":"false");
+    document.getElementById("formMode").style.display=m==="form"?"block":"none";
+    document.getElementById("choiceMode").style.display=m==="choice"?"block":"none";
+    render();
+  }
+  document.getElementById("m-form").addEventListener("click",function(){setMode("form");});
+  document.getElementById("m-choice").addEventListener("click",function(){setMode("choice");});
+
+  function updateScore(){ score.textContent="Done: "+done+" · Correct: "+correct; }
+
+  function render(){
+    answered=false;
+    reveal.classList.remove("on");
+    updateScore();
+    if(mode==="form"){
+      if(fi>=formQ.length){ formQ=buildFormQueue(); fi=0; }
+      var it=formQ[fi];
+      qcount.textContent="Form practice · all persons, regular and irregular";
+      document.getElementById("formStem").innerHTML=
+        '<strong>'+it.inf+'</strong> ('+it.en+') &middot; <span class="blank">'+PERSON_LABEL[it.p]+'</span>';
+      document.getElementById("formCue").textContent="Type the imperfect for that person.";
+      var inp=document.getElementById("formInput");
+      inp.value=""; inp.disabled=false; inp.focus();
+    }else{
+      if(ci>=choiceQ.length){ choiceQ=shuffle(CHOICE.slice()); ci=0; }
+      var c=choiceQ[ci];
+      qcount.textContent="Usage · imperfect or preterite?";
+      document.getElementById("choiceStem").textContent=c.sent;
+      document.getElementById("choiceCue").textContent=c.cue;
+      var box=document.getElementById("choiceOpts");
+      box.innerHTML="";
+      var pairs=shuffle([{k:"imp",t:c.imp+"  (imperfect)"},{k:"pret",t:c.pret+"  (preterite)"}]);
+      pairs.forEach(function(o){
+        var b=document.createElement("button");
+        b.className="opt"; b.textContent=o.t;
+        b.addEventListener("click",function(){ answerChoice(b,o.k,c); });
+        box.appendChild(b);
+      });
+    }
+  }
+
+  // FORM check
+  function norm(s){return s.trim().toLowerCase();}
+  function checkForm(){
+    if(answered) return;
+    var it=formQ[fi];
+    var want=conj(it,it.p);
+    var got=norm(document.getElementById("formInput").value);
+    if(!got) return;
+    answered=true; done++;
+    var ok=got===norm(want);
+    if(ok) correct++;
+    document.getElementById("formInput").disabled=true;
+    var a=document.getElementById("rAnswer");
+    a.innerHTML = ok
+      ? '<span class="ok">Correct.</span> '+want
+      : '<span class="no">Not quite.</span> '+want;
+    document.getElementById("rWhy").textContent =
+      it.irr ? "Irregular stem for "+it.inf+", then the shared endings."
+             : (it.grp==="ar" ? "-ar verb: stem + -ava set." : "-er/-ir verb: stem + -ia set.");
+    document.getElementById("rEn").textContent="";
+    updateScore();
+    reveal.classList.add("on");
+    document.getElementById("nextBtn").focus();
+  }
+  document.getElementById("formCheck").addEventListener("click",checkForm);
+  document.getElementById("formInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ if(answered){ next(); } else { checkForm(); } }
+  });
+
+  // CHOICE answer
+  function answerChoice(btn,k,c){
+    if(answered) return;
+    answered=true; done++;
+    var ok=k===c.answer;
+    if(ok) correct++;
+    var box=document.getElementById("choiceOpts");
+    Array.prototype.forEach.call(box.children,function(b){
+      b.setAttribute("disabled","disabled");
+      var isCorrect=b.textContent.indexOf(c.answer==="imp"?"(imperfect)":"(preterite)")>-1;
+      if(isCorrect) b.classList.add("correct");
+      else if(b===btn) b.classList.add("wrong");
+    });
+    document.getElementById("rAnswer").innerHTML = ok
+      ? '<span class="ok">Correct.</span>'
+      : '<span class="no">Not quite.</span> The answer is '+(c.answer==="imp"?"imperfect":"preterite")+'.';
+    document.getElementById("rWhy").textContent=c.why;
+    document.getElementById("rEn").textContent="“"+c.en+"”";
+    updateScore();
+    reveal.classList.add("on");
+    document.getElementById("nextBtn").focus();
+  }
+
+  function next(){
+    if(mode==="form") fi++; else ci++;
+    render();
+  }
+  document.getElementById("nextBtn").addEventListener("click",next);
+
+  render();
+})();
+</script>
+</body>
+</html>

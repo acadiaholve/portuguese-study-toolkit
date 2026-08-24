@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A2. Session 17. Object pronouns and enclitic placement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --amber:#C85200;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#14202E;
+    --grey:#4A5A66;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;}
+  html{background:#fff;}
+  body{
+    font-family:'Lexend Deca',system-ui,sans-serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.62;
+    margin:0;
+    font-size:16px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px 64px;}
+
+  /* Header: white, navy text, teal bottom rule. No navy block. */
+  header.hero{
+    background:#fff;
+    border-bottom:3px solid var(--teal);
+    padding:30px 0 18px;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:0.86rem;letter-spacing:0.04em;
+    text-transform:uppercase;color:var(--grey);
+  }
+  .eyebrow .count{color:var(--navy);}
+  .eyebrow .count .slash{color:var(--teal);}
+  .eyebrow .divider{
+    width:1px;height:15px;background:var(--line);display:inline-block;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--navy);
+    font-weight:700;
+    font-size:1.86rem;
+    line-height:1.18;
+    margin:14px 0 6px;
+  }
+  .subtitle{color:var(--grey);font-size:1rem;margin:0;max-width:62ch;}
+
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--navy);
+    font-weight:600;
+    font-size:1.34rem;
+    margin:40px 0 10px;
+    padding-bottom:7px;
+    border-bottom:2px solid var(--line);
+  }
+  h3{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--teal);
+    font-weight:600;
+    font-size:1.08rem;
+    margin:26px 0 7px;
+  }
+  p{margin:10px 0;}
+  strong.en{color:var(--navy);font-weight:600;}
+  .pt{color:var(--teal);font-weight:500;}
+  .hint{color:var(--grey);font-style:italic;}
+
+  /* Outlined pill, BR auto-prefixed */
+  .pill{
+    display:inline-block;border:1.5px solid var(--grey);
+    border-radius:999px;padding:1px 10px;font-size:0.84rem;
+    color:var(--ink);background:transparent;
+  }
+  .brz{
+    border-color:var(--amber);color:var(--amber);
+  }
+  .brz::before{content:"BR ";font-weight:600;}
+
+  /* Cards: transparent, 1px line border, 4px teal left edge */
+  .card{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    background:transparent;
+    padding:13px 16px;margin:16px 0;border-radius:3px;
+  }
+  .card.amber{border-left-color:var(--amber);}
+  .card h3{margin-top:2px;}
+
+  /* Worked examples */
+  .ex{
+    padding:7px 0;border-bottom:1px dotted var(--line);
+  }
+  .ex:last-child{border-bottom:none;}
+  .ex .src{color:var(--ink);}
+  .ex .arrow{color:var(--teal);font-weight:600;padding:0 6px;}
+  .ex .res{color:var(--teal);font-weight:500;}
+  .ex .gl{display:block;color:var(--grey);font-size:0.9rem;margin-top:1px;}
+
+  /* Tables: transparent, navy header text, teal bottom border, no fill, no zebra */
+  table{
+    border-collapse:collapse;width:100%;margin:14px 0;
+    font-size:0.95rem;
+  }
+  thead th{
+    text-align:left;color:var(--navy);font-family:'Space Grotesk',sans-serif;
+    font-weight:600;background:transparent;
+    border-bottom:2px solid var(--teal);
+    padding:8px 10px;vertical-align:bottom;
+  }
+  tbody td{
+    border-bottom:1px solid var(--line);
+    padding:7px 10px;vertical-align:top;
+  }
+  td .pt{font-weight:500;}
+
+  .ref-hint{
+    color:var(--grey);font-size:0.86rem;font-style:italic;margin:18px 0 2px;
+  }
+  .ref-hint::before{content:"\1F5A8\00A0";font-style:normal;}
+
+  /* Legend box: transparent, outline */
+  .legend{
+    border:1px solid var(--line);border-radius:3px;
+    padding:13px 16px;margin:16px 0;
+  }
+  .legend h3{margin-top:0;color:var(--navy);}
+  .legend ul{list-style:none;margin:6px 0 0;padding:0;}
+  .legend li{margin:6px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .swatch{
+    width:20px;height:14px;display:inline-block;flex-shrink:0;background:transparent;
+  }
+  .sw-teal{border:2px solid var(--teal);}            /* solid */
+  .sw-amber{border:2px dashed var(--amber);}          /* dashed */
+  .sw-navy{border:2px dotted var(--navy);}            /* dotted */
+  .sw-grey{border:2px solid var(--grey);border-style:solid solid dashed solid;}
+
+  /* Tools note: transparent, teal left edge, teal heading */
+  .tools-note{
+    border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:3px;padding:13px 16px;margin:22px 0;
+  }
+  .tools-note h3{margin-top:0;color:var(--teal);}
+
+  /* Self-check answer boxes */
+  .quiz-item{
+    padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .quiz-item:last-of-type{border-bottom:none;}
+  .quiz-item .q{font-weight:500;}
+  details.answer{
+    margin-top:6px;border:1px solid var(--line);border-radius:3px;
+    padding:0 12px;background:transparent;
+  }
+  details.answer summary{
+    cursor:pointer;color:var(--teal);font-weight:600;font-size:0.92rem;
+    padding:7px 0;list-style:none;
+  }
+  details.answer summary::-webkit-details-marker{display:none;}
+  details.answer summary::before{content:"\25B8\00A0";}
+  details.answer[open] summary::before{content:"\25BE\00A0";}
+  details.answer .ans{padding:2px 0 10px;color:var(--ink);}
+
+  ul.plain{margin:10px 0;padding-left:20px;}
+  ul.plain li{margin:5px 0;}
+
+  footer.foot{
+    margin-top:48px;padding-top:16px;border-top:2px solid var(--line);
+    color:var(--grey);font-size:0.9rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+  footer.foot .credit{color:var(--navy);font-weight:500;}
+
+  a{color:var(--teal);}
+
+  .print-footer{display:none;}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    @page{margin:14mm 14mm 18mm 14mm;}
+    html,body{background:#fff;}
+    body{font-size:10.5pt;line-height:1.5;}
+    .wrap{max-width:none;padding:0;}
+    header.hero{padding:8px 0 8px;margin-bottom:4px;}
+    h1{font-size:16pt;margin:6px 0 3px;}
+    h2{margin:16px 0 6px;}
+    h3{margin:12px 0 4px;}
+    .card,.quiz-item,.tools-note,.legend{padding:8px 11px;margin:9px 0;}
+    tbody td,thead th{padding:4px 7px;}
+    .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid;}
+    tr,.ex{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    thead{display:table-header-group;}
+    details.answer{border:none;padding:0;}
+    details.answer summary{display:none;}
+    details.answer[open] .ans,details.answer .ans{padding:2px 0;}
+    details.answer{margin-top:3px;}
+    /* force all answers open in print via attribute set on load is fragile; rely on CSS to reveal */
+    details.answer .ans{display:block !important;}
+    .ref-hint{display:none;}
+    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .print-footer{
+      display:block;position:fixed;bottom:0;left:0;right:0;
+      font-size:8pt;color:var(--grey);text-align:center;
+      border-top:1px solid var(--line);padding-top:3px;
+    }
+    a{color:var(--ink);text-decoration:none;}
+    footer.foot{margin-top:18px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">
+    <span class="count">Session 17 <span class="slash">/ 24</span></span>
+    <span class="divider" aria-hidden="true"></span>
+    <span>European Portuguese &middot; A2 toward CIPLE</span>
+  </div>
+  <h1>Object Pronouns and European Enclitic Placement</h1>
+  <p class="subtitle">How to replace people and things with short pronouns, and where those pronouns sit in a Portugal sentence. This is the grammar point that most separates European from Brazilian Portuguese, so the exam rewards getting it right.</p>
+</header>
+
+<section>
+  <h2>How to use this guide</h2>
+  <p>Read each grammar point, study the worked examples, then take the self-check at the end. The combined-pronoun reference table and the placement-trigger table are marked as pull-out sheets you can print on their own.</p>
+
+  <div class="legend">
+    <h3>What the colors mean</h3>
+    <ul>
+      <li><span class="swatch sw-teal" aria-hidden="true"></span> <span class="pt">Teal</span> = the Portuguese form to learn and use.</li>
+      <li><span class="swatch sw-amber" aria-hidden="true"></span> <span class="pill brz">celular</span> Amber with a BR tag = a Brazilian form to recognise but not use.</li>
+      <li><span class="swatch sw-navy" aria-hidden="true"></span> Bold <strong class="en">navy</strong> = an emphasised English term.</li>
+      <li><span class="swatch sw-grey" aria-hidden="true"></span> <span class="hint">grey italic</span> = a pronunciation hint for an American ear.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>1. What an object pronoun does</h2>
+  <p>An object pronoun is a short word that stands in for a noun you have already named, so you do not have to repeat it. English does this constantly: <strong class="en">I saw the film</strong> becomes <strong class="en">I saw it</strong>. Portuguese works the same way, but it splits these pronouns into two jobs.</p>
+
+  <h3>Direct object pronouns (the "what" or "whom")</h3>
+  <p>These replace the thing the verb acts on directly. Ask <strong class="en">whom?</strong> or <strong class="en">what?</strong> after the verb.</p>
+  <table>
+    <thead><tr><th>Person</th><th>Pronoun</th><th>Pronunciation hint</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>me</td><td><span class="pt">me</span></td><td><span class="hint">muh</span></td><td>Ela viu-<span class="pt">me</span>. (She saw me.)</td></tr>
+      <tr><td>you (tu)</td><td><span class="pt">te</span></td><td><span class="hint">tuh</span></td><td>Eu ouvi-<span class="pt">te</span>. (I heard you.)</td></tr>
+      <tr><td>him / it (m.)</td><td><span class="pt">o</span></td><td><span class="hint">oo</span></td><td>Comprei-<span class="pt">o</span>. (I bought it.)</td></tr>
+      <tr><td>her / it (f.)</td><td><span class="pt">a</span></td><td><span class="hint">ah</span></td><td>Vi-<span class="pt">a</span>. (I saw her.)</td></tr>
+      <tr><td>us</td><td><span class="pt">nos</span></td><td><span class="hint">noosh</span></td><td>Eles ajudaram-<span class="pt">nos</span>. (They helped us.)</td></tr>
+      <tr><td>you (all)</td><td><span class="pt">vos</span></td><td><span class="hint">voosh</span></td><td>Convido-<span class="pt">vos</span>. (I invite you all.)</td></tr>
+      <tr><td>them (m.)</td><td><span class="pt">os</span></td><td><span class="hint">oosh</span></td><td>Comprei-<span class="pt">os</span>. (I bought them.)</td></tr>
+      <tr><td>them (f.)</td><td><span class="pt">as</span></td><td><span class="hint">ash</span></td><td>Vi-<span class="pt">as</span>. (I saw them.)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Indirect object pronouns (the "to whom" or "for whom")</h3>
+  <p>These replace the person who receives something. Ask <strong class="en">to whom?</strong> or <strong class="en">for whom?</strong>. The first and second person forms look the same as the direct ones. Only the third person changes.</p>
+  <table>
+    <thead><tr><th>Person</th><th>Pronoun</th><th>Pronunciation hint</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>to me</td><td><span class="pt">me</span></td><td><span class="hint">muh</span></td><td>Deu-<span class="pt">me</span> o livro. (He gave me the book.)</td></tr>
+      <tr><td>to you (tu)</td><td><span class="pt">te</span></td><td><span class="hint">tuh</span></td><td>Escrevi-<span class="pt">te</span>. (I wrote to you.)</td></tr>
+      <tr><td>to him / her / you (formal)</td><td><span class="pt">lhe</span></td><td><span class="hint">lyuh</span></td><td>Disse-<span class="pt">lhe</span> a verdade. (I told him the truth.)</td></tr>
+      <tr><td>to us</td><td><span class="pt">nos</span></td><td><span class="hint">noosh</span></td><td>Mostrou-<span class="pt">nos</span> a casa. (She showed us the house.)</td></tr>
+      <tr><td>to you (all)</td><td><span class="pt">vos</span></td><td><span class="hint">voosh</span></td><td>Enviei-<span class="pt">vos</span> o mapa. (I sent you all the map.)</td></tr>
+      <tr><td>to them / you (formal pl.)</td><td><span class="pt">lhes</span></td><td><span class="hint">lyush</span></td><td>Paguei-<span class="pt">lhes</span>. (I paid them.)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card amber">
+    <h3>The one pair you must keep straight</h3>
+    <p>For the third person, the direct forms are <span class="pt">o, a, os, as</span> and the indirect forms are <span class="pt">lhe, lhes</span>. Choosing <span class="pt">lhe</span> when you need <span class="pt">o</span>, or the reverse, is the single most common object-pronoun error. Test: if the verb already carries a preposition idea of <strong class="en">to</strong> or <strong class="en">for</strong> a person, you want <span class="pt">lhe / lhes</span>. If the verb simply acts on the thing, you want <span class="pt">o / a / os / as</span>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>2. Where the pronoun goes: enclisis is the Portugal default</h2>
+  <p>This is the heart of the session. In European Portuguese, the pronoun normally comes <strong class="en">after</strong> the verb, joined to it with a hyphen. This is called enclisis.</p>
+
+  <div class="ex">
+    <span class="src">Eu amo<span class="arrow">+ te</span></span> <span class="res">Amo-te.</span>
+    <span class="gl">I love you. <span class="hint">AH-moo-tuh</span></span>
+  </div>
+  <div class="ex">
+    <span class="src">Diz<span class="arrow">+ me</span></span> <span class="res">Diz-me a verdade.</span>
+    <span class="gl">Tell me the truth. <span class="hint">DEESH-muh</span></span>
+  </div>
+  <div class="ex">
+    <span class="src">Chamo<span class="arrow">+ me</span></span> <span class="res">Chamo-me Marta.</span>
+    <span class="gl">My name is Marta. <span class="hint">SHAH-moo-muh</span></span>
+  </div>
+
+  <div class="card amber">
+    <h3>The Brazilian contrast you must not copy</h3>
+    <p>Brazilian Portuguese puts the pronoun <strong class="en">before</strong> the verb by default and often drops the hyphen: <span class="pill brz">Eu te amo</span> and <span class="pill brz">Me diz</span>. Both are natural in Brazil and both lose marks on the CIPLE. In Portugal, write <span class="pt">Amo-te</span> and <span class="pt">Diz-me</span>. When in doubt in a plain affirmative sentence, the pronoun goes after the verb.</p>
+  </div>
+</section>
+
+<section>
+  <h2>3. When the pronoun jumps in front: the proclisis triggers</h2>
+  <p>Certain words pull the pronoun <strong class="en">before</strong> the verb, with no hyphen. This is called proclisis. You do not have to memorise grammatical categories. You have to recognise the trigger words, because they are the same short list every time. Think of them as magnets that drag the pronoun forward.</p>
+
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <table class="ref-table">
+    <thead><tr><th>Trigger type</th><th>Common words</th><th>Example (proclisis)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Negation</td>
+        <td><span class="pt">não, nunca, nada, ninguém, nem</span></td>
+        <td><span class="pt">Não te vejo.</span> (I do not see you.) Not <span class="pill brz">vejo-te</span> here.</td>
+      </tr>
+      <tr>
+        <td>Question words</td>
+        <td><span class="pt">quem, o que, quando, onde, como, porque</span></td>
+        <td><span class="pt">Quando me telefonas?</span> (When will you call me?)</td>
+      </tr>
+      <tr>
+        <td>Conjunctions and subordinate clauses</td>
+        <td><span class="pt">que, porque, se, quando, enquanto, embora</span></td>
+        <td><span class="pt">Sei que o conheces.</span> (I know that you know him.)</td>
+      </tr>
+      <tr>
+        <td>Certain adverbs</td>
+        <td><span class="pt">já, ainda, sempre, também, só, talvez, quase</span></td>
+        <td><span class="pt">Já te disse isso.</span> (I already told you that.)</td>
+      </tr>
+      <tr>
+        <td>Indefinites</td>
+        <td><span class="pt">todos, alguém, alguns, cada, ambos, tudo</span></td>
+        <td><span class="pt">Todos me viram.</span> (Everyone saw me.)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <h3>How to think about it</h3>
+    <p>The plain affirmative sentence is enclitic by default: <span class="pt">Vejo-te</span>. Add a magnet word in front, and the pronoun flips forward: <span class="pt">Não te vejo</span>. Remove the magnet and it flips back. You are not choosing between two equal options. You are watching for whether a trigger is present in the clause.</p>
+  </div>
+
+  <h3>Worked examples: enclisis flips to proclisis</h3>
+  <div class="ex"><span class="src">Vejo-te.</span><span class="arrow">&rarr;</span><span class="res">Não te vejo.</span><span class="gl">I see you. &rarr; I do not see you. (negation)</span></div>
+  <div class="ex"><span class="src">Telefono-lhe.</span><span class="arrow">&rarr;</span><span class="res">Talvez lhe telefone.</span><span class="gl">I call him. &rarr; Maybe I will call him. (adverb talvez)</span></div>
+  <div class="ex"><span class="src">Comprei-os.</span><span class="arrow">&rarr;</span><span class="res">Sei que os comprei.</span><span class="gl">I bought them. &rarr; I know that I bought them. (conjunction que)</span></div>
+</section>
+
+<section>
+  <h2>4. The spelling change after -r, -s, -z, and after nasal endings</h2>
+  <p>This rule only touches the third person direct pronouns <span class="pt">o, a, os, as</span>. The forms <span class="pt">me, te, lhe, nos, vos, lhes</span> never change shape. They just attach with a hyphen.</p>
+
+  <h3>After a verb ending in -r, -s, or -z</h3>
+  <p>Three things happen at the same time. The verb loses its final <strong class="en">-r</strong>, <strong class="en">-s</strong>, or <strong class="en">-z</strong>. The pronoun gains an initial <strong class="en">l</strong>, becoming <span class="pt">-lo, -la, -los, -las</span>. The newly exposed stressed vowel takes an accent: acute on <strong class="en">-á-</strong> for -ar verbs, circumflex on <strong class="en">-ê-</strong> for -er verbs, and no accent for -ir verbs because the <strong class="en">i</strong> is already stressed.</p>
+  <div class="ex"><span class="src">comprar<span class="arrow">+ o</span></span><span class="res">comprá-lo</span><span class="gl">to buy it <span class="hint">koom-PRAH-loo</span></span></div>
+  <div class="ex"><span class="src">fazer<span class="arrow">+ o</span></span><span class="res">fazê-lo</span><span class="gl">to do it <span class="hint">fuh-ZEH-loo</span></span></div>
+  <div class="ex"><span class="src">abrir<span class="arrow">+ a</span></span><span class="res">abri-la</span><span class="gl">to open it <span class="hint">uh-BREE-luh</span></span></div>
+  <div class="ex"><span class="src">faz<span class="arrow">+ o</span></span><span class="res">fá-lo</span><span class="gl">he does it <span class="hint">FAH-loo</span> (the -z drops)</span></div>
+  <div class="ex"><span class="src">diz<span class="arrow">+ o</span></span><span class="res">di-lo</span><span class="gl">he says it <span class="hint">DEE-loo</span></span></div>
+
+  <h3>After a verb ending in a nasal diphthong (-m, -ão, -õe)</h3>
+  <p>The pronoun gains an initial <strong class="en">n</strong>, becoming <span class="pt">-no, -na, -nos, -nas</span>. The verb does not lose anything here.</p>
+  <div class="ex"><span class="src">compram<span class="arrow">+ o</span></span><span class="res">compram-no</span><span class="gl">they buy it <span class="hint">KOM-prown-noo</span></span></div>
+  <div class="ex"><span class="src">dão<span class="arrow">+ os</span></span><span class="res">dão-nos</span><span class="gl">they give them <span class="hint">downg-noosh</span></span></div>
+  <div class="ex"><span class="src">põe<span class="arrow">+ as</span></span><span class="res">põe-nas</span><span class="gl">she puts them <span class="hint">poyng-nash</span></span></div>
+
+  <div class="card">
+    <h3>Why this matters for the exam</h3>
+    <p>These are not optional polish. In standard European Portuguese, <span class="pt">fá-lo</span> is correct and <span class="pill brz">faz-o</span> is not. The writing section can ask you to produce exactly these forms, and the reading section will show them to you without warning. Recognising <span class="pt">comprá-lo</span> as <strong class="en">comprar + it</strong> is the skill being tested.</p>
+  </div>
+</section>
+
+<section>
+  <h2>5. Combining two pronouns into one</h2>
+  <p>When a verb takes both an indirect and a direct pronoun together, European Portuguese fuses them into a single word. The indirect pronoun comes first and acts as the backbone. This fusion is alive in everyday Portugal speech, and it is one of the clearest signals that you are writing European rather than Brazilian Portuguese, where these forms are mostly avoided.</p>
+
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <table class="ref-table">
+    <thead><tr><th>Indirect +</th><th>+ o</th><th>+ a</th><th>+ os</th><th>+ as</th></tr></thead>
+    <tbody>
+      <tr><td>me</td><td><span class="pt">mo</span></td><td><span class="pt">ma</span></td><td><span class="pt">mos</span></td><td><span class="pt">mas</span></td></tr>
+      <tr><td>te</td><td><span class="pt">to</span></td><td><span class="pt">ta</span></td><td><span class="pt">tos</span></td><td><span class="pt">tas</span></td></tr>
+      <tr><td>lhe</td><td><span class="pt">lho</span></td><td><span class="pt">lha</span></td><td><span class="pt">lhos</span></td><td><span class="pt">lhas</span></td></tr>
+      <tr><td>nos</td><td><span class="pt">no-lo</span></td><td><span class="pt">no-la</span></td><td><span class="pt">no-los</span></td><td><span class="pt">no-las</span></td></tr>
+      <tr><td>vos</td><td><span class="pt">vo-lo</span></td><td><span class="pt">vo-la</span></td><td><span class="pt">vo-los</span></td><td><span class="pt">vo-las</span></td></tr>
+      <tr><td>lhes</td><td><span class="pt">lho</span></td><td><span class="pt">lha</span></td><td><span class="pt">lhos</span></td><td><span class="pt">lhas</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="ex"><span class="src">Deu-me o livro.</span><span class="arrow">&rarr;</span><span class="res">Deu-mo.</span><span class="gl">He gave me the book. &rarr; He gave it to me. (me + o)</span></div>
+  <div class="ex"><span class="src">Dei-lhe a prenda.</span><span class="arrow">&rarr;</span><span class="res">Dei-lha.</span><span class="gl">I gave him the gift. &rarr; I gave it to him. (lhe + a)</span></div>
+  <div class="ex"><span class="src">Não te conto isso.</span><span class="arrow">&rarr;</span><span class="res">Não to conto.</span><span class="gl">I will not tell you that. &rarr; I will not tell it to you. (te + o, proclisis keeps the merge)</span></div>
+
+  <div class="card amber">
+    <h3>An honest note on what to use at A2</h3>
+    <p>Learn to recognise this whole table, because the reading section can show any of it. For your own writing and speaking, the forms <span class="pt">mo, to, lho, lha</span> are worth using and sound natural. The forms <span class="pt">no-lo</span> and <span class="pt">vo-lo</span> are formal and rare, found mainly in books, so recognise them but do not feel obliged to produce them. When two pronouns feel awkward, native speakers often keep one pronoun and restate the other object, for example <span class="pt">Deu-mo a mim</span>. That is a safe, natural choice.</p>
+  </div>
+</section>
+
+<section>
+  <h2>6. Mesoclisis: recognise it, do not chase it</h2>
+  <p>European Portuguese has one more position that surprises learners. With the simple future and the conditional, and only when no proclisis trigger is present, the pronoun goes <strong class="en">inside</strong> the verb, between the stem and the ending. This is mesoclisis.</p>
+  <div class="ex"><span class="src">dar + lhe + ei</span><span class="arrow">&rarr;</span><span class="res">dar-lhe-ei</span><span class="gl">I will give to him <span class="hint">dar-lyuh-AY</span></span></div>
+  <div class="ex"><span class="src">dizer + lhe + ei</span><span class="arrow">&rarr;</span><span class="res">dir-lhe-ei</span><span class="gl">I will tell him (irregular stem dir-)</span></div>
+
+  <div class="card">
+    <h3>What you really need at A2</h3>
+    <p>Mesoclisis is becoming rare even in Portugal, because speakers prefer the near future <span class="pt">vou dar-lhe</span> over the simple future. Two practical points carry you through the exam. First, recognise the shape so a written <span class="pt">dar-lhe-ei</span> does not stop you cold. Second, remember that any proclisis trigger cancels it: <span class="pt">Não lhe darei</span>, never <span class="pill brz">não dar-lhe-ei</span>. For producing your own sentences, use the near future and place the pronoun after the infinitive: <span class="pt">Vou contar-te tudo.</span></p>
+  </div>
+</section>
+
+<section>
+  <h2>7. Two verbs together: where does the pronoun go?</h2>
+  <p>When you have a helper verb plus a main verb in the infinitive, such as <span class="pt">querer</span>, <span class="pt">ir</span>, <span class="pt">ter de</span>, or <span class="pt">poder</span> plus an infinitive, the natural and safe choice is to attach the pronoun to the infinitive.</p>
+  <div class="ex"><span class="src">Vou contar + te</span><span class="arrow">&rarr;</span><span class="res">Vou contar-te tudo.</span><span class="gl">I am going to tell you everything.</span></div>
+  <div class="ex"><span class="src">Quero ver + o</span><span class="arrow">&rarr;</span><span class="res">Quero vê-lo.</span><span class="gl">I want to see it. (infinitive ver loses -r)</span></div>
+  <div class="ex"><span class="src">Tens de comer + o</span><span class="arrow">&rarr;</span><span class="res">Tens de o comer.</span><span class="gl">You have to eat it. (also correct: tens de comê-lo)</span></div>
+  <div class="card">
+    <h3>The simple rule of thumb</h3>
+    <p>Attach the pronoun to the infinitive and you will be right in the large majority of cases. If a proclisis trigger such as <span class="pt">não</span> appears, you may also place the pronoun before the whole verb group: <span class="pt">Não te vou contar isso</span> is just as correct as <span class="pt">Não vou contar-te isso</span>. For A2, pick one pattern and use it consistently.</p>
+  </div>
+</section>
+
+<section>
+  <h2>8. A note on the tu / você / o senhor ladder</h2>
+  <p>Object pronouns carry the same register choice you met earlier, and the CIPLE tests formal register. With <strong class="en">tu</strong>, the object pronoun is <span class="pt">te</span> and the indirect is <span class="pt">te</span>. With <strong class="en">você</strong> and <strong class="en">o senhor / a senhora</strong>, you use the third person object pronouns <span class="pt">o / a</span> and the indirect <span class="pt">lhe</span>, because both are grammatically third person even though they mean <strong class="en">you</strong>.</p>
+  <div class="ex"><span class="src">to a friend</span><span class="arrow">&rarr;</span><span class="res">Eu ajudo-te.</span><span class="gl">I help you. (tu, informal)</span></div>
+  <div class="ex"><span class="src">to a stranger</span><span class="arrow">&rarr;</span><span class="res">Eu ajudo-o. / Eu ajudo-a.</span><span class="gl">I help you. (o senhor / a senhora, formal)</span></div>
+  <div class="ex"><span class="src">to a stranger, indirect</span><span class="arrow">&rarr;</span><span class="res">Eu telefono-lhe amanhã.</span><span class="gl">I will call you tomorrow. (formal)</span></div>
+  <p>Getting this wrong is not just a grammar slip. Addressing a stranger with <span class="pt">te</span> reads as too familiar, and the speaking examiner notices register.</p>
+</section>
+
+<section>
+  <h2>9. The reflexive pronoun and the same placement rule</h2>
+  <p>Reflexive pronouns are part of this same clitic system, and they obey the same placement rules you have learned. They appear when the subject acts on itself, which Portugal uses far more than English does, including everyday verbs such as <span class="pt">chamar-se</span> (to be called), <span class="pt">levantar-se</span> (to get up), <span class="pt">lembrar-se</span> (to remember), and <span class="pt">sentar-se</span> (to sit down). The forms are <span class="pt">me, te, se, nos, vos, se</span>. The first and second person reflexives look exactly like the object pronouns you already know. Only the third person has its own form, <span class="pt">se</span>, which covers ele, ela, eles, elas, você, vocês, and o senhor / a senhora.</p>
+
+  <div class="ex"><span class="src">chamar-se</span><span class="arrow">&rarr;</span><span class="res">Chamo-me Marta.</span><span class="gl">My name is Marta. (literally, I call myself Marta)</span></div>
+  <div class="ex"><span class="src">levantar-se</span><span class="arrow">&rarr;</span><span class="res">Ele levanta-se cedo.</span><span class="gl">He gets up early.</span></div>
+  <div class="ex"><span class="src">with a trigger</span><span class="arrow">&rarr;</span><span class="res">Não me lembro do nome.</span><span class="gl">I do not remember the name. (não triggers proclisis)</span></div>
+
+  <div class="card">
+    <h3>The one extra spelling rule: the nós form drops its -s</h3>
+    <p>When a first-person plural verb ending in <strong class="en">-s</strong> takes the enclitic <span class="pt">-nos</span>, that final <strong class="en">-s</strong> drops. This is a fixed orthographic rule of European Portuguese, not a choice.</p>
+    <div class="ex"><span class="src">levantamos<span class="arrow">+ nos</span></span><span class="res">levantamo-nos</span><span class="gl">we get up <span class="hint">luh-vun-TAH-moo-noosh</span> (not levantamos-nos)</span></div>
+    <div class="ex"><span class="src">sentamos<span class="arrow">+ nos</span></span><span class="res">sentamo-nos</span><span class="gl">we sit down</span></div>
+    <div class="ex"><span class="src">encontramos<span class="arrow">+ nos</span></span><span class="res">encontramo-nos</span><span class="gl">we meet (each other)</span></div>
+  </div>
+
+  <p>One quick warning. With a plural subject, the reflexive can also mean <strong class="en">each other</strong>, not only <strong class="en">themselves</strong>. <span class="pt">Eles abraçam-se</span> usually means they hug each other. Context tells you which, and you can force the reciprocal reading with <span class="pt">um ao outro</span> if needed.</p>
+</section>
+
+<section>
+  <h2>10. Commands: the placement flip you will use daily</h2>
+  <p>Commands give the cleanest, most frequent example of the enclisis-to-proclisis rule, so they are worth a section of their own. An affirmative command takes the pronoun <strong class="en">after</strong> the verb with a hyphen. The moment you add <span class="pt">não</span>, the pronoun jumps <strong class="en">before</strong> the verb, exactly as the negation trigger requires. The pronoun itself does not change. Only its position flips.</p>
+
+  <div class="ex"><span class="src">Diz-me a verdade.</span><span class="arrow">&rarr;</span><span class="res">Não me digas a verdade.</span><span class="gl">Tell me the truth. &rarr; Do not tell me the truth.</span></div>
+  <div class="ex"><span class="src">Senta-te aqui.</span><span class="arrow">&rarr;</span><span class="res">Não te sentes ainda.</span><span class="gl">Sit here. &rarr; Do not sit down yet.</span></div>
+  <div class="ex"><span class="src">Dá-me o livro.</span><span class="arrow">&rarr;</span><span class="res">Não me dês o livro.</span><span class="gl">Give me the book. &rarr; Do not give me the book.</span></div>
+
+  <div class="card amber">
+    <h3>Two things the exam watches for</h3>
+    <p>First, the most common error from learners raised on Brazilian media is putting the pronoun before an affirmative command, as in <span class="pill brz">me diz</span>. In Portugal the affirmative command is <span class="pt">diz-me</span>, pronoun after the verb. Second, notice that the verb form itself changes between the two columns above: <span class="pt">senta</span> becomes <span class="pt">sentes</span>, <span class="pt">dá</span> becomes <span class="pt">dês</span>. The negative command uses a different (subjunctive) verb form. You will study that form in full later. For now, learn the pairs as set phrases and keep the placement rule straight: affirmative after, negative before.</p>
+  </div>
+
+  <p>One practical note for real life in Portugal. A bare command can sound blunt. Speakers soften requests with a question or the imperfect, for example <span class="pt">Passas-me o sal?</span> (Can you pass me the salt?) or <span class="pt">Queria um café, se faz favor.</span> (I would like a coffee, please.) The placement rule is the same, but the tone is gentler.</p>
+</section>
+
+<div class="tools-note">
+  <h3>Which tools drill this session</h3>
+  <p>This session needs a dedicated object-pronoun trainer that does not exist yet. No current tool drills enclitic placement, the proclisis triggers, the -lo / -no spelling change, the reflexive nós drop, the command flip, or the combined forms. Until that tool is built, the closest existing support is <strong class="en">sentence-builder</strong> for general word-order practice and <strong class="en">verb-trainer</strong> for the verb forms these pronouns attach to. See the flag below the self-check for what the missing tool should do.</p>
+</div>
+
+<section>
+  <h2>Self-check</h2>
+  <p>Answer each, then open the key. The last three items are applied production tasks, not just recognition.</p>
+
+  <div class="quiz-item">
+    <p class="q">1. Rewrite as a plain Portugal sentence: "I love you" (using tu).</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Amo-te.</span> Enclisis is the default. <span class="pill brz">Eu te amo</span> is Brazilian.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">2. Add "não" to <span class="pt">Vejo-te</span>. What happens to the pronoun?</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Não te vejo.</span> The negation triggers proclisis, so the pronoun moves before the verb and the hyphen disappears.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">3. Attach <span class="pt">o</span> to the infinitive <span class="pt">comprar</span>.</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">comprá-lo</span>. The -r drops, the pronoun becomes -lo, and the exposed -a takes an acute accent.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">4. Attach <span class="pt">o</span> to <span class="pt">compram</span> (they buy).</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">compram-no</span>. After a nasal ending, the pronoun gains an n and becomes -no.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">5. Combine: <span class="pt">Deu-me o livro</span> into one fused pronoun.</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Deu-mo.</span> me + o fuses to mo.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">6. Choose the right third-person pronoun: "I told him the truth." Disse-___ a verdade.</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Disse-lhe a verdade.</span> "To him" is an indirect object, so it takes <span class="pt">lhe</span>, not <span class="pt">o</span>.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">7. Is <span class="pt">dar-lhe-ei</span> correct, and what does it mean? When would it be wrong?</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans">It is correct mesoclisis: "I will give to him." It would be wrong if a proclisis trigger were present. With <span class="pt">não</span> you must write <span class="pt">Não lhe darei</span>, not <span class="pill brz">não dar-lhe-ei</span>.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">8. Applied task. You are writing a short polite message to a stranger (use the formal register). Say, in Portugal Portuguese: "I will call you tomorrow." Then rewrite it for a close friend.</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans">Formal: <span class="pt">Telefono-lhe amanhã.</span> The formal "you" takes the third-person indirect <span class="pt">lhe</span>. To a friend: <span class="pt">Telefono-te amanhã.</span> The informal tu takes <span class="pt">te</span>. Both keep enclisis because there is no trigger word.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">9. Attach the reflexive pronoun to the nós form: <span class="pt">levantamos</span> + <span class="pt">nos</span>.</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">levantamo-nos</span>. The final -s of the verb drops before enclitic -nos. Writing <span class="pill brz">levantamos-nos</span> is wrong in European Portuguese.</div></details>
+  </div>
+
+  <div class="quiz-item">
+    <p class="q">10. Make this command negative: <span class="pt">Diz-me a verdade.</span> What two things change?</p>
+    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Não me digas a verdade.</span> Two changes: the pronoun moves before the verb because <span class="pt">não</span> triggers proclisis, and the verb form itself changes from <span class="pt">diz</span> to the negative-command form <span class="pt">digas</span>.</div></details>
+  </div>
+</section>
+
+<section>
+  <h2>Flag: missing tool to build separately</h2>
+  <div class="card amber">
+    <h3>object-pronoun-trainer (does not exist yet)</h3>
+    <p>Session 17 has no existing tool that drills it. Per the build rules, I am flagging this rather than building it silently. The tool should drill, in stages: choosing the correct direct versus indirect pronoun for a third-person object; placing the pronoun by enclisis in plain sentences; flipping to proclisis when a trigger word is inserted, with the trigger list as the spine; applying the -lo and -no spelling changes after -r, -s, -z and nasal endings, including the accent; the reflexive nós drop (levantamo-nos); the affirmative-to-negative command flip (diz-me to não me digas); and assembling the combined forms (mo, to, lho and so on) with no-lo / vo-lo marked as recognition-only. It should use its own unique localStorage key for progress and follow the same palette and accessibility rules. Build it in a separate "PT Tool" chat before relying on it.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Session 17 / 24 &middot; European Portuguese &middot; A2 toward CIPLE</span>
+  <span class="credit">Built by Acadia and Alora Holve</span>
+</footer>
+
+</div>
+
+<div class="print-footer">European Portuguese &middot; Session 17 / 24 &middot; Object Pronouns and European Enclitic Placement</div>
+
+</body>
+</html>

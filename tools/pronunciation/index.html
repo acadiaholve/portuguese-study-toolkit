@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portuguese - Pronunciation Trainer</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#6C7782;--line:#DBD3C4;
+    --good:#1E7A52;--good-bg:#E4F1EA;--bad:#B4640A;--bad-bg:#FBEEDD;--radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);color:var(--ink);
+    font-family:"Lexend Deca",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    display:flex;justify-content:center;padding:22px 16px 70px;
+  }
+  .wrap{width:100%;max-width:680px}
+  header{margin-bottom:18px}
+  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
+  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .12s ease}
+  .tab:hover{border-color:var(--teal-bright)}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  .panel{display:none}
+  .panel.active{display:block}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 0 rgba(15,28,46,.04),0 6px 22px rgba(15,28,46,.05)}
+  .card h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--navy);margin:0 0 4px}
+  .card h2 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-left:8px}
+  .lead{color:var(--grey);font-size:15px;margin:0 0 16px}
+
+  .star{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 16px;font-size:16px}
+  .star b{color:var(--amber)}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:16px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--teal-deep);color:#fff;font-weight:700;font-size:13.5px;border-bottom:0}
+  thead th:first-child{border-top-left-radius:9px}
+  thead th:last-child{border-top-right-radius:9px}
+  tbody tr:nth-child(even){background:#fff}
+  .pt{font-weight:700;color:var(--navy)}
+  .say{font-style:italic;color:var(--teal-deep)}
+  .hl{color:var(--amber);font-weight:700}
+
+  /* drill */
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px;color:var(--grey);font-weight:600}
+  .bar b{color:var(--good)}
+  .bar button{background:none;border:0;color:var(--grey);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .progress > i{display:block;height:100%;background:var(--teal-bright);transition:width .25s ease}
+
+  .qword{text-align:center;margin:6px 0 4px}
+  .qword .w{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:42px;color:var(--navy);letter-spacing:.01em}
+  .qword .w .focus{color:var(--amber);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+  .qask{text-align:center;color:var(--ink);font-size:16px;margin:8px 0 20px}
+  .qask .pin{color:var(--amber);font-weight:700}
+
+  .opts{display:grid;gap:10px;margin-bottom:8px}
+  .opt{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:600;padding:14px 16px;border-radius:12px;cursor:pointer;text-align:left;transition:all .1s ease}
+  .opt:hover{border-color:var(--teal-bright)}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt:disabled{cursor:default}
+
+  .explain{min-height:24px;font-size:15px;margin:10px 0 0;color:var(--ink)}
+  .explain .say{font-size:16px}
+  .explain .rule{display:block;color:var(--grey);margin-top:4px}
+  .next{margin-top:16px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;padding:13px;cursor:pointer}
+  .next:hover{background:#16273c}
+
+  .setup .row{margin:0 0 16px}
+  .setup label.h{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--grey);margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .12s ease}
+  .chip:hover{border-color:var(--teal-bright)}
+  .chip[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+  .start{margin-top:8px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer}
+  .start:hover{background:#16273c}
+
+  .result{text-align:center}
+  .result .big{font-size:46px;font-weight:700;color:var(--teal-deep);font-family:"Space Grotesk",sans-serif;line-height:1;margin:6px 0}
+  .result .big span{font-size:22px;color:var(--grey)}
+
+  .hidden{display:none}
+  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  .footdoc a{color:var(--teal-deep)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Português de Portugal</p>
+    <h1>Pronunciation Trainer</h1>
+    <p class="sub">Learn the European Portuguese sound rules, then drill your ear on the tricky ones.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="learn">Learn the rules</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="drill">Drill</button>
+  </div>
+
+  <!-- LEARN -->
+  <section class="panel active" id="learn">
+    <div class="card">
+      <div class="star"><b>Read this first.</b> A letter <b>S</b> at the end of a word, or before another consonant, sounds like English <b>"sh,"</b> not "s." This is why <span class="pt">português</span> sounds like <span class="say">portu-GAYSH</span> and <span class="pt">está</span> sounds like <span class="say">shTA</span>. Spanish never does this; Portuguese does it constantly. Learn this one rule and half the mystery disappears.</div>
+      <p class="lead">CAPITALS mark the stressed syllable. "ny" = canyon, "ly" = million, "zh" = the soft sound in measure, "sh" = shoe, "oo" = food. "(ng)" or a trailing "ng" means the vowel is nasal, hummed through the nose, not a hard English "-ng."</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Consonants and the "sh" family</h2>
+      <table>
+        <thead><tr><th>Letter(s)</th><th>Rule</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">s</td><td>end of word / before a consonant → sh</td><td><span class="pt">português</span> → <span class="say">portu-GAYSH</span></td></tr>
+          <tr><td class="hl">s</td><td>between two vowels → z</td><td><span class="pt">casa</span> → <span class="say">KA-za</span></td></tr>
+          <tr><td>s</td><td>start of word → plain s</td><td><span class="pt">sol</span> → <span class="say">sol</span></td></tr>
+          <tr><td>ss</td><td>always plain s</td><td><span class="pt">nosso</span> → <span class="say">NO-soo</span></td></tr>
+          <tr><td class="hl">ch</td><td>always sh</td><td><span class="pt">chave</span> → <span class="say">SHAH-ve</span></td></tr>
+          <tr><td>x</td><td>often sh</td><td><span class="pt">peixe</span> → <span class="say">PAY-she</span></td></tr>
+          <tr><td class="hl">z</td><td>end of word → sh</td><td><span class="pt">faz</span> → <span class="say">fash</span></td></tr>
+          <tr><td>z</td><td>elsewhere → z</td><td><span class="pt">zero</span> → <span class="say">ZE-roo</span></td></tr>
+          <tr><td class="hl">j</td><td>always zh (measure)</td><td><span class="pt">joga</span> → <span class="say">ZHO-ga</span></td></tr>
+          <tr><td class="hl">g</td><td>before e or i → zh</td><td><span class="pt">gelado</span> → <span class="say">zhe-LA-doo</span></td></tr>
+          <tr><td>g</td><td>before a, o, u → hard g</td><td><span class="pt">gato</span> → <span class="say">GA-too</span></td></tr>
+          <tr><td class="hl">lh</td><td>ly (million)</td><td><span class="pt">milho</span> → <span class="say">MEE-lyoo</span></td></tr>
+          <tr><td class="hl">nh</td><td>ny (onion)</td><td><span class="pt">ninho</span> → <span class="say">NEE-nyoo</span></td></tr>
+        </tbody>
+      </table>
+      <div class="star"><b>Spanish habit to drop.</b> In Portuguese, j and soft g are the smooth measure sound (zh), never the Spanish jota. But lh = Spanish ll and nh = Spanish ñ, which is where your Spanish helps directly.</div>
+    </div>
+
+    <div class="card">
+      <h2>2. The c / ç / qu / gu rules</h2>
+      <table>
+        <thead><tr><th>Spelling</th><th>Rule</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>c (before a,o,u)</td><td>hard, k</td><td><span class="pt">casa</span> → <span class="say">KA-za</span></td></tr>
+          <tr><td>c (before e,i)</td><td>soft, s</td><td><span class="pt">cebola</span> → <span class="say">se-BO-la</span></td></tr>
+          <tr><td class="hl">ç</td><td>always soft, s</td><td><span class="pt">açúcar</span> → <span class="say">a-SOO-car</span></td></tr>
+          <tr><td>qu (before e,i)</td><td>u is silent, k</td><td><span class="pt">quinta</span> → <span class="say">KIN-ta</span></td></tr>
+          <tr><td>qu (before a,o)</td><td>u heard, kw</td><td><span class="pt">quadro</span> → <span class="say">KWA-droo</span></td></tr>
+          <tr><td>gu (before e,i)</td><td>u is silent, hard g</td><td><span class="pt">guitarra</span> → <span class="say">gee-TA-ra</span></td></tr>
+          <tr><td>gu (before a,o)</td><td>u heard, gw</td><td><span class="pt">água</span> → <span class="say">A-gwa</span></td></tr>
+        </tbody>
+      </table>
+      <div class="star"><b>Memory hook.</b> Before e or i, the u in qu/gu just keeps the sound hard and stays silent. Before a or o, you actually hear it as a "w."</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Vowels and the swallowed ones</h2>
+      <p class="lead">European Portuguese reduces or drops unstressed vowels, so words sound shorter and more clipped than their spelling. This is very different from Spanish, where every vowel is pronounced fully.</p>
+      <table>
+        <thead><tr><th>Vowel</th><th>When</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>a</td><td>stressed → ah (father)</td><td><span class="pt">casa</span> → <span class="say">KA-za</span></td></tr>
+          <tr><td>a</td><td>unstressed → uh, very short</td><td><span class="pt">banana</span> → <span class="say">b'-NA-n'</span></td></tr>
+          <tr><td class="hl">e</td><td>unstressed → often nearly silent</td><td><span class="pt">telefone</span> → <span class="say">t'-l'-FON</span></td></tr>
+          <tr><td class="hl">e</td><td>final → almost disappears</td><td><span class="pt">noite</span> → <span class="say">NOY-t'</span></td></tr>
+          <tr><td>o</td><td>stressed → o (go)</td><td><span class="pt">bola</span> → <span class="say">BO-la</span></td></tr>
+          <tr><td class="hl">o</td><td>unstressed / final → oo</td><td><span class="pt">gato</span> → <span class="say">GA-too</span></td></tr>
+          <tr><td>i</td><td>always → ee (see)</td><td><span class="pt">vida</span> → <span class="say">VEE-da</span></td></tr>
+          <tr><td>u</td><td>always → oo (food)</td><td><span class="pt">uva</span> → <span class="say">OO-va</span></td></tr>
+        </tbody>
+      </table>
+      <div class="star"><b>The big one.</b> A final <b>-o</b> is "oo," not "oh." <span class="pt">obrigado</span> = <span class="say">o-bree-GA-doo</span>. And unstressed <b>e</b> nearly vanishes: <span class="pt">de</span> sounds like a quick "d'."</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Nasal sounds</h2>
+      <p class="lead">Nasal vowels are hummed partly through the nose, like the vowel in "song" said without finishing the hard "-ng." A til (~) marks them, and so does a vowel followed by m or n at the end of a syllable.</p>
+      <table>
+        <thead><tr><th>Spelling</th><th>Sound</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">ão</td><td>owng</td><td><span class="pt">pão</span> → <span class="say">powng</span> (bread)</td></tr>
+          <tr><td>ões</td><td>oyngsh</td><td><span class="pt">botões</span> → <span class="say">bo-TOYNGSH</span></td></tr>
+          <tr><td>ã</td><td>ang</td><td><span class="pt">lã</span> → <span class="say">lang</span> (wool)</td></tr>
+          <tr><td>ãe</td><td>eyng</td><td><span class="pt">mãe</span> → <span class="say">meyng</span> (mother)</td></tr>
+          <tr><td>em / en (end)</td><td>eyng</td><td><span class="pt">bem</span> → <span class="say">beyng</span> (well)</td></tr>
+          <tr><td>im / in (end)</td><td>eeng</td><td><span class="pt">sim</span> → <span class="say">seeng</span> (yes)</td></tr>
+          <tr><td>om / on (end)</td><td>ong</td><td><span class="pt">bom</span> → <span class="say">bong</span> (good)</td></tr>
+          <tr><td>um / un (end)</td><td>oong</td><td><span class="pt">um</span> → <span class="say">oong</span> (a / one)</td></tr>
+        </tbody>
+      </table>
+      <div class="star"><b>Do not</b> pronounce the m or n as a real consonant. In <span class="pt">sim</span> or <span class="pt">bom</span>, the m/n just tells you the vowel is nasal; your lips do not close.</div>
+    </div>
+
+    <div class="card">
+      <h2>5. Ditongos — two vowels, one syllable</h2>
+      <table>
+        <thead><tr><th>Spelling</th><th>Sound</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>ai</td><td>eye</td><td><span class="pt">pai</span> → <span class="say">pie</span> (father)</td></tr>
+          <tr><td>ei</td><td>ay (say)</td><td><span class="pt">rei</span> → <span class="say">ray</span> (king)</td></tr>
+          <tr><td>oi</td><td>oy (boy)</td><td><span class="pt">boi</span> → <span class="say">boy</span> (ox)</td></tr>
+          <tr><td>au</td><td>ow (cow)</td><td><span class="pt">pau</span> → <span class="say">pow</span> (stick)</td></tr>
+          <tr><td>eu</td><td>eh-oo (one beat)</td><td><span class="pt">pneu</span> → <span class="say">pnew</span> (tyre)</td></tr>
+          <tr><td>ou</td><td>oh</td><td><span class="pt">couve</span> → <span class="say">KOH-ve</span> (cabbage)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6. Where does the stress go?</h2>
+      <table>
+        <thead><tr><th>Rule</th><th>Stress on</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Ends in a, e, o, m, s</td><td>second-to-last syllable</td><td><span class="say">ca-SA, ga-TO</span></td></tr>
+          <tr><td>Ends in any other consonant</td><td>last syllable</td><td><span class="say">a-ni-MAL, fa-LAR</span></td></tr>
+          <tr><td>Has an accent mark</td><td>the accented vowel, always</td><td><span class="say">Á-gua, ca-FÉ</span></td></tr>
+        </tbody>
+      </table>
+      <div class="star"><b>The accent mark is your friend.</b> Whenever you see á é í ó ú â ê ô, that exact vowel is stressed and you say it clearly; the rest of the word can blur around it.</div>
+    </div>
+
+    <div class="card">
+      <h2>The four rules that fix 90% of mistakes</h2>
+      <table>
+        <tbody>
+          <tr><td>1</td><td>final / pre-consonant <b>s</b> → sh</td></tr>
+          <tr><td>2</td><td>final <b>o</b> → oo</td></tr>
+          <tr><td>3</td><td>unstressed <b>e</b> nearly vanishes</td></tr>
+          <tr><td>4</td><td><b>j</b> and soft <b>g</b> are the measure sound (zh)</td></tr>
+        </tbody>
+      </table>
+      <button class="next" id="toDrill">Ready? Try the drill →</button>
+    </div>
+  </section>
+
+  <!-- DRILL -->
+  <section class="panel" id="drill">
+    <!-- setup -->
+    <div class="card setup" id="drillSetup">
+      <h2>Drill setup</h2>
+      <p class="lead">You will see a word with one part underlined. Choose how that part sounds. Pick which sound families to focus on.</p>
+      <div class="row">
+        <label class="h">Focus</label>
+        <div class="chips" id="focusChips"></div>
+      </div>
+      <div class="row">
+        <label class="h">Length</label>
+        <div class="chips" id="lenChips">
+          <button class="chip" data-len="10" aria-pressed="true">10</button>
+          <button class="chip" data-len="20" aria-pressed="false">20</button>
+          <button class="chip" data-len="0" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <button class="start" id="startDrill">Start drill</button>
+    </div>
+
+    <!-- quiz -->
+    <div class="card hidden" id="drillQuiz">
+      <div class="bar">
+        <span>Score <b id="scoreNow">0</b> / <span id="scoreTotal">0</span></span>
+        <span id="counter">1 / 10</span>
+        <button id="quitDrill">End</button>
+      </div>
+      <div class="progress"><i id="progBar" style="width:0%"></i></div>
+      <div class="qword"><div class="w" id="qWord"></div></div>
+      <div class="qask">How does the <span class="pin" id="qPin">underlined</span> part sound here?</div>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain"></div>
+      <button class="next hidden" id="nextBtn">Next</button>
+    </div>
+
+    <!-- results -->
+    <div class="card result hidden" id="drillResults">
+      <h2>Drill complete</h2>
+      <p class="big"><span id="rPct">0</span>% <span>correct</span></p>
+      <p class="sub" id="rLine"></p>
+      <button class="next" id="restartDrill">New drill</button>
+    </div>
+  </section>
+
+  <p class="footdoc">Portuguese Pronunciation Trainer · European Portuguese · <a href="../../index.html">All tools</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* tabs */
+const tabs=[...document.querySelectorAll(".tab")];
+function selectTab(name){
+  tabs.forEach(x=>x.setAttribute("aria-selected", x.dataset.panel===name?"true":"false"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+tabs.forEach(t=>t.onclick=()=>selectTab(t.dataset.panel));
+$("toDrill").onclick=()=>selectTab("drill");
+
+/* ===== DRILL DATA =====
+   Each item: word, focus part shown underlined, the family it belongs to,
+   the correct answer, distractor answers, and the rule explanation.
+   "idx" marks which character span to underline: [start,end).
+*/
+const FAMILIES = [
+  {key:"s",   label:'The "sh" S'},
+  {key:"o",   label:"Final o → oo"},
+  {key:"e",   label:"Swallowed e"},
+  {key:"jg",  label:"j / soft g (zh)"},
+  {key:"nasal",label:"Nasal vowels"},
+  {key:"qugu",label:"qu / gu"},
+];
+
+const ITEMS = [
+  // sh-S
+  { word:"português", span:[8,9], fam:"s", answer:'"sh" (shoe)', wrong:['"s" (sun)','"z" (zoo)'], say:"portu-GAYSH", rule:"A final S sounds like sh." },
+  { word:"os livros", span:[8,9], fam:"s", answer:'"sh" (shoe)', wrong:['"s" (sun)','"z" (zoo)'], say:"oosh LEE-vroosh", rule:"Final S before a pause or consonant → sh (both s's here)." },
+  { word:"está", span:[1,2], fam:"s", answer:'"sh" (shoe)', wrong:['"s" (sun)','"z" (zoo)'], say:"shTA", rule:"S before a consonant (here the t) → sh." },
+  { word:"casa", span:[2,3], fam:"s", answer:'"z" (zoo)', wrong:['"sh" (shoe)','"s" (sun)'], say:"KA-za", rule:"S between two vowels → z." },
+  { word:"sol", span:[0,1], fam:"s", answer:'"s" (sun)', wrong:['"sh" (shoe)','"z" (zoo)'], say:"sol", rule:"S at the start of a word → plain s." },
+  { word:"faz", span:[2,3], fam:"s", answer:'"sh" (shoe)', wrong:['"z" (zoo)','"s" (sun)'], say:"fash", rule:"A final Z also → sh." },
+  // final o
+  { word:"gato", span:[3,4], fam:"o", answer:'"oo" (food)', wrong:['"oh" (go)','"uh"'], say:"GA-too", rule:"A final unstressed o → oo, not oh." },
+  { word:"obrigado", span:[7,8], fam:"o", answer:'"oo" (food)', wrong:['"oh" (go)','"uh"'], say:"o-bree-GA-doo", rule:"Final o → oo." },
+  { word:"bola", span:[1,2], fam:"o", answer:'"oh" (go)', wrong:['"oo" (food)','"aw"'], say:"BO-la", rule:"A stressed o → oh (go). Only the final/unstressed o turns to oo." },
+  // swallowed e
+  { word:"noite", span:[4,5], fam:"e", answer:"almost silent", wrong:['"eh" (bet)','"ay" (say)'], say:"NOY-t'", rule:"A final e nearly disappears." },
+  { word:"telefone", span:[1,2], fam:"e", answer:"almost silent", wrong:['"ee" (see)','"eh" (bet)'], say:"t'-l'-FON", rule:"Unstressed e nearly vanishes." },
+  { word:"de", span:[1,2], fam:"e", answer:"almost silent", wrong:['"eh" (bet)','"ay" (say)'], say:"d'", rule:"Unstressed e → a quick, almost-silent sound." },
+  // j / soft g
+  { word:"joga", span:[0,1], fam:"jg", answer:'"zh" (measure)', wrong:['"h" (Spanish jota)','"j" (jump)'], say:"ZHO-ga", rule:"j is always the soft measure sound, never the Spanish jota." },
+  { word:"gelado", span:[0,1], fam:"jg", answer:'"zh" (measure)', wrong:['hard "g" (go)','"h"'], say:"zhe-LA-doo", rule:"g before e or i → zh." },
+  { word:"gato", span:[0,1], fam:"jg", answer:'hard "g" (go)', wrong:['"zh" (measure)','"h"'], say:"GA-too", rule:"g before a, o, u → hard g." },
+  // nasal
+  { word:"pão", span:[1,3], fam:"nasal", answer:'"owng" (nasal)', wrong:['"ow" (cow)','"ah-oh"'], say:"powng", rule:"ão is a nasal vowel, owng, hummed through the nose." },
+  { word:"sim", span:[1,3], fam:"nasal", answer:'"eeng" (nasal)', wrong:['"im" with hard m','"eem"'], say:"seeng", rule:"im at the end is nasal; the m only nasalizes, the lips do not close." },
+  { word:"bom", span:[1,3], fam:"nasal", answer:'"ong" (nasal)', wrong:['"om" with hard m','"oh-m"'], say:"bong", rule:"om at the end is nasal ong; do not sound the m." },
+  { word:"mãe", span:[1,3], fam:"nasal", answer:'"eyng" (nasal)', wrong:['"my"','"mah-eh"'], say:"meyng", rule:"ãe is a nasal diphthong, eyng." },
+  // qu / gu
+  { word:"quinta", span:[0,2], fam:"qugu", answer:'"k" (u silent)', wrong:['"kw"','"kee"'], say:"KIN-ta", rule:"qu before e or i: the u is silent, just k." },
+  { word:"quadro", span:[0,2], fam:"qugu", answer:'"kw"', wrong:['"k" (u silent)','"koo"'], say:"KWA-droo", rule:"qu before a or o: the u is heard as w." },
+  { word:"água", span:[1,3], fam:"qugu", answer:'"gw"', wrong:['hard "g" (u silent)','"goo"'], say:"A-gwa", rule:"gu before a or o: the u is heard as w." },
+];
+
+let focus=new Set(["s","o","e","jg","nasal","qugu"]);
+let len=10, pool=[], idx=0, score=0;
+
+// focus chips (default: the four high-value ones pressed, but all available)
+FAMILIES.forEach((f,i)=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.textContent=f.label;
+  b.setAttribute("aria-pressed","true");
+  b.dataset.fam=f.key;
+  b.onclick=()=>{
+    if(focus.has(f.key)){ if(focus.size>1){focus.delete(f.key);b.setAttribute("aria-pressed","false");} }
+    else { focus.add(f.key); b.setAttribute("aria-pressed","true"); }
+  };
+  $("focusChips").appendChild(b);
+});
+$("lenChips").querySelectorAll(".chip").forEach(b=>{
+  b.onclick=()=>{ $("lenChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); len=+b.dataset.len; };
+});
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+$("startDrill").onclick=()=>{
+  pool=shuffle(ITEMS.filter(it=>focus.has(it.fam)));
+  if(len>0) pool=pool.slice(0,len);
+  if(pool.length===0) return;
+  idx=0; score=0;
+  $("drillSetup").classList.add("hidden");
+  $("drillResults").classList.add("hidden");
+  $("drillQuiz").classList.remove("hidden");
+  $("scoreTotal").textContent=pool.length;
+  showItem();
+};
+
+function underline(word,span){
+  const a=word.slice(0,span[0]), b=word.slice(span[0],span[1]), c=word.slice(span[1]);
+  return `${a}<span class="focus">${b}</span>${c}`;
+}
+
+function showItem(){
+  const it=pool[idx];
+  $("qWord").innerHTML=underline(it.word,it.span);
+  $("counter").textContent=`${idx+1} / ${pool.length}`;
+  $("scoreNow").textContent=score;
+  $("progBar").style.width=`${(idx/pool.length)*100}%`;
+  $("explain").innerHTML=""; $("nextBtn").classList.add("hidden");
+  const choices=shuffle([it.answer,...it.wrong]);
+  const box=$("opts"); box.innerHTML="";
+  choices.forEach(ch=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.textContent=ch;
+    b.onclick=()=>answer(b,ch,it);
+    box.appendChild(b);
+  });
+}
+
+function answer(btn,choice,it){
+  [...$("opts").children].forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===it.answer) b.classList.add("correct");
+  });
+  const ok=choice===it.answer;
+  if(ok){ score++; $("scoreNow").textContent=score; }
+  else btn.classList.add("wrong");
+  $("explain").innerHTML=`<span class="say">${it.word} → ${it.say}</span><span class="rule">${it.rule}</span>`;
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").focus();
+}
+
+$("nextBtn").onclick=()=>{
+  idx++;
+  if(idx>=pool.length){ results(); return; }
+  showItem();
+};
+$("quitDrill").onclick=()=>results();
+
+function results(){
+  $("drillQuiz").classList.add("hidden");
+  $("drillResults").classList.remove("hidden");
+  const done=idx; // answered so far
+  const pct=Math.round((score/Math.max(pool.length,1))*100);
+  $("rPct").textContent=pct;
+  $("rLine").textContent=`You got ${score} of ${pool.length}.`;
+}
+$("restartDrill").onclick=()=>{
+  $("drillResults").classList.add("hidden");
+  $("drillSetup").classList.remove("hidden");
+};
+</script>
+</body>
+</html>

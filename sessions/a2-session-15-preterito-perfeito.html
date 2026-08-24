@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A2. Session 15. Pretérito Perfeito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E;
+  --teal:#006060;
+  --amber:#C85200;
+  --cream:#F6F2E9;
+  --paper:#FBF9F4;
+  --ink:#14202E;
+  --grey:#4A5A66;
+  --line:#DCD6C7;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Lexend Deca',system-ui,sans-serif;
+  font-weight:400;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.65;
+  margin:0;
+  padding:0 20px 80px;
+}
+.wrap{max-width:820px;margin:0 auto;}
+
+/* Header */
+header{
+  background:var(--paper);
+  border-bottom:3px solid var(--teal);
+  margin:0 -20px 40px;
+  padding:34px 20px 26px;
+}
+.header-inner{max-width:820px;margin:0 auto;}
+.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin-bottom:14px;
+}
+.eyebrow .count{font-weight:700;}
+.eyebrow .count .total{color:var(--teal);}
+.eyebrow .divider{
+  width:1px;
+  height:14px;
+  background:var(--line);
+  display:inline-block;
+}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:2rem;
+  line-height:1.15;
+  color:var(--navy);
+  margin:0 0 8px;
+  letter-spacing:-0.01em;
+}
+.subtitle{
+  font-size:1.02rem;
+  color:var(--grey);
+  margin:0;
+  max-width:60ch;
+}
+
+/* Typography */
+h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:1.42rem;
+  color:var(--navy);
+  margin:48px 0 6px;
+  letter-spacing:-0.01em;
+  border-bottom:1px solid var(--line);
+  padding-bottom:7px;
+}
+h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:1.12rem;
+  color:var(--teal);
+  margin:30px 0 8px;
+}
+p{margin:0 0 14px;}
+strong{color:var(--ink);}
+.pt{color:var(--teal);font-weight:500;}
+.eng{color:var(--navy);font-weight:600;}
+.hint{color:var(--grey);font-style:italic;}
+
+/* Pills */
+.pill{
+  display:inline-block;
+  font-size:0.82rem;
+  font-weight:500;
+  padding:1px 9px;
+  border-radius:11px;
+  border:1px solid var(--teal);
+  color:var(--teal);
+  background:transparent;
+  line-height:1.6;
+  white-space:nowrap;
+}
+.pill.brz{
+  border:1px dashed var(--amber);
+  color:var(--amber);
+}
+.brz::before{content:"BR ";font-weight:600;}
+
+/* Cards */
+.card{
+  background:transparent;
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal);
+  border-radius:4px;
+  padding:16px 20px;
+  margin:20px 0;
+}
+.card.amber{border-left-color:var(--amber);}
+.card h3{margin-top:0;}
+.card .label{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color:var(--teal);
+  display:block;
+  margin-bottom:4px;
+}
+.card.amber .label{color:var(--amber);}
+
+/* Tables */
+.table-scroll{overflow-x:auto;margin:18px 0;}
+table{
+  border-collapse:collapse;
+  width:100%;
+  font-size:0.96rem;
+}
+thead th{
+  background:transparent;
+  color:var(--navy);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  text-align:left;
+  padding:9px 12px;
+  border-bottom:2px solid var(--teal);
+  vertical-align:bottom;
+}
+tbody td{
+  padding:8px 12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+tbody tr:last-child td{border-bottom:none;}
+.ref-hint{
+  font-size:0.86rem;
+  color:var(--grey);
+  font-style:italic;
+  margin:24px 0 6px;
+}
+.ref-hint::before{content:"\1F5A8  ";font-style:normal;}
+
+/* Examples */
+.ex{
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.ex:last-child{border-bottom:none;}
+.ex .pt-line{font-size:1.02rem;margin-bottom:2px;}
+.ex .en-line{color:var(--grey);font-size:0.94rem;}
+
+/* Legend */
+.legend{
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:16px 20px;
+  margin:22px 0;
+}
+.legend h3{margin-top:0;font-size:1rem;color:var(--navy);}
+.legend ul{list-style:none;margin:0;padding:0;}
+.legend li{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  padding:5px 0;
+  font-size:0.95rem;
+}
+.swatch{
+  flex:0 0 auto;
+  width:34px;
+  height:16px;
+  border-radius:3px;
+  display:inline-block;
+  position:relative;
+  top:2px;
+}
+.sw-teal{border:2px solid var(--teal);}
+.sw-amber{border:2px dashed var(--amber);}
+.sw-navy{border:2px dotted var(--navy);}
+.sw-grey{border:1px solid var(--grey);}
+
+/* Self-check */
+.quiz-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.quiz-item:last-of-type{border-bottom:none;}
+.quiz-item .q{font-weight:500;margin-bottom:4px;}
+details.answer{
+  margin-top:6px;
+  border:1px solid var(--line);
+  border-left:3px solid var(--teal);
+  border-radius:3px;
+  padding:0;
+}
+details.answer summary{
+  cursor:pointer;
+  padding:7px 12px;
+  font-size:0.9rem;
+  font-weight:500;
+  color:var(--teal);
+  font-family:'Space Grotesk',sans-serif;
+  list-style:none;
+}
+details.answer summary::-webkit-details-marker{display:none;}
+details.answer summary::before{content:"\25B8  ";}
+details.answer[open] summary::before{content:"\25BE  ";}
+details.answer .answer-body{
+  padding:0 12px 12px;
+  font-size:0.95rem;
+}
+
+/* Tools note */
+.tools-note{
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal);
+  border-radius:4px;
+  padding:14px 20px;
+  margin:30px 0;
+}
+.tools-note h3{margin-top:0;color:var(--teal);font-size:1.02rem;}
+.tools-note p{margin-bottom:0;font-size:0.95rem;}
+
+a{color:var(--teal);}
+
+/* Footer */
+footer{
+  margin-top:54px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:0.88rem;
+  color:var(--grey);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+footer .credit{font-weight:500;color:var(--navy);}
+
+.print-footer{display:none;}
+
+/* Print */
+@media print{
+  @page{margin:14mm 14mm 18mm 14mm;}
+  body{padding:0;font-size:10.5pt;line-height:1.5;color:#000;}
+  header{margin:0 0 18px;padding:14px 0;border-bottom:2px solid var(--teal);background:transparent;}
+  h1{font-size:18pt;}
+  h2{margin:22px 0 4px;font-size:14pt;page-break-after:avoid;}
+  h3{page-break-after:avoid;}
+  .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid;padding:10px 14px;}
+  tr,.ex{page-break-inside:avoid;}
+  thead{display:table-header-group;}
+  details.answer{page-break-inside:avoid;}
+  details.answer[open] .answer-body{display:block;}
+  details.answer summary{display:none;}
+  .ref-table{page-break-before:always;page-break-inside:avoid;}
+  .ref-hint{display:none;}
+  tbody td{padding:5px 10px;}
+  .print-footer{
+    display:block;
+    position:fixed;
+    bottom:0;left:0;right:0;
+    font-size:8pt;
+    color:#000;
+    border-top:0.5px solid var(--line);
+    padding-top:3px;
+    text-align:center;
+  }
+  footer{margin-top:30px;}
+  a{color:#000;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">
+      <span class="count">Session 15 <span class="total">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese · A2 toward CIPLE</span>
+    </div>
+    <h1>Pretérito Perfeito — the simple past</h1>
+    <p class="subtitle">The tense for finished, completed actions. This is the first A2 session and the
+    backbone of every past-tense story you will read, write, or tell on the exam.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2>How to use this guide</h2>
+<p>Read the explanation first, work the examples, then practise with the tools named at the end. The
+self-check at the bottom has a full answer key. The irregular verb table is built to be printed on its
+own as a desk or wall sheet.</p>
+
+<div class="legend">
+  <h3>What the colors mean</h3>
+  <ul>
+    <li><span class="swatch sw-teal"></span><span><span class="pt">teal</span> = the Portuguese form to learn (example: <span class="pt">fui</span>).</span></li>
+    <li><span class="swatch sw-amber"></span><span>amber with a BR tag = a Brazilian form to recognise but not use (example: <span class="pill brz">trem</span>).</span></li>
+    <li><span class="swatch sw-navy"></span><span>bold navy = an emphasised English term (example: <span class="eng">completed action</span>).</span></li>
+    <li><span class="swatch sw-grey"></span><span><span class="hint">grey italic</span> = a pronunciation hint for an American ear (example: <span class="hint">FOO-ee</span>).</span></li>
+  </ul>
+</div>
+
+<h2>What this tense is for</h2>
+<p>The pretérito perfeito names an action that is <span class="eng">finished</span> and viewed as a
+single completed event. In English it usually matches "I ate," "I went," "I did." If the action started
+and ended in the past and you can point to it as one whole thing, this is the tense you reach for.</p>
+<p>Contrast it with the imperfeito, which is the tense for description and habit in the past. That is
+Session 16. For now, hold one idea: pretérito perfeito is the camera shutter, one click, one finished
+moment.</p>
+
+<div class="card">
+  <span class="label">Trigger words</span>
+  <p>These words usually signal the pretérito perfeito because they point to a
+  finished moment: <span class="pt">ontem</span> (yesterday), <span class="pt">na semana passada</span>
+  (last week), <span class="pt">no ano passado</span> (last year),
+  <span class="pt">de repente</span> (suddenly), <span class="pt">já</span> (already).</p>
+  <p style="margin-bottom:0">One more, and a common trap: <span class="pt">há</span> plus a time span means
+  "ago." <span class="pt">Cheguei há dois dias</span> means "I arrived two days ago." Do not confuse this
+  <span class="pt">há</span> (from haver) with the preposition <span class="pt">à</span>. They sound close
+  but the spelling separates them.</p>
+</div>
+
+<h2>Regular verbs: the three patterns</h2>
+<p>Drop the infinitive ending (-ar, -er, -ir) and add the endings below to the stem. The
+<span class="pt">nós</span> form of -ar verbs is the same as the present tense, so context tells you the
+tense. The -er and -ir endings are identical to each other.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr>
+      <th>Pronoun</th>
+      <th>-ar (<span class="pt">falar</span>)</th>
+      <th>-er (<span class="pt">comer</span>)</th>
+      <th>-ir (<span class="pt">partir</span>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>eu</td><td><span class="pt">falei</span></td><td><span class="pt">comi</span></td><td><span class="pt">parti</span></td></tr>
+    <tr><td>tu</td><td><span class="pt">falaste</span></td><td><span class="pt">comeste</span></td><td><span class="pt">partiste</span></td></tr>
+    <tr><td>ele / ela / você</td><td><span class="pt">falou</span></td><td><span class="pt">comeu</span></td><td><span class="pt">partiu</span></td></tr>
+    <tr><td>nós</td><td><span class="pt">falámos</span></td><td><span class="pt">comemos</span></td><td><span class="pt">partimos</span></td></tr>
+    <tr><td>eles / elas / vocês</td><td><span class="pt">falaram</span></td><td><span class="pt">comeram</span></td><td><span class="pt">partiram</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card amber">
+  <span class="label">European spelling point</span>
+  <p style="margin-bottom:0">In Portugal the <span class="pt">nós</span> past of -ar verbs carries an
+  acute accent: <span class="pt">falámos</span> (we spoke, past) versus <span class="pt">falamos</span>
+  (we speak, present). The accent marks the open vowel and separates the two tenses in writing. Brazilian
+  spelling drops this accent <span class="pill brz">falamos</span> for both, so write the accented Portugal
+  form on the exam.</p>
+</div>
+
+<h3>Worked examples, regular</h3>
+<div class="ex">
+  <div class="pt-line"><span class="pt">Ontem falei com a minha mãe.</span></div>
+  <div class="en-line">Yesterday I spoke with my mother.</div>
+</div>
+<div class="ex">
+  <div class="pt-line"><span class="pt">Nós comemos o pequeno-almoço às oito.</span> <span class="pill brz">café da manhã</span></div>
+  <div class="en-line">We ate breakfast at eight.</div>
+</div>
+<div class="ex">
+  <div class="pt-line"><span class="pt">Eles partiram para o Porto na semana passada.</span></div>
+  <div class="en-line">They left for Porto last week.</div>
+</div>
+
+<h2>Spelling-change verbs: predictable, not random</h2>
+<p>Some -ar verbs change a letter in the <span class="eng">eu</span> form only, to keep the sound the
+stem had in the infinitive. This follows the same c and g sound rule from Session 1: c and g are soft
+before e and i, hard before a, o, u. To keep the hard sound before the past ending -ei, the spelling
+shifts.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr>
+      <th>Infinitive</th>
+      <th>eu form</th>
+      <th>Why</th>
+      <th>Pronunciation hint</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="pt">ficar</span> (to stay)</td><td><span class="pt">fiquei</span></td><td>c becomes qu to keep the hard k</td><td><span class="hint">fee-KAY</span></td></tr>
+    <tr><td><span class="pt">chegar</span> (to arrive)</td><td><span class="pt">cheguei</span></td><td>g becomes gu to keep the hard g</td><td><span class="hint">shuh-GAY</span></td></tr>
+    <tr><td><span class="pt">começar</span> (to begin)</td><td><span class="pt">comecei</span></td><td>ç becomes c before e</td><td><span class="hint">koo-muh-SAY</span></td></tr>
+    <tr><td><span class="pt">pagar</span> (to pay)</td><td><span class="pt">paguei</span></td><td>g becomes gu to keep the hard g</td><td><span class="hint">pah-GAY</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Only the <span class="pt">eu</span> form changes. Every other form is regular:
+<span class="pt">ficaste, ficou, ficámos, ficaram</span>.</p>
+
+<h2>The irregular verbs you cannot avoid</h2>
+<p>These verbs are the most common ones in the language, which is exactly why they refuse to follow the
+pattern. You will not read a single past-tense paragraph without several of them. Learn these as whole
+sets, the way you learned ser and estar in the present. The table below is the reference sheet for this
+session.</p>
+
+<div class="card amber">
+  <span class="label">The trap nobody warns you about</span>
+  <p style="margin-bottom:0"><span class="pt">Ser</span> (to be) and <span class="pt">ir</span> (to go)
+  are <span class="eng">identical</span> in this tense: <span class="pt">fui, foste, foi, fomos,
+  foram</span>. Context alone tells them apart. <span class="pt">Fui médica</span> means "I was a doctor"
+  (ser). <span class="pt">Fui ao Porto</span> means "I went to Porto" (ir). The clue is what follows: a
+  place or direction after the verb points to ir, a description points to ser.</p>
+</div>
+
+<p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+<div class="table-scroll ref-table">
+<table>
+  <thead>
+    <tr>
+      <th>Verb</th>
+      <th>eu</th>
+      <th>tu</th>
+      <th>ele/ela</th>
+      <th>nós</th>
+      <th>eles/elas</th>
+      <th>eu sounds like</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="pt">ser / ir</span> (be / go)</td><td><span class="pt">fui</span></td><td><span class="pt">foste</span></td><td><span class="pt">foi</span></td><td><span class="pt">fomos</span></td><td><span class="pt">foram</span></td><td><span class="hint">FOO-ee</span></td></tr>
+    <tr><td><span class="pt">ter</span> (have)</td><td><span class="pt">tive</span></td><td><span class="pt">tiveste</span></td><td><span class="pt">teve</span></td><td><span class="pt">tivemos</span></td><td><span class="pt">tiveram</span></td><td><span class="hint">TEE-vuh</span></td></tr>
+    <tr><td><span class="pt">estar</span> (be)</td><td><span class="pt">estive</span></td><td><span class="pt">estiveste</span></td><td><span class="pt">esteve</span></td><td><span class="pt">estivemos</span></td><td><span class="pt">estiveram</span></td><td><span class="hint">sh-TEE-vuh</span></td></tr>
+    <tr><td><span class="pt">fazer</span> (do/make)</td><td><span class="pt">fiz</span></td><td><span class="pt">fizeste</span></td><td><span class="pt">fez</span></td><td><span class="pt">fizemos</span></td><td><span class="pt">fizeram</span></td><td><span class="hint">feesh</span></td></tr>
+    <tr><td><span class="pt">poder</span> (can)</td><td><span class="pt">pude</span></td><td><span class="pt">pudeste</span></td><td><span class="pt">pôde</span></td><td><span class="pt">pudemos</span></td><td><span class="pt">puderam</span></td><td><span class="hint">POO-duh</span></td></tr>
+    <tr><td><span class="pt">dizer</span> (say)</td><td><span class="pt">disse</span></td><td><span class="pt">disseste</span></td><td><span class="pt">disse</span></td><td><span class="pt">dissemos</span></td><td><span class="pt">disseram</span></td><td><span class="hint">DEE-suh</span></td></tr>
+    <tr><td><span class="pt">ver</span> (see)</td><td><span class="pt">vi</span></td><td><span class="pt">viste</span></td><td><span class="pt">viu</span></td><td><span class="pt">vimos</span></td><td><span class="pt">viram</span></td><td><span class="hint">vee</span></td></tr>
+    <tr><td><span class="pt">vir</span> (come)</td><td><span class="pt">vim</span></td><td><span class="pt">vieste</span></td><td><span class="pt">veio</span></td><td><span class="pt">viemos</span></td><td><span class="pt">vieram</span></td><td><span class="hint">veeng</span></td></tr>
+    <tr><td><span class="pt">querer</span> (want)</td><td><span class="pt">quis</span></td><td><span class="pt">quiseste</span></td><td><span class="pt">quis</span></td><td><span class="pt">quisemos</span></td><td><span class="pt">quiseram</span></td><td><span class="hint">keesh</span></td></tr>
+    <tr><td><span class="pt">trazer</span> (bring)</td><td><span class="pt">trouxe</span></td><td><span class="pt">trouxeste</span></td><td><span class="pt">trouxe</span></td><td><span class="pt">trouxemos</span></td><td><span class="pt">trouxeram</span></td><td><span class="hint">TROH-suh</span></td></tr>
+    <tr><td><span class="pt">pôr</span> (put)</td><td><span class="pt">pus</span></td><td><span class="pt">puseste</span></td><td><span class="pt">pôs</span></td><td><span class="pt">pusemos</span></td><td><span class="pt">puseram</span></td><td><span class="hint">poosh</span></td></tr>
+    <tr><td><span class="pt">dar</span> (give)</td><td><span class="pt">dei</span></td><td><span class="pt">deste</span></td><td><span class="pt">deu</span></td><td><span class="pt">demos</span></td><td><span class="pt">deram</span></td><td><span class="hint">day</span></td></tr>
+    <tr><td><span class="pt">saber</span> (know)</td><td><span class="pt">soube</span></td><td><span class="pt">soubeste</span></td><td><span class="pt">soube</span></td><td><span class="pt">soubemos</span></td><td><span class="pt">souberam</span></td><td><span class="hint">SOH-buh</span></td></tr>
+    <tr><td><span class="pt">haver</span> (there was)</td><td>—</td><td>—</td><td><span class="pt">houve</span></td><td>—</td><td>—</td><td><span class="hint">OH-vuh</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p><span class="pt">Houve</span> is the past of <span class="pt">há</span> and means "there was" or
+"there were." It does not change for number: <span class="pt">houve um problema</span> (there was a
+problem), <span class="pt">houve muitos carros</span> (there were many cars).</p>
+<p><span class="pt">Saber</span> shifts meaning in this tense. In the present it means "to know." In the
+pretérito perfeito it means "found out" or "learned": <span class="pt">Soube ontem que ela chegou</span>
+means "I found out yesterday that she arrived," not "I knew."</p>
+
+<h3>Worked examples, irregular</h3>
+<div class="ex">
+  <div class="pt-line"><span class="pt">Fiz o trabalho e depois fui para casa.</span></div>
+  <div class="en-line">I did the work and then I went home.</div>
+</div>
+<div class="ex">
+  <div class="pt-line"><span class="pt">Eles tiveram um problema com o comboio.</span> <span class="pill brz">trem</span></div>
+  <div class="en-line">They had a problem with the train.</div>
+</div>
+<div class="ex">
+  <div class="pt-line"><span class="pt">Ela disse que não pôde vir ontem.</span></div>
+  <div class="en-line">She said she could not come yesterday.</div>
+</div>
+
+<h2>Reflexive verbs in the past</h2>
+<p>Session 9 taught reflexive verbs for daily routine. In the pretérito perfeito the reflexive pronoun
+attaches to the end of the verb with a hyphen, the same European enclitic placement you will study fully
+in Session 17. For now, learn the pattern for routine narration, since "what I did yesterday" is the most
+common A2 writing prompt and it runs on these verbs.</p>
+
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Pronoun</th><th><span class="pt">levantar-se</span> (to get up)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>eu</td><td><span class="pt">levantei-me</span></td></tr>
+    <tr><td>tu</td><td><span class="pt">levantaste-te</span></td></tr>
+    <tr><td>ele / ela / você</td><td><span class="pt">levantou-se</span></td></tr>
+    <tr><td>nós</td><td><span class="pt">levantámo-nos</span></td></tr>
+    <tr><td>eles / elas / vocês</td><td><span class="pt">levantaram-se</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Note the <span class="pt">nós</span> form drops the final s of the verb before <span class="pt">-nos</span>:
+<span class="pt">levantámo-nos</span>, not levantámos-nos. One important exception: after a negative word the
+pronoun moves to the front, before the verb. <span class="pt">Não me levantei cedo</span> (I did not get up
+early), not <span class="pt">não levantei-me</span>. The same fronting happens after question words and a few
+other triggers, covered in full in Session 17.</p>
+
+<h2>Saying no, and "already" versus "not yet"</h2>
+<p>To make a past sentence negative, place <span class="pt">não</span> before the verb:
+<span class="pt">Não fui ao trabalho</span> (I did not go to work). Two high-frequency partners of this tense
+are worth fixing now:</p>
+<div class="card">
+  <p style="margin-bottom:0"><span class="pt">já</span> = already, used with the pretérito perfeito for
+  something done. <span class="pt">Já comi</span> (I already ate). <span class="pt">Já foste ao Porto?</span>
+  (Have you been to Porto?). The negative partner is <span class="pt">ainda não</span> = not yet.
+  <span class="pt">Ainda não fui</span> (I have not been yet). These two questions and answers appear
+  constantly in the CIPLE speaking and listening parts.</p>
+</div>
+
+<h2>A note on Brazilian contrast for this tense</h2>
+<p>The pretérito perfeito forms themselves are almost the same in Portugal and Brazil, so this is not a
+tense where Brazilian endings lose you marks. The one written difference is the accented Portugal
+<span class="pt">nós</span> form of -ar verbs (<span class="pt">falámos</span>), shown above. The marks
+you do lose come from vocabulary inside your past sentences, the same Portugal-versus-Brazil word choices
+from earlier sessions: <span class="pt">comboio</span> <span class="pill brz">trem</span>,
+<span class="pt">autocarro</span> <span class="pill brz">ônibus</span>,
+<span class="pt">pequeno-almoço</span> <span class="pill brz">café da manhã</span>. Keep using the
+Portugal words when you narrate the past.</p>
+
+<h2>Building a short past narrative for the exam</h2>
+<p>The CIPLE writing tasks ask for a short text of 25 to 35 words and a longer one of 60 to 80 words. A
+common prompt asks what you did yesterday or on a recent trip. Chain finished actions with simple
+connectors and stay inside the word count. Here is a 28-word model:</p>
+<div class="card">
+  <p style="margin-bottom:0"><span class="pt">Ontem acordei às sete, tomei o pequeno-almoço e fui trabalhar de autocarro. À tarde, encontrei uma amiga e bebemos um café. À noite, fiquei em casa e li um livro.</span><br>
+  <span class="hint">Yesterday I woke at seven, had breakfast, and went to work by bus. In the afternoon I met a friend and we drank a coffee. At night I stayed home and read a book.</span></p>
+</div>
+
+<h2>Hearing these words</h2>
+<p>The written hints after each word are your core reading aid. To hear any word spoken, search the word
+together with "European Portuguese pronunciation." Good places to listen are Forvo and the Wikimedia
+Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice.
+For phonetic symbols you can read, see the
+<a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese
+pronunciation appendix</a>.</p>
+
+<div class="tools-note">
+  <h3>Practice tools for this session</h3>
+  <p>This session needs a dedicated pretérito perfeito drill that does not exist yet. See the build note
+  in the delivery summary. The existing <strong>verb-trainer</strong> and
+  <strong>conjugation-guide</strong> tools can carry partial practice in the meantime if they are set to
+  past-tense items, but they were not built for the full irregular set this session teaches.</p>
+</div>
+
+<h2>Self-check</h2>
+<p>Cover the answers, work each item, then open the key.</p>
+
+<div class="quiz-item">
+  <div class="q">1. Put into the pretérito perfeito: <span class="pt">Eu (falar)</span> com o médico.</div>
+  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Eu falei com o médico.</span> (Regular -ar, eu ending -ei.)</div></details>
+</div>
+
+<div class="quiz-item">
+  <div class="q">2. Put into the pretérito perfeito: <span class="pt">Nós (chegar)</span> tarde. Watch the spelling.</div>
+  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Nós chegámos tarde.</span> The nós form takes the regular ending plus the Portugal accent. The gu spelling change happens only in the eu form (<span class="pt">cheguei</span>), not here.</div></details>
+</div>
+
+<div class="quiz-item">
+  <div class="q">3. Translate, then say which verb it is: <span class="pt">Fui ao supermercado.</span></div>
+  <details class="answer"><summary>Show answer</summary><div class="answer-body">"I went to the supermarket." The verb is <span class="pt">ir</span> (to go), shown by the direction <span class="pt">ao supermercado</span> after it. The form is identical to ser, so the context decides.</div></details>
+</div>
+
+<div class="quiz-item">
+  <div class="q">4. Fill the gap with the past of <span class="pt">fazer</span>: <span class="pt">O que é que tu ____ ontem?</span></div>
+  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">O que é que tu fizeste ontem?</span> (What did you do yesterday?)</div></details>
+</div>
+
+<div class="quiz-item">
+  <div class="q">5. Put into the pretérito perfeito, watching the reflexive pronoun: <span class="pt">Eu (deitar-se)</span> tarde ontem.</div>
+  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Eu deitei-me tarde ontem.</span> (I went to bed late yesterday.) The pronoun <span class="pt">-me</span> attaches to the end with a hyphen. If you add <span class="pt">não</span>, it moves to the front: <span class="pt">Não me deitei tarde.</span></div></details>
+</div>
+
+<div class="quiz-item">
+  <div class="q">6. Answer in the negative using "not yet": <span class="pt">Já foste à farmácia?</span></div>
+  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Ainda não fui.</span> (Not yet. / I have not been yet.) <span class="pt">Ainda não</span> is the standard partner to <span class="pt">já</span>.</div></details>
+</div>
+
+<div class="quiz-item">
+  <div class="q">7. Applied. In 25 to 35 words, write three things you did yesterday, in order, using the pretérito perfeito and at least one irregular verb. Use Portugal vocabulary.</div>
+  <details class="answer"><summary>Show a model answer</summary><div class="answer-body"><span class="pt">Ontem levantei-me cedo, fui ao trabalho de comboio e tive uma reunião longa. Depois almocei com colegas e, à noite, fiz o jantar em casa.</span> (25 words. Irregulars used: <span class="pt">fui, tive, fiz</span>. Portugal words: <span class="pt">comboio</span>. Reflexive past: <span class="pt">levantei-me</span>.)</div></details>
+</div>
+
+<footer>
+  <span>Session 15 / 24 · European Portuguese · A2 toward CIPLE</span>
+  <span class="credit">Built by Acadia and Alora Holve</span>
+</footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 15 / 24 · Pretérito Perfeito — the simple past</div>
+
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping, Clothing &amp; Colours — Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;--teal:#006060;--amber:#C85200;--cream:#F6F2E9;
+    --paper:#FBF9F4;--ink:#14202E;--grey:#4A5A66;--line:#DCD6C7;
+    --good:#1b6e3c;--bad:#b3331b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Lexend Deca',sans-serif;background:#fff;color:var(--ink);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+  header{background:#fff;border-bottom:3px solid var(--teal);padding:34px 20px 24px}
+  .hi{max-width:760px;margin:0 auto}
+  .eyebrow{
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.78rem;color:var(--grey);margin-bottom:10px;
+  }
+  .eyebrow .count{color:var(--navy);font-weight:600}
+  .eyebrow .count .tot{color:var(--teal)}
+  .eyebrow .divider{width:1px;height:13px;background:var(--line)}
+  header h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.4rem,4.5vw,2rem);color:var(--navy)}
+  header p{font-weight:300;color:var(--grey);margin-top:8px;font-size:.95rem}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 6px}
+  .tab{
+    font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.84rem;
+    border:1px solid var(--line);background:transparent;color:var(--teal);
+    padding:9px 15px;border-radius:30px;cursor:pointer;transition:.15s;
+  }
+  .tab:hover{border-color:var(--teal)}
+  .tab[aria-selected="true"]{border-color:var(--teal);color:#fff;background:var(--teal)}
+  .tab:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+  .panel{display:none;margin-top:20px}
+  .panel.active{display:block}
+  .card{background:transparent;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:14px}
+
+  .ptbig{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.5rem;color:var(--teal);text-align:center;margin:8px 0}
+  .en{text-align:center;color:var(--grey);font-size:1rem}
+  .say{text-align:center;font-style:italic;color:var(--grey);font-size:.86rem;margin-top:4px}
+  .brn{text-align:center;font-size:.82rem;margin-top:10px}
+  .brz{
+    display:inline-block;border:1px dashed var(--amber);color:var(--amber);
+    border-radius:20px;padding:1px 9px;font-size:.8rem;font-weight:500;
+  }
+  .brz::before{content:"BR ";font-weight:700}
+
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  button.act{
+    font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.9rem;
+    border-radius:10px;padding:11px 19px;cursor:pointer;transition:.15s;border:1px solid transparent;
+  }
+  .b-primary{background:var(--teal);color:#fff}
+  .b-primary:hover{background:#00736f}
+  .b-ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+  .b-ghost:hover{border-color:var(--teal)}
+  button.act:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+  .counter{text-align:center;font-size:.8rem;color:var(--grey);font-family:'Space Grotesk',sans-serif;margin-bottom:6px}
+  .flip-hint{text-align:center;font-size:.78rem;color:var(--grey);margin-top:14px}
+
+  .opts{display:grid;gap:10px;margin-top:18px}
+  .opt{
+    border:1px solid var(--line);background:transparent;border-radius:10px;
+    padding:13px 16px;text-align:left;cursor:pointer;font-size:1rem;
+    font-family:'Lexend Deca',sans-serif;color:var(--ink);transition:.12s;
+  }
+  .opt:hover{border-color:var(--teal)}
+  .opt:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .opt.pt{font-weight:500;color:var(--teal)}
+  .opt.correct{border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.correct::before{content:"\2713  ";font-weight:700}
+  .opt.wrong{border-color:var(--bad);color:var(--bad)}
+  .opt.wrong::before{content:"\2717  ";font-weight:700}
+  .opt:disabled{cursor:default}
+
+  .prompt{font-size:1.05rem;text-align:center;margin:6px 0 4px}
+  .prompt .hl{color:var(--teal);font-weight:600}
+  .feedback{text-align:center;margin-top:16px;font-weight:500;min-height:22px}
+  .feedback.ok{color:var(--good)}
+  .feedback.no{color:var(--bad)}
+
+  .price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.4rem;color:var(--navy);text-align:center;margin:8px 0}
+
+  .score{
+    border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;
+    padding:13px 17px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;
+    font-family:'Space Grotesk',sans-serif;font-size:.88rem;color:var(--navy);
+  }
+  .score .v{color:var(--teal);font-weight:700;font-size:1.2rem}
+  .score button{
+    background:transparent;border:1px solid var(--line);color:var(--grey);
+    border-radius:8px;padding:5px 12px;font-size:.76rem;cursor:pointer;font-family:inherit;
+  }
+  .score button:hover{border-color:var(--teal);color:var(--teal)}
+
+  .turn{margin:13px 0}
+  .turn .role{font-size:.72rem;font-family:'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+  .turn .line{border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--teal);font-weight:500}
+  .turn.you .line{border-color:var(--teal);border-left:4px solid var(--teal)}
+  .turn .tr{font-size:.82rem;color:var(--grey);margin-top:4px;padding-left:4px}
+
+  .done-msg{text-align:center;padding:28px 10px}
+  .done-msg .big{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;color:var(--teal);font-weight:600}
+  .note{font-size:.82rem;color:var(--grey);text-align:center;margin-top:10px}
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:.78rem;color:var(--grey)}
+  footer .credit{color:var(--navy);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="eyebrow">
+      <span class="count">Session 11<span class="tot"> / 24</span></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span>European Portuguese · A1 · Practice</span>
+    </div>
+    <h1>Shopping, Clothing &amp; Colours</h1>
+    <p>Drills for vocabulary, colour agreement, sizes, prices, returns, and a full shop dialogue with the card machine.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="vocab">Vocabulary</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="colour">Colour agreement</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="size">Sizes</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="price">Prices</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="returns">Returns</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="dialogue">Shop dialogue</button>
+  </div>
+
+  <!-- VOCAB -->
+  <section class="panel active" id="vocab" role="tabpanel">
+    <div class="counter" id="v-counter"></div>
+    <div class="card">
+      <div class="ptbig" id="v-pt">—</div>
+      <div class="en" id="v-en" style="display:none"></div>
+      <div class="say" id="v-say" style="display:none"></div>
+      <div class="brn" id="v-brn" style="display:none"></div>
+      <div class="flip-hint" id="v-hint">Say the English, then reveal.</div>
+      <div class="btnrow">
+        <button class="act b-ghost" id="v-reveal">Reveal</button>
+        <button class="act b-primary" id="v-next">Next →</button>
+        <button class="act b-ghost" id="v-shuffle">Shuffle</button>
+      </div>
+    </div>
+    <p class="note">Portuguese shows first. The BR tag marks a Brazilian form to recognise but not use.</p>
+  </section>
+
+  <!-- COLOUR -->
+  <section class="panel" id="colour" role="tabpanel">
+    <div class="score"><span>Colour agreement</span><span><span class="v" id="c-score">0</span> correct</span><button id="c-reset">Reset</button></div>
+    <div class="card">
+      <div class="prompt" id="c-prompt">—</div>
+      <div class="opts" id="c-opts"></div>
+      <div class="feedback" id="c-fb"></div>
+      <div class="btnrow" id="c-nextrow" style="display:none"><button class="act b-primary" id="c-next">Next →</button></div>
+    </div>
+    <p class="note">Pick the colour form that agrees in gender and number.</p>
+  </section>
+
+  <!-- SIZE -->
+  <section class="panel" id="size" role="tabpanel">
+    <div class="score"><span>Sizes</span><span><span class="v" id="s-score">0</span> correct</span><button id="s-reset">Reset</button></div>
+    <div class="card">
+      <div class="prompt" id="s-prompt">—</div>
+      <div class="opts" id="s-opts"></div>
+      <div class="feedback" id="s-fb"></div>
+      <div class="btnrow" id="s-nextrow" style="display:none"><button class="act b-primary" id="s-next">Next →</button></div>
+    </div>
+    <p class="note">Clothing uses tamanho + vestir. Shoes use número + calçar. Do not mix them.</p>
+  </section>
+
+  <!-- PRICE -->
+  <section class="panel" id="price" role="tabpanel">
+    <div class="score"><span>Prices</span><span><span class="v" id="p-score">0</span> correct</span><button id="p-reset">Reset</button></div>
+    <div class="card">
+      <div class="price" id="p-price">—</div>
+      <div class="prompt">Which reading is correct in European Portuguese?</div>
+      <div class="opts" id="p-opts"></div>
+      <div class="feedback" id="p-fb"></div>
+      <div class="btnrow" id="p-nextrow" style="display:none"><button class="act b-primary" id="p-next">Next →</button></div>
+    </div>
+    <p class="note">Watch for dezanove, not dezenove, and the euros e... pattern.</p>
+  </section>
+
+  <!-- RETURNS -->
+  <section class="panel" id="returns" role="tabpanel">
+    <div class="score"><span>Returns &amp; exchanges</span><span><span class="v" id="r-score">0</span> correct</span><button id="r-reset">Reset</button></div>
+    <div class="card">
+      <div class="prompt" id="r-prompt">—</div>
+      <div class="opts" id="r-opts"></div>
+      <div class="feedback" id="r-fb"></div>
+      <div class="btnrow" id="r-nextrow" style="display:none"><button class="act b-primary" id="r-next">Next →</button></div>
+    </div>
+    <p class="note">Portugal uses trocar, devolver, reembolso. Keep the talão. Online returns: 14 days.</p>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section class="panel" id="dialogue" role="tabpanel">
+    <div class="card">
+      <div id="d-stage"></div>
+      <div class="opts" id="d-opts" style="margin-top:20px"></div>
+      <div class="feedback" id="d-fb"></div>
+      <div class="btnrow" id="d-nextrow" style="display:none"></div>
+    </div>
+    <p class="note">Choose the line that keeps the purchase moving, all the way through the card machine.</p>
+  </section>
+
+  <footer>
+    Session 11 / 24 · European Portuguese · all forms verified against Portugal sources<br>
+    <span class="credit">Built by Acadia and Alora Holve</span>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const SKEY = "pt_s11_shopping_clothing_colours_v2"; // unique localStorage key for this tool
+
+function loadState(){ try{ const r=localStorage.getItem(SKEY); return r?JSON.parse(r):{}; }catch(e){ return {}; } }
+function saveState(s){ try{ localStorage.setItem(SKEY, JSON.stringify(s)); }catch(e){} }
+let state = loadState();
+["cScore","pScore","sScore","rScore"].forEach(k=>{ if(typeof state[k]!=="number") state[k]=0; });
+saveState(state);
+
+const tabs=document.querySelectorAll(".tab"), panels=document.querySelectorAll(".panel");
+tabs.forEach(t=>t.addEventListener("click",()=>{
+  tabs.forEach(x=>x.setAttribute("aria-selected","false"));
+  t.setAttribute("aria-selected","true");
+  panels.forEach(p=>p.classList.remove("active"));
+  document.getElementById(t.dataset.panel).classList.add("active");
+}));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ===== VOCAB ===== */
+const VOCAB=[
+  {pt:"a camisola",en:"sweater / jumper",say:"kah-mee-ZOH-lah",br:"camisola = nightgown"},
+  {pt:"o casaco",en:"coat / jacket",say:"kah-ZAH-koo",br:""},
+  {pt:"as calças",en:"trousers",say:"KAHL-sahsh",br:""},
+  {pt:"os calções",en:"shorts",say:"kahl-SOYNSH",br:"o short"},
+  {pt:"a saia",en:"skirt",say:"SY-ah",br:""},
+  {pt:"o vestido",en:"dress",say:"vesh-TEE-doo",br:""},
+  {pt:"o fato",en:"suit",say:"FAH-too",br:"o terno"},
+  {pt:"o fato de banho",en:"swimsuit",say:"FAH-too duh BAH-nyoo",br:"maiô / biquíni"},
+  {pt:"os ténis",en:"trainers / sneakers",say:"TEH-neesh",br:"tênis (spelling)"},
+  {pt:"o casaco de ganga",en:"denim jacket",say:"duh GAHN-gah",br:"jaqueta jeans"},
+  {pt:"os sapatos",en:"shoes",say:"sah-PAH-toosh",br:""},
+  {pt:"as botas",en:"boots",say:"BOH-tahsh",br:""},
+  {pt:"castanho",en:"brown",say:"kash-TAH-nyoo",br:"marrom"},
+  {pt:"cinzento",en:"grey",say:"seen-ZEN-too",br:"cinza"},
+  {pt:"os saldos",en:"the sales",say:"SAHL-doosh",br:"liquidação"},
+  {pt:"a montra",en:"shop window",say:"MON-trah",br:"vitrine"},
+  {pt:"o talão",en:"till receipt",say:"tah-LOWNG",br:""},
+  {pt:"a fatura",en:"invoice / formal receipt",say:"fah-TOO-rah",br:""},
+  {pt:"o troco",en:"change (money back)",say:"TROH-koo",br:""},
+  {pt:"experimentar",en:"to try on",say:"esh-pree-men-TAR",br:""},
+  {pt:"calçar",en:"to put on / take (footwear, shoe size)",say:"kahl-SAR",br:""},
+  {pt:"vestir",en:"to put on / wear (clothing)",say:"vesh-TEER",br:""},
+  {pt:"trocar",en:"to exchange",say:"troo-KAR",br:""},
+  {pt:"a devolução",en:"the return",say:"deh-voh-loo-SOWNG",br:""},
+  {pt:"o reembolso",en:"the refund",say:"reh-eng-BOHL-soo",br:"estorno"},
+  {pt:"com defeito",en:"faulty / defective",say:"kong deh-FAY-too",br:""},
+  {pt:"o algodão",en:"cotton",say:"ahl-goh-DOWNG",br:""},
+  {pt:"a lã",en:"wool",say:"lah (nasal)",br:""},
+  {pt:"a ganga",en:"denim",say:"GAHN-gah",br:"jeans"}
+];
+let vOrder=shuffle(VOCAB.map((_,i)=>i)), vPos=0;
+const vPt=document.getElementById("v-pt"),vEn=document.getElementById("v-en"),vSay=document.getElementById("v-say"),
+  vBrn=document.getElementById("v-brn"),vHint=document.getElementById("v-hint"),vCounter=document.getElementById("v-counter");
+function renderVocab(){
+  const it=VOCAB[vOrder[vPos]];
+  vPt.textContent=it.pt; vEn.textContent=it.en; vSay.textContent=it.say;
+  vEn.style.display="none"; vSay.style.display="none"; vBrn.style.display="none"; vHint.style.display="block";
+  vBrn.innerHTML = it.br ? '<span class="brz">'+it.br+'</span>' : "";
+  vCounter.textContent="Card "+(vPos+1)+" of "+VOCAB.length;
+}
+document.getElementById("v-reveal").addEventListener("click",()=>{
+  const it=VOCAB[vOrder[vPos]];
+  vEn.style.display="block"; vSay.style.display="block"; vHint.style.display="none";
+  if(it.br) vBrn.style.display="block";
+});
+document.getElementById("v-next").addEventListener("click",()=>{vPos=(vPos+1)%VOCAB.length;renderVocab();});
+document.getElementById("v-shuffle").addEventListener("click",()=>{vOrder=shuffle(vOrder);vPos=0;renderVocab();});
+renderVocab();
+
+/* ===== COLOUR AGREEMENT ===== */
+const CITEMS=[
+  {noun:"o casaco",forms:["preto","preta","pretos","pretas"],correct:"preto",en:"black coat"},
+  {noun:"a saia",forms:["preto","preta","pretos","pretas"],correct:"preta",en:"black skirt"},
+  {noun:"os sapatos",forms:["branco","branca","brancos","brancas"],correct:"brancos",en:"white shoes"},
+  {noun:"as botas",forms:["castanho","castanha","castanhos","castanhas"],correct:"castanhas",en:"brown boots"},
+  {noun:"a camisola",forms:["amarelo","amarela","amarelos","amarelas"],correct:"amarela",en:"yellow sweater"},
+  {noun:"os calções",forms:["vermelho","vermelha","vermelhos","vermelhas"],correct:"vermelhos",en:"red shorts"},
+  {noun:"o vestido",forms:["roxo","roxa","roxos","roxas"],correct:"roxo",en:"purple dress"},
+  {noun:"a camisola",forms:["verde","verdes"],correct:"verde",en:"green sweater"},
+  {noun:"as meias",forms:["verde","verdes"],correct:"verdes",en:"green socks"},
+  {noun:"o casaco",forms:["azul","azuis"],correct:"azul",en:"blue coat"},
+  {noun:"os ténis",forms:["azul","azuis"],correct:"azuis",en:"blue trainers"},
+  {noun:"a saia",forms:["cinzento","cinzenta","cinzentos","cinzentas"],correct:"cinzenta",en:"grey skirt"}
+];
+let cOrder=shuffle(CITEMS.map((_,i)=>i)), cPos=0;
+const cPrompt=document.getElementById("c-prompt"),cOpts=document.getElementById("c-opts"),cFb=document.getElementById("c-fb"),
+  cNextRow=document.getElementById("c-nextrow"),cScoreEl=document.getElementById("c-score");
+cScoreEl.textContent=state.cScore;
+function renderColour(){
+  const it=CITEMS[cOrder[cPos]];
+  cPrompt.innerHTML='<span class="hl">'+it.noun+' ____</span> &nbsp;<span style="color:var(--grey);font-size:.85rem">('+it.en+')</span>';
+  cOpts.innerHTML=""; cFb.textContent=""; cFb.className="feedback"; cNextRow.style.display="none";
+  shuffle(it.forms).forEach(f=>{
+    const b=document.createElement("button"); b.className="opt pt"; b.textContent=f;
+    b.addEventListener("click",()=>chooseColour(b,f,it)); cOpts.appendChild(b);
+  });
+}
+function chooseColour(btn,val,it){
+  Array.from(cOpts.children).forEach(b=>b.disabled=true);
+  if(val===it.correct){
+    btn.classList.add("correct"); cFb.textContent="Correct: "+it.noun+" "+it.correct+"."; cFb.className="feedback ok";
+    state.cScore++; cScoreEl.textContent=state.cScore; saveState(state);
+  }else{
+    btn.classList.add("wrong");
+    Array.from(cOpts.children).forEach(b=>{ if(b.textContent===it.correct) b.classList.add("correct"); });
+    cFb.textContent="It must be "+it.correct+" to agree with "+it.noun+"."; cFb.className="feedback no";
+  }
+  cNextRow.style.display="flex";
+}
+document.getElementById("c-next").addEventListener("click",()=>{cPos=(cPos+1)%CITEMS.length;if(cPos===0)cOrder=shuffle(cOrder);renderColour();});
+document.getElementById("c-reset").addEventListener("click",()=>{state.cScore=0;cScoreEl.textContent=0;saveState(state);});
+renderColour();
+
+/* ===== SIZES ===== */
+const SITEMS=[
+  {q:"You want to ask an assistant your friend's <b>shoe</b> size. Which is right?",
+   correct:"Que número calça?", wrong:["Que tamanho calça?","Que número veste?"],
+   why:"Shoes use número with the verb calçar."},
+  {q:"You want to ask someone's <b>clothing</b> size. Which is right?",
+   correct:"Que tamanho veste?", wrong:["Que número veste?","Que tamanho calça?"],
+   why:"Clothing uses tamanho with the verb vestir."},
+  {q:"Say your own <b>shoe</b> size is 39.",
+   correct:"Calço o 39.", wrong:["Visto o 39.","Tenho tamanho 39 de sapato."],
+   why:"calçar names a shoe size: Calço o 39."},
+  {q:"Say your own <b>clothing</b> size is M.",
+   correct:"Visto o tamanho M.", wrong:["Calço o tamanho M.","Número M, por favor."],
+   why:"vestir names a clothing size: Visto o tamanho M."},
+  {q:"This shirt is tight. Ask for a bigger size.",
+   correct:"Tem em tamanho maior? Este fica-me apertado.", wrong:["Tem em número maior? Este fica-me largo.","Tem mais grande? Fica-me apertado."],
+   why:"Clothing = tamanho; apertado = tight; maior = bigger (not 'mais grande')."},
+  {q:"These shoes are too small. Ask for a bigger number.",
+   correct:"Tem num número maior?", wrong:["Tem num tamanho maior de sapato?","Tem mais grande de número?"],
+   why:"Shoes are sized by número, so ask for um número maior."}
+];
+let sOrder=shuffle(SITEMS.map((_,i)=>i)), sPos=0;
+const sPrompt=document.getElementById("s-prompt"),sOpts=document.getElementById("s-opts"),sFb=document.getElementById("s-fb"),
+  sNextRow=document.getElementById("s-nextrow"),sScoreEl=document.getElementById("s-score");
+sScoreEl.textContent=state.sScore;
+function renderSize(){
+  const it=SITEMS[sOrder[sPos]];
+  sPrompt.innerHTML=it.q;
+  sOpts.innerHTML=""; sFb.textContent=""; sFb.className="feedback"; sNextRow.style.display="none";
+  shuffle([it.correct,...it.wrong]).forEach(c=>{
+    const b=document.createElement("button"); b.className="opt pt"; b.textContent=c;
+    b.addEventListener("click",()=>chooseSize(b,c,it)); sOpts.appendChild(b);
+  });
+}
+function chooseSize(btn,val,it){
+  Array.from(sOpts.children).forEach(b=>b.disabled=true);
+  if(val===it.correct){
+    btn.classList.add("correct"); sFb.textContent="Correct. "+it.why; sFb.className="feedback ok";
+    state.sScore++; sScoreEl.textContent=state.sScore; saveState(state);
+  }else{
+    btn.classList.add("wrong");
+    Array.from(sOpts.children).forEach(b=>{ if(b.textContent===it.correct) b.classList.add("correct"); });
+    sFb.textContent=it.why; sFb.className="feedback no";
+  }
+  sNextRow.style.display="flex";
+}
+document.getElementById("s-next").addEventListener("click",()=>{sPos=(sPos+1)%SITEMS.length;if(sPos===0)sOrder=shuffle(sOrder);renderSize();});
+document.getElementById("s-reset").addEventListener("click",()=>{state.sScore=0;sScoreEl.textContent=0;saveState(state);});
+renderSize();
+
+/* ===== PRICES ===== */
+const PITEMS=[
+  {disp:"4,50 €",correct:"quatro euros e cinquenta",wrong:["quatro euros e quinze","catorze euros e cinquenta"]},
+  {disp:"19,99 €",correct:"dezanove euros e noventa e nove",wrong:["dezenove euros e noventa e nove","dezanove euros e nove"]},
+  {disp:"12,00 €",correct:"doze euros",wrong:["doze euros e zero","vinte euros"]},
+  {disp:"7,25 €",correct:"sete euros e vinte e cinco",wrong:["sete euros e cinquenta e dois","sete euros e vinte e cinquenta"]},
+  {disp:"33,00 €",correct:"trinta e três euros",wrong:["treze euros","trinta e três euros e três"]},
+  {disp:"16,90 €",correct:"dezasseis euros e noventa",wrong:["dezesseis euros e noventa","sessenta euros e noventa"]},
+  {disp:"50,00 €",correct:"cinquenta euros",wrong:["quinze euros","cinco euros"]},
+  {disp:"2,40 €",correct:"dois euros e quarenta",wrong:["doze euros e quarenta","dois euros e catorze"]}
+];
+let pOrder=shuffle(PITEMS.map((_,i)=>i)), pPos=0;
+const pPrice=document.getElementById("p-price"),pOpts=document.getElementById("p-opts"),pFb=document.getElementById("p-fb"),
+  pNextRow=document.getElementById("p-nextrow"),pScoreEl=document.getElementById("p-score");
+pScoreEl.textContent=state.pScore;
+function renderPrice(){
+  const it=PITEMS[pOrder[pPos]];
+  pPrice.textContent=it.disp;
+  pOpts.innerHTML=""; pFb.textContent=""; pFb.className="feedback"; pNextRow.style.display="none";
+  shuffle([it.correct,...it.wrong]).forEach(c=>{
+    const b=document.createElement("button"); b.className="opt pt"; b.textContent=c;
+    b.addEventListener("click",()=>choosePrice(b,c,it)); pOpts.appendChild(b);
+  });
+}
+function choosePrice(btn,val,it){
+  Array.from(pOpts.children).forEach(b=>b.disabled=true);
+  if(val===it.correct){
+    btn.classList.add("correct"); pFb.textContent="Correct."; pFb.className="feedback ok";
+    state.pScore++; pScoreEl.textContent=state.pScore; saveState(state);
+  }else{
+    btn.classList.add("wrong");
+    Array.from(pOpts.children).forEach(b=>{ if(b.textContent===it.correct) b.classList.add("correct"); });
+    pFb.textContent="In Portugal: "+it.correct+"."; pFb.className="feedback no";
+  }
+  pNextRow.style.display="flex";
+}
+document.getElementById("p-next").addEventListener("click",()=>{pPos=(pPos+1)%PITEMS.length;if(pPos===0)pOrder=shuffle(pOrder);renderPrice();});
+document.getElementById("p-reset").addEventListener("click",()=>{state.pScore=0;pScoreEl.textContent=0;saveState(state);});
+renderPrice();
+
+/* ===== RETURNS ===== */
+const RITEMS=[
+  {q:"You want to <b>exchange</b> a shirt for a bigger size. Which is right?",
+   correct:"Queria trocar isto por um tamanho maior.", wrong:["Queria estornar isto por um tamanho maior.","Queria devolver isto por defeito."],
+   why:"trocar = to exchange. estornar is Brazilian and means a card reversal."},
+  {q:"The item is <b>faulty</b> and you want to return it. Which is right?",
+   correct:"Posso devolver isto? Está com defeito.", wrong:["Posso trocar isto? Está com prazo.","Posso reembolsar isto? Está com talão."],
+   why:"devolver = to return; com defeito = faulty. You do not 'reembolsar' an item yourself."},
+  {q:"Ask about the time limit for exchanges.",
+   correct:"Qual é o prazo para trocas?", wrong:["Qual é o estorno para trocas?","Qual é o vale para devoluções?"],
+   why:"o prazo = the time limit. estorno and vale-troca are Brazilian terms."},
+  {q:"The assistant asks what proof you have. What do you hand over?",
+   correct:"Aqui está o talão.", wrong:["Aqui está o CPF.","Aqui está a vitrine."],
+   why:"o talão is the receipt you keep for returns. CPF is the Brazilian tax number; vitrine is Brazilian for shop window."},
+  {q:"You bought online and changed your mind on day 10. What is true?",
+   correct:"Tenho direito a devolução: o prazo online é de 14 dias.", wrong:["Não posso devolver compras online.","Só posso trocar, nunca devolver."],
+   why:"Online purchases carry a statutory 14-day return right in Portugal."}
+];
+let rOrder=shuffle(RITEMS.map((_,i)=>i)), rPos=0;
+const rPrompt=document.getElementById("r-prompt"),rOpts=document.getElementById("r-opts"),rFb=document.getElementById("r-fb"),
+  rNextRow=document.getElementById("r-nextrow"),rScoreEl=document.getElementById("r-score");
+rScoreEl.textContent=state.rScore;
+function renderReturns(){
+  const it=RITEMS[rOrder[rPos]];
+  rPrompt.innerHTML=it.q;
+  rOpts.innerHTML=""; rFb.textContent=""; rFb.className="feedback"; rNextRow.style.display="none";
+  shuffle([it.correct,...it.wrong]).forEach(c=>{
+    const b=document.createElement("button"); b.className="opt pt"; b.textContent=c;
+    b.addEventListener("click",()=>chooseReturns(b,c,it)); rOpts.appendChild(b);
+  });
+}
+function chooseReturns(btn,val,it){
+  Array.from(rOpts.children).forEach(b=>b.disabled=true);
+  if(val===it.correct){
+    btn.classList.add("correct"); rFb.textContent="Correct. "+it.why; rFb.className="feedback ok";
+    state.rScore++; rScoreEl.textContent=state.rScore; saveState(state);
+  }else{
+    btn.classList.add("wrong");
+    Array.from(rOpts.children).forEach(b=>{ if(b.textContent===it.correct) b.classList.add("correct"); });
+    rFb.textContent=it.why; rFb.className="feedback no";
+  }
+  rNextRow.style.display="flex";
+}
+document.getElementById("r-next").addEventListener("click",()=>{rPos=(rPos+1)%RITEMS.length;if(rPos===0)rOrder=shuffle(rOrder);renderReturns();});
+document.getElementById("r-reset").addEventListener("click",()=>{state.rScore=0;rScoreEl.textContent=0;saveState(state);});
+renderReturns();
+
+/* ===== DIALOGUE ===== */
+const DSTEPS=[
+  {shop:{role:"Vendedor/a",line:"Bom dia! Em que posso ajudar?",tr:"Good morning! How can I help?"},
+   prompt:"You are browsing. Reply:",
+   opts:[{t:"Bom dia. Só estou a ver, obrigado.",ok:true,tr:"Good morning. I am just looking, thank you."},
+         {t:"Bom dia. Estou olhando.",ok:false,why:"estou olhando is Brazilian. Portugal uses estar a + infinitive: estou a ver."}]},
+  {shop:{role:"Vendedor/a",line:"À vontade. Diga se precisar.",tr:"Take your time. Tell me if you need anything."},
+   prompt:"You like a sweater. Ask the price:",
+   opts:[{t:"Quanto custa esta camisola?",ok:true,tr:"How much is this sweater?"},
+         {t:"Quanto custa esta camisola de dormir?",ok:false,why:"camisola already means sweater in Portugal. Adding de dormir turns it into a nightgown."}]},
+  {shop:{role:"Vendedor/a",line:"Custa vinte e nove euros. Está nos saldos.",tr:"It costs twenty-nine euros. It is on sale."},
+   prompt:"Ask for it in blue, in size M:",
+   opts:[{t:"Tem em azul, no tamanho M?",ok:true,tr:"Do you have it in blue, in size M?"},
+         {t:"Tem em azul, no número M?",ok:false,why:"Clothing uses tamanho. número is only for shoes."}]},
+  {shop:{role:"Vendedor/a",line:"Temos, sim. Quer experimentar? O provador é ali.",tr:"Yes, we do. Would you like to try it on? The fitting room is there."},
+   prompt:"It fits well. Confirm and ask about shoes too:",
+   opts:[{t:"Fica-me bem. E que número calça aquelas botas?",ok:true,tr:"It suits me. And what size are those boots?"},
+         {t:"Fica-me bem. E que tamanho calçam aquelas botas?",ok:false,why:"Shoes and boots use número, not tamanho."}]},
+  {shop:{role:"Vendedor/a",line:"As botas vão até ao 41. Leva a camisola?",tr:"The boots go up to 41. Are you taking the sweater?"},
+   prompt:"Take the sweater and ask to pay by phone:",
+   opts:[{t:"Levo esta. Posso pagar com MB WAY?",ok:true,tr:"I will take this one. May I pay with MB WAY?"},
+         {t:"Levo esta. Posso pagar com Pix?",ok:false,why:"Pix is the Brazilian system. In Portugal you pay with MB WAY or Multibanco."}]},
+  {shop:{role:"Vendedor/a",line:"Com certeza. Quer fatura com contribuinte?",tr:"Of course. Do you want the receipt under a tax number?"},
+   prompt:"You have no Portuguese tax number. Answer and close:",
+   opts:[{t:"Não, obrigado. Só o talão, se faz favor.",ok:true,tr:"No, thank you. Just the receipt, please."},
+         {t:"Sim, com o meu CPF.",ok:false,why:"CPF is the Brazilian tax number. Portugal uses the NIF / contribuinte. With none, you decline."}]},
+  {shop:{role:"Vendedor/a",line:"Aqui tem. Mais alguma coisa?",tr:"Here you are. Anything else?"},
+   prompt:"You are done. Close politely:",
+   opts:[{t:"É só, obrigado. Bom dia!",ok:true,tr:"That is all, thank you. Good day!"},
+         {t:"De nada, tchau tchau!",ok:false,why:"tchau is Brazilian and informal. A neutral close in Portugal is obrigado/a, bom dia or até logo."}]},
+  {shop:{role:"Vendedor/a (no dia seguinte)",line:"Boa tarde. Está a ser atendido/a?",tr:"Good afternoon. Are you being helped?"},
+   prompt:"You came back to swap the size. Explain why you are here:",
+   opts:[{t:"Ainda não. Queria trocar esta camisola por um tamanho maior.",ok:true,tr:"Not yet. I would like to exchange this sweater for a bigger size."},
+         {t:"Ainda não. Queria um estorno desta camisola.",ok:false,why:"estorno is Brazilian. To swap a size you ask to trocar; for money back you ask for a reembolso."}]},
+  {shop:{role:"Vendedor/a",line:"Claro. Tem o talão consigo?",tr:"Of course. Do you have the receipt with you?"},
+   prompt:"Hand over the receipt:",
+   opts:[{t:"Tenho, aqui está o talão.",ok:true,tr:"I do, here is the receipt."},
+         {t:"Tenho, aqui está o meu CPF.",ok:false,why:"You need the talão (receipt) for an exchange, not a tax number, and CPF is Brazilian anyway."}]}
+];
+let dPos=0, dHistory=[];
+const dStage=document.getElementById("d-stage"),dOpts=document.getElementById("d-opts"),dFb=document.getElementById("d-fb"),dNextRow=document.getElementById("d-nextrow");
+function turnEl(role,line,tr,you){
+  const t=document.createElement("div"); t.className="turn"+(you?" you":"");
+  t.innerHTML='<div class="role">'+role+'</div><div class="line">'+line+'</div><div class="tr">'+tr+'</div>';
+  return t;
+}
+function renderDialogue(){
+  dFb.textContent=""; dFb.className="feedback"; dNextRow.style.display="none"; dNextRow.innerHTML="";
+  dStage.innerHTML="";
+  dHistory.forEach(h=>dStage.appendChild(turnEl(h.role,h.line,h.tr,h.you)));
+  if(dPos>=DSTEPS.length){
+    const done=document.createElement("div"); done.className="done-msg";
+    done.innerHTML='<div class="big">Tudo resolvido.</div><div class="note">You handled the purchase, the card machine, and a return visit the next day, all in European Portuguese.</div>';
+    dStage.appendChild(done); dOpts.innerHTML="";
+    const r=document.createElement("button"); r.className="act b-ghost"; r.textContent="Start again";
+    r.addEventListener("click",()=>{dPos=0;dHistory=[];renderDialogue();});
+    dNextRow.style.display="flex"; dNextRow.appendChild(r); return;
+  }
+  const step=DSTEPS[dPos];
+  dStage.appendChild(turnEl(step.shop.role,step.shop.line,step.shop.tr,false));
+  const pr=document.createElement("p"); pr.style.cssText="text-align:center;margin-top:14px;font-weight:500"; pr.textContent=step.prompt;
+  dStage.appendChild(pr);
+  dOpts.innerHTML="";
+  shuffle(step.opts).forEach(o=>{
+    const b=document.createElement("button"); b.className="opt pt"; b.textContent=o.t;
+    b.addEventListener("click",()=>chooseDialogue(b,o,step)); dOpts.appendChild(b);
+  });
+}
+function chooseDialogue(btn,opt,step){
+  Array.from(dOpts.children).forEach(b=>b.disabled=true);
+  if(opt.ok){
+    btn.classList.add("correct"); dFb.textContent=opt.tr; dFb.className="feedback ok";
+    dHistory.push({role:step.shop.role,line:step.shop.line,tr:step.shop.tr,you:false});
+    dHistory.push({role:"Você",line:opt.t,tr:opt.tr,you:true});
+    dNextRow.style.display="flex"; dNextRow.innerHTML="";
+    const nb=document.createElement("button"); nb.className="act b-primary"; nb.textContent="Continue →";
+    nb.addEventListener("click",()=>{dPos++;renderDialogue();}); dNextRow.appendChild(nb);
+  }else{
+    btn.classList.add("wrong");
+    const right=step.opts.find(o=>o.ok).t;
+    Array.from(dOpts.children).forEach(b=>{ if(b.textContent===right) b.classList.add("correct"); });
+    dFb.textContent=opt.why; dFb.className="feedback no";
+    dNextRow.style.display="flex"; dNextRow.innerHTML="";
+    const tb=document.createElement("button"); tb.className="act b-ghost"; tb.textContent="Try this turn again";
+    tb.addEventListener("click",()=>renderDialogue()); dNextRow.appendChild(tb);
+  }
+}
+renderDialogue();
+</script>
+</body>
+</html>

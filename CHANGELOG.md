@@ -1,0 +1,122 @@
+# Changelog
+
+All notable changes to the European Portuguese Toolkit are recorded here,
+newest at the top.
+
+## 2026-08-24 — Correction to the 23 August entry
+- The 23 August entry stated that tools/verb-trainer/index.html was a practice tool
+  from an outside course. That is incorrect and is withdrawn. There was no outside
+  course. Every HTML file in this repository was written for this project, to the
+  owner's direction, and the Portuguese course materials that prompted the project
+  were supplied as PDFs only.
+- The verb trainer and its instructions page share a palette variant used nowhere
+  else here, and the instructions page documents the trainer's own internal data
+  structures. They are one piece of work, and both belong in this repository.
+- The 23 August entry itself is left in place. This project corrects the record
+  forward rather than editing what was already published.
+
+## 2026-08-24 — Session 1
+- Conformed Session 1 to house style: American spelling in eight places, and the
+  three practice tools named in the guide are now links rather than plain text.
+- Corrected four teaching errors: the avó stress example, which illustrated a rule
+  it does not follow; a missing accent on português in a self-check question; the
+  advice to use olá when parting, now até já; and the s-before-consonant rule,
+  which gave only the voiceless half and now gives both.
+- The footer no longer states more than CONTRIBUTORS.md discloses about review.
+- Accessibility: the amber card label failed the 4.5:1 contrast minimum at 4.28:1
+  and is now teal at 7.02:1. Amber keeps the card border, where it passes.
+- Normalized the CSS variable names to the house set: --deep-teal is now --teal and
+  --bright-teal is now --teal-bright.
+
+## 2026-08-24 — Session 2
+- Conformed Session 2 to house style: American spelling in thirteen places, and the
+  six practice tools named in the guide are now links.
+- Split the single answer key into nine per-item reveals, matching the pattern
+  already used in Sessions 1, 5, 8, 15, 17, 18 and 19.
+- Corrected the pronunciation hints for ele/ela and eles/elas. They were identical
+  in the table while the listening section taught that the final vowel is the only
+  difference, so the guide contradicted itself.
+- Added a cultural note on Portuguese as the official language of nine countries,
+  and on nationality and language not being the same thing.
+- The footer no longer states more than CONTRIBUTORS.md discloses about review.
+- CEFR-ALIGNMENT.md now records that Session 2 introduces estar a + infinitive as a
+  set phrase, with Session 14 covering it in full, and names the conform brief as
+  the authoritative record of content gaps.
+- Accessibility: the amber example notes and the struck-through incorrect forms
+  failed the 4.5:1 contrast minimum at 4.28:1 and are now teal at 7.02:1. Amber
+  keeps the card border and the dashed swatch, where it passes.
+- Normalized the CSS variable names to the house set: --grey is now --muted.
+
+## 2026-08-24 — Session 3
+- Conformed Session 3 to house style: American spelling in nine places, and the
+  three practice tools named in the guide are now links.
+- Split the single answer key into five reveals, one per exercise Part, so a
+  learner cannot see the answers to the Part they are working on.
+- Fixed the self-check numbering. Item 17 appeared twice; Part E now runs 18 to 21.
+- Corrected two pronunciation hints that contradicted Session 1, which teaches
+  that unstressed final vowels are reduced: cidade and chave.
+- Corrected the threads section, which said the tu / você / o senhor ladder was
+  taught later. Session 2 already teaches it.
+- Removed a reference to a build summary that does not exist in the repository.
+- Added a cultural note on the definite article before first names.
+- Accessibility: the amber card label failed the 4.5:1 contrast minimum at 4.28:1
+  and is now teal at 7.02:1. Amber keeps the card border and the dashed swatch.
+- Normalized the CSS variable names to the house set: --teal-deep is now --teal.
+
+## 2026-08-24 — Landing page
+- Conformed index.html, which had never been part of any checklist and was missing
+  from every file count until this week.
+- Accessibility: the amber section headings failed the 4.5:1 contrast minimum at
+  3.94:1 and are now teal at 6.61:1. Keyboard focus now reaches the footer links,
+  which had no focus style.
+- Corrected the page description, which said 15 practice tools when there are 16.
+- Added a review-status line: no native European Portuguese speaker has read the
+  guides yet, with a pointer to CONTRIBUTORS.
+
+## 2026-08-24 — Root documents
+- Added HISTORY.md, recording when the project was built and why the first commit
+  contains work already done.
+- Rewrote README.md. It had claimed that every European Portuguese form was written
+  for Portugal usage, which CONTRIBUTORS.md contradicts, and described a commit
+  routine that had not yet begun. Review status is now stated near the top.
+- CONTRIBUTORS.md records that the co-author mechanism runs from the first commit
+  forward, with earlier work in HISTORY.md and CHANGELOG.md.
+- Rewrote SETUP.md, which named a public repository rather than a private one, gave
+  a retired cadence, and pointed at a landing-page marker that does not exist.
+- Added .gitignore, so macOS folder metadata stays out of the repository.
+
+## 2026-08-23 — Repository reconstruction
+- Installed the fourteen tools that were finished but had never been moved into
+  `tools/`: verb trainer, conjugation guide, pronunciation, ser vs estar,
+  prepositions, situational phrases, sentence builder, gender and agreement,
+  imperfect past, listening trainer, listening exam, reading and writing,
+  speaking practice pack, and shopping/clothing/colors.
+- Replaced the file at `tools/verb-trainer/index.html`, which was a practice tool
+  from an outside course and did not belong in this repository.
+- Restored the correct LICENSE and README.
+- Repointed the eight broken tool links in Sessions 5 and 11.
+- Added CONTRIBUTORS.md and rebuilt the landing page around the A1 and A2 tracks.
+- Added the Numbers, Time and Dates tool (`tools/numbers-time-dates/index.html`), which
+  had been built but never installed. Every internal link in the repository now resolves.
+
+## 2026-06-23
+- Added Speaking practice pack for the CIPLE oral component
+  (`tools/speaking-practice-pack/index.html`). Print-friendly examiner-style
+  script for a live partner to run, covering Part 1 personal introduction,
+  Part 2 picture-description cues and role-play scenarios, and Part 3 everyday-topic
+  conversation. Includes four scene illustrations as inline SVG, eight role-play
+  scenarios, a candidate survival-phrase bank, and a partner scoring sheet.
+  European Portuguese throughout, Brazilian forms flagged. Aligned to CEFR A2,
+  not certified by CAPLE.
+
+## 2026-06 — Initial build
+- Added the Verb Conjugation Trainer (present, past, and imperative).
+- Added the Vocabulary Flashcards tool.
+- Added the landing page, trainer instructions, MIT license, and learner-facing README.
+
+<!-- Template for each new entry. Copy this block, fill it in, newest on top:
+
+## YYYY-MM-DD — Session N
+- What changed, in your own words.
+
+-->

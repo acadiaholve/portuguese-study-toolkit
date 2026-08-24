@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numbers, Time &amp; Dates — European Portuguese Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;
+  --cream:#F5F1E6;--cream-deep:#ECE5D2;--ink:#0F1C2E;
+  --line:rgba(15,28,46,.14);--shadow:0 10px 40px rgba(15,28,46,.10);
+  --good:#1E7F5C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(0,180,180,.07), transparent 55%),
+    radial-gradient(100% 70% at 0% 100%, rgba(180,100,10,.06), transparent 55%),
+    var(--cream);
+  color:var(--ink);font-family:"Lexend Deca",system-ui,sans-serif;
+  font-weight:400;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,32px) 80px}
+
+header.top{margin-bottom:24px}
+.eyebrow{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.04;letter-spacing:-.01em;color:var(--navy)}
+.lede{margin-top:12px;max-width:54ch;color:rgba(15,28,46,.74);font-weight:300;font-size:1.02rem}
+
+.topics{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
+.topic-btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.84rem;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.5);color:var(--navy);cursor:pointer;transition:all .16s ease}
+.topic-btn:hover{border-color:var(--teal)}
+.topic-btn[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.topic-btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+details.teach{margin-bottom:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(0,180,180,.05),rgba(0,96,96,.03));overflow:hidden}
+details.teach summary{cursor:pointer;padding:14px 20px;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}
+details.teach summary::-webkit-details-marker{display:none}
+details.teach summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
+details.teach[open] summary::before{transform:rotate(90deg)}
+details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+.teach-body{padding:0 20px 18px;font-size:.92rem;color:rgba(15,28,46,.8);font-weight:300}
+.teach-body p{margin-bottom:8px}
+.teach-body strong{color:var(--navy);font-weight:600}
+.teach-body .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
+.teach-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.88rem}
+.teach-body th,.teach-body td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line)}
+.teach-body th{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--navy)}
+.teach-body td:first-child{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--amber)}
+
+/* Stat bar */
+.statbar{display:flex;gap:10px;margin-bottom:16px}
+.stat{flex:1;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.stat .v{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.5rem;color:var(--navy);line-height:1}
+.stat .l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(15,28,46,.5);margin-top:5px}
+.stat.timer .v{color:var(--teal)}
+.stat.timer.low .v{color:var(--amber)}
+
+.card{background:linear-gradient(180deg,#fff,#fffdf7);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(24px,5vw,38px);position:relative;overflow:hidden;text-align:center}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--bright))}
+
+.start-screen{text-align:center;padding:14px 0}
+.start-screen p{color:rgba(15,28,46,.7);font-weight:300;margin-bottom:18px;max-width:42ch;margin-left:auto;margin-right:auto}
+
+.cue-label{font-size:.78rem;color:rgba(15,28,46,.5);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.cue-big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.4rem,9vw,4rem);color:var(--navy);line-height:1.05;margin-bottom:6px}
+.cue-sub{font-size:.95rem;color:rgba(15,28,46,.55);font-weight:300;margin-bottom:22px}
+
+.answer-input{
+  width:100%;max-width:420px;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.3rem;
+  text-align:center;padding:14px 16px;border-radius:12px;border:2px solid var(--line);
+  background:#fff;color:var(--navy);transition:border-color .15s ease;
+}
+.answer-input:focus{outline:none;border-color:var(--bright)}
+.answer-input.ok{border-color:var(--good);background:rgba(30,127,92,.06)}
+.answer-input.no{border-color:var(--amber);background:rgba(180,100,10,.06)}
+
+.feedback{margin-top:14px;font-size:.95rem;min-height:1.4em;font-weight:500}
+.feedback.ok{color:var(--good)}
+.feedback.no{color:var(--amber)}
+.feedback .correct{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--teal)}
+
+/* multiple choice for time/date reading */
+.mc{display:flex;flex-direction:column;gap:10px;max-width:460px;margin:0 auto}
+.mc .opt{text-align:center;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.05rem;color:var(--navy);transition:all .14s ease}
+.mc .opt:hover:not(:disabled){border-color:var(--bright);transform:translateY(-1px)}
+.mc .opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.mc .opt:disabled{cursor:default}
+.mc .opt.correct{border-color:var(--teal);background:rgba(0,96,96,.08);color:var(--teal)}
+.mc .opt.wrong{border-color:var(--amber);background:rgba(180,100,10,.08);color:var(--amber)}
+
+.controls{display:flex;gap:10px;margin-top:22px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.95rem;padding:12px 26px;border-radius:10px;border:none;cursor:pointer;transition:all .15s ease}
+.btn-primary{background:var(--navy);color:var(--cream)}
+.btn-primary:hover:not(:disabled){background:#1a2d44}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--teal)}
+.btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+/* end screen */
+.end h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:2rem;color:var(--navy);margin-bottom:6px}
+.end .big-score{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:3.4rem;color:var(--teal);line-height:1;margin:14px 0}
+.end .detail{color:rgba(15,28,46,.65);font-weight:300;margin-bottom:6px}
+.end .best{font-size:.9rem;color:var(--amber);font-weight:600;margin-top:4px}
+
+details.guide{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.5);overflow:hidden}
+details.guide summary{cursor:pointer;padding:16px 20px;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
+details.guide[open] summary::before{transform:rotate(90deg)}
+details.guide summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+.guide-body{padding:0 20px 20px;font-size:.94rem;color:rgba(15,28,46,.78);font-weight:300}
+.guide-body p{margin-bottom:10px}
+.guide-body strong{color:var(--navy);font-weight:600}
+
+footer{margin-top:38px;text-align:center;font-size:.8rem;color:rgba(15,28,46,.45);font-weight:300}
+footer a{color:var(--teal);text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">European Portuguese Toolkit</div>
+    <h1>Numbers, Time &amp; Dates</h1>
+    <p class="lede">A quick-fire drill to make prices, the clock, dates, and quantities automatic. Sixty seconds, as many as you can.</p>
+  </header>
+
+  <div class="topics" role="group" aria-label="Choose a drill">
+    <button class="topic-btn" data-topic="number" aria-pressed="true">Numbers</button>
+    <button class="topic-btn" data-topic="price" aria-pressed="false">Prices</button>
+    <button class="topic-btn" data-topic="time" aria-pressed="false">Telling time</button>
+    <button class="topic-btn" data-topic="date" aria-pressed="false">Dates</button>
+  </div>
+
+  <details class="teach" id="teach"></details>
+
+  <div class="statbar" id="statbar" style="display:none">
+    <div class="stat timer"><div class="v" id="t-time">60</div><div class="l">Seconds</div></div>
+    <div class="stat"><div class="v" id="t-score">0</div><div class="l">Correct</div></div>
+    <div class="stat"><div class="v" id="t-streak">0</div><div class="l">Streak</div></div>
+  </div>
+
+  <div class="card" id="card" aria-live="polite"></div>
+
+  <details class="guide">
+    <summary>How to use this tool</summary>
+    <div class="guide-body">
+      <p>Pick a drill, open <strong>the short lesson</strong> if the pattern is new, then press start. You have sixty seconds to answer as many as you can. The clock turns amber in the final ten seconds.</p>
+      <p><strong>Numbers</strong> and <strong>Prices</strong> ask you to type the Portuguese in words. Spelling is checked loosely, so accents and small slips are forgiven, but the core words must be right.</p>
+      <p><strong>Telling time</strong> and <strong>Dates</strong> are multiple choice, since they read more naturally as recognition at speed.</p>
+      <p>Your best score for each drill is kept for the session so you can push against it.</p>
+    </div>
+  </details>
+
+  <footer>
+    European Portuguese study toolkit · aligned to CEFR A1/A2 · <a href="../../index.html">back to all tools</a>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   TEACHING NOTES
+===================================================================== */
+const TEACH={
+  number:{title:"The numbers",html:`
+    <table>
+      <tr><th>0–10</th><td><span class="pt">zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez</span></td></tr>
+      <tr><th>11–16</th><td><span class="pt">onze, doze, treze, catorze, quinze, dezasseis</span></td></tr>
+      <tr><th>17–19</th><td><span class="pt">dezassete, dezoito, dezanove</span></td></tr>
+      <tr><th>tens</th><td><span class="pt">vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa</span></td></tr>
+      <tr><th>100, 1000</th><td><span class="pt">cem, mil</span></td></tr>
+    </table>
+    <p><strong>Portugal spelling:</strong> sixteen is <span class="pt">dezasseis</span>, not the Brazilian dezesseis. The same a-vowel runs through <span class="pt">dezassete</span> and <span class="pt">dezanove</span>.</p>
+    <p>Compound numbers join with <span class="pt">e</span>: twenty-one is <span class="pt">vinte e um</span>, thirty-five is <span class="pt">trinta e cinco</span>.</p>
+    <p><strong>um/uma</strong> agree with gender: one euro is <span class="pt">um euro</span>, one hand is <span class="pt">uma mão</span>. The same with dois/duas.</p>`},
+  price:{title:"Saying prices",html:`
+    <p>Portugal uses the euro. A price like 3,50 € is read with the currency in the middle: <span class="pt">três euros e cinquenta</span>, or fully <span class="pt">três euros e cinquenta cêntimos</span>.</p>
+    <p>The cents word is <span class="pt">cêntimos</span>. In speech people often drop it and just say the number: <span class="pt">dois e vinte</span> for 2,20 €.</p>
+    <p><strong>One euro</strong> is <span class="pt">um euro</span>; the plural is <span class="pt">euros</span>. The comma is the decimal mark, so 1,99 is one-comma-ninety-nine, read <span class="pt">um euro e noventa e nove</span>.</p>`},
+  time:{title:"Telling the time",html:`
+    <p>The question is <span class="pt">Que horas são?</span> The answer uses <span class="pt">são</span> for most hours and <span class="pt">é</span> for one o'clock, noon, and midnight.</p>
+    <table>
+      <tr><th>1:00</th><td><span class="pt">É uma hora</span></td></tr>
+      <tr><th>3:00</th><td><span class="pt">São três horas</span></td></tr>
+      <tr><th>3:15</th><td><span class="pt">São três e um quarto</span></td></tr>
+      <tr><th>3:30</th><td><span class="pt">São três e meia</span></td></tr>
+      <tr><th>3:45</th><td><span class="pt">São quinze para as quatro</span></td></tr>
+    </table>
+    <p>Past the half hour, Portugal often counts up to the next hour: 3:45 is fifteen <span class="pt">para as</span> four. Noon is <span class="pt">meio-dia</span>, midnight is <span class="pt">meia-noite</span>.</p>`},
+  date:{title:"Days, months, dates",html:`
+    <p><strong>Days:</strong> <span class="pt">segunda-feira</span> (Monday) through <span class="pt">sexta-feira</span> (Friday), then <span class="pt">sábado</span> and <span class="pt">domingo</span>. In speech the -feira is often dropped: just <span class="pt">segunda</span>.</p>
+    <p><strong>Months</strong> are lower case in Portuguese: <span class="pt">janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro</span>.</p>
+    <p>A date uses <span class="pt">de</span>: the 12th of August is <span class="pt">doze de agosto</span>. The first of the month can be <span class="pt">o primeiro</span> or simply <span class="pt">um</span>.</p>`}
+};
+
+/* =====================================================================
+   GENERATORS
+   Loose answer check: lowercase, strip accents, collapse spaces.
+===================================================================== */
+const ONES=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove"];
+const TEENS={10:"dez",11:"onze",12:"doze",13:"treze",14:"catorze",15:"quinze",16:"dezasseis",17:"dezassete",18:"dezoito",19:"dezanove"};
+const TENS={20:"vinte",30:"trinta",40:"quarenta",50:"cinquenta",60:"sessenta",70:"setenta",80:"oitenta",90:"noventa"};
+
+function numToWords(n){
+  if(n<10)return ONES[n];
+  if(n<20)return TEENS[n];
+  if(n<100){
+    const t=Math.floor(n/10)*10, o=n%10;
+    return o===0?TENS[t]:`${TENS[t]} e ${ONES[o]}`;
+  }
+  if(n===100)return "cem";
+  return String(n);
+}
+
+function strip(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+}
+
+/* Each generator returns {kind:'type'|'mc', cueBig, cueSub, label, answer, accept?, options?} */
+function genNumber(){
+  const n=Math.floor(Math.random()*90)+10; // 10..99, the useful range
+  return {kind:"type", label:"Type this number in Portuguese", cueBig:String(n), cueSub:"", answer:numToWords(n)};
+}
+function genPrice(){
+  const e=Math.floor(Math.random()*20)+1;
+  const c=[0,5,10,20,25,50,75,90,99][Math.floor(Math.random()*9)];
+  const euroW=e===1?"um euro":`${numToWords(e)} euros`;
+  let ans;
+  if(c===0){ans=euroW;}
+  else{ans=`${euroW} e ${numToWords(c)}`;}
+  const disp=`${e},${String(c).padStart(2,"0")} €`;
+  // accept with or without 'cêntimos'
+  const accept=[ans, c===0?ans:`${ans} centimos`];
+  return {kind:"type", label:"Say this price", cueBig:disp, cueSub:"euros and cents", answer:ans, accept};
+}
+// Hours are grammatically feminine (as horas), so 1 and 2 take uma/duas.
+function hourWordF(n){
+  if(n===1)return "uma";
+  if(n===2)return "duas";
+  return numToWords(n);
+}
+function genTime(){
+  const h=Math.floor(Math.random()*12)+1;
+  const minsChoices=[0,15,30,45];
+  const m=minsChoices[Math.floor(Math.random()*4)];
+  const hourWord=hourWordF(h);
+  const isOne=h===1;
+  let correct;
+  if(m===0)correct=isOne?`É uma hora`:`São ${hourWord} horas`;
+  else if(m===15)correct=isOne?`É uma e um quarto`:`São ${hourWord} e um quarto`;
+  else if(m===30)correct=isOne?`É uma e meia`:`São ${hourWord} e meia`;
+  else{ // 45 -> to next hour
+    const nh=h===12?1:h+1;const nhw=hourWordF(nh);
+    correct=`São quinze para as ${nhw}`;
+    if(nh===1)correct=`São quinze para a uma`;
+  }
+  const disp=`${h}:${String(m).padStart(2,"0")}`;
+  // distractors
+  const pool=new Set([correct]);
+  const altH=hourWordF(h===12?1:h+1);
+  pool.add(isOne?`São uma hora`:`É ${hourWord} horas`); // wrong é/são
+  pool.add(`São ${hourWord} e meia`);
+  pool.add(`São ${altH} e um quarto`);
+  const options=[...pool].slice(0,4);
+  while(options.length<3){options.push(`São ${hourWordF(Math.floor(Math.random()*12)+1)} horas`);}
+  return {kind:"mc", label:"Read this time", cueBig:disp, cueSub:"", answer:correct, options:shuffle([...new Set(options)]).slice(0,Math.max(3,Math.min(4,options.length)))};
+}
+const MONTHS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function genDate(){
+  const d=Math.floor(Math.random()*28)+1;
+  const mi=Math.floor(Math.random()*12);
+  const correct=`${numToWords(d)} de ${MONTHS[mi]}`;
+  const disp=`${d} / ${mi+1}`;
+  const pool=new Set([correct]);
+  // distractors: wrong month, wrong number, wrong connector
+  pool.add(`${numToWords(d)} de ${MONTHS[(mi+1)%12]}`);
+  pool.add(`${numToWords(d===28?1:d+1)} de ${MONTHS[mi]}`);
+  pool.add(`${numToWords(d)} ${MONTHS[mi]}`); // missing 'de'
+  return {kind:"mc", label:"Read this date (day / month)", cueBig:disp, cueSub:`${d} de ${mi+1}`, answer:correct, options:shuffle([...pool]).slice(0,4)};
+}
+
+const GEN={number:genNumber,price:genPrice,time:genTime,date:genDate};
+const LABEL={number:"Numbers",price:"Prices",time:"Telling time",date:"Dates"};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------------- state ---------------- */
+let topic="number";
+let running=false;
+let timeLeft=60;
+let score=0;
+let streak=0;
+let timerId=null;
+let current=null;
+const best={number:0,price:0,time:0,date:0};
+
+const card=document.getElementById("card");
+const teach=document.getElementById("teach");
+const statbar=document.getElementById("statbar");
+
+document.querySelectorAll(".topic-btn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    if(running)stopTimer();
+    topic=b.dataset.topic;
+    document.querySelectorAll(".topic-btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.topic===topic?"true":"false"));
+    renderTeach();showStart();
+  });
+});
+
+function renderTeach(){const t=TEACH[topic];teach.innerHTML=`<summary>The short lesson — ${t.title}</summary><div class="teach-body">${t.html}</div>`;}
+
+function showStart(){
+  statbar.style.display="none";
+  const b=best[topic];
+  card.innerHTML=`
+    <div class="start-screen">
+      <div class="cue-label">${LABEL[topic]} · sixty-second drill</div>
+      <p>Answer as many as you can in sixty seconds. ${best[topic]?`Your best so far is <strong>${b}</strong>.`:"Set a first score to beat."}</p>
+      <div class="controls"><button class="btn btn-primary" id="start">Start the drill</button></div>
+    </div>`;
+  document.getElementById("start").addEventListener("click",startDrill);
+}
+
+function startDrill(){
+  running=true;timeLeft=60;score=0;streak=0;
+  statbar.style.display="flex";
+  updateStats();
+  nextQuestion();
+  timerId=setInterval(()=>{
+    timeLeft--;
+    updateStats();
+    if(timeLeft<=0){endDrill();}
+  },1000);
+}
+
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}running=false;}
+
+function updateStats(){
+  document.getElementById("t-time").textContent=timeLeft;
+  document.getElementById("t-score").textContent=score;
+  document.getElementById("t-streak").textContent=streak;
+  document.querySelector(".stat.timer").classList.toggle("low",timeLeft<=10);
+}
+
+function nextQuestion(){
+  current=GEN[topic]();
+  if(current.kind==="type")renderType(current);
+  else renderMC(current);
+}
+
+function renderType(q){
+  card.innerHTML=`
+    <div class="cue-label">${q.label}</div>
+    <div class="cue-big">${q.cueBig}</div>
+    ${q.cueSub?`<div class="cue-sub">${q.cueSub}</div>`:`<div class="cue-sub"></div>`}
+    <input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type in Portuguese" aria-label="${q.label}">
+    <div class="feedback" id="fb" aria-live="polite"></div>`;
+  const input=document.getElementById("ans");
+  const fb=document.getElementById("fb");
+  input.focus();
+  let locked=false;
+  input.addEventListener("keydown",e=>{
+    if(e.key!=="Enter"||locked)return;
+    locked=true;
+    const given=strip(input.value);
+    const accepts=(q.accept||[q.answer]).map(strip);
+    const ok=accepts.includes(given);
+    if(ok){
+      score++;streak++;
+      input.classList.add("ok");
+      fb.className="feedback ok";fb.textContent="Certo!";
+    }else{
+      streak=0;
+      input.classList.add("no");
+      fb.className="feedback no";
+      fb.innerHTML=`<span class="correct">${q.answer}</span>`;
+    }
+    updateStats();
+    setTimeout(()=>{if(running)nextQuestion();}, ok?420:1100);
+  });
+}
+
+function renderMC(q){
+  card.innerHTML=`
+    <div class="cue-label">${q.label}</div>
+    <div class="cue-big">${q.cueBig}</div>
+    <div class="cue-sub">${q.cueSub||""}</div>
+    <div class="mc" id="mc">
+      ${q.options.map(o=>`<button class="opt" data-v="${o.replace(/"/g,'&quot;')}">${o}</button>`).join("")}
+    </div>
+    <div class="feedback" id="fb" aria-live="polite"></div>`;
+  const fb=document.getElementById("fb");
+  let locked=false;
+  document.querySelectorAll("#mc .opt").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(locked)return;locked=true;
+      const ok=btn.dataset.v===q.answer;
+      document.querySelectorAll("#mc .opt").forEach(x=>{
+        x.disabled=true;
+        if(x.dataset.v===q.answer)x.classList.add("correct");
+      });
+      if(ok){score++;streak++;fb.className="feedback ok";fb.textContent="Certo!";}
+      else{streak=0;btn.classList.add("wrong");fb.className="feedback no";fb.innerHTML=`<span class="correct">${q.answer}</span>`;}
+      updateStats();
+      setTimeout(()=>{if(running)nextQuestion();}, ok?420:1100);
+    });
+  });
+}
+
+function endDrill(){
+  stopTimer();
+  const isBest=score>best[topic];
+  if(isBest)best[topic]=score;
+  statbar.style.display="none";
+  card.innerHTML=`
+    <div class="end">
+      <h2>Time!</h2>
+      <div class="big-score">${score}</div>
+      <div class="detail">correct in sixty seconds</div>
+      ${isBest&&score>0?`<div class="best">New best for ${LABEL[topic]}</div>`:`<div class="best">Best: ${best[topic]}</div>`}
+      <div class="controls">
+        <button class="btn btn-primary" id="again">Go again</button>
+        <button class="btn btn-ghost" id="back">Choose another drill</button>
+      </div>
+    </div>`;
+  document.getElementById("again").addEventListener("click",startDrill);
+  document.getElementById("back").addEventListener("click",showStart);
+}
+
+/* init */
+renderTeach();showStart();
+</script>
+</body>
+</html>

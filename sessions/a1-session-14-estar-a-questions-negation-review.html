@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 14. Estar a + infinitive, question and negation review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --amber:#C85200;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#14202E;
+    --muted:#4A5A66;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:#fff;
+    color:var(--ink);
+    font-family:"Lexend Deca",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    font-size:18px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px 80px;}
+
+  /* Header: white with navy text and teal bottom rule */
+  header.hero{
+    max-width:880px;
+    margin:0 auto;
+    padding:40px 24px 22px;
+    border-bottom:3px solid var(--teal);
+  }
+  .eyebrow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-size:.74rem;
+    color:var(--navy);
+    margin:0 0 16px;
+  }
+  .eyebrow .count{color:var(--navy);}
+  .eyebrow .count b{color:var(--teal);font-weight:600;}
+  .eyebrow .divider{width:1px;height:14px;background:var(--line);display:inline-block;}
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    font-size:2.15rem;
+    line-height:1.14;
+    margin:0 0 16px;
+    color:var(--navy);
+  }
+  .hero p.lede{margin:0;color:var(--muted);max-width:62ch;}
+  .checkpoint-badge{
+    display:inline-block;
+    margin-top:18px;
+    border:1.5px solid var(--amber);
+    color:var(--amber);
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:.74rem;
+    letter-spacing:.06em;
+    padding:5px 12px;
+    border-radius:4px;
+  }
+
+  /* How-to-use opening + legend */
+  .howto{margin-top:34px;}
+  .legend{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+    margin:16px 0 0;
+  }
+  .legend h3{margin:0 0 12px;font-size:1rem;color:var(--navy);}
+  .legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;}
+  .legend li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;}
+  .swatch{flex:0 0 auto;width:18px;height:18px;margin-top:2px;border-radius:3px;background:#fff;}
+  .sw-teal{border:2px solid var(--teal);}
+  .sw-amber{border:2px dashed var(--amber);}
+  .sw-navy{border:2px dotted var(--navy);}
+  .sw-grey{border:2px solid var(--muted);border-style:double;}
+
+  /* Live legend cue styles, reused everywhere */
+  .pt{color:var(--teal);font-weight:500;}
+  .brz{
+    display:inline-block;
+    border:1.5px solid var(--amber);
+    color:var(--amber);
+    border-radius:999px;
+    padding:0 9px;
+    font-size:.82em;
+    font-weight:500;
+    line-height:1.6;
+    white-space:nowrap;
+  }
+  .brz::before{content:"BR ";font-weight:700;}
+  strong, .emph{font-weight:600;color:var(--navy);}
+  .say{color:var(--muted);font-style:italic;}
+
+  @media(max-width:560px){.legend ul{grid-template-columns:1fr;}}
+
+  /* Sections */
+  section{margin-top:42px;}
+  .sec-num{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:.76rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:0 0 6px;
+  }
+  h2{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    line-height:1.2;
+    margin:0 0 16px;
+    color:var(--navy);
+    border-bottom:2px solid var(--teal);
+    padding-bottom:9px;
+  }
+  h3{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:1.12rem;
+    color:var(--teal);
+    margin:28px 0 10px;
+  }
+  p{margin:0 0 15px;}
+
+  /* Tables: transparent, navy header text, teal bottom border, no fill */
+  .ref-hint{
+    font-size:.82rem;
+    color:var(--muted);
+    font-style:italic;
+    margin:22px 0 6px;
+  }
+  .ref-hint::before{content:"\1F5A8\FE0F  ";font-style:normal;}
+  .tbl-scroll{overflow-x:auto;margin:8px 0;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.94rem;
+    background:transparent;
+  }
+  caption{
+    text-align:left;
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:.82rem;
+    letter-spacing:.03em;
+    color:var(--muted);
+    padding:0 0 8px;
+  }
+  th,td{
+    text-align:left;
+    padding:9px 14px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  thead th{
+    color:var(--navy);
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:.82rem;
+    letter-spacing:.02em;
+    border-bottom:2px solid var(--teal);
+    background:transparent;
+  }
+  td.ptword{color:var(--teal);font-weight:500;white-space:nowrap;}
+  td.say{color:var(--muted);font-style:italic;}
+
+  /* Callout cards: transparent, 1px line, 4px left edge */
+  .card{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:6px;
+    padding:16px 20px;
+    margin:18px 0;
+    font-size:.96rem;
+    background:transparent;
+  }
+  .card.amber{border-left-color:var(--amber);}
+  .card p:last-child{margin-bottom:0;}
+  .card .lab{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:7px;
+    color:var(--teal);
+  }
+  .card.amber .lab{color:var(--amber);}
+
+  /* Worked examples */
+  .ex{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:5px;
+    padding:12px 16px;
+    margin:12px 0;
+    background:transparent;
+  }
+  .ex .ptline{color:var(--teal);font-weight:500;font-size:1.01rem;}
+  .ex .enline{color:var(--muted);font-size:.9rem;margin-top:2px;}
+
+  /* A1 checkpoint cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  .mini{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:14px 16px;background:transparent;}
+  .mini h4{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);margin:0 0 6px;font-size:.98rem;}
+  .mini p{font-size:.88rem;margin:0;color:var(--muted);}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
+
+  /* Self-check */
+  .quiz-item{margin-bottom:14px;}
+  .quiz ol{margin:0 0 6px;padding-left:22px;}
+  .quiz li{margin-bottom:10px;}
+  details.answer{
+    margin-top:20px;
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:6px;
+    padding:4px 18px;
+    background:transparent;
+  }
+  details.answer summary{
+    cursor:pointer;
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;
+    color:var(--teal);
+    padding:12px 0;
+    list-style:none;
+  }
+  details.answer summary::-webkit-details-marker{display:none;}
+  details.answer summary::before{content:"\25B8  ";color:var(--teal);}
+  details.answer[open] summary::before{content:"\25BE  ";}
+  details.answer ol{margin:4px 0 14px;padding-left:22px;}
+  details.answer li{margin-bottom:8px;}
+  .ans{color:var(--teal);font-weight:500;}
+
+  /* Tools note: transparent, teal left edge, teal heading */
+  .tools-note{
+    margin-top:46px;
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:8px;
+    padding:20px 24px;
+    background:transparent;
+  }
+  .tools-note h2{border-bottom:none;padding-bottom:0;margin-bottom:8px;color:var(--teal);font-size:1.2rem;}
+  .tools-note ul{margin:8px 0 0;padding-left:20px;}
+  .tools-note li{margin-bottom:8px;}
+  .toolname{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);}
+
+  /* On-screen footer */
+  footer.foot{
+    margin-top:54px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    color:var(--muted);
+    font-size:.84rem;
+  }
+  footer.foot .credit{color:var(--navy);font-weight:500;}
+
+  /* Print running footer (hidden on screen) */
+  .print-footer{display:none;}
+
+  /* ===== PRINT ===== */
+  @page{margin:14mm 14mm 18mm 14mm;}
+  @media print{
+    body{font-size:10.5pt;line-height:1.5;color:#000;}
+    .wrap{padding:0;max-width:none;}
+    header.hero{padding:0 0 10px;margin:0 0 12px;}
+    h1{font-size:18pt;}
+    .checkpoint-badge{margin-top:10px;}
+    section{margin-top:18px;}
+    h2{font-size:13pt;}
+    h3{font-size:11.5pt;margin-top:14px;}
+    .card,.ex,.mini{padding:8px 12px;margin:8px 0;}
+    th,td{padding:5px 8px;}
+    .card,.quiz-item,.tools-note,.legend,.mini,tr,.ex{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    thead{display:table-header-group;}
+    details.answer{page-break-inside:auto;}
+    details.answer summary{display:none;}
+    details.answer[open] ol, details.answer ol{display:block;}
+    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .ref-hint{display:none;}
+    .print-footer{
+      display:block;
+      position:fixed;
+      bottom:0;left:0;right:0;
+      font-size:8.5pt;
+      color:#000;
+      text-align:center;
+      border-top:.5pt solid #000;
+      padding-top:3px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">
+    <span class="count">Session 14 <b>/ 24</b></span>
+    <span class="divider"></span>
+    <span>European Portuguese · A1 Foundation</span>
+  </p>
+  <h1>Estar a + infinitive, question and negation review</h1>
+  <p class="lede">The final A1 session. You will learn the European way to say what is happening right now, then run a full review of addressing, asking, answering, and negating so the whole foundation locks together before the A2 work begins.</p>
+  <span class="checkpoint-badge">A1 CHECKPOINT</span>
+</header>
+
+<div class="wrap">
+
+<!-- HOW TO USE + LEGEND -->
+<div class="howto">
+  <p>Read each grammar point, study the two or three worked examples, then test yourself at the end. The colors below carry meaning, so it helps to know them before you start.</p>
+  <div class="legend">
+    <h3>What the colors mean</h3>
+    <ul>
+      <li><span class="swatch sw-teal"></span><span><span class="pt">Teal</span> is the Portuguese form to learn.</span></li>
+      <li><span class="swatch sw-amber"></span><span>An amber <span class="brz">form</span> pill is a Brazilian form to recognise but not use.</span></li>
+      <li><span class="swatch sw-navy"></span><span><strong>Bold navy</strong> is an emphasised English term.</span></li>
+      <li><span class="swatch sw-grey"></span><span><span class="say">Grey italic</span> is a pronunciation hint for an American ear.</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="lab">How to hear any word</span>
+    <p>The grey hints after each word are your core reading aid. To hear a word spoken, search it together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<section id="estar-a">
+  <p class="sec-num">Part 1 of 5 · New grammar</p>
+  <h2>Estar a + infinitive: what is happening right now</h2>
+
+  <p>English has a special form for actions in progress: <strong>I am eating</strong>, not <strong>I eat</strong>. European Portuguese builds this with a simple pattern.</p>
+
+  <div class="card">
+    <span class="lab">The pattern</span>
+    <p><strong>estar</strong> (conjugated) <strong>+ a +</strong> the infinitive (the unchanged -ar / -er / -ir verb).</p>
+    <p><span class="pt">Eu estou a comer.</span> &nbsp;I am eating.<br>
+       <span class="pt">Ela está a estudar.</span> &nbsp;She is studying.<br>
+       <span class="pt">Nós estamos a ouvir.</span> &nbsp;We are listening.</p>
+  </div>
+
+  <p>Only <strong>estar</strong> changes. The second verb stays in its dictionary form. You already conjugated estar back in Session 2, so this is one new idea resting on something you know.</p>
+
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <div class="tbl-scroll">
+  <table class="ref-table">
+    <caption>Estar in the present, with the a + infinitive frame</caption>
+    <thead><tr><th>Subject</th><th>estar</th><th>Full example</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td>eu</td><td class="ptword">estou</td><td class="ptword">estou a falar</td><td>I am speaking</td></tr>
+      <tr><td>tu</td><td class="ptword">estás</td><td class="ptword">estás a beber</td><td>you are drinking</td></tr>
+      <tr><td>ele / ela / você</td><td class="ptword">está</td><td class="ptword">está a abrir</td><td>he/she is opening</td></tr>
+      <tr><td>nós</td><td class="ptword">estamos</td><td class="ptword">estamos a comer</td><td>we are eating</td></tr>
+      <tr><td>eles / elas / vocês</td><td class="ptword">estão</td><td class="ptword">estão a trabalhar</td><td>they are working</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card amber">
+    <span class="lab">Europe versus Brazil: the headline difference</span>
+    <p>This is one of the clearest splits between the two varieties. Portugal uses <strong>estar a + infinitive</strong>: <span class="pt">estou a comer</span>. Brazil uses estar with the -ndo form: <span class="brz">estou comendo</span>. The -ndo ending after estar is a reliable signal that a text is Brazilian. For the CIPLE, always use <span class="pt">a + infinitive</span>.</p>
+  </div>
+
+  <h3>Do not overuse it</h3>
+  <p>Here is the point most courses miss. European Portuguese does not reach for the progressive as often as English does. The plain present tense from Session 5 already covers most actions in progress.</p>
+
+  <div class="card amber">
+    <span class="lab">Common learner trap</span>
+    <p>For a habit or a general truth, use the plain present, not estar a. To say what you do for work, say <span class="pt">Trabalho num banco</span> (I work in a bank), never "estou a trabalhar num banco" as a general statement. Reserve <strong>estar a + infinitive</strong> for stressing this very moment, often to push back on an interruption.</p>
+  </div>
+
+  <div class="ex">
+    <div class="ptline">Não posso falar agora, estou a conduzir.</div>
+    <div class="enline">I cannot talk now, I am driving. (right this second, so the progressive earns its place)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Ao domingo, eu descanso.</div>
+    <div class="enline">On Sundays, I rest. (a habit, so plain present, no estar a)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">O que estás a fazer? Estou a ler o jornal.</div>
+    <div class="enline">What are you doing? I am reading the newspaper. (genuine here-and-now)</div>
+  </div>
+
+  <div class="card">
+    <span class="lab">Quick test</span>
+    <p>Ask yourself: is this happening at this exact moment, or is it a routine? Right now this second points to <strong>estar a + infinitive</strong>. A routine, a schedule, or a general fact points to the plain present.</p>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section id="questions">
+  <p class="sec-num">Part 2 of 5 · A1 review</p>
+  <h2>Questions: every way to ask</h2>
+
+  <p>You have met all of these across the A1 sessions. This pulls them into one place so you can ask anything with confidence before the exam track.</p>
+
+  <h3>Yes / no questions</h3>
+  <p>The structure stays exactly the same as a statement. Only the rising tone of voice, or a question mark in writing, marks it as a question. There is no helper word like the English "do", and nothing flips around.</p>
+
+  <div class="ex">
+    <div class="ptline">Falas inglês.  →  Falas inglês?</div>
+    <div class="enline">You speak English.  →  Do you speak English?</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Há um café aqui perto?</div>
+    <div class="enline">Is there a café near here?</div>
+  </div>
+
+  <div class="card amber">
+    <span class="lab">Do not translate "do"</span>
+    <p>English props up questions with do and does. Portuguese has no equivalent. Never try to translate it. <span class="pt">Gostas de café?</span> is the whole question for "Do you like coffee?"</p>
+  </div>
+
+  <h3>The é que pattern: how Portugal really asks</h3>
+  <p>This is the most useful single thing in the whole session. In everyday Portugal speech, people very often slip <strong>é que</strong> in right after the question word. The meaning does not change at all. It simply sounds natural and native.</p>
+
+  <div class="ex">
+    <div class="ptline">Onde moras?  →  Onde é que moras?</div>
+    <div class="enline">Where do you live? (both are correct; the second is what you will hear)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">O que fazes?  →  O que é que fazes?</div>
+    <div class="enline">What do you do? (the é que version is the spoken default)</div>
+  </div>
+
+  <div class="card">
+    <span class="lab">Two things to know about é que</span>
+    <p>First, it never changes. It stays <span class="pt">é que</span> no matter the tense or who you are talking about, even with a past verb: <span class="pt">Quando é que chegaste?</span> (When did you arrive?). Treat it as one frozen block that means "this is a question". Second, drop it in formal writing. For the CIPLE listening section you need to recognise it everywhere; for the writing section, leave it out and use the plain <span class="pt">Onde moras?</span> form.</p>
+  </div>
+
+  <h3>What versus which: o que, que, qual</h3>
+  <p>English uses "what" and "which" loosely. Portugal keeps them apart, and learners slip here constantly. Three small rules cover it.</p>
+  <div class="ex">
+    <div class="ptline">O que fazes? / O que é isto?</div>
+    <div class="enline">What do you do? / What is this? (o que when nothing follows but the verb)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Que livro queres?</div>
+    <div class="enline">What book do you want? (que, with no o, directly before a noun)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Qual preferes, o chá ou o café?</div>
+    <div class="enline">Which do you prefer, the tea or the coffee? (qual when choosing from a set)</div>
+  </div>
+  <div class="card amber">
+    <span class="lab">The two traps</span>
+    <p>Do not drop the <span class="pt">o</span> from <span class="pt">o que</span> when it stands alone. "Que fazes?" sounds non-native; say <span class="pt">O que fazes?</span> And when you are choosing between named options, Portugal reaches for <span class="pt">qual</span> far more than English reaches for "which". For "What is your name?" the idiom is <span class="pt">Qual é o teu nome?</span>, not "O que...".</p>
+  </div>
+
+  <h3>Question words</h3>
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <div class="tbl-scroll">
+  <table class="ref-table">
+    <caption>The core A1 question words, with European pronunciation hints</caption>
+    <thead><tr><th>Portuguese</th><th>English</th><th>Say it like</th><th>Example (é que form)</th></tr></thead>
+    <tbody>
+      <tr><td class="ptword">O que? / Que?</td><td>What?</td><td class="say">oo kuh</td><td class="ptword">O que é que fazes?</td></tr>
+      <tr><td class="ptword">Quem?</td><td>Who?</td><td class="say">kaeng (nasal)</td><td class="ptword">Quem é que vem?</td></tr>
+      <tr><td class="ptword">Onde?</td><td>Where?</td><td class="say">OHN-duh</td><td class="ptword">Onde é que está?</td></tr>
+      <tr><td class="ptword">Quando?</td><td>When?</td><td class="say">KWAN-doo (nasal)</td><td class="ptword">Quando é que chegas?</td></tr>
+      <tr><td class="ptword">Porquê?</td><td>Why?</td><td class="say">poor-KEH</td><td class="ptword">Porque é que não?</td></tr>
+      <tr><td class="ptword">Como?</td><td>How?</td><td class="say">KOH-moo</td><td class="ptword">Como é que estás?</td></tr>
+      <tr><td class="ptword">Quanto? / Quanta?</td><td>How much?</td><td class="say">KWAN-too</td><td class="ptword">Quanto é que custa?</td></tr>
+      <tr><td class="ptword">Quantos? / Quantas?</td><td>How many?</td><td class="say">KWAN-toosh</td><td class="ptword">Quantos anos tens?</td></tr>
+      <tr><td class="ptword">Qual? / Quais?</td><td>Which?</td><td class="say">kwahl / kwaish</td><td class="ptword">Qual é que é o teu?</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card">
+    <span class="lab">A note on the nasal sounds</span>
+    <p>Several question words end in a nasal vowel, not a hard English consonant. In <span class="pt">quem</span>, <span class="pt">quando</span>, and the -m of <span class="pt">bem</span> or <span class="pt">também</span>, the final m is not pressed shut with your lips. It is a hum through the nose that colours the vowel before it, closer to the "ng" feel in "sing" than to an English "m". The respellings above mark these with "(nasal)". To train your ear, listen to <span class="pt">quem</span> on Forvo with a Portugal voice.</p>
+  </div>
+
+  <h3>Why: the four porque forms</h3>
+  <p>Portugal writes "why" and "because" in four different ways. A learner needs all four, and the exam tests them. Here is the whole set.</p>
+
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <div class="tbl-scroll">
+  <table class="ref-table">
+    <caption>The four porque forms in European Portuguese (current spelling rules)</caption>
+    <thead><tr><th>Form</th><th>Job</th><th>Example</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td class="ptword">Porque...?</td><td>Why, leading a question</td><td class="ptword">Porque não vens?</td><td>Why do you not come?</td></tr>
+      <tr><td class="ptword">Porquê?</td><td>Why, standing alone or at the end</td><td class="ptword">Não vens. Porquê?</td><td>You are not coming. Why?</td></tr>
+      <tr><td class="ptword">porque</td><td>Because, the answer link</td><td class="ptword">Porque estou cansado.</td><td>Because I am tired.</td></tr>
+      <tr><td class="ptword">o porquê</td><td>The reason, a noun</td><td class="ptword">Não sei o porquê.</td><td>I do not know the reason.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card amber">
+    <span class="lab">The one you will use most</span>
+    <p>For the writing task, the form you reach for constantly is <span class="pt">porque</span> (one word, no accent) meaning "because". <span class="pt">Gosto de Lisboa porque tem sol.</span> Get this one solid first. In careful or formal writing, the leading question why can also be written as two words, <span class="pt">por que</span>, but the one-word <span class="pt">Porque...?</span> is common and accepted in Portugal.</p>
+  </div>
+
+  <h3>Word order, and a trap with prepositions</h3>
+  <p>The question word goes first, then the verb, then the rest. Subject pronouns are usually dropped because the verb ending already shows who.</p>
+  <div class="ex">
+    <div class="ptline">Onde é que moras?</div>
+    <div class="enline">Where do you live? (literally: where is-it-that live-you)</div>
+  </div>
+
+  <div class="card amber">
+    <span class="lab">Never leave a preposition at the end</span>
+    <p>English ends questions with little words: "Who are you going <strong>with</strong>?", "Where are you <strong>from</strong>?" Portuguese never does this. The preposition moves to the front, joined to the question word. Say <span class="pt">Com quem vais?</span> (with whom go-you), <span class="pt">De onde és?</span> (from where are-you), <span class="pt">A quem escreves?</span> (to whom write-you). "Whose is this?" has its own fixed shape: <span class="pt">De quem é isto?</span></p>
+  </div>
+</section>
+
+<!-- SECTION 3: REGISTER -->
+<section id="register">
+  <p class="sec-num">Part 3 of 5 · A1 review</p>
+  <h2>Addressing the person: tu, você, o senhor</h2>
+
+  <p>Before you ask or answer, you choose how to address the person. This is one of the highest-stakes choices in Portugal, and it is the place where courses built for Brazil lead you wrong. Get this right and you sound respectful and natural. Get it wrong and you can sound cold or rude without meaning to.</p>
+
+  <div class="card amber">
+    <span class="lab">The Brazil trap, the one to unlearn</span>
+    <p>Many apps and courses teach <span class="pt">você</span> as the polite word for "you". In Portugal it is not. Used with a stranger or a shopkeeper, <span class="pt">você</span> can sound cold or even presumptuous, the opposite of what you intend. If you learned "você equals polite", set that instinct aside for Portugal.</p>
+  </div>
+
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <div class="tbl-scroll">
+  <table class="ref-table">
+    <caption>The three ways to say "you" in Portugal, and when to use each</caption>
+    <thead><tr><th>Form</th><th>Verb form</th><th>Use it with</th><th>Feel</th></tr></thead>
+    <tbody>
+      <tr><td class="ptword">tu</td><td>2nd person (falas, tens)</td><td>Family, friends, peers, children, anyone you are friendly with</td><td>Warm, the everyday default in Portugal</td></tr>
+      <tr><td class="ptword">o senhor / a senhora</td><td>3rd person (fala, tem)</td><td>Strangers, elders, officials, anyone you owe respect</td><td>Genuinely polite, always safe</td></tr>
+      <tr><td class="ptword">você</td><td>3rd person (fala, tem)</td><td>Some workplaces, in writing; best avoided in speech as a beginner</td><td>Distant, can sound cold to a stranger</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card">
+    <span class="lab">The safe move when you are unsure</span>
+    <p>Drop the pronoun and let the verb carry it. Instead of choosing between <span class="pt">você</span> and <span class="pt">o senhor</span>, just say the third-person verb: <span class="pt">Deseja mais alguma coisa?</span> (Would you like anything else?). This is polite, neutral, and very common in Portugal. With a friend, the same trick uses the second person: <span class="pt">Queres um café?</span> rather than <span class="pt">Tu queres um café?</span></p>
+  </div>
+
+  <div class="ex">
+    <div class="ptline">Tu falas inglês?  (to a friend)</div>
+    <div class="enline">Do you speak English? (tu, second-person verb)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">O senhor fala inglês?  (to an older stranger)</div>
+    <div class="enline">Do you speak English, sir? (o senhor, third-person verb)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Fala inglês?  (pronoun dropped, polite and neutral)</div>
+    <div class="enline">Do you speak English? (the safe everyday choice with someone new)</div>
+  </div>
+
+  <div class="card amber">
+    <span class="lab">Match everything to your choice</span>
+    <p>Once you pick a form, keep it consistent. <span class="pt">tu</span> pairs with <span class="pt">te</span> and <span class="pt">teu</span> (Como te chamas? Qual é o teu nome?). <span class="pt">o senhor</span> pairs with third-person forms and <span class="pt">o seu</span> (Como se chama? Qual é o seu nome?). Mixing tu and senhor in one sentence is a giveaway that marks a learner.</p>
+  </div>
+</section>
+
+<!-- SECTION 4: ANSWERING -->
+<section id="answers">
+  <p class="sec-num">Part 4 of 5 · A1 review</p>
+  <h2>Answering: how Portugal says yes and no</h2>
+
+  <p>Asking is only half a conversation. Here is the part most courses skip, and it is the single fastest way to stop sounding like a textbook.</p>
+
+  <h3>Repeat the verb, do not just say "sim"</h3>
+  <p>To answer a yes/no question, the natural Portugal habit is to <strong>repeat the verb of the question</strong>, not to say sim. A bare "sim" is correct but can feel a little curt.</p>
+
+  <div class="ex">
+    <div class="ptline">Falas português? Resposta: Falo.</div>
+    <div class="enline">Do you speak Portuguese? Answer: I do. (repeat the verb, in the eu form)</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Tens fome? Resposta: Tenho. / Não, não tenho.</div>
+    <div class="enline">Are you hungry? Answer: I am. / No, I am not. (yes by echo, no with não plus the verb)</div>
+  </div>
+
+  <div class="card">
+    <span class="lab">How to build the echo answer</span>
+    <p>Take the verb from the question, put it in the <strong>eu</strong> form, and that is your "yes". For "no", put <span class="pt">não</span> in front of that same verb. You can add <span class="pt">sim</span> or <span class="pt">não</span> for warmth: <span class="pt">Sim, falo</span> or <span class="pt">Não, não falo</span>. Both are friendlier than the bare word alone.</p>
+  </div>
+
+  <h3>Useful short answers and reactions</h3>
+  <div class="tbl-scroll">
+  <table>
+    <caption>Everyday answers and reactions you will hear in Portugal</caption>
+    <thead><tr><th>Portuguese</th><th>English</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td class="ptword">Sim. / Não.</td><td>Yes. / No.</td><td>The basics, fine on their own but can feel short.</td></tr>
+      <tr><td class="ptword">Claro.</td><td>Of course. / Sure.</td><td>Warm, friendly agreement.</td></tr>
+      <tr><td class="ptword">Com certeza.</td><td>Certainly.</td><td>Polite, a touch more formal, common in shops.</td></tr>
+      <tr><td class="ptword">Pois.</td><td>Right. / Yeah.</td><td>Showing you are listening and agreeing while the other person talks.</td></tr>
+      <tr><td class="ptword">Está bem.</td><td>All right. / Okay.</td><td>Accepting a plan or an instruction.</td></tr>
+      <tr><td class="ptword">Também.</td><td>Me too.</td><td>Agreeing with a positive statement.</td></tr>
+      <tr><td class="ptword">Eu também não.</td><td>Me neither.</td><td>Agreeing with a negative statement.</td></tr>
+      <tr><td class="ptword">Acho que sim. / Acho que não.</td><td>I think so. / I think not.</td><td>When you are not fully sure.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The tag question: não é?</h3>
+  <p>English has dozens of tags ("is it not?", "do you not?", "are they not?"). Portugal mostly uses just one, glued to the end of a statement: <strong>não é?</strong> It never changes.</p>
+  <div class="ex">
+    <div class="ptline">Tu trabalhas aqui, não é?</div>
+    <div class="enline">You work here, right? (não é? does the job of every English tag)</div>
+  </div>
+  <div class="card amber">
+    <span class="lab">Recognise but do not write "né"</span>
+    <p>In fast speech <span class="pt">não é?</span> is squeezed down to a sound like "neh". You will hear it constantly. In writing, always spell it out as <span class="pt">não é?</span> The spelling <span class="brz">né</span> marks a text as Brazilian or as a very casual message.</p>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section id="negation">
+  <p class="sec-num">Part 5 of 5 · A1 review</p>
+  <h2>Negation: saying no and not</h2>
+
+  <p>Negation in Portuguese is simple at its core, with one feature that surprises English speakers.</p>
+
+  <h3>The basic rule</h3>
+  <p>Put <strong>não</strong> directly before the verb. That is the whole rule for a simple negative.</p>
+  <div class="ex">
+    <div class="ptline">Eu falo francês.  →  Eu não falo francês.</div>
+    <div class="enline">I speak French.  →  I do not speak French.</div>
+  </div>
+  <div class="ex">
+    <div class="ptline">Não estou a trabalhar agora.</div>
+    <div class="enline">I am not working right now. (não sits before estar)</div>
+  </div>
+
+  <div class="card">
+    <span class="lab">Answering a yes/no question with "no"</span>
+    <p>To say "No", you often say <span class="pt">não</span> twice: once as the answer, once before the verb. <span class="pt">Falas espanhol? Não, não falo.</span> The first não means "No", the second makes the verb negative. This ties straight back to the echo answers in Part 3.</p>
+  </div>
+
+  <h3>The double negative</h3>
+  <p>Here is the feature English forbids but Portuguese requires. When a negative word like <strong>nada</strong> (nothing), <strong>ninguém</strong> (nobody), or <strong>nunca</strong> (never) comes after the verb, you keep <strong>não</strong> before the verb as well. Two negatives are correct and required.</p>
+
+  <div class="card amber">
+    <span class="lab">Two negatives, one meaning</span>
+    <p><span class="pt">Não vejo nada.</span> Literally "I do not see nothing", but it means "I see nothing". Dropping the não would be wrong. The same holds for <span class="pt">Não conheço ninguém</span> (I know nobody) and <span class="pt">Não como nunca carne</span> (I never eat meat).</p>
+  </div>
+
+  <div class="tbl-scroll">
+  <table>
+    <caption>Negative words and how they pair with não</caption>
+    <thead><tr><th>Word</th><th>Meaning</th><th>Example</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td class="ptword">nada</td><td>nothing</td><td class="ptword">Não quero nada.</td><td>I want nothing.</td></tr>
+      <tr><td class="ptword">ninguém</td><td>nobody</td><td class="ptword">Não está ninguém em casa.</td><td>Nobody is home.</td></tr>
+      <tr><td class="ptword">nunca</td><td>never</td><td class="ptword">Nunca bebo álcool.</td><td>I never drink alcohol.</td></tr>
+      <tr><td class="ptword">nenhum / nenhuma</td><td>none, not any</td><td class="ptword">Não tenho nenhum livro.</td><td>I have no book.</td></tr>
+      <tr><td class="ptword">também não</td><td>neither, not either</td><td class="ptword">Eu também não.</td><td>Me neither.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card amber">
+    <span class="lab">Note on nunca</span>
+    <p>When <strong>nunca</strong> opens the sentence, it carries the negative on its own and não is not needed: <span class="pt">Nunca como carne</span>. When the negative word follows the verb, não returns to the front: <span class="pt">Não como carne nunca</span>. Both are correct.</p>
+  </div>
+</section>
+
+<!-- A1 CHECKPOINT REVIEW -->
+<section id="checkpoint">
+  <p class="sec-num">A1 Checkpoint · Pull it all together</p>
+  <h2>Your A1 foundation, at a glance</h2>
+  <p>This is the last A1 session. Before moving to the A2 exam track, confirm you can do each of these. If any card feels shaky, the named session will rebuild it. The self-check below tests both this session and a few older points, so you can find what has gone rusty.</p>
+
+  <div class="grid2">
+    <div class="mini"><h4>Be: ser, estar, ter</h4><p>Lasting traits, current states, and what you possess. Sessions 2 and 8.</p></div>
+    <div class="mini"><h4>Present tense</h4><p>Regular -ar, -er, -ir plus the core irregulars. Sessions 5 and 6.</p></div>
+    <div class="mini"><h4>Happening now</h4><p>estar a + infinitive, used only for the real here-and-now. This session.</p></div>
+    <div class="mini"><h4>Addressing</h4><p>tu for friends, o senhor for respect, drop the pronoun when unsure. This session.</p></div>
+    <div class="mini"><h4>Asking</h4><p>Yes/no by tone, the é que pattern, o que versus qual, the nine question words. This session.</p></div>
+    <div class="mini"><h4>Answering</h4><p>Echo the verb, the short reactions, the não é? tag. This session.</p></div>
+    <div class="mini"><h4>Saying no</h4><p>não before the verb, and the required double negative. This session.</p></div>
+    <div class="mini"><h4>Everyday topics</h4><p>Family, routine, food, shopping, house, town, directions. Sessions 8 to 13.</p></div>
+    <div class="mini"><h4>Nuts and bolts</h4><p>Articles and plurals, contractions like no and na, possessives. Sessions 3, 6, 7.</p></div>
+  </div>
+
+  <div class="card">
+    <span class="lab">What comes next</span>
+    <p>A2 opens with the past. Session 15 begins the <strong>pretérito perfeito</strong>, the simple past you will need to tell the examiner what you did yesterday and last weekend.</p>
+  </div>
+</section>
+
+<!-- SELF CHECK -->
+<section id="selfcheck">
+  <p class="sec-num">Check yourself</p>
+  <h2>Self-check</h2>
+
+  <div class="quiz">
+    <div class="quiz-item">
+      <p><strong>Part A. Estar a + infinitive.</strong> Put the verb in brackets into the European progressive.</p>
+      <ol>
+        <li>Eu ___ (comer) o pequeno-almoço.</li>
+        <li>Eles ___ (trabalhar) no jardim.</li>
+        <li>O que é que tu ___ (fazer)?</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>Part B. Now or routine?</strong> Choose estar a + infinitive or the plain present.</p>
+      <ol start="4">
+        <li>Every morning I drink coffee. → Todas as manhãs eu ___ café.</li>
+        <li>Be quiet, I am studying right now. → Silêncio, eu ___ agora.</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>Part C. Asking and answering.</strong> Translate into European Portuguese.</p>
+      <ol start="6">
+        <li>Where do you (tu) live? (use the é que pattern)</li>
+        <li>Who are you (tu) going with?</li>
+        <li>Do you (tu) like fish? Answer "yes" by echoing the verb.</li>
+        <li>You work here, right? (add the tag)</li>
+        <li>Ask an older stranger politely: "Do you speak English?" (use o senhor)</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>Part D. Negation and why.</strong> Translate into European Portuguese.</p>
+      <ol start="11">
+        <li>I do not want anything.</li>
+        <li>Nobody is at home.</li>
+        <li>Why do you not (tu) come? Because I am tired.</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>Part E. A1 mixed review.</strong> Pulling from earlier sessions.</p>
+      <ol start="14">
+        <li>ser or estar? Ela ___ médica. (She is a doctor.)</li>
+        <li>ser or estar? O café ___ quente. (The coffee is hot right now.)</li>
+        <li>Give the plural: o hotel → ___.</li>
+        <li>Fill the contraction: Vou ___ (a + o) supermercado.</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>Part F. Use it.</strong> Someone phones and asks <span class="pt">O que é que estás a fazer?</span> You are cooking dinner right now. Write one full European Portuguese sentence in reply.</p>
+    </div>
+  </div>
+
+  <details class="answer">
+    <summary>Show the answer key</summary>
+    <ol>
+      <li><span class="ans">estou a comer</span>. Only estar changes; comer stays as the infinitive.</li>
+      <li><span class="ans">estão a trabalhar</span></li>
+      <li><span class="ans">estás a fazer</span>. O que é que tu estás a fazer?</li>
+      <li><span class="ans">bebo</span>. A habit takes the plain present, not estar a.</li>
+      <li><span class="ans">estou a estudar</span>. A genuine here-and-now moment earns the progressive.</li>
+      <li><span class="ans">Onde é que moras?</span> The é que block sits after the question word.</li>
+      <li><span class="ans">Com quem vais?</span> The preposition com moves to the front, never the end.</li>
+      <li><span class="ans">Gostas de peixe? Gosto.</span> Echo the verb in the eu form. "Sim, gosto" also works.</li>
+      <li><span class="ans">Tu trabalhas aqui, não é?</span> One invariable tag.</li>
+      <li><span class="ans">O senhor fala inglês?</span> o senhor takes the third-person verb fala. Dropping the pronoun, "Fala inglês?", is also polite.</li>
+      <li><span class="ans">Não quero nada.</span> Keep não and nada together.</li>
+      <li><span class="ans">Não está ninguém em casa.</span> The double negative is required.</li>
+      <li><span class="ans">Porque não vens? Porque estou cansado.</span> Leading why is Porque...?, and the because is porque.</li>
+      <li><span class="ans">é</span>. Ela é médica. A profession is a lasting trait, so ser.</li>
+      <li><span class="ans">está</span>. O café está quente. A current state that will change, so estar.</li>
+      <li><span class="ans">os hotéis</span>. Words ending in -l form the plural in -is, with an accent here.</li>
+      <li><span class="ans">ao</span>. Vou ao supermercado. a + o contracts to ao.</li>
+      <li>Part F, a model answer: <span class="ans">Estou a fazer o jantar.</span> The here-and-now is real, so the progressive fits. <span class="pt">Estou a cozinhar o jantar</span> also works.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- TOOLS NOTE -->
+<aside class="tools-note">
+  <h2>Tools that drill Session 14</h2>
+  <p>These existing toolkit tools reinforce exactly what this session teaches:</p>
+  <ul>
+    <li><span class="toolname">verb-trainer</span> drills the estar forms and the present-tense verbs you feed into a + infinitive, and the eu form you need for echo answers.</li>
+    <li><span class="toolname">sentence-builder</span> practises question word order, the é que pattern, fronted prepositions, and the placement of não.</li>
+    <li><span class="toolname">situational-phrases</span> covers everyday questions, short answers, the tu and o senhor registers, and the não é? tag in context.</li>
+    <li><span class="toolname">listening-trainer</span> trains your ear to catch the é que frame, the nasal question words, and the spoken "neh" tag.</li>
+    <li><span class="toolname">ser-estar</span> keeps the ser-versus-estar split sharp for the mixed review and the estar half of this session.</li>
+  </ul>
+</aside>
+
+<footer class="foot">
+  <p>European Portuguese self-study toolkit · Session 14 / 24</p>
+  <p class="credit">Built by Acadia and Alora Holve</p>
+</footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 14 / 24 · Estar a + infinitive, question and negation review</div>
+</body>
+</html>

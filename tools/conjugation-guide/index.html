@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portuguese - Conjugation Study Guide</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#6C7782;--line:#DBD3C4;
+    --good:#1E7A52;--good-bg:#E4F1EA;--radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);color:var(--ink);
+    font-family:"Lexend Deca",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    display:flex;justify-content:center;padding:22px 16px 70px;
+  }
+  .wrap{width:100%;max-width:680px}
+  header{margin-bottom:20px}
+  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
+  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+  .tab{
+    border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
+    font:inherit;font-size:15px;font-weight:700;padding:9px 15px;border-radius:999px;cursor:pointer;transition:all .12s ease;
+  }
+  .tab:hover{border-color:var(--teal-bright)}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  .panel{display:none}
+  .panel.active{display:block}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 0 rgba(15,28,46,.04),0 6px 22px rgba(15,28,46,.05)}
+  .card h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--navy);margin:0 0 4px}
+  .card h2 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-left:8px;vertical-align:middle}
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .lead{color:var(--grey);font-size:15px;margin:0 0 16px}
+
+  .rulebox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal-bright);border-radius:0 12px 12px 0;padding:13px 16px;margin:0 0 14px;font-size:16px}
+  .rulebox b{color:var(--teal-deep)}
+  .tipbox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:13px 16px;margin:0 0 14px;font-size:15px;color:var(--ink)}
+  .tipbox b{color:var(--amber)}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:16px}
+  caption{caption-side:top;text-align:left;font-weight:700;color:var(--navy);font-family:"Space Grotesk",sans-serif;padding:0 0 8px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{background:var(--teal-deep);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;border-bottom:0}
+  thead th:first-child{border-top-left-radius:9px}
+  thead th:last-child{border-top-right-radius:9px}
+  tbody tr:nth-child(even){background:#fff}
+  .pron-col{font-style:italic;color:var(--teal-deep);font-size:14px}
+  .stem{color:var(--ink)}
+  .end{color:var(--amber);font-weight:700}
+  .pn{color:var(--grey);font-weight:600}
+
+  /* irregular reveal */
+  .irreg{margin-bottom:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .irreg > button{
+    width:100%;text-align:left;background:var(--paper);border:0;border-bottom:1px solid transparent;
+    font:inherit;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;
+  }
+  .irreg > button:hover{background:#F0EBDE}
+  .irreg .inf{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:var(--navy)}
+  .irreg .gl{color:var(--grey);font-size:15px;font-style:italic}
+  .irreg .why{margin-left:auto;font-size:12.5px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .irreg .chev{margin-left:8px;color:var(--grey);transition:transform .18s ease;font-size:14px}
+  .irreg.open .chev{transform:rotate(90deg)}
+  .irreg .body{display:none;padding:6px 18px 12px}
+  .irreg.open .body{display:block}
+  .irreg.open > button{border-bottom-color:var(--line)}
+
+  .group-h{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;color:var(--teal-deep);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+  .group-h:first-child{margin-top:0}
+
+  .cta{margin-top:8px;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:16px;padding:13px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+  .cta:hover{background:#16273c}
+
+  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  .footdoc a{color:var(--teal-deep)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:480px){ th,td{padding:7px 8px;font-size:14px} .pron-col{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Português de Portugal</p>
+    <h1>Conjugation Study Guide</h1>
+    <p class="sub">Learn the patterns first, study the irregulars, then practise in the trainer.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="how">How it works</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="ar">Regular -ar</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="er">Regular -er</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="ir">Regular -ir</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="irr">Irregular</button>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="panel active" id="how">
+    <div class="card">
+      <h2>The one rule behind regular verbs</h2>
+      <p class="lead">Most Portuguese verbs are regular, which means they follow a fixed pattern. Learn the pattern once and you can conjugate hundreds of verbs without memorising each.</p>
+      <div class="rulebox">Take the infinitive (for example <b>falar</b>), drop the last two letters to find the <b>stem</b> (<b>fal-</b>), then add the ending for the person and tense.</div>
+      <p>The infinitive always ends in one of three ways, and that ending decides which set of endings the verb takes:</p>
+      <table>
+        <thead><tr><th>Ending</th><th>Example</th><th>Means</th><th>Stem</th></tr></thead>
+        <tbody>
+          <tr><td><span class="end">-ar</span></td><td>falar</td><td>to speak</td><td>fal-</td></tr>
+          <tr><td><span class="end">-er</span></td><td>comer</td><td>to eat</td><td>com-</td></tr>
+          <tr><td><span class="end">-ir</span></td><td>partir</td><td>to leave</td><td>part-</td></tr>
+        </tbody>
+      </table>
+      <div class="tipbox"><b>Why three groups?</b> The -er and -ir endings are almost the same as each other; -ar is the one that stands apart. So in practice you are really learning two patterns: the -ar family, and the -er/-ir family that mostly share endings.</div>
+      <p>Open the <b>Regular -ar</b>, <b>-er</b>, and <b>-ir</b> tabs to see each ending set laid out. The endings are highlighted so you can see the stem stay the same while the ending changes by person.</p>
+    </div>
+
+    <div class="card">
+      <h2>The five persons</h2>
+      <p class="lead">Portuguese conjugates for five persons. This order is used everywhere in these tools.</p>
+      <table>
+        <thead><tr><th>Pronoun</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pn">eu</span></td><td>I</td></tr>
+          <tr><td><span class="pn">tu</span></td><td>you (informal, used normally in Portugal)</td></tr>
+          <tr><td><span class="pn">ele / ela / você</span></td><td>he / she / you (polite)</td></tr>
+          <tr><td><span class="pn">nós</span></td><td>we</td></tr>
+          <tr><td><span class="pn">eles / elas / vocês</span></td><td>they / you all</td></tr>
+        </tbody>
+      </table>
+      <div class="tipbox"><b>Portugal note.</b> <i>Tu</i> is the everyday informal "you" in Portugal, unlike Brazil where <i>você</i> dominates. <i>Você</i> in Portugal is polite or a little distant. The old <i>vós</i> is archaic and not drilled here.</div>
+    </div>
+
+    <div class="card">
+      <h2>Irregular verbs</h2>
+      <p class="lead">A smaller set of common verbs do not follow the pattern. These you study one at a time, because they are used constantly (to be, to have, to go, to do).</p>
+      <p>Open the <b>Irregular</b> tab to study each one's full table before you are tested. They are grouped so the shared quirks are easier to see.</p>
+      <a class="cta" href="../verb-trainer/index.html">Practise in the trainer →</a>
+    </div>
+  </section>
+
+  <!-- The regular panels are filled by script -->
+  <section class="panel" id="ar"></section>
+  <section class="panel" id="er"></section>
+  <section class="panel" id="ir"></section>
+
+  <!-- IRREGULAR -->
+  <section class="panel" id="irr">
+    <div class="card">
+      <h2>Irregular verbs <span class="tag">study before testing</span></h2>
+      <p class="lead">Tap a verb to reveal its full table. Study it, then close it and try to recall it. When ready, head to the trainer.</p>
+      <div id="irregList"></div>
+      <a class="cta" href="../verb-trainer/index.html">Practise these in the trainer →</a>
+    </div>
+  </section>
+
+  <p class="footdoc">Portuguese Conjugation Study Guide · European Portuguese · <a href="../../index.html">All tools</a></p>
+</div>
+
+<script>
+const PRON = ["eu","tu","ele / ela / você","nós","eles / elas / vocês"];
+
+/* Regular ending sets (present + past/pretérito perfeito) */
+const REG = {
+  ar:{ model:"falar", stem:"fal", gloss:"to speak",
+       present:["o","as","a","amos","am"],
+       presPron:["FAH-loo","FAH-lush","FAH-luh","fuh-LAH-moosh","FAH-lowng"],
+       past:["ei","aste","ou","ámos","aram"],
+       pastPron:["fuh-LAY","fuh-LASHT","fuh-LOH","fuh-LAH-moosh","fuh-LAH-rowng"] },
+  er:{ model:"comer", stem:"com", gloss:"to eat",
+       present:["o","es","e","emos","em"],
+       presPron:["KOH-moo","KOH-mush","KOH-muh","koo-MEH-moosh","KOH-meng"],
+       past:["i","este","eu","emos","eram"],
+       pastPron:["koo-MEE","koo-MESHT","koo-MEW","koo-MEH-moosh","koo-MEH-rowng"] },
+  ir:{ model:"partir", stem:"part", gloss:"to leave",
+       present:["o","es","e","imos","em"],
+       presPron:["PAR-too","PAR-tush","PAR-tuh","par-TEE-moosh","PAR-teng"],
+       past:["i","iste","iu","imos","iram"],
+       pastPron:["par-TEE","par-TEESHT","par-TEW","par-TEE-moosh","par-TEE-rowng"] }
+};
+
+function regCard(key){
+  const r=REG[key];
+  const rowsP = PRON.map((p,i)=>`<tr><td class="pn">${p}</td>
+    <td><span class="stem">${r.stem}</span><span class="end">${r.present[i]}</span></td>
+    <td class="pron-col">${r.presPron[i]}</td></tr>`).join("");
+  const rowsX = PRON.map((p,i)=>`<tr><td class="pn">${p}</td>
+    <td><span class="stem">${r.stem}</span><span class="end">${r.past[i]}</span></td>
+    <td class="pron-col">${r.pastPron[i]}</td></tr>`).join("");
+  return `
+  <div class="card">
+    <h2>Regular -${key} verbs <span class="tag">model: ${r.model}</span></h2>
+    <p class="lead">Stem <b>${r.stem}-</b> stays the same. Only the <span class="end">ending</span> changes by person. Learn these endings and every regular -${key} verb follows.</p>
+    <div class="rulebox">Stem <b>${r.stem}-</b> + ending. The endings are the part to memorise.</div>
+    <table>
+      <caption>Present tense</caption>
+      <thead><tr><th>Person</th><th>Form</th><th class="pron-col">Say it</th></tr></thead>
+      <tbody>${rowsP}</tbody>
+    </table>
+    <table>
+      <caption>Past tense (pretérito perfeito)</caption>
+      <thead><tr><th>Person</th><th>Form</th><th class="pron-col">Say it</th></tr></thead>
+      <tbody>${rowsX}</tbody>
+    </table>
+    ${key==="ar"
+      ? `<div class="tipbox"><b>Spelling note.</b> The <i>nós</i> past form takes an accent: <b>fal\u00e1mos</b>. In Portugal this accent also marks a sound difference from the present <i>falamos</i>.</div>`
+      : `<div class="tipbox"><b>Notice.</b> The -${key} endings here are nearly identical to the other of the -er / -ir pair. Learn one and the other is almost free.</div>`}
+    <a class="cta" href="../verb-trainer/index.html">Practise -${key} verbs →</a>
+  </div>`;
+}
+
+document.getElementById("ar").innerHTML = regCard("ar");
+document.getElementById("er").innerHTML = regCard("er");
+document.getElementById("ir").innerHTML = regCard("ir");
+
+/* Irregular verbs to study, grouped. forms: [eu,tu,ele,nós,eles] */
+const IRREG = [
+  { group:"The two 'to be' verbs", note:"Portuguese has two verbs for 'to be'. Learn them together.", verbs:[
+    { inf:"ser", gloss:"to be (permanent: who/what something is)", why:"core",
+      present:["sou","és","é","somos","são"], past:["fui","foste","foi","fomos","foram"] },
+    { inf:"estar", gloss:"to be (state / location: how/where)", why:"core",
+      present:["estou","estás","está","estamos","estão"], past:["estive","estiveste","esteve","estivemos","estiveram"] },
+  ]},
+  { group:"The everyday workhorses", note:"Used constantly, so worth memorising early.", verbs:[
+    { inf:"ter", gloss:"to have", why:"core",
+      present:["tenho","tens","tem","temos","têm"], past:["tive","tiveste","teve","tivemos","tiveram"] },
+    { inf:"ir", gloss:"to go", why:"core",
+      present:["vou","vais","vai","vamos","vão"], past:["fui","foste","foi","fomos","foram"] },
+    { inf:"fazer", gloss:"to do / make", why:"core",
+      present:["faço","fazes","faz","fazemos","fazem"], past:["fiz","fizeste","fez","fizemos","fizeram"] },
+    { inf:"dar", gloss:"to give", why:"core",
+      present:["dou","dás","dá","damos","dão"], past:["dei","deste","deu","demos","deram"] },
+  ]},
+  { group:"'go' look-alikes (vir, ver, ler)", note:"These three are easy to mix up. Study them side by side.", verbs:[
+    { inf:"vir", gloss:"to come", why:"mix-up",
+      present:["venho","vens","vem","vimos","vêm"], past:["vim","vieste","veio","viemos","vieram"] },
+    { inf:"ver", gloss:"to see", why:"mix-up",
+      present:["vejo","vês","vê","vemos","veem"], past:["vi","viste","viu","vimos","viram"] },
+    { inf:"ler", gloss:"to read", why:"mix-up",
+      present:["leio","lês","lê","lemos","leem"], past:["li","leste","leu","lemos","leram"] },
+  ]},
+  { group:"Stem-changers (sair, dormir)", note:"Regular-looking but with a vowel or stem shift.", verbs:[
+    { inf:"sair", gloss:"to leave / go out", why:"stem shift",
+      present:["saio","sais","sai","saímos","saem"], past:["saí","saíste","saiu","saímos","saíram"] },
+    { inf:"dormir", gloss:"to sleep", why:"stem shift",
+      present:["durmo","dormes","dorme","dormimos","dormem"], past:["dormi","dormiste","dormiu","dormimos","dormiram"] },
+  ]},
+  { group:"Wanting, knowing, being able, saying", note:"High-frequency and irregular in the past especially.", verbs:[
+    { inf:"poder", gloss:"can / to be able to", why:"core",
+      present:["posso","podes","pode","podemos","podem"], past:["pude","pudeste","pôde","pudemos","puderam"] },
+    { inf:"querer", gloss:"to want", why:"core",
+      present:["quero","queres","quer","queremos","querem"], past:["quis","quiseste","quis","quisemos","quiseram"] },
+    { inf:"saber", gloss:"to know (a fact)", why:"core",
+      present:["sei","sabes","sabe","sabemos","sabem"], past:["soube","soubeste","soube","soubemos","souberam"] },
+    { inf:"dizer", gloss:"to say / tell", why:"core",
+      present:["digo","dizes","diz","dizemos","dizem"], past:["disse","disseste","disse","dissemos","disseram"] },
+  ]},
+];
+
+function irregTable(v){
+  const rows = PRON.map((p,i)=>`<tr><td class="pn">${p}</td><td><b>${v.present[i]}</b></td><td><b>${v.past[i]}</b></td></tr>`).join("");
+  return `<table>
+    <thead><tr><th>Person</th><th>Present</th><th>Past</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+const list = document.getElementById("irregList");
+IRREG.forEach(g=>{
+  const h=document.createElement("div"); h.className="group-h"; h.textContent=g.group; list.appendChild(h);
+  if(g.note){ const n=document.createElement("p"); n.className="lead"; n.style.margin="0 0 10px"; n.textContent=g.note; list.appendChild(n); }
+  g.verbs.forEach(v=>{
+    const d=document.createElement("div"); d.className="irreg";
+    d.innerHTML=`<button aria-expanded="false">
+        <span class="inf">${v.inf}</span>
+        <span class="gl">${v.gloss}</span>
+        <span class="why">${v.why}</span>
+        <span class="chev">▶</span>
+      </button>
+      <div class="body">${irregTable(v)}</div>`;
+    const btn=d.querySelector("button");
+    btn.onclick=()=>{ const open=d.classList.toggle("open"); btn.setAttribute("aria-expanded", open?"true":"false"); };
+    list.appendChild(d);
+  });
+});
+
+/* tabs */
+const tabs=[...document.querySelectorAll(".tab")];
+tabs.forEach(t=>{
+  t.onclick=()=>{
+    tabs.forEach(x=>x.setAttribute("aria-selected","false"));
+    t.setAttribute("aria-selected","true");
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    document.getElementById(t.dataset.panel).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+</script>
+</body>
+</html>

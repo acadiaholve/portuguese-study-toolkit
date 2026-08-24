@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A2. Session 23. CIPLE Reading and Writing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --amber:#C85200;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#14202E;
+    --grey:#4A5A66;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;}
+  html{background:#fff;}
+  body{
+    margin:0;
+    background:#fff;
+    color:var(--ink);
+    font-family:"Lexend Deca",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px 60px;}
+
+  /* Header: white, navy text, teal bottom rule. No navy block. */
+  header.hero{
+    background:#fff;
+    border-bottom:3px solid var(--teal);
+    padding:30px 0 18px;
+    margin-bottom:8px;
+  }
+  .hero-inner{max-width:860px;margin:0 auto;padding:0 22px;}
+  .eyebrow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;font-size:.86rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--grey);margin-bottom:10px;
+  }
+  .eyebrow .count{color:var(--navy);}
+  .eyebrow .count .slash{color:var(--teal);}
+  .eyebrow .divider{width:1px;height:15px;background:var(--line);display:inline-block;}
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;font-size:2rem;line-height:1.15;
+    color:var(--navy);margin:.1em 0 .12em;
+  }
+  .subtitle{color:var(--grey);font-size:1.02rem;margin:0;}
+
+  h2{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;font-size:1.42rem;color:var(--navy);
+    margin:2.1em 0 .55em;padding-bottom:.18em;
+    border-bottom:2px solid var(--line);
+  }
+  h3{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:600;font-size:1.12rem;color:var(--navy);
+    margin:1.5em 0 .4em;
+  }
+  p{margin:.6em 0;}
+  a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;}
+
+  /* Inline cue classes */
+  .pt{color:var(--teal);font-weight:600;}
+  .en{color:var(--navy);font-weight:700;}
+  .hint{color:var(--grey);font-style:italic;}
+  .brz{
+    display:inline-block;
+    border:1px solid var(--amber);color:var(--amber);
+    border-radius:11px;padding:0 9px;font-size:.84em;font-weight:500;
+    line-height:1.7;white-space:nowrap;
+  }
+  .brz::before{content:"BR ";font-weight:600;}
+
+  /* Cards: transparent, 1px line, 4px teal left edge */
+  .card{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:6px;padding:14px 18px;margin:1.1em 0;
+    background:transparent;
+  }
+  .card.amber{border-left-color:var(--amber);}
+  .card h3{margin-top:.1em;}
+
+  /* Legend */
+  .legend{
+    border:1px solid var(--line);border-radius:6px;
+    padding:14px 18px;margin:1.2em 0;background:transparent;
+  }
+  .legend h3{margin-top:0;}
+  .legend ul{list-style:none;margin:.3em 0 0;padding:0;}
+  .legend li{display:flex;align-items:baseline;gap:11px;margin:.4em 0;flex-wrap:wrap;}
+  .swatch{
+    width:15px;height:15px;flex:0 0 15px;border-radius:3px;
+    display:inline-block;transform:translateY(2px);
+  }
+  .sw-teal{border:2px solid var(--teal);}
+  .sw-amber{border:2px dashed var(--amber);}
+  .sw-navy{border:2px dotted var(--navy);}
+  .sw-grey{border:2px solid var(--grey);}
+
+  /* Tables: transparent, navy headers, 2px teal bottom border, no fill, no stripe */
+  .tbl-scroll{overflow-x:auto;margin:1.1em 0;}
+  table{border-collapse:collapse;width:100%;font-size:.96rem;}
+  thead th{
+    text-align:left;color:var(--navy);font-family:"Space Grotesk",sans-serif;
+    font-weight:600;border-bottom:2px solid var(--teal);
+    padding:8px 12px;background:transparent;vertical-align:bottom;
+  }
+  tbody td{
+    border-bottom:1px solid var(--line);padding:8px 12px;
+    vertical-align:top;background:transparent;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+
+  .ref-hint{
+    color:var(--grey);font-size:.9rem;font-style:italic;margin:.4em 0 .2em;
+  }
+  .ref-hint::before{content:"\1F5A8  ";font-style:normal;}
+
+  /* Examples */
+  .ex{
+    border-left:3px solid var(--line);padding:.15em 0 .15em 14px;
+    margin:.5em 0;
+  }
+  .ex .gloss{color:var(--grey);font-size:.94rem;}
+
+  /* Pills (outlined) */
+  .pill{
+    display:inline-block;border:1px solid var(--teal);color:var(--teal);
+    border-radius:11px;padding:0 9px;font-size:.84em;font-weight:500;line-height:1.7;
+  }
+
+  /* Tools note */
+  .tools-note{
+    border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:6px;padding:13px 18px;margin:1.6em 0;background:transparent;
+  }
+  .tools-note h3{color:var(--teal);margin-top:0;}
+
+  /* Self-check answers */
+  details.answer{
+    border:1px solid var(--line);border-radius:6px;
+    padding:0 16px;margin:.7em 0;background:transparent;
+  }
+  details.answer summary{
+    cursor:pointer;padding:11px 0;font-weight:600;color:var(--teal);
+    font-family:"Space Grotesk",sans-serif;
+  }
+  details.answer[open]{padding-bottom:12px;}
+  .quiz-item{margin:.7em 0;}
+  ol.q{padding-left:1.3em;}
+  ol.q li{margin:.7em 0;}
+
+  .word-counter{
+    border:1px solid var(--line);border-left:4px solid var(--amber);
+    border-radius:6px;padding:13px 18px;margin:1.1em 0;background:transparent;
+  }
+
+  footer.site{
+    border-top:2px solid var(--line);margin-top:3em;padding-top:16px;
+    color:var(--grey);font-size:.9rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+  footer.site .credit{font-weight:600;color:var(--navy);}
+
+  .print-footer{display:none;}
+
+  @media print{
+    @page{margin:14mm 14mm 18mm 14mm;}
+    html,body{font-size:10.5pt;line-height:1.5;}
+    .wrap{padding:0;max-width:none;}
+    header.hero{padding:8px 0 8px;margin-bottom:4px;}
+    .hero-inner{padding:0;}
+    h1{font-size:1.5rem;}
+    h2{margin:1.1em 0 .35em;}
+    h3{margin:.9em 0 .25em;}
+    .card,.quiz-item,.tools-note,.legend{padding:9px 13px;page-break-inside:avoid;}
+    tr,.ex{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    thead{display:table-header-group;}
+    details.answer{padding:0 13px;}
+    details.answer[open]{padding-bottom:8px;}
+    details.answer summary{display:none;}
+    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .ref-hint{display:none;}
+    a{color:var(--ink);text-decoration:none;}
+    .print-footer{
+      display:block;position:fixed;bottom:0;left:0;right:0;
+      font-size:8.5pt;color:var(--grey);text-align:center;
+      border-top:1px solid var(--line);padding-top:3px;
+    }
+    footer.site{margin-top:1.4em;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">
+      <span class="count">Session 23 <span class="slash">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese · A2 toward CIPLE</span>
+    </div>
+    <h1>CIPLE Reading and Writing</h1>
+    <p class="subtitle">The two writing tasks, the reading section, and how to win the 45 percent component on the clock.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>How to use this session</h2>
+  <p>This is not a grammar session. By now you have the grammar. This session teaches the machinery of the highest-weighted part of the exam: the <strong>Reading Comprehension and Written Expression</strong> component, worth <strong>45 percent</strong> of your total grade, run in a single block of <strong>1 hour 15 minutes</strong>. You read short texts and answer questions, then you write two pieces under time pressure. What sinks prepared people here is not vocabulary. It is process: misreading the instruction, leaving out a required point, missing the word count, running out of time before copying the writing in pen, and slipping a Brazilian form into a sentence. We fix each of those.</p>
+
+  <div class="card amber">
+    <h3>Why this component decides your exam</h3>
+    <p>You must score at least <strong>25 percent in every component</strong> to pass, with no compensation across sections. A strong listener and speaker can still fail the whole exam by neglecting writing. This single block carries the most points and the most controllable points. Time spent here pays back more than anywhere else.</p>
+  </div>
+
+  <div class="legend">
+    <h3>What the colors mean</h3>
+    <ul>
+      <li><span class="swatch sw-teal"></span><span><span class="pt">teal word</span> = the Portuguese form to learn and use.</span></li>
+      <li><span class="swatch sw-amber"></span><span><span class="brz">forma brasileira</span> = a Brazilian form to recognise but never write on the exam.</span></li>
+      <li><span class="swatch sw-navy"></span><span>bold navy = an <span class="en">emphasised</span> English term.</span></li>
+      <li><span class="swatch sw-grey"></span><span><span class="hint">grey italic</span> = a pronunciation hint for an American English ear.</span></li>
+    </ul>
+  </div>
+
+  <h2>How the exam day works in the room</h2>
+  <p>Self-study leaves people unprepared for the physical mechanics of the room, and those mechanics shape your whole plan. Learn them now so nothing surprises you.</p>
+
+  <div class="card">
+    <h3>Pen, pencil, and the one sheet of scratch paper</h3>
+    <p>The reading answers go on a bubble answer sheet filled in <strong>pencil</strong>, so bring a pencil and an eraser and fill each chosen circle in completely. The writing goes on the answer sheet in <strong>pen</strong>, blue or black ink, so bring a working pen and a spare. You receive <strong>one piece of scratch paper</strong>. Draft both writing texts there first, fix them, count the words, and only then copy a clean version onto the answer sheet in pen. Plan for that copying time. A finished draft that never gets transcribed scores nothing.</p>
+  </div>
+
+  <div class="card amber">
+    <h3>Read the instruction line in Portuguese</h3>
+    <p>The prompts are written in Portuguese using test vocabulary you may not meet in daily study. Knowing these words is the difference between completing a task and missing it. Learn this short list cold.</p>
+  </div>
+
+  <div class="tbl-scroll">
+  <table class="ref-table">
+    <thead>
+      <tr><th>Instruction word</th><th>It tells you to</th><th>Hint</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pt">Escreva uma mensagem</span></td><td>Write a message.</td><td class="hint">shkreh-vah oo-mah men-SAH-zhen</td></tr>
+      <tr><td><span class="pt">Responda</span></td><td>Reply, to the message or question.</td><td class="hint">rresh-PON-dah</td></tr>
+      <tr><td><span class="pt">Informe / diga</span></td><td>Inform / tell, so include this information.</td><td class="hint">een-FOR-muh / DEE-gah</td></tr>
+      <tr><td><span class="pt">Deve referir</span></td><td>You must mention these required points.</td><td class="hint">DEH-vuh rreh-feh-REER</td></tr>
+      <tr><td><span class="pt">Cerca de 60 palavras</span></td><td>About 60 words, so stay in the range.</td><td class="hint">SEHR-kah duh ... pah-LAH-vrahsh</td></tr>
+      <tr><td><span class="pt">Complete / preencha</span></td><td>Complete / fill in a form or a gap.</td><td class="hint">kom-PLEH-tuh / pree-EN-shah</td></tr>
+      <tr><td><span class="pt">Verdadeiro ou falso</span></td><td>True or false.</td><td class="hint">vehr-dah-DAY-roo oh FAL-soo</td></tr>
+      <tr><td><span class="pt">Faça corresponder</span></td><td>Match one item to another.</td><td class="hint">FAH-sah koo-rresh-pon-DEHR</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Part one. The reading section</h2>
+  <p>The reading section is <strong>20 questions</strong>. A common shape is a first block of about five matching items, for example matching a message to its best reply, then about fifteen more questions across several short texts, with the last texts a little longer. The texts are everyday: classified ads, public notices, text messages, short e-mails, and brief articles. Questions come in three shapes, and each shape rewards a different reading habit.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead>
+      <tr><th>Question type</th><th>What it asks</th><th>Habit that wins it</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Multiple choice</strong> (escolha múltipla)</td>
+        <td>Pick the one option that matches the text.</td>
+        <td>Find the line in the text first. Then match. Never pick from memory of the gist.</td>
+      </tr>
+      <tr>
+        <td><strong>True or false</strong> (verdadeiro ou falso)</td>
+        <td>Decide if a statement matches the text.</td>
+        <td>A statement is false if any single part contradicts the text, even when the rest is true.</td>
+      </tr>
+      <tr>
+        <td><strong>Matching</strong> (correspondência)</td>
+        <td>Link a heading, person, or notice to the right item.</td>
+        <td>Do the easy, certain pairs first. The leftovers narrow the hard ones.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card">
+    <h3>The distractor trap</h3>
+    <p>Wrong multiple-choice options are written to look right. The most common trap repeats a word straight from the text but changes the meaning around it. If an option simply reuses vocabulary you saw, that is a reason to check it harder, not to trust it. The correct option usually says the same thing as the text in <em>different</em> words.</p>
+  </div>
+
+  <h3>Reading habits that protect your time</h3>
+  <p>You do not have time to read every text closely twice. Read the questions first, then read the text hunting for answers. For a notice or ad, the answer is almost always a concrete detail: a price, a time, a place, a rule. Underline those as you pass them. Do not translate in your head. Translation burns the minutes you need for writing.</p>
+
+  <h2>Part two. The two writing tasks</h2>
+  <p>This is where the component is won or lost, because writing is the part you fully control. There are two tasks with strict word ranges.</p>
+
+  <div class="card amber">
+    <h3>The scoring hinge: include every required point</h3>
+    <p>Each writing prompt names the information you must include, often two or three specific points. The score is task completion, so a fluent text that leaves out a required point loses heavily, while a plain text that covers every point passes. Before you write, underline each required point in the prompt. After you write, tick each one off in your draft. A prompt that says to cancel a plan, give a reason, and propose a new time has three points, and all three must appear. This single habit protects more marks than any vocabulary you could add.</p>
+  </div>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead>
+      <tr><th>Task</th><th>Length</th><th>Typical form</th><th>Typical register</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Short text</strong></td>
+        <td>25 to 35 words</td>
+        <td>A message, a note, a postcard, a short reply.</td>
+        <td>Usually informal (<span class="pt">tu</span>) to a friend or family member.</td>
+      </tr>
+      <tr>
+        <td><strong>Longer text</strong></td>
+        <td>60 to 80 words</td>
+        <td>An e-mail or an informal letter.</td>
+        <td>Informal, or formal (<span class="pt">o senhor</span> / <span class="pt">a senhora</span>) when the prompt names an institution.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card amber">
+    <h3>The word-count rule, stated plainly</h3>
+    <p>Stay strictly inside the range. Under the floor reads as an incomplete task and is scored as a non-completion. Going over the ceiling is the more dangerous error: candidates report that examiners can give a zero for that task when it runs long, since it shows you cannot self-edit. Do not gamble on writing extra. The range is the target, not a minimum. Write to the middle of the range and you are safe: aim for about <strong>30 words</strong> on the short task and about <strong>70 words</strong> on the longer one.</p>
+  </div>
+
+  <div class="word-counter">
+    <h3>How to count words on paper, without a device</h3>
+    <p>The exam is handwritten, so you need a counting method that works with a pencil. Write in lines of a steady width and count the words in your first full line. Most A2 hands fit seven to nine words per line. Multiply by your number of full lines, then add the short last line. A faster check: put a small tick above every fifth word as you write. At the end you count ticks and multiply by five. Practise one method until it is automatic, so on exam day you are not counting word by word under pressure.</p>
+  </div>
+
+  <h3>Choosing the register: the tu / você / o senhor ladder</h3>
+  <p>Register is scored, and the wrong choice is an easy avoidable loss. Read the prompt for who you are writing to, then climb the ladder.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead>
+      <tr><th>You are writing to</th><th>Address form</th><th>Verb person</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A friend, a sibling, someone your age you know</td>
+        <td><span class="pt">tu</span></td>
+        <td>Second person singular: <span class="pt">tens</span>, <span class="pt">podes</span>, <span class="pt">queres</span></td>
+      </tr>
+      <tr>
+        <td>An adult you do not know well, a neighbour, a shop</td>
+        <td><span class="pt">você</span> (often dropped, verb carries it)</td>
+        <td>Third person singular: <span class="pt">tem</span>, <span class="pt">pode</span>, <span class="pt">quer</span></td>
+      </tr>
+      <tr>
+        <td>An institution, a landlord, a formal e-mail, someone older you respect</td>
+        <td><span class="pt">o senhor</span> / <span class="pt">a senhora</span></td>
+        <td>Third person singular, with formal closings</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Pick one register and hold it through the whole text. Switching from <span class="pt">tu</span> to <span class="pt">você</span> mid-message is a visible error that examiners catch. The danger sign of the wrong choice is mixing <span class="pt">tu</span> verb endings into a formal letter.</p>
+
+  <h3>Brazilian forms that cost marks in writing</h3>
+  <p>You may read these without harm, but writing them in the production tasks deducts points. Train the Portugal form until it is the one your hand reaches for.</p>
+
+  <div class="tbl-scroll">
+  <table class="ref-table">
+    <thead>
+      <tr><th>Write this (Portugal)</th><th>English</th><th>Hint</th><th>Avoid (Brazil)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pt">pequeno-almoço</span></td><td>breakfast</td><td class="hint">peh-KEH-noo al-MOH-soo</td><td><span class="brz">café da manhã</span></td></tr>
+      <tr><td><span class="pt">autocarro</span></td><td>bus</td><td class="hint">ow-toh-KAH-rroo</td><td><span class="brz">ônibus</span></td></tr>
+      <tr><td><span class="pt">comboio</span></td><td>train</td><td class="hint">kohm-BOY-oo</td><td><span class="brz">trem</span></td></tr>
+      <tr><td><span class="pt">telemóvel</span></td><td>mobile phone</td><td class="hint">teh-leh-MO-vel</td><td><span class="brz">celular</span></td></tr>
+      <tr><td><span class="pt">casa de banho</span></td><td>bathroom</td><td class="hint">KAH-zah duh BAH-nyoo</td><td><span class="brz">banheiro</span></td></tr>
+      <tr><td><span class="pt">ter de</span></td><td>to have to</td><td class="hint">tehr duh</td><td><span class="brz">ter que</span></td></tr>
+      <tr><td><span class="pt">estou a comer</span></td><td>I am eating</td><td class="hint">shtoh ah koo-MEHR</td><td><span class="brz">estou comendo</span></td></tr>
+      <tr><td><span class="pt">se calhar</span></td><td>maybe / perhaps</td><td class="hint">suh kah-LYAR</td><td><span class="brz">talvez</span> (talvez exists in Portugal too, but se calhar is the natural spoken Portugal choice)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Part three. Worked writing models</h2>
+
+  <h3>Short task, worked. Prompt: write a message to a friend cancelling a coffee.</h3>
+  <div class="card">
+    <p class="pt" style="margin-top:.2em;">Olá, Rita! Desculpa, mas hoje não posso ir tomar café. Tenho de ficar em casa porque o meu filho está doente. Podemos combinar para quinta-feira? Diz-me se tens tempo. Um beijinho.</p>
+    <p class="gloss" style="color:var(--grey);font-size:.94rem;">Hi, Rita. Sorry, but today I cannot go for coffee. I have to stay home because my son is ill. Can we arrange for Thursday? Tell me if you have time. A kiss.</p>
+    <p style="margin-bottom:.2em;"><strong>31 words.</strong> Inside the range. Informal throughout (<span class="pt">desculpa</span>, <span class="pt">diz-me</span>, <span class="pt">tens</span>). It does the three things the prompt needs: cancels, gives a reason, proposes a new time.</p>
+  </div>
+
+  <h3>Longer task, worked. Prompt: write an e-mail to a landlord reporting a broken heater.</h3>
+  <div class="card amber">
+    <p class="pt" style="margin-top:.2em;">Exmo. Senhor Costa,<br>
+    Escrevo para informar que o aquecedor do apartamento não funciona desde sexta-feira. A casa está muito fria e à noite é difícil dormir, sobretudo para as crianças. Já tentei ligá-lo várias vezes, mas não acende. Agradecia que enviasse alguém para o reparar ainda esta semana, se possível. Fico a aguardar a sua resposta. Com os melhores cumprimentos, Ana Marques.</p>
+    <p class="gloss" style="color:var(--grey);font-size:.94rem;">Dear Mr Costa, I am writing to inform you that the apartment heater has not worked since Friday. The house is very cold and at night it is hard to sleep, especially for the children. I have already tried to turn it on several times, but it does not light. I would be grateful if you would send someone to repair it this week, if possible. I look forward to your reply. With best regards, Ana Marques.</p>
+    <p style="margin-bottom:.2em;"><strong>62 words.</strong> Inside the range. Formal throughout: <span class="pt">Exmo. Senhor</span>, third-person verbs, <span class="pt">Com os melhores cumprimentos</span>. It opens with purpose, gives detail, makes a request, and closes formally.</p>
+  </div>
+
+  <div class="card">
+    <h3>A reusable skeleton for the longer task</h3>
+    <p>Opening line that states why you write. Two or three sentences of detail. One sentence with your request or question. A closing line. A sign-off matched to the register. Fill this skeleton and you land near 70 words almost every time.</p>
+  </div>
+
+  <h2>Part four. The clock plan for 75 minutes</h2>
+  <p>The single biggest avoidable failure is running out of time before the writing is copied onto the answer sheet. Reading feels urgent, so people overspend on it and arrive at the writing with ten minutes left, then have no time to transcribe their draft in pen. Reverse that instinct. Protect the writing time first, and remember that drafting on scratch paper and copying in pen are two separate costs. When the invigilator calls the half-hour-remaining warning, your writing should already be drafted, not still forming.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead>
+      <tr><th>Minutes</th><th>Do this</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0 to 28</td><td>Reading section, in pencil. All texts and all 20 questions. Move on from any single question after one minute and mark it to revisit.</td></tr>
+      <tr><td>28 to 42</td><td>Draft the longer text (60 to 80 words) on scratch paper. It carries more points, so write it while you are fresh. Underline the required points in the prompt first.</td></tr>
+      <tr><td>42 to 50</td><td>Draft the short text (25 to 35 words) on scratch paper.</td></tr>
+      <tr><td>50 to 58</td><td>Check both drafts: every required point present, word count inside the range, one register held, Portugal forms, verb agreement, accents.</td></tr>
+      <tr><td>58 to 70</td><td>Copy both texts cleanly onto the answer sheet in pen. Count words once more as you copy.</td></tr>
+      <tr><td>70 to 75</td><td>Return to any reading questions you marked and confirm the pencil bubbles are filled completely.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card amber">
+    <h3>The self-check pass, every time</h3>
+    <p>Before you copy a written text onto the answer sheet, run six checks in order: every required point from the prompt is present; word count inside the range; one register held start to finish; no Brazilian forms; verbs agree with their subjects; accents and spelling on the words you were unsure of. Thirty seconds of checking saves more marks than another sentence would earn.</p>
+  </div>
+
+  <h2>Self-check</h2>
+  <p>Answer these the way the exam wants, then open each answer to compare. The writing items are the important ones. Do them with a pencil and count your words.</p>
+
+  <ol class="q">
+    <li class="quiz-item">A multiple-choice option reuses three words straight from the text. Is that a reason to trust it or to check it harder? Why?</li>
+    <li class="quiz-item">Your short message comes out at 22 words. What does the examiner treat it as, and what do you do?</li>
+    <li class="quiz-item">A prompt tells you to e-mail the town library to ask about opening hours. Which register do you choose, and which verb person?</li>
+    <li class="quiz-item">Rewrite this so a Portugal examiner would accept it: <span class="brz">Vou pegar o ônibus depois do café da manhã.</span></li>
+    <li class="quiz-item">A prompt reads: <span class="pt">Escreva uma mensagem a um amigo. Deve referir onde vai, com quem vai, e a que horas regressa.</span> What three things must your message include, and what would happen if you wrote a lovely message that left out the return time?</li>
+    <li class="quiz-item"><strong>Applied writing.</strong> Write a short text (25 to 35 words) to a friend inviting them to dinner on Saturday. Required points: name the day, give the time, and ask them to reply. Underline the three points first, write, then tick each one off. Count your words and confirm the range before you check the model.</li>
+    <li class="quiz-item"><strong>Applied writing.</strong> Write a longer text (60 to 80 words): a formal e-mail to a language school. Required points: ask the price of the A2 course, ask the start dates, and say you are preparing for the CIPLE. Tick off all three. Use formal register throughout. Count your words.</li>
+  </ol>
+
+  <details class="answer">
+    <summary>Answer 1</summary>
+    <p>Check it harder. Distractors are deliberately built from the text's own words with the meaning changed. The correct option usually restates the text in different words, so heavy word overlap is a warning sign, not proof.</p>
+  </details>
+  <details class="answer">
+    <summary>Answer 2</summary>
+    <p>Under 25 words is treated as an incomplete task, scored as a non-completion. Add a sentence to clear the floor, aiming for about 30 words. A single extra clause, such as a reason or a closing line, usually fixes it.</p>
+  </details>
+  <details class="answer">
+    <summary>Answer 3</summary>
+    <p>Formal register, because you are writing to an institution you do not know. Use <span class="pt">o senhor</span> / <span class="pt">a senhora</span> address and third-person singular verbs (<span class="pt">tem</span>, <span class="pt">pode</span>), with a formal sign-off such as <span class="pt">Com os melhores cumprimentos</span>.</p>
+  </details>
+  <details class="answer">
+    <summary>Answer 4</summary>
+    <p><span class="pt">Vou apanhar o autocarro depois do pequeno-almoço.</span> Three corrections: <span class="pt">apanhar</span> not <span class="brz">pegar</span> for catching transport, <span class="pt">autocarro</span> not <span class="brz">ônibus</span>, and <span class="pt">pequeno-almoço</span> not <span class="brz">café da manhã</span>.</p>
+  </details>
+  <details class="answer">
+    <summary>Answer 5</summary>
+    <p>Three required points: where you are going, who you are going with, and what time you return. <span class="pt">Deve referir</span> means you must mention each one. Leaving out the return time means one of three required points is missing, so the task is scored as incomplete on that point no matter how good the Portuguese is. Underline all three in the prompt before writing, and tick each off before copying in pen.</p>
+  </details>
+  <details class="answer">
+    <summary>Answer 6</summary>
+    <p>A model at 29 words, informal, all three points present: <span class="pt">Olá, João! Queres vir jantar a minha casa no sábado à noite? Começamos por volta das oito horas. Vou fazer bacalhau. Diz-me se podes vir, por favor. Até já!</span> Check that yours is between 25 and 35 words, uses <span class="pt">tu</span> throughout, names the day, gives the time, and asks for a reply.</p>
+  </details>
+  <details class="answer">
+    <summary>Answer 7</summary>
+    <p>A model at 66 words, formal, all three points present: <span class="pt">Exmos. Senhores, Escrevo para pedir informações sobre o curso de nível A2. Gostaria de saber o preço do curso e também as datas de início para os próximos meses. Estou a preparar-me para o exame CIPLE este ano e preciso de atingir o nível A2 em breve. Poderiam ainda enviar-me o horário das aulas? Fico a aguardar a vossa resposta. Com os melhores cumprimentos, Ana Marques.</span> Check 60 to 80 words, formal register held throughout, and all three required points ticked off.</p>
+  </details>
+
+  <div class="tools-note">
+    <h3>Practice tools for this session</h3>
+    <p>Drill this session with <strong>ciple-reading-writing</strong>, which trains the reading question types and both writing tasks against the word ranges and register rules. Pair it with <strong>situational-phrases</strong> for message and e-mail openings and closings, and <strong>ciple-listening</strong> as you move toward the full mock in Session 24.</p>
+  </div>
+
+  <h3>How to hear any word in this guide</h3>
+  <p>The grey hints after each word are your core reading aid for pronunciation. To hear a word spoken, search the word together with "European Portuguese pronunciation". Good places to listen are <a href="https://forvo.com/languages/pt/" target="_blank" rel="noopener">Forvo</a> and the <a href="https://commons.wikimedia.org/wiki/Category:Portuguese_pronunciation" target="_blank" rel="noopener">Wikimedia Commons audio collection</a>. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" target="_blank" rel="noopener">Wiktionary Portuguese pronunciation appendix</a>.</p>
+
+  <footer class="site">
+    <span>Session 23 / 24 · European Portuguese · A2 toward CIPLE</span>
+    <span class="credit">Built by Acadia and Alora Holve</span>
+  </footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 23 / 24 · CIPLE Reading and Writing, the two writing tasks</div>
+
+</body>
+</html>

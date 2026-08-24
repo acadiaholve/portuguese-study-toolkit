@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 8. Family, Physical Description, ser/estar/ter for Description</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --deep-teal: #006060;
+    --amber: #C85200;
+    --cream: #F6F2E9;
+    --paper: #FBF9F4;
+    --ink: #14202E;
+    --muted: #4A5A66;
+    --line: #DCD6C7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: #ffffff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- HEADER: white, navy text, teal bottom rule ---------- */
+  header {
+    background: #ffffff;
+    border-bottom: 3px solid var(--deep-teal);
+    padding: 40px 0 26px;
+  }
+  .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.76rem;
+    color: var(--navy);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .eyebrow .count b { color: var(--deep-teal); font-weight: 600; }
+  .eyebrow .divider { width: 1px; height: 14px; background: var(--line); display: inline-block; }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 4.6vw, 2.55rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    max-width: 22ch;
+  }
+  header p.lede { margin-top: 16px; font-size: 1.04rem; max-width: 62ch; color: var(--ink); }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .kicker {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--deep-teal);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .kicker::before { content: ""; width: 24px; height: 2px; background: var(--amber); display: inline-block; }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+    line-height: 1.14; letter-spacing: -0.01em; color: var(--navy); margin-bottom: 16px;
+  }
+  h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.14rem; margin: 26px 0 9px; color: var(--navy); }
+  p { margin-bottom: 13px; max-width: 70ch; }
+  strong { font-weight: 600; color: var(--navy); }
+  .pt { color: var(--deep-teal); font-weight: 500; }
+  .hintword { color: var(--muted); font-style: italic; }
+  ul.plain { margin: 0 0 13px 1.15em; }
+  ul.plain li { margin-bottom: 6px; max-width: 68ch; }
+
+  /* ---------- BR PILL ---------- */
+  .brz {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 0.82rem; color: var(--amber);
+    border: 1px solid var(--amber); border-radius: 999px;
+    padding: 1px 9px; line-height: 1.45; white-space: nowrap;
+  }
+  .brz::before { content: "BR "; font-weight: 600; letter-spacing: 0.03em; }
+
+  /* ---------- LEGEND ---------- */
+  .legend { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 18px 0 4px; }
+  .legend h3 { margin: 0 0 12px; font-size: 1rem; }
+  .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; }
+  .legend-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
+  .swatch { flex: none; width: 22px; height: 22px; border-radius: 5px; margin-top: 1px; background: transparent; }
+  .swatch.s-teal  { border: 2px solid var(--deep-teal); }
+  .swatch.s-amber { border: 2px dashed var(--amber); }
+  .swatch.s-navy  { border: 2px dotted var(--navy); }
+  .swatch.s-grey  { border: 2px double var(--muted); }
+
+  /* ---------- CALLOUT CARDS ---------- */
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--deep-teal); border-radius: 0 9px 9px 0; padding: 14px 18px; margin: 18px 0; background: transparent; }
+  .card.amber { border-left-color: var(--amber); }
+  .card .tag {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep-teal); display: block; margin-bottom: 6px;
+  }
+  .card.amber .tag { color: var(--amber); }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ---------- TABLES ---------- */
+  .ref-hint { font-size: 0.82rem; color: var(--deep-teal); font-weight: 400; margin: 22px 0 6px; display: flex; align-items: center; gap: 7px; }
+  .ref-hint::before { content: "\2399"; font-size: 1rem; }
+  .table-scroll { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 540px; }
+  thead th {
+    background: transparent; color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; text-align: left;
+    padding: 9px 13px; font-size: 0.82rem; letter-spacing: 0.01em; border-bottom: 2px solid var(--deep-teal);
+  }
+  tbody td { padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.cpt { font-weight: 500; color: var(--deep-teal); white-space: nowrap; }
+  td.chint { font-style: italic; color: var(--muted); }
+  td.same { color: var(--muted); }
+  .conj-table table { min-width: 420px; }
+  .conj-table td.eng { color: var(--muted); }
+
+  /* ---------- WORKED EXAMPLES ---------- */
+  .ex { border: 1px solid var(--line); border-left: 4px solid var(--deep-teal); border-radius: 0 9px 9px 0; padding: 12px 16px; margin: 11px 0; }
+  .ex .ptline { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--navy); font-size: 1rem; }
+  .ex .en { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+  .ex .why { margin-top: 7px; font-size: 0.88rem; color: var(--deep-teal); }
+
+  /* ---------- SELF CHECK ---------- */
+  details.answer { border: 1px solid var(--line); border-radius: 9px; margin: 10px 0; overflow: hidden; }
+  details.answer summary { cursor: pointer; padding: 12px 16px; font-weight: 400; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  details.answer summary::-webkit-details-marker { display: none; }
+  details.answer summary .q { max-width: 62ch; }
+  details.answer summary .reveal {
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--deep-teal); border: 1px solid var(--deep-teal); border-radius: 999px; padding: 3px 11px; white-space: nowrap;
+  }
+  details.answer[open] summary .reveal { color: var(--amber); border-color: var(--amber); }
+  details.answer .ans { padding: 0 16px 14px; color: var(--deep-teal); font-weight: 500; max-width: 70ch; }
+  .qnum { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--amber); margin-right: 8px; }
+
+  /* ---------- TOOLS NOTE ---------- */
+  .tools-note { border: 1px solid var(--line); border-left: 4px solid var(--deep-teal); border-radius: 0 10px 10px 0; padding: 18px 20px; }
+  .tools-note h3 { margin-top: 0; color: var(--deep-teal); }
+  .tools-note ul { margin: 8px 0 0 1.15em; }
+  .tools-note li { margin-bottom: 6px; }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--line); text-align: center; padding: 22px 0; font-size: 0.85rem; color: var(--muted); }
+  footer .cred { color: var(--navy); font-weight: 500; }
+  .print-footer { display: none; }
+
+  /* ---------- PRINT ---------- */
+  @media print {
+    @page { margin: 14mm 14mm 18mm 14mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
+    .wrap { max-width: none; padding: 0; }
+    header { padding: 10px 0 12px; border-bottom-width: 2px; }
+    header p.lede { font-size: 10.5pt; margin-top: 8px; }
+    section { padding: 14px 0; }
+    h2, h3 { page-break-after: avoid; }
+    .card, .quiz-item, .tools-note, .legend, .ex { page-break-inside: avoid; }
+    tr { page-break-inside: avoid; }
+    thead { display: table-header-group; }
+    table { min-width: 0; }
+    details.answer summary { display: none; }
+    details.answer .ans { padding: 6px 12px 10px; display: block; }
+    details.answer:not([open]) > .ans { display: block; }
+    .ref-hint { display: none; }
+    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .print-footer { display: block; position: fixed; bottom: 0; left: 0; right: 0; font-size: 8.5pt; color: #333; text-align: center; border-top: 0.5pt solid #999; padding-top: 3px; }
+    footer { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    section { padding: 26px 0; }
+    header { padding: 30px 0 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="count">Session 8 <b>/ 24</b></span>
+      <span class="divider"></span>
+      <span>European Portuguese &middot; A1 Foundation</span>
+    </div>
+    <h1>Family, Physical Description, and ser / estar / ter</h1>
+    <p class="lede">Learn to name your relatives, describe how a person looks, and choose the right to be verb for each kind of fact. This is the session where the three verbs finally work together, so you can ask what someone is like and answer in full.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ========== HOW TO USE + LEGEND ========== -->
+<section>
+  <div class="kicker">How to use this guide</div>
+  <h2>Read first, then practice</h2>
+  <p>Work through each grammar point, read the worked examples aloud, then open the tools named at the end. The self-check at the bottom has a full answer key. Colors carry meaning throughout, so here is the key.</p>
+
+  <div class="legend">
+    <h3>What the colors mean</h3>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="swatch s-teal"></span><span><span class="pt">teal text</span> is the Portuguese form to learn.</span></div>
+      <div class="legend-item"><span class="swatch s-amber"></span><span>an amber <span class="brz">marrom</span> pill is a Brazilian form to recognise but not use.</span></div>
+      <div class="legend-item"><span class="swatch s-navy"></span><span><strong>bold navy</strong> is an emphasised English term.</span></div>
+      <div class="legend-item"><span class="swatch s-grey"></span><span><span class="hintword">grey italic</span> is a pronunciation hint for an American ear.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">How to hear any word</span>
+    <p>The written hints after each word are your core reading aid. To hear a real voice, search the word together with European Portuguese pronunciation. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the Wiktionary Portuguese pronunciation appendix is a useful reference at <span class="pt">en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation</span>.</p>
+  </div>
+</section>
+
+<!-- ========== GRAMMAR 1: the three verbs ========== -->
+<section>
+  <div class="kicker">Grammar point 1</div>
+  <h2>ser, estar, and ter for describing a person</h2>
+  <p>You met <span class="pt">ser</span> and <span class="pt">estar</span> in Session 2. Description is where the difference becomes concrete, and where a third verb, <span class="pt">ter</span> (to have), joins them. Each verb owns a different kind of fact.</p>
+
+  <h3>ser: what a person is, as a lasting trait</h3>
+  <p>Use <span class="pt">ser</span> for the qualities that define a person over time: height, build, and one-word hair or skin descriptions. These are treated as part of who the person is.</p>
+  <ul class="plain">
+    <li><span class="pt">Ela é alta.</span> She is tall.</li>
+    <li><span class="pt">Ele é magro.</span> He is thin.</li>
+    <li><span class="pt">A Ana é loira.</span> Ana is blonde.</li>
+  </ul>
+
+  <h3>ter: the body nouns a person possesses</h3>
+  <p>Use <span class="pt">ter</span> when the description is built around a noun the person has: hair, eyes, a beard. English often says is here, but Portugal Portuguese says has. With hair and eyes the definite article is normal: <span class="pt">tem o cabelo castanho</span>. Dropping it (<span class="pt">tem cabelo castanho</span>) is also heard and correct.</p>
+  <ul class="plain">
+    <li><span class="pt">Ele tem olhos verdes.</span> He has green eyes.</li>
+    <li><span class="pt">Ela tem o cabelo castanho.</span> She has brown hair.</li>
+    <li><span class="pt">O Pedro tem barba.</span> Pedro has a beard.</li>
+  </ul>
+
+  <div class="card amber">
+    <span class="tag">High-value contrast</span>
+    <p>Eyes and hair travel with <span class="pt">ter</span>, not <span class="pt">ser</span>. Say <span class="pt">tem olhos azuis</span>, never <em>é olhos azuis</em>. Fixing this one habit removes the most common beginner error in description.</p>
+  </div>
+
+  <h3>estar: the state right now</h3>
+  <p>Use <span class="pt">estar</span> for how a person is at this moment, a state that can change. Portugal often builds these feelings with <span class="pt">estar com</span> plus a noun, where English uses to be plus an adjective.</p>
+  <ul class="plain">
+    <li><span class="pt">Ele está cansado.</span> He is tired.</li>
+    <li><span class="pt">Estou com fome.</span> I am hungry. (literally, I am with hunger)</li>
+    <li><span class="pt">Ela está com sono.</span> She is sleepy.</li>
+  </ul>
+
+  <div class="card">
+    <span class="tag">estar com, the Portugal pattern for states</span>
+    <p>For passing bodily states, Portugal reaches for <span class="pt">estar com</span> plus a noun: <span class="pt">estou com fome</span> (hungry), <span class="pt">estou com sede</span> (thirsty), <span class="pt">estou com frio</span> (cold), <span class="pt">estou com sono</span> (sleepy), <span class="pt">estou com pressa</span> (in a hurry). Learn these as set phrases. They appear constantly in real speech and on the listening exam.</p>
+  </div>
+
+  <h3>The two height words that break the pattern</h3>
+  <p>Tall and short use <span class="pt">ser</span> (<span class="pt">é alto</span>, <span class="pt">é baixo</span>). Average height uses <span class="pt">ter</span>, because Portuguese phrases it as a noun the person has: <span class="pt">tem altura média</span>. And glasses always take the verb <span class="pt">usar</span> (to use): <span class="pt">usa óculos</span>.</p>
+</section>
+
+<!-- ========== GRAMMAR 2: ter conjugation ========== -->
+<section>
+  <div class="kicker">Grammar point 2</div>
+  <h2>Conjugating ter, the engine of description</h2>
+  <p>Description runs on <span class="pt">ter</span>, and <span class="pt">ter</span> is irregular, so it has to be learned by heart. Notice the circumflex on <span class="pt">têm</span>, the only thing that separates they have from he has in writing.</p>
+
+  <div class="table-scroll conj-table">
+    <table>
+      <thead>
+        <tr><th>Pronoun</th><th>ter</th><th>Sounds like</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cpt">eu</td><td class="cpt">tenho</td><td class="chint">TEN-yoo</td><td class="eng">tenho olhos castanhos</td></tr>
+        <tr><td class="cpt">tu</td><td class="cpt">tens</td><td class="chint">taynsh</td><td class="eng">tens o cabelo curto</td></tr>
+        <tr><td class="cpt">ele / ela / você</td><td class="cpt">tem</td><td class="chint">tayn</td><td class="eng">ela tem barba? não</td></tr>
+        <tr><td class="cpt">nós</td><td class="cpt">temos</td><td class="chint">TEH-moosh</td><td class="eng">temos os olhos claros</td></tr>
+        <tr><td class="cpt">eles / elas / vocês</td><td class="cpt">têm</td><td class="chint">tay-AYN</td><td class="eng">eles têm o cabelo escuro</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <span class="tag">The têm trap</span>
+    <p><span class="pt">tem</span> (he, she, you have) and <span class="pt">têm</span> (they, you all have) sound almost the same but are written differently. The circumflex on <span class="pt">têm</span> marks the plural. Get this right in writing and you avoid a frequent A2 error.</p>
+  </div>
+
+  <h3>Age also uses ter, not ser</h3>
+  <p>Portuguese has a person be a number of years, where English has them be old. Use <span class="pt">ter</span> plus <span class="pt">anos</span>. To ask, use <span class="pt">quantos anos</span>.</p>
+  <ul class="plain">
+    <li><span class="pt">Quantos anos tens?</span> How old are you? &rarr; <span class="pt">Tenho trinta anos.</span> I am thirty.</li>
+    <li><span class="pt">Quantos anos tem a tua mãe?</span> How old is your mother? &rarr; <span class="pt">Tem cinquenta e dois.</span></li>
+    <li><span class="pt">O meu avô tem oitenta anos.</span> My grandfather is eighty.</li>
+  </ul>
+  <div class="card amber">
+    <span class="tag">Common English-speaker error</span>
+    <p>Never say <em>é trinta anos</em> or <em>sou trinta</em>. Age is something you have in Portuguese: <span class="pt">tenho trinta anos</span>. The same ter that carries eyes and hair carries age.</p>
+  </div>
+</section>
+
+<!-- ========== GRAMMAR 3: agreement ========== -->
+<section>
+  <div class="kicker">Grammar point 3</div>
+  <h2>Adjectives agree with the person</h2>
+  <p>A description adjective changes its ending to match the gender of the person. This was introduced with nouns in Session 3. Here it applies to people.</p>
+  <ul class="plain">
+    <li>Adjectives ending in <strong>-o</strong> switch to <strong>-a</strong> for a woman: <span class="pt">alto / alta</span>, <span class="pt">magro / magra</span>, <span class="pt">loiro / loira</span>.</li>
+    <li>Adjectives ending in <strong>-e</strong> or a consonant usually stay the same: <span class="pt">forte</span> (strong), <span class="pt">jovem</span> (young), <span class="pt">azul</span> (blue).</li>
+    <li>For more than one person, add <strong>-s</strong>: <span class="pt">Eles são altos.</span> <span class="pt">Elas são altas.</span></li>
+  </ul>
+  <p>Colours on eyes or hair agree with the body part, not the person. <span class="pt">Olhos</span> is masculine plural, so <span class="pt">olhos castanhos</span>. <span class="pt">Cabelo</span> is masculine singular, so <span class="pt">cabelo castanho</span>.</p>
+  <div class="ex">
+    <div class="ptline">A Maria é alta e magra. Tem o cabelo castanho e olhos verdes.</div>
+    <div class="en">Maria is tall and thin. She has brown hair and green eyes.</div>
+    <div class="why">ser for build, ter for hair and eyes, and every ending matches: alta and magra for a woman, castanho for cabelo, castanhos plural for olhos. verdes stays the same because it ends in -e.</div>
+  </div>
+</section>
+
+<!-- ========== GRAMMAR 4: asking + address ladder ========== -->
+<section>
+  <div class="kicker">Grammar point 4</div>
+  <h2>Asking what someone is like, and who you are asking</h2>
+  <p>To start a description you need the question, and the question forces a choice of how formally you address the person. Both matter on the CIPLE.</p>
+
+  <h3>como é versus como está</h3>
+  <p><span class="pt">Como é o teu pai?</span> asks what he is like, his lasting traits, answered with ser and ter. <span class="pt">Como está o teu pai?</span> asks how he is doing right now, answered with estar. Keep the two questions apart and the answer verb follows.</p>
+  <ul class="plain">
+    <li><span class="pt">Como é a tua irmã?</span> What is your sister like? &rarr; <span class="pt">É alta e tem o cabelo ruivo.</span></li>
+    <li><span class="pt">Como está a tua irmã?</span> How is your sister? &rarr; <span class="pt">Está com gripe, coitada.</span></li>
+  </ul>
+
+  <h3>The address ladder: tu, você, o senhor</h3>
+  <p>Who you are talking to changes the words for you and your. Portugal uses a three-step ladder, and the CIPLE tests the formal end of it.</p>
+  <ul class="plain">
+    <li><span class="pt">tu</span> is informal, for family, friends, children, and peers. The matching your is <span class="pt">o teu / a tua</span>. <span class="pt">Como é o teu pai?</span></li>
+    <li><span class="pt">você</span> is a polite you for someone at a slight distance. In Portugal it can sound cool or even abrupt to some ears, so use it with care. The matching your is <span class="pt">o seu / a sua</span>.</li>
+    <li><span class="pt">o senhor / a senhora</span> is the respectful form for elders, officials, and strangers you want to honour. You often drop the pronoun and just use the third person verb. <span class="pt">Como está, senhora Costa?</span> The matching your is also <span class="pt">o seu / a sua</span>.</li>
+  </ul>
+  <div class="card amber">
+    <span class="tag">Contrast with Brazil</span>
+    <p>Brazil leans on <span class="brz">você</span> as the everyday you and uses <span class="brz">seu / sua</span> to match. Portugal keeps <span class="pt">tu</span> alive for informal speech and reserves <span class="pt">o senhor / a senhora</span> for respect. On the CIPLE, never use <span class="pt">você</span> in a formal task. Use <span class="pt">o senhor / a senhora</span> or simply the third person verb with the pronoun left out.</p>
+  </div>
+</section>
+
+<!-- ========== VOCAB: FAMILY (reference table) ========== -->
+<section>
+  <div class="kicker">Vocabulary &middot; the family</div>
+  <h2>The family</h2>
+
+  <div class="card">
+    <span class="tag">Load-bearing rule: o meu pai, not meu pai</span>
+    <p>European Portuguese puts a definite article before a possessive. You say <span class="pt">o meu pai</span> (my father), <span class="pt">a minha mãe</span> (my mother), <span class="pt">os meus irmãos</span> (my siblings). The article agrees with the family member: <span class="pt">o</span> for masculine, <span class="pt">a</span> for feminine, <span class="pt">os / as</span> for plural. Use this by default through the whole session.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Contrast with Brazil</span>
+    <p>Brazil routinely drops the article and says <span class="brz">meu pai</span>, <span class="brz">minha mãe</span>. Keeping the article (o meu, a minha) is one of the clearest signs of Portugal Portuguese, so use it on the CIPLE and whenever you write.</p>
+  </div>
+
+  <p>Portuguese uses the masculine plural for a mixed group. <span class="pt">Os pais</span> means the parents, <span class="pt">os irmãos</span> the siblings, <span class="pt">os filhos</span> the children. Watch the accent on <span class="pt">pais</span> (parents) versus <span class="pt">país</span> (country), and on <span class="pt">avô</span> (grandfather, closed o) versus <span class="pt">avó</span> (grandmother, open o).</p>
+
+  <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  <div class="table-scroll ref-table">
+    <table>
+      <thead>
+        <tr><th>Portuguese</th><th>English</th><th>Sounds like</th><th>Brazil note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cpt">a mãe</td><td>mother</td><td class="chint">muhn-ye</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o pai</td><td>father</td><td class="chint">pie</td><td class="same">same; Portugal often says papá for dad</td></tr>
+        <tr><td class="cpt">os pais</td><td>parents</td><td class="chint">pighsh</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o filho / a filha</td><td>son / daughter</td><td class="chint">FEEL-yoo / FEEL-ya</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o irmão / a irmã</td><td>brother / sister</td><td class="chint">eer-MOWN / eer-MAN</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o avô / a avó</td><td>grandfather / grandmother</td><td class="chint">ah-VOH / ah-VAW</td><td class="same">same</td></tr>
+        <tr><td class="cpt">os avós</td><td>grandparents</td><td class="chint">ah-VAWSH</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o neto / a neta</td><td>grandson / granddaughter</td><td class="chint">NEH-too / NEH-ta</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o tio / a tia</td><td>uncle / aunt</td><td class="chint">TEE-oo / TEE-a</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o primo / a prima</td><td>cousin (m / f)</td><td class="chint">PREE-moo / PREE-ma</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o sobrinho / a sobrinha</td><td>nephew / niece</td><td class="chint">soo-BREEN-yoo / -ya</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o marido / a mulher</td><td>husband / wife</td><td class="chint">ma-REE-doo / mool-YAIR</td><td class="cbr">Brazil often says <span class="brz">esposa</span> for wife</td></tr>
+        <tr><td class="cpt">a família</td><td>family</td><td class="chint">fa-MEE-lya</td><td class="same">same</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== VOCAB: DESCRIPTION ========== -->
+<section>
+  <div class="kicker">Vocabulary &middot; describing a person</div>
+  <h2>How a person looks, and how they are</h2>
+  <p>These are given in the masculine form. Switch <strong>-o</strong> to <strong>-a</strong> for a woman. Watch the verb each word travels with.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Portuguese</th><th>English</th><th>Sounds like</th><th>Brazil note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cpt">alto / baixo</td><td>tall / short (ser)</td><td class="chint">AL-too / BYE-shoo</td><td class="same">same</td></tr>
+        <tr><td class="cpt">magro / gordo</td><td>thin / fat (ser)</td><td class="chint">MA-groo / GOR-doo</td><td class="same">same</td></tr>
+        <tr><td class="cpt">tem altura média</td><td>average height (ter)</td><td class="chint">tayn al-TOO-ra MEH-dya</td><td class="same">same</td></tr>
+        <tr><td class="cpt">jovem / velho</td><td>young / old (ser)</td><td class="chint">JOH-vayn / VEL-yoo</td><td class="same">same</td></tr>
+        <tr><td class="cpt">o cabelo</td><td>hair (ter)</td><td class="chint">ka-BEH-loo</td><td class="same">same</td></tr>
+        <tr><td class="cpt">os olhos</td><td>eyes (ter)</td><td class="chint">OL-yoosh</td><td class="same">same</td></tr>
+        <tr><td class="cpt">castanho</td><td>brown (hair, eyes)</td><td class="chint">kash-TAN-yoo</td><td class="cbr">Brazil uses <span class="brz">marrom</span> for brown objects, but castanho for hair and eyes</td></tr>
+        <tr><td class="cpt">loiro</td><td>blonde</td><td class="chint">LOY-roo</td><td class="same">also spelled louro</td></tr>
+        <tr><td class="cpt">ruivo</td><td>red-haired</td><td class="chint">HOO-ee-voo</td><td class="same">same</td></tr>
+        <tr><td class="cpt">curto / comprido</td><td>short / long (hair)</td><td class="chint">KOOR-too / kom-PREE-doo</td><td class="cbr">Brazil often says <span class="brz">longo</span> for long</td></tr>
+        <tr><td class="cpt">liso / encaracolado</td><td>straight / curly</td><td class="chint">LEE-zoo / en-ka-ra-koo-LA-doo</td><td class="cbr"><span class="brz">cacheado</span> common in Brazil for curly</td></tr>
+        <tr><td class="cpt">verde / azul</td><td>green / blue (eyes)</td><td class="chint">VAYR-de / a-ZOOL</td><td class="same">same</td></tr>
+        <tr><td class="cpt">careca</td><td>bald (ser)</td><td class="chint">ka-REH-ka</td><td class="same">same</td></tr>
+        <tr><td class="cpt">usa óculos</td><td>wears glasses (usar)</td><td class="chint">OO-za AW-koo-loosh</td><td class="same">same</td></tr>
+        <tr><td class="cpt">bonito / giro</td><td>good-looking / cute</td><td class="chint">boo-NEE-too / JEE-roo</td><td class="cbr">giro is strongly Portugal; Brazil says <span class="brz">gato</span> or bonito</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Personality, also with ser</h3>
+  <p>Description is not only the body. Character traits are lasting, so they take <span class="pt">ser</span>: <span class="pt">simpático</span> (nice, friendly), <span class="pt">inteligente</span> (intelligent), <span class="pt">trabalhador</span> (hard-working), <span class="pt">calmo</span> (calm), <span class="pt">teimoso</span> (stubborn). <span class="pt">A minha avó é muito simpática.</span></p>
+
+  <h3>Saying who a person looks like</h3>
+  <p>To connect a description to family, Portugal uses <span class="pt">parecer-se com</span> (to look like, to resemble). The pronoun attaches the same way you will drill fully in Session 9. <span class="pt">Pareço-me com a minha mãe.</span> I look like my mother. <span class="pt">Ela parece-se com o pai.</span> She looks like her father. A warmer, very Portuguese alternative is <span class="pt">puxar a</span> (to take after): <span class="pt">O Tomás puxou ao pai.</span> Tomás takes after his father.</p>
+  <div class="card amber">
+    <span class="tag">Portugal words to keep</span>
+    <p><span class="pt">giro</span> and <span class="pt">gira</span> are the everyday Portugal words for cute or good-looking, heard constantly in Portugal and rarely in Brazil. <span class="pt">comprido</span> for long hair is the natural Portugal choice over <span class="pt">longo</span>. And <span class="pt">simpático</span> means friendly or nice, not the false friend sympathetic.</p>
+  </div>
+</section>
+
+<!-- ========== WORKED EXAMPLES ========== -->
+<section>
+  <div class="kicker">Worked examples</div>
+  <h2>Putting a description together</h2>
+
+  <div class="ex">
+    <div class="ptline">O meu avô é alto e tem o cabelo branco. É muito calmo.</div>
+    <div class="en">My grandfather is tall and has white hair. He is very calm.</div>
+    <div class="why">ser for tall and for the calm character, ter for the hair he possesses.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ptline">A minha irmã é gira. Tem olhos azuis e usa óculos.</div>
+    <div class="en">My sister is cute. She has blue eyes and wears glasses.</div>
+    <div class="why">gira agrees with a woman. olhos azuis uses ter. Glasses take usar.</div>
+  </div>
+
+  <div class="ex">
+    <div class="ptline">Como está o teu primo? Está com sono, trabalhou muito.</div>
+    <div class="en">How is your cousin? He is sleepy, he worked a lot.</div>
+    <div class="why">como está asks the present state, answered with estar com sono, the Portugal pattern.</div>
+  </div>
+</section>
+
+<!-- ========== SELF CHECK ========== -->
+<section>
+  <div class="kicker">Self-check</div>
+  <h2>Test yourself</h2>
+  <p>Answer in your head or on paper, then tap to reveal. The key explains the verb choice, not only the word.</p>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">1</span>Choose the verb: A minha mãe ___ olhos castanhos.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">tem</span>. Eyes are a noun the person has, so ter.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">2</span>Conjugate ter: Eles ___ o cabelo escuro.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">têm</span>, with the circumflex, because the subject is plural.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">3</span>Choose the verb: O meu irmão ___ alto.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">é</span>. Tall is a lasting trait, so ser.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">4</span>One sentence, three verbs. Translate: My sister is tall, has green eyes, and is tired today.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">A minha irmã é alta, tem olhos verdes e hoje está cansada.</span> ser for the lasting trait, ter for the eyes, estar for the state today, all agreeing as feminine.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">5</span>Make it feminine: O meu primo é loiro e magro.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">A minha prima é loira e magra.</span> Both adjectives switch -o to -a, and primo becomes prima. The article also switches: o meu becomes a minha.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">6</span>Fix the Brazilian habit: Meu pai tem 60 anos.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">O meu pai tem sessenta anos.</span> Portugal keeps the article before the possessive. Age correctly uses ter.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">7</span>Ask formally, to an elderly neighbour, how she is doing. Then ask what her son is like.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">Como está, senhora Costa?</span> for the present state, using the respectful form with the pronoun dropped. Then <span class="pt">Como é o seu filho?</span> using o seu for the formal your. Avoid <span class="pt">você</span> in this register.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">8</span>Translate, looking-like a relative: I look like my mother, and my brother takes after our father.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="pt">Pareço-me com a minha mãe, e o meu irmão puxou ao nosso pai.</span> parecer-se com for resemblance, puxar a for takes after, with the article kept before each possessive.</div>
+  </details>
+
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">9</span>Applied task. Write a 25 to 35 word description of one family member, using ser, ter, and estar at least once each, an age, and one Portugal-specific word.</span><span class="reveal">Model</span></summary>
+    <div class="ans"><span class="pt">A minha tia chama-se Sofia e tem quarenta anos. Ela é baixa e tem o cabelo castanho e comprido. É muito gira. Hoje está com pressa porque trabalha à tarde.</span> (30 words. Uses ser, ter, estar com, an age, plus the Portugal words comprido and gira.)</div>
+  </details>
+</section>
+
+<!-- ========== TOOLS NOTE ========== -->
+<section>
+  <div class="kicker">Practice</div>
+  <h2>Tools that drill this session</h2>
+  <div class="tools-note">
+    <h3>Open these now</h3>
+    <ul>
+      <li><strong>ser-estar</strong>: the central choice of this session, ser versus estar for trait versus present state.</li>
+      <li><strong>verb-trainer</strong> and <strong>conjugation-guide</strong>: conjugating ter across all persons, including the têm circumflex.</li>
+      <li><strong>gender-agreement</strong>: switching adjective endings between masculine, feminine, and plural.</li>
+      <li><strong>situational-phrases</strong>: introducing and describing family members, and asking como é and como está.</li>
+      <li><strong>pronunciation</strong>: the avô versus avó pair and the nasal endings in irmão and família.</li>
+    </ul>
+  </div>
+  <div class="card amber">
+    <span class="tag">Possible gap to consider</span>
+    <p>No current tool drills the three-way ser, estar, ter description choice as a single combined exercise, nor the como é versus como está question split. The ser-estar tool covers two of the three verbs but not the ter pivot that carries hair and eyes. A focused description-builder tool would help. This is flagged only, not built.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    European Portuguese &middot; Session 8 / 24 &middot; <span class="cred">Built by Acadia and Alora Holve</span>
+  </div>
+</footer>
+
+<div class="print-footer">European Portuguese &middot; Session 8 / 24 &middot; Family, Physical Description, ser/estar/ter for Description</div>
+
+</body>
+</html>

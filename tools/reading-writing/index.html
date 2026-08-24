@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading &amp; Writing — CIPLE A2 Format</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;--cream:#F7F3EA;
+    --ink:#0F1C2E;--line:rgba(15,28,46,.14);--good:#006060;--warn:#B4640A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Lexend Deca",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:var(--cream);padding:28px 20px 30px}
+  header .wrap{padding:0}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bright);
+           margin:0 0 8px;font-weight:600}
+  h1{font-family:"Space Grotesk",Georgia,serif;font-weight:700;
+     font-size:clamp(1.6rem,4vw,2.3rem);margin:0;line-height:1.1}
+  .sub{margin:10px 0 0;color:rgba(247,243,234,.78);max-width:58ch}
+
+  main{padding:26px 0 60px}
+  .tabs{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+  .tab{font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;
+       border:1px solid var(--line);background:#fff;color:var(--ink);
+       padding:9px 16px;border-radius:999px}
+  .tab[aria-selected="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+  .tab:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .panel{display:none}.panel.on{display:block}
+
+  .note{font-size:.85rem;background:rgba(0,180,180,.08);border:1px solid var(--line);
+        border-radius:10px;padding:11px 13px;margin:0 0 18px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 18px}
+  .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+         font-weight:700;margin:0 0 10px}
+
+  /* text passage */
+  .passage{background:var(--cream);border:1px solid var(--line);border-radius:12px;
+           padding:16px 18px;margin:0 0 18px;font-size:1rem}
+  .passage .ptitle{font-family:"Space Grotesk",Georgia,serif;font-weight:600;margin:0 0 8px;font-size:1.05rem}
+  .passage p{margin:0 0 8px}.passage p:last-child{margin-bottom:0}
+  .passage .meta{font-size:.82rem;color:rgba(15,28,46,.55);font-style:italic}
+
+  .q{border-top:1px solid var(--line);padding:16px 0 4px}
+  .q:first-of-type{border-top:none;padding-top:4px}
+  .qtype{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0 0 6px}
+  .qtext{font-weight:500;margin:0 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);
+       color:var(--ink);border-radius:10px;padding:11px 14px;font-size:.98rem}
+  .opt:hover{border-color:var(--teal)}
+  .opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .opt.correct{border-color:var(--good);background:rgba(0,96,96,.08);font-weight:600}
+  .opt.wrong{border-color:var(--warn);background:rgba(180,100,10,.08)}
+  .opt[disabled]{cursor:default}
+  .explain{font-size:.86rem;color:rgba(15,28,46,.7);margin:8px 0 0;display:none}
+  .explain.on{display:block}
+
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+  .btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;
+       padding:12px 20px;font-size:.95rem}
+  .btn.primary{background:var(--teal);color:#fff}.btn.primary:hover{background:#00787a}
+  .btn.amber{background:var(--amber);color:#fff}.btn.amber:hover{background:#9a560a}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--teal)}
+  .btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  .result{font-family:"Space Grotesk",Georgia,serif;font-weight:600;font-size:1.05rem;margin:0;display:none}
+  .result.on{display:block}
+
+  /* writing */
+  .prompt{font-size:1rem;margin:0 0 6px}
+  .target{font-size:.85rem;color:var(--teal);font-weight:600;margin:0 0 14px}
+  textarea{font:inherit;font-size:1rem;width:100%;min-height:150px;resize:vertical;
+           padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;line-height:1.5}
+  textarea:focus-visible{outline:3px solid var(--bright);outline-offset:1px;border-color:var(--teal)}
+  .counter{font-size:.85rem;margin:8px 0 0;font-weight:600}
+  .counter .ok{color:var(--good)}.counter .under{color:rgba(15,28,46,.55)}.counter .over{color:var(--warn)}
+  .model{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none}
+  .model.on{display:block}
+  .model .head{background:var(--cream);padding:10px 14px;font-weight:600;font-size:.9rem;
+               font-family:"Space Grotesk",Georgia,serif}
+  .model .body{padding:14px}
+  .model .text{font-size:.98rem;margin:0 0 12px;white-space:pre-line}
+  .check-list{margin:0;padding:0;list-style:none;font-size:.9rem}
+  .check-list li{padding:5px 0 5px 26px;position:relative}
+  .check-list li::before{content:"☐";position:absolute;left:0;color:var(--teal);font-size:1.05rem}
+  .vocab{font-size:.84rem;background:rgba(0,180,180,.08);border-radius:8px;padding:10px 12px;margin:12px 0 0}
+  .vocab b{font-family:"Space Grotesk",Georgia,serif}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:.82rem;color:rgba(15,28,46,.55)}
+  .nav button{font:inherit;font-weight:600;cursor:pointer;background:#fff;border:1px solid var(--line);
+              color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.82rem}
+  .nav button:hover{border-color:var(--teal)}
+  .nav button:disabled{opacity:.4;cursor:default}
+  .nav button:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+
+  footer{padding:24px 0 50px;color:rgba(15,28,46,.5);font-size:.8rem}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">European Portuguese Toolkit · CIPLE A2</p>
+    <h1>Reading &amp; Writing</h1>
+    <p class="sub">Practice in the format of the CIPLE's biggest component (45% of the exam): read short everyday texts and answer comprehension questions, then write the two timed text types.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="note">
+      On the real exam, Reading and Writing is one combined 75-minute paper worth 45% of the grade. You must hit at least 25% on it, or you fail overall regardless of your other scores. Reading uses multiple-choice, true/false, and matching questions; writing has one short text (25 to 35 words) and one longer text (60 to 80 words).
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="true">Reading</button>
+      <button class="tab" role="tab" id="tab-write" aria-controls="panel-write" aria-selected="false">Writing</button>
+    </div>
+
+    <!-- READING -->
+    <section class="panel on" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
+      <div class="nav">
+        <button id="prevPassage" disabled>← Previous</button>
+        <span id="passageLabel"></span>
+        <button id="nextPassage">Next text →</button>
+      </div>
+      <div class="card" id="readingCard"><!-- filled by JS --></div>
+      <p class="result" id="readResult" aria-live="polite"></p>
+    </section>
+
+    <!-- WRITING -->
+    <section class="panel" id="panel-write" role="tabpanel" aria-labelledby="tab-write">
+      <div class="nav">
+        <button id="prevTask" disabled>← Previous</button>
+        <span id="taskLabel"></span>
+        <button id="nextTask">Next task →</button>
+      </div>
+      <div class="card" id="writingCard"><!-- filled by JS --></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    European Portuguese throughout (autocarro, comboio, pequeno-almoço, casa de banho). Practice format only; this tool is not affiliated with CAPLE and does not issue scores. A writing task cannot be machine-graded, so use the model answer and checklist to self-assess.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- Tabs ----------
+  var tabs=[["tab-read","panel-read"],["tab-write","panel-write"]];
+  tabs.forEach(function(t){
+    document.getElementById(t[0]).addEventListener("click",function(){
+      tabs.forEach(function(o){
+        var sel=o[0]===t[0];
+        document.getElementById(o[0]).setAttribute("aria-selected",sel?"true":"false");
+        document.getElementById(o[1]).classList.toggle("on",sel);
+      });
+    });
+  });
+
+  // ---------- Reading data ----------
+  // Each passage has a short EP text and a mix of question types.
+  var PASSAGES=[
+    {
+      kind:"Aviso (notice)",
+      title:"Aviso aos clientes",
+      lines:[
+        "A nossa padaria vai estar fechada no dia 25 de dezembro.",
+        "Reabrimos no dia 26 às 8h00 da manhã, com pão fresco e bolos.",
+        "Aceitamos encomendas de bolo de Natal até dia 23.",
+        "Obrigada e boas festas!"
+      ],
+      meta:"Found on a bakery door in Porto.",
+      qs:[
+        {type:"Multiple choice",q:"Em que dia está a padaria fechada?",
+         opts:["No dia 23 de dezembro","No dia 25 de dezembro","No dia 26 de dezembro"],a:1,
+         why:"\"vai estar fechada no dia 25 de dezembro.\""},
+        {type:"True / false",q:"A padaria reabre às oito da manhã.",
+         opts:["Verdadeiro","Falso"],a:0,
+         why:"\"Reabrimos no dia 26 às 8h00 da manhã.\""},
+        {type:"Multiple choice",q:"Até quando se pode encomendar bolo de Natal?",
+         opts:["Até dia 23","Até dia 25","Até dia 26"],a:0,
+         why:"\"Aceitamos encomendas de bolo de Natal até dia 23.\""}
+      ]
+    },
+    {
+      kind:"Mensagem (text message)",
+      title:"Mensagem da Rita",
+      lines:[
+        "Olá! Amanhã não posso ir de carro, está no mecânico.",
+        "Apanho o autocarro das 9h e chego à paragem perto do teu trabalho por volta das 9h30.",
+        "Podes esperar por mim? Depois almoçamos juntos.",
+        "Beijinhos, Rita"
+      ],
+      meta:"A message between two friends.",
+      qs:[
+        {type:"Multiple choice",q:"Porque é que a Rita não vai de carro?",
+         opts:["Porque prefere o autocarro","Porque o carro está no mecânico","Porque mora longe"],a:1,
+         why:"\"não posso ir de carro, está no mecânico.\""},
+        {type:"Multiple choice",q:"A que horas chega a Rita à paragem?",
+         opts:["Por volta das 9h00","Por volta das 9h30","Por volta das 10h00"],a:1,
+         why:"\"chego à paragem ... por volta das 9h30.\""},
+        {type:"True / false",q:"A Rita quer almoçar com o amigo.",
+         opts:["Verdadeiro","Falso"],a:0,
+         why:"\"Depois almoçamos juntos.\""}
+      ]
+    },
+    {
+      kind:"Anúncio (advertisement)",
+      title:"Aluga-se apartamento",
+      lines:[
+        "Aluga-se apartamento T2 no centro de Coimbra.",
+        "Dois quartos, sala, cozinha equipada e uma casa de banho.",
+        "Perto da universidade e da paragem de autocarro.",
+        "Renda: 700 euros por mês. Disponível em setembro.",
+        "Contacto: 912 345 678"
+      ],
+      meta:"A small rental ad.",
+      qs:[
+        {type:"Multiple choice",q:"Quantos quartos tem o apartamento?",
+         opts:["Um","Dois","Três"],a:1,
+         why:"\"T2 ... Dois quartos.\" A T2 has two bedrooms."},
+        {type:"True / false",q:"O apartamento fica longe da universidade.",
+         opts:["Verdadeiro","Falso"],a:1,
+         why:"\"Perto da universidade.\" Perto means near, so the statement is false."},
+        {type:"Multiple choice",q:"Quanto custa a renda por mês?",
+         opts:["600 euros","700 euros","900 euros"],a:1,
+         why:"\"Renda: 700 euros por mês.\""}
+      ]
+    },
+    {
+      kind:"Matching",
+      title:"Liga cada pessoa ao sítio certo",
+      lines:[
+        "Quatro pessoas precisam de ir a sítios diferentes esta manhã."
+      ],
+      meta:"Match each need to the right place.",
+      matching:{
+        prompts:[
+          "O João quer comprar pão e bolos.",
+          "A Ana precisa de selos para enviar uma carta.",
+          "O Pedro quer comprar carne para o jantar.",
+          "A Sofia precisa de dinheiro do multibanco."
+        ],
+        choices:["O talho","A padaria","O banco","Os CTT (correios)"],
+        // index into choices for each prompt
+        answer:[1,3,0,2],
+        why:"Padaria sells bread and cakes; CTT (correios) sells stamps; talho is the butcher; the bank or multibanco is for cash."
+      }
+    }
+  ];
+
+  var pIdx=0;
+  var readingCard=document.getElementById("readingCard");
+  var passageLabel=document.getElementById("passageLabel");
+  var readResult=document.getElementById("readResult");
+
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function renderPassage(){
+    var P=PASSAGES[pIdx];
+    passageLabel.textContent="Text "+(pIdx+1)+" of "+PASSAGES.length+" · "+P.kind;
+    document.getElementById("prevPassage").disabled = pIdx===0;
+    document.getElementById("nextPassage").disabled = pIdx===PASSAGES.length-1;
+    readResult.classList.remove("on");
+
+    var html='<p class="label">'+esc(P.kind)+'</p>';
+    html+='<div class="passage"><p class="ptitle">'+esc(P.title)+'</p>';
+    P.lines.forEach(function(l){ html+='<p>'+esc(l)+'</p>'; });
+    if(P.meta) html+='<p class="meta">'+esc(P.meta)+'</p>';
+    html+='</div>';
+
+    if(P.matching){
+      html+=renderMatching(P.matching);
+    }else{
+      P.qs.forEach(function(q,qi){
+        html+='<div class="q"><p class="qtype">'+esc(q.type)+'</p>';
+        html+='<p class="qtext">'+esc(q.q)+'</p><div class="opts" data-q="'+qi+'">';
+        q.opts.forEach(function(o,oi){
+          html+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>';
+        });
+        html+='</div><p class="explain" data-exp="'+qi+'">'+esc(q.why)+'</p></div>';
+      });
+      html+='<div class="actions"><button class="btn primary" id="checkRead">Check answers</button>'+
+            '<button class="btn ghost" id="resetRead">Clear</button></div>';
+    }
+    readingCard.innerHTML=html;
+
+    if(P.matching){ wireMatching(P.matching); }
+    else{ wireMC(P); }
+  }
+
+  function wireMC(P){
+    var picked={}; // qi -> oi
+    Array.prototype.forEach.call(readingCard.querySelectorAll(".opt"),function(b){
+      b.addEventListener("click",function(){
+        var qi=b.getAttribute("data-q");
+        var box=readingCard.querySelector('.opts[data-q="'+qi+'"]');
+        Array.prototype.forEach.call(box.children,function(c){c.classList.remove("correct","wrong");});
+        b.classList.add("correct"); // tentative highlight of selection
+        b.classList.remove("correct");
+        b.style.borderColor="var(--teal)";
+        Array.prototype.forEach.call(box.children,function(c){ if(c!==b) c.style.borderColor=""; });
+        picked[qi]=parseInt(b.getAttribute("data-o"),10);
+      });
+    });
+    document.getElementById("checkRead").addEventListener("click",function(){
+      var correct=0,total=P.qs.length,answeredAll=true;
+      P.qs.forEach(function(q,qi){
+        var box=readingCard.querySelector('.opts[data-q="'+qi+'"]');
+        if(picked[qi]===undefined){ answeredAll=false; }
+        Array.prototype.forEach.call(box.children,function(c,oi){
+          c.setAttribute("disabled","disabled"); c.style.borderColor="";
+          if(oi===q.a) c.classList.add("correct");
+          else if(oi===picked[qi]) c.classList.add("wrong");
+        });
+        if(picked[qi]===q.a) correct++;
+        readingCard.querySelector('[data-exp="'+qi+'"]').classList.add("on");
+      });
+      readResult.textContent = answeredAll
+        ? ("You got "+correct+" of "+total+" right on this text.")
+        : ("You got "+correct+" of "+total+". (Some left blank, blank counts as wrong on the exam.)");
+      readResult.classList.add("on");
+    });
+    document.getElementById("resetRead").addEventListener("click",renderPassage);
+  }
+
+  function renderMatching(M){
+    var html='<p class="label">Matching</p>';
+    M.prompts.forEach(function(p,pi){
+      html+='<div class="q"><p class="qtext">'+esc(p)+'</p><div class="opts" data-m="'+pi+'">';
+      M.choices.forEach(function(c,ci){
+        html+='<button class="opt" data-m="'+pi+'" data-c="'+ci+'">'+esc(c)+'</button>';
+      });
+      html+='</div></div>';
+    });
+    html+='<p class="explain" data-exp="match">'+esc(M.why)+'</p>';
+    html+='<div class="actions"><button class="btn primary" id="checkMatch">Check answers</button>'+
+          '<button class="btn ghost" id="resetMatch">Clear</button></div>';
+    return html;
+  }
+  function wireMatching(M){
+    var picked={};
+    Array.prototype.forEach.call(readingCard.querySelectorAll(".opt"),function(b){
+      b.addEventListener("click",function(){
+        var pi=b.getAttribute("data-m");
+        var box=readingCard.querySelector('.opts[data-m="'+pi+'"]');
+        Array.prototype.forEach.call(box.children,function(c){c.style.borderColor="";});
+        b.style.borderColor="var(--teal)";
+        picked[pi]=parseInt(b.getAttribute("data-c"),10);
+      });
+    });
+    document.getElementById("checkMatch").addEventListener("click",function(){
+      var correct=0;
+      M.prompts.forEach(function(p,pi){
+        var box=readingCard.querySelector('.opts[data-m="'+pi+'"]');
+        Array.prototype.forEach.call(box.children,function(c,ci){
+          c.setAttribute("disabled","disabled"); c.style.borderColor="";
+          if(ci===M.answer[pi]) c.classList.add("correct");
+          else if(ci===picked[pi]) c.classList.add("wrong");
+        });
+        if(picked[pi]===M.answer[pi]) correct++;
+      });
+      readingCard.querySelector('[data-exp="match"]').classList.add("on");
+      readResult.textContent="You matched "+correct+" of "+M.prompts.length+" correctly.";
+      readResult.classList.add("on");
+    });
+    document.getElementById("resetMatch").addEventListener("click",renderPassage);
+  }
+
+  document.getElementById("prevPassage").addEventListener("click",function(){ if(pIdx>0){pIdx--;renderPassage();} });
+  document.getElementById("nextPassage").addEventListener("click",function(){ if(pIdx<PASSAGES.length-1){pIdx++;renderPassage();} });
+
+  // ---------- Writing data ----------
+  var TASKS=[
+    {
+      type:"Short text · 25 to 35 words",
+      min:25,max:35,
+      prompt:"Escreva uma mensagem a um amigo (a). Não pode ir ao jantar de sexta-feira. Explique porquê e sugira outro dia.",
+      promptEn:"Write a message to a friend. You cannot come to Friday's dinner. Explain why and suggest another day.",
+      model:"Olá, Miguel! Desculpa, mas não posso ir ao jantar de sexta-feira porque tenho de trabalhar até tarde. Podemos jantar no sábado? Diz-me se está bem para ti. Beijinhos, Ana.",
+      checks:[
+        "Greeting and sign-off (Olá / Beijinhos / Abraço)",
+        "Says clearly you cannot come",
+        "Gives a reason (porque ...)",
+        "Suggests another day",
+        "Word count between 25 and 35"
+      ],
+      vocab:"Useful: desculpa (sorry, informal), tenho de (I have to), podemos (we can), diz-me se está bem (tell me if it works)."
+    },
+    {
+      type:"Longer text · 60 to 80 words",
+      min:60,max:80,
+      prompt:"Escreva um e-mail a um amigo (a) sobre as suas férias. Diga onde foi, com quem, o que fez e se gostou.",
+      promptEn:"Write an e-mail to a friend about your holidays. Say where you went, with whom, what you did, and whether you liked it.",
+      model:"Querido João,\n\nEspero que estejas bem. No mês passado fui de férias ao Algarve com a minha família. Ficámos numa casa perto da praia durante uma semana. De manhã, íamos nadar no mar e à tarde passeávamos pela cidade. Comemos peixe fresco todos os dias. Gostei muito porque o tempo estava ótimo e descansámos bastante. E tu, o que fizeste?\n\nUm abraço,\nPedro",
+      checks:[
+        "Opening and closing (Querido / Um abraço)",
+        "Says where you went and with whom",
+        "Describes what you did (uses past tenses)",
+        "Says whether you liked it and why",
+        "Word count between 60 and 80"
+      ],
+      vocab:"Useful: no mês passado (last month), ficámos (we stayed), íamos / passeávamos (imperfect for habits), gostei muito (I liked it a lot), um abraço (a hug, sign-off)."
+    },
+    {
+      type:"Short text · 25 to 35 words",
+      min:25,max:35,
+      prompt:"Escreva um recado para o (a) seu (sua) colega de casa. Vai chegar tarde e precisa que ele (a) faça uma coisa em casa.",
+      promptEn:"Write a note to your housemate. You will arrive late and need them to do one thing at home.",
+      model:"Olá, Marta! Hoje chego tarde, por volta das 21h, porque tenho uma reunião. Podes dar de comer ao gato e fechar as janelas, por favor? Obrigada! Até logo, Rui.",
+      checks:[
+        "Greeting and sign-off",
+        "Says you will be late (and roughly when)",
+        "Asks for one clear favour (Podes ... por favor?)",
+        "Polite tone (por favor / obrigada)",
+        "Word count between 25 and 35"
+      ],
+      vocab:"Useful: chego tarde (I arrive late), por volta das (around), podes ...? (can you ...?), até logo (see you later)."
+    }
+  ];
+
+  var tIdx=0;
+  var writingCard=document.getElementById("writingCard");
+  var taskLabel=document.getElementById("taskLabel");
+
+  function countWords(s){
+    var t=s.trim();
+    if(!t) return 0;
+    return t.split(/\s+/).length;
+  }
+
+  function renderTask(){
+    var T=TASKS[tIdx];
+    taskLabel.textContent="Task "+(tIdx+1)+" of "+TASKS.length;
+    document.getElementById("prevTask").disabled = tIdx===0;
+    document.getElementById("nextTask").disabled = tIdx===TASKS.length-1;
+
+    var html='<p class="label">'+esc(T.type)+'</p>';
+    html+='<p class="prompt">'+esc(T.prompt)+'</p>';
+    html+='<p class="target">Target: '+T.min+' to '+T.max+' words. ('+esc(T.promptEn)+')</p>';
+    html+='<textarea id="writeArea" placeholder="Escreva aqui..." aria-label="your writing"></textarea>';
+    html+='<p class="counter" id="counter"><span class="under">0 words</span></p>';
+    html+='<div class="actions"><button class="btn amber" id="showModel">Show model answer &amp; checklist</button></div>';
+    html+='<div class="model" id="modelBox"><div class="head">Model answer (one way to do it)</div>'+
+          '<div class="body"><p class="text">'+esc(T.model)+'</p>'+
+          '<p class="label" style="margin-bottom:8px">Check your own answer</p>'+
+          '<ul class="check-list">';
+    T.checks.forEach(function(c){ html+='<li>'+esc(c)+'</li>'; });
+    html+='</ul><p class="vocab">'+esc(T.vocab)+'</p></div></div>';
+    writingCard.innerHTML=html;
+
+    var area=document.getElementById("writeArea");
+    var counter=document.getElementById("counter");
+    function update(){
+      var n=countWords(area.value);
+      var cls = n===0 ? "under" : (n<T.min ? "under" : (n>T.max ? "over" : "ok"));
+      var msg = n+" word"+(n===1?"":"s");
+      if(cls==="ok") msg+=" · in range";
+      else if(cls==="over") msg+=" · over the limit";
+      else if(n>0) msg+=" · keep going";
+      counter.innerHTML='<span class="'+cls+'">'+msg+'</span>';
+    }
+    area.addEventListener("input",update); update();
+    document.getElementById("showModel").addEventListener("click",function(){
+      document.getElementById("modelBox").classList.add("on");
+    });
+  }
+
+  document.getElementById("prevTask").addEventListener("click",function(){ if(tIdx>0){tIdx--;renderTask();} });
+  document.getElementById("nextTask").addEventListener("click",function(){ if(tIdx<TASKS.length-1){tIdx++;renderTask();} });
+
+  // init
+  renderPassage();
+  renderTask();
+})();
+</script>
+</body>
+</html>

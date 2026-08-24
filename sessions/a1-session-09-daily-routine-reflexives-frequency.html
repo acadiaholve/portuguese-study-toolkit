@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 9. Daily Routine, Reflexive Verbs, Frequency Adverbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --amber:#C85200;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#14202E;
+    --grey:#4A5A66;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Lexend Deca',sans-serif;
+    font-weight:400;
+    background:#fff;
+    color:var(--ink);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 26px;}
+
+  /* Header: white with navy text, 3px deep-teal bottom rule. No fill. */
+  header{
+    background:#fff;
+    padding:44px 0 22px;
+    border-bottom:3px solid var(--teal);
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:500;
+    letter-spacing:.06em;
+    font-size:.82rem;
+    color:var(--navy);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .eyebrow .count{color:var(--navy);}
+  .eyebrow .count b{color:var(--teal);font-weight:700;}
+  .eyebrow .divider{
+    width:1px;height:14px;background:var(--line);display:inline-block;
+  }
+  header h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:2.1rem;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    color:var(--navy);
+  }
+
+  main{padding:6px 0 60px;}
+  section{padding:34px 0 6px;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sec-no{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--teal);
+    font-size:.82rem;
+    letter-spacing:.07em;
+  }
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:1.45rem;
+    margin:6px 0 16px;
+    color:var(--navy);
+    page-break-after:avoid;
+  }
+  h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:1.08rem;
+    margin:24px 0 9px;
+    color:var(--teal);
+    page-break-after:avoid;
+  }
+  p{margin:0 0 13px;}
+  .lead{font-size:1.04rem;color:var(--ink);}
+  strong{font-weight:600;color:var(--navy);}
+  .pt{font-weight:500;color:var(--teal);}
+  .say{color:var(--grey);font-style:italic;}
+
+  /* BR pills: outlined, amber, with BR prefix via ::before for colorblind safety */
+  .brz{
+    color:var(--amber);
+    border:1px solid var(--amber);
+    border-radius:20px;
+    padding:1px 9px 1px 7px;
+    font-size:.82rem;
+    font-weight:500;
+    white-space:nowrap;
+    display:inline-block;
+  }
+  .brz::before{content:"BR ";font-weight:700;letter-spacing:.02em;}
+
+  /* Cards: transparent, 1px line border, 4px colored left edge */
+  .card{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:0 8px 8px 0;
+    padding:14px 18px;
+    margin:18px 0;
+    font-size:.97rem;
+    page-break-inside:avoid;
+  }
+  .card.amber{border-left-color:var(--amber);}
+  .card .tag{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    display:block;
+    margin-bottom:5px;
+    color:var(--teal);
+  }
+  .card.amber .tag{color:var(--amber);}
+
+  /* Legend box: transparent, outline only */
+  .legend{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+    margin:18px 0;
+    page-break-inside:avoid;
+  }
+  .legend h3{margin-top:0;color:var(--navy);font-size:1rem;}
+  .legend ul{list-style:none;margin:8px 0 0;}
+  .legend li{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:6px 0;font-size:.95rem;
+  }
+  .swatch{
+    flex:0 0 18px;width:18px;height:18px;margin-top:2px;
+    border-radius:4px;background:transparent;
+  }
+  .sw-teal{border:2px solid var(--teal);}
+  .sw-amber{border:2px dashed var(--amber);}
+  .sw-navy{border:2px dotted var(--navy);}
+  .sw-grey{border:2px solid var(--grey);}
+
+  /* Tables: transparent, navy text headers, 2px deep-teal bottom border, no fill, no zebra */
+  .ref-hint{
+    font-size:.85rem;color:var(--grey);font-style:italic;margin:14px 0 4px;
+  }
+  .ref-hint::before{content:"\1F5A8  ";font-style:normal;}
+  .table-scroll{overflow-x:auto;margin:8px 0 18px;-webkit-overflow-scrolling:touch;}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px;}
+  thead{display:table-header-group;}
+  th{
+    background:transparent;
+    color:var(--navy);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    text-align:left;
+    padding:9px 13px;
+    font-size:.85rem;
+    border-bottom:2px solid var(--teal);
+  }
+  td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);}
+  tr{page-break-inside:avoid;}
+  td.pt-cell{font-weight:500;color:var(--teal);white-space:nowrap;}
+
+  /* Conjugation grid: transparent, outline */
+  .conj{
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin:16px 0;
+    page-break-inside:avoid;
+  }
+  .conj .row{
+    display:flex;justify-content:space-between;
+    padding:8px 16px;border-bottom:1px solid var(--line);font-size:.94rem;
+  }
+  .conj .row:last-child{border-bottom:none;}
+  .conj .pron{color:var(--grey);}
+  .conj .form{font-weight:600;color:var(--teal);}
+
+  /* Examples */
+  .ex{
+    margin:11px 0;padding:11px 16px;
+    border:1px solid var(--line);border-radius:8px;
+    page-break-inside:avoid;
+  }
+  .ex .ptline{font-weight:500;color:var(--navy);}
+  .ex .en{color:var(--grey);font-size:.91rem;}
+
+  /* Placement rule: transparent card, not a navy block */
+  .rule{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:0 10px 10px 0;
+    padding:18px 20px;margin:20px 0;
+    page-break-inside:avoid;
+  }
+  .rule h3{margin-top:0;}
+  .rule code{
+    color:var(--teal);font-family:'Space Grotesk',sans-serif;
+    font-size:.92em;font-weight:600;
+  }
+  .rule .trigger{
+    color:var(--amber);font-weight:600;
+  }
+
+  /* Self-check */
+  .quiz-item{margin:13px 0;page-break-inside:avoid;}
+  .check-q{margin:16px 0 4px;font-weight:600;color:var(--navy);font-family:'Space Grotesk',sans-serif;font-size:.98rem;}
+  ol.qs{margin:8px 0 8px 22px;}
+  ol.qs li{margin:9px 0;}
+  details.answer{
+    margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:2px 18px;
+  }
+  details.answer summary{
+    cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;
+    color:var(--teal);padding:12px 0;list-style:none;
+  }
+  details.answer summary::-webkit-details-marker{display:none;}
+  details.answer summary::before{content:"\25B8  ";color:var(--amber);}
+  details.answer[open] summary::before{content:"\25BE  ";}
+  .answer-key{padding:0 0 14px;}
+  .answer-key li{margin:7px 0;}
+
+  /* Tools note: transparent, deep-teal left edge and heading */
+  .tools-note{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:0 10px 10px 0;
+    padding:18px 20px;margin:26px 0 0;
+    page-break-inside:avoid;
+  }
+  .tools-note h3{margin-top:0;color:var(--teal);}
+  .tools-note ul{list-style:none;margin:8px 0 0;}
+  .tools-note li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.95rem;}
+  .tools-note li:last-child{border-bottom:none;}
+  .tools-note .tname{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--navy);}
+  .gap-flag{
+    margin-top:14px;border:1px solid var(--amber);border-left:4px solid var(--amber);
+    border-radius:0 8px 8px 0;padding:12px 16px;font-size:.93rem;
+  }
+  .gap-flag .tag{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--amber);
+    letter-spacing:.05em;text-transform:uppercase;font-size:.72rem;display:block;margin-bottom:4px;
+  }
+
+  footer{
+    text-align:center;padding:30px 0 10px;color:var(--grey);font-size:.86rem;
+    border-top:1px solid var(--line);margin-top:10px;
+  }
+  footer .credit{color:var(--navy);font-weight:500;margin-top:4px;}
+
+  .print-footer{display:none;}
+
+  /* Audio note */
+  .audio-note{font-size:.92rem;}
+  .audio-note a{color:var(--teal);}
+
+  @media(max-width:560px){
+    header h1{font-size:1.7rem;}
+    .conj .row{font-size:.9rem;}
+  }
+
+  /* ---------- PRINT ---------- */
+  @page{margin:14mm 14mm 18mm 14mm;}
+  @media print{
+    body{background:#fff;font-size:10.5pt;line-height:1.5;color:#000;}
+    .wrap{max-width:100%;padding:0;}
+    header{padding:10px 0 10px;border-bottom:2.5pt solid var(--teal);}
+    header h1{font-size:18pt;}
+    section{padding:14px 0 2px;}
+    h2{font-size:13pt;}h3{font-size:11pt;}
+    .card,.quiz-item,.tools-note,.legend,.rule,.ex,.conj{page-break-inside:avoid;}
+    tr{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    td,th{padding:5px 9px;}
+    thead{display:table-header-group;}
+    details.answer{border:1px solid var(--line);}
+    details.answer summary{display:none;}
+    /* force answer key content visible in print even when closed on screen */
+    details.answer > *{display:block !important;}
+    details.answer .answer-key{display:block !important;}
+    .ref-hint{display:none;}
+    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .print-footer{
+      display:block;position:fixed;bottom:0;left:0;right:0;
+      font-size:8pt;color:var(--grey);text-align:center;
+      border-top:.5pt solid var(--line);padding-top:3px;
+    }
+    footer{border-top:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="count">Session 9<b> / 24</b></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span>European Portuguese · A1 Foundation</span>
+    </div>
+    <h1>Daily Routine, Reflexive Verbs &amp; Frequency Adverbs</h1>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-no">HOW TO USE THIS GUIDE</div>
+    <h2>Read, then practise</h2>
+    <p class="lead">This session teaches you to describe a normal day in European Portuguese: when you wake, wash, dress, eat, work, and rest. The grammar engine behind that is the <strong>reflexive verb</strong>, where the action turns back on the person doing it. You will also learn the <strong>frequency adverbs</strong> that say how often something happens, which the CIPLE speaking and writing tasks reward.</p>
+    <p>Work through each grammar point, read the worked examples aloud, then take the self-check at the end. The named practice tools drill exactly what this guide teaches.</p>
+
+    <div class="legend">
+      <h3>What the colours mean</h3>
+      <ul>
+        <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="pt">teal text</span> is the Portuguese form to learn and use.</span></li>
+        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>an amber pill such as <span class="brz">café da manhã</span> is a Brazilian form to recognise but not use. The "BR" tag marks it even without colour.</span></li>
+        <li><span class="swatch sw-navy" aria-hidden="true"></span><span><strong>bold navy</strong> is an emphasised English term.</span></li>
+        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="say">grey italic</span> is a pronunciation hint for an American English ear.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">How to hear any word</span>
+      The written hints after each word are your core reading aid. To hear a word spoken, search the word together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, the <a class="audio-note" href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a> is reliable.
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">GRAMMAR · 1</div>
+    <h2>Reflexive verbs</h2>
+    <p>A reflexive verb pairs an ordinary verb with a small pronoun that points the action back at the subject. <span class="pt">Lavar</span> means to wash something. <span class="pt">Lavar-se</span> means to wash <strong>oneself</strong>. The dictionary form carries the pronoun <span class="pt">-se</span> on the end, and you swap that <span class="pt">-se</span> for the pronoun that matches the person.</p>
+
+    <h3>The reflexive pronouns</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Person</th><th>Pronoun</th><th>Say it like</th></tr></thead>
+      <tbody>
+        <tr><td>eu</td><td class="pt-cell">me</td><td class="say">muh</td></tr>
+        <tr><td>tu</td><td class="pt-cell">te</td><td class="say">tuh</td></tr>
+        <tr><td>ele / ela / você</td><td class="pt-cell">se</td><td class="say">suh</td></tr>
+        <tr><td>nós</td><td class="pt-cell">nos</td><td class="say">noosh</td></tr>
+        <tr><td>eles / elas / vocês</td><td class="pt-cell">se</td><td class="say">suh</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The pronoun must match the person of the subject. Pairing <span class="pt">eu</span> with <span class="pt">se</span>, or <span class="pt">nós</span> with <span class="pt">se</span>, is wrong. The old form <span class="pt">vos</span> (and the subject <span class="pt">vós</span>) is no longer used in everyday speech. Use <span class="pt">vocês</span> for "you all".</p>
+
+    <h3>Full example: levantar-se (to get up)</h3>
+    <p>In a plain affirmative statement, European Portuguese attaches the pronoun <strong>after</strong> the verb with a hyphen. This is the enclitic position and it is your default.</p>
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="conj ref-table">
+      <div class="row"><span class="pron">eu</span><span class="form">levanto-me</span></div>
+      <div class="row"><span class="pron">tu</span><span class="form">levantas-te</span></div>
+      <div class="row"><span class="pron">ele / ela / você</span><span class="form">levanta-se</span></div>
+      <div class="row"><span class="pron">nós</span><span class="form">levantamo-nos</span></div>
+      <div class="row"><span class="pron">eles / elas / vocês</span><span class="form">levantam-se</span></div>
+    </div>
+    <div class="card">
+      <span class="tag">Spelling point worth memorising</span>
+      In the <span class="pt">nós</span> form, the verb drops its final <span class="pt">-s</span> before <span class="pt">-nos</span>. You write <span class="pt">levantamo-nos</span>, never <span class="pt">levantamos-nos</span>. The same happens with every reflexive verb: <span class="pt">deitamo-nos</span>, <span class="pt">lavamo-nos</span>, <span class="pt">vestimo-nos</span>.
+    </div>
+
+    <h3>Worked examples</h3>
+    <div class="ex"><div class="ptline">Eu levanto-me às sete horas.</div><div class="en">I get up at seven o'clock.</div></div>
+    <div class="ex"><div class="ptline">Ela veste-se depois do pequeno-almoço.</div><div class="en">She gets dressed after breakfast.</div></div>
+    <div class="ex"><div class="ptline">Nós deitamo-nos tarde ao fim de semana.</div><div class="en">We go to bed late at the weekend.</div></div>
+
+    <div class="card amber">
+      <span class="tag">Portugal vs Brazil</span>
+      Brazilian Portuguese usually puts the pronoun before the verb even in plain statements, as in <span class="brz">eu me levanto</span>. For the CIPLE, use the Portugal pattern: pronoun after the verb with a hyphen, <span class="pt">eu levanto-me</span>. Watch the meal word too: <span class="pt">pequeno-almoço</span> for breakfast, not <span class="brz">café da manhã</span>.
+    </div>
+
+    <div class="card amber">
+      <span class="tag">Portuguese is not Spanish</span>
+      If you know Spanish, take care. Several verbs that are reflexive in Spanish are <strong>not</strong> reflexive in Portuguese: <span class="pt">acordar</span> (to wake up), <span class="pt">dormir</span> (to sleep), <span class="pt">adormecer</span> (to fall asleep), and <span class="pt">ficar</span> (to stay). Say <span class="pt">eu acordo às sete</span>, never <span class="pt">acordo-me</span>.
+    </div>
+
+    <div class="card">
+      <span class="tag">The plural also means "each other"</span>
+      With a plural subject, the same reflexive pronoun can mean a shared, two-way action. <span class="pt">Nós vemo-nos todos os dias</span> means we see each other every day, and <span class="pt">encontramo-nos às oito</span> means we meet at eight. The <span class="pt">-s</span> still drops in the nós form: <span class="pt">encontramo-nos</span>, never <span class="pt">encontramos-nos</span>.
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">GRAMMAR · 2</div>
+    <h2>Where the pronoun goes</h2>
+    <p>The pronoun sits after the verb by default. Certain words pull it <strong>in front</strong> of the verb instead. This forward position is the proclitic position. You need to recognise its triggers because they appear constantly.</p>
+
+    <div class="rule">
+      <h3>The default and the flip</h3>
+      <p><strong>Default, after the verb:</strong> <code>Levanto-me cedo.</code> means I get up early.</p>
+      <p><strong>The pronoun flips in front after a trigger word.</strong> The common triggers are:</p>
+      <p>· Negation: <span class="trigger">não, nunca, nada, ninguém</span><br>
+      <code>Não me levanto cedo.</code> means I do not get up early.</p>
+      <p>· Question words: <span class="trigger">quando, onde, como, porque, que</span><br>
+      <code>Quando te deitas?</code> means when do you go to bed?</p>
+      <p>· Certain adverbs: <span class="trigger">sempre, já, ainda, também</span><br>
+      <code>Ela sempre se levanta tarde.</code> means she always gets up late.</p>
+    </div>
+
+    <p>The simplest working rule: if a trigger word comes right before the verb, the pronoun jumps in front. Otherwise it stays behind. The most common trigger by far is <span class="pt">não</span>, so practise the negative forms until they feel automatic.</p>
+
+    <div class="ex"><div class="ptline">Eu lavo-me de manhã.</div><div class="en">I wash in the morning. (default, pronoun after)</div></div>
+    <div class="ex"><div class="ptline">Eu não me lavo à noite.</div><div class="en">I do not wash at night. (não triggers the flip)</div></div>
+    <div class="ex"><div class="ptline">Porque te deitas tão cedo?</div><div class="en">Why do you go to bed so early? (question word triggers the flip)</div></div>
+
+    <div class="card">
+      <span class="tag">What to lock in now</span>
+      You do not need every trigger word at A1. Fix two things: the default is <strong>after</strong> the verb, and <span class="pt">não</span> always moves the pronoun in <strong>front</strong>. The dedicated drill tool, flagged at the end, will train the rest.
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">GRAMMAR · 3</div>
+    <h2>Saying how often: costumar</h2>
+    <p>To talk about a habit, European Portuguese often uses <span class="pt">costumar</span> plus the infinitive. It means "to usually do" something, and it is one of the most natural ways to describe a routine.</p>
+    <div class="ex"><div class="ptline">Eu costumo levantar-me às sete.</div><div class="en">I usually get up at seven.</div></div>
+    <div class="ex"><div class="ptline">Nós costumamos jantar às oito.</div><div class="en">We usually have dinner at eight.</div></div>
+    <p>Note that the reflexive pronoun attaches to the infinitive at the end: <span class="pt">costumo levantar-me</span>. This pattern lets you describe your whole day without conjugating each reflexive verb separately.</p>
+
+    <h3>Two verbs together: where does the pronoun go?</h3>
+    <p>When a helper verb such as <span class="pt">ir</span>, <span class="pt">costumar</span>, or <span class="pt">querer</span> sits in front of the reflexive verb, you have a choice. The pronoun can attach to either verb.</p>
+    <div class="ex"><div class="ptline">Vou deitar-me agora. / Vou-me deitar agora.</div><div class="en">I am going to bed now. (both are correct)</div></div>
+    <p>After a trigger word, the pronoun moves in front of the helper verb: <span class="pt">Já me vou deitar.</span> Either form is fine to use. Recognising both is what matters, since you will hear and read each one.</p>
+  </section>
+
+  <section>
+    <div class="sec-no">VOCABULARY · 1</div>
+    <h2>Daily routine verbs</h2>
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+    <table>
+      <thead><tr><th>Portuguese</th><th>English</th><th>Say it like</th><th>Brazil note</th></tr></thead>
+      <tbody>
+        <tr><td class="pt-cell">acordar</td><td>to wake up</td><td class="say">uh-koor-DAR</td><td>not reflexive in PT</td></tr>
+        <tr><td class="pt-cell">levantar-se</td><td>to get up</td><td class="say">luh-vahn-TAR-suh</td><td></td></tr>
+        <tr><td class="pt-cell">lavar-se</td><td>to wash (oneself)</td><td class="say">luh-VAR-suh</td><td></td></tr>
+        <tr><td class="pt-cell">tomar duche</td><td>to take a shower</td><td class="say">too-MAR DOOSH</td><td><span class="brz">tomar banho de chuveiro</span></td></tr>
+        <tr><td class="pt-cell">vestir-se</td><td>to get dressed</td><td class="say">vesh-TEER-suh</td><td></td></tr>
+        <tr><td class="pt-cell">pentear-se</td><td>to comb one's hair</td><td class="say">pen-tee-AR-suh</td><td></td></tr>
+        <tr><td class="pt-cell">sentar-se</td><td>to sit down</td><td class="say">sen-TAR-suh</td><td></td></tr>
+        <tr><td class="pt-cell">despir-se</td><td>to get undressed</td><td class="say">desh-PEER-suh</td><td></td></tr>
+        <tr><td class="pt-cell">deitar-se</td><td>to go to bed / lie down</td><td class="say">day-TAR-suh</td><td></td></tr>
+        <tr><td class="pt-cell">sentir-se</td><td>to feel (a way)</td><td class="say">sen-TEER-suh</td><td></td></tr>
+        <tr><td class="pt-cell">chamar-se</td><td>to be called / named</td><td class="say">shuh-MAR-suh</td><td></td></tr>
+        <tr><td class="pt-cell">trabalhar</td><td>to work</td><td class="say">truh-buh-LYAR</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="card">
+      <span class="tag">Two separate moments</span>
+      <span class="pt">Acordar</span> (to wake up) is the moment your eyes open. <span class="pt">Levantar-se</span> (to get up) is leaving the bed. Portuguese keeps them separate, so a full routine often uses both: <span class="pt">Acordo às sete e levanto-me às sete e um quarto.</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">VOCABULARY · 2</div>
+    <h2>Times of day and routine anchors</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Portuguese</th><th>English</th><th>Say it like</th><th>Brazil note</th></tr></thead>
+      <tbody>
+        <tr><td class="pt-cell">de manhã</td><td>in the morning</td><td class="say">duh muh-NYAN</td><td></td></tr>
+        <tr><td class="pt-cell">à tarde</td><td>in the afternoon</td><td class="say">ah TAR-duh</td><td></td></tr>
+        <tr><td class="pt-cell">à noite</td><td>at night / in the evening</td><td class="say">ah NOY-tuh</td><td></td></tr>
+        <tr><td class="pt-cell">o pequeno-almoço</td><td>breakfast</td><td class="say">puh-KAY-noo al-MOH-soo</td><td><span class="brz">café da manhã</span></td></tr>
+        <tr><td class="pt-cell">o almoço</td><td>lunch</td><td class="say">al-MOH-soo</td><td></td></tr>
+        <tr><td class="pt-cell">o jantar</td><td>dinner</td><td class="say">zhun-TAR</td><td></td></tr>
+        <tr><td class="pt-cell">antes de</td><td>before</td><td class="say">AN-tush duh</td><td></td></tr>
+        <tr><td class="pt-cell">depois de</td><td>after</td><td class="say">duh-POYSH duh</td><td></td></tr>
+        <tr><td class="pt-cell">cedo</td><td>early</td><td class="say">SAY-doo</td><td></td></tr>
+        <tr><td class="pt-cell">tarde</td><td>late</td><td class="say">TAR-duh</td><td></td></tr>
+        <tr><td class="pt-cell">o fim de semana</td><td>the weekend</td><td class="say">feeng duh suh-MAH-nuh</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">GRAMMAR · 4</div>
+    <h2>Frequency adverbs</h2>
+    <p>These words say how often you do something. They are short, high-value, and the examiner listens for them in the speaking task. Learn the order from most to least often.</p>
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+    <table>
+      <thead><tr><th>Portuguese</th><th>English</th><th>Say it like</th></tr></thead>
+      <tbody>
+        <tr><td class="pt-cell">sempre</td><td>always</td><td class="say">SEM-pruh</td></tr>
+        <tr><td class="pt-cell">quase sempre</td><td>almost always</td><td class="say">KWAH-zuh SEM-pruh</td></tr>
+        <tr><td class="pt-cell">normalmente</td><td>usually / normally</td><td class="say">nor-mal-MEN-tuh</td></tr>
+        <tr><td class="pt-cell">muitas vezes</td><td>often</td><td class="say">MWEEN-tush VEH-zush</td></tr>
+        <tr><td class="pt-cell">às vezes</td><td>sometimes</td><td class="say">ahsh VEH-zush</td></tr>
+        <tr><td class="pt-cell">por vezes</td><td>sometimes (a touch more formal)</td><td class="say">poor VEH-zush</td></tr>
+        <tr><td class="pt-cell">raramente</td><td>rarely</td><td class="say">rah-rah-MEN-tuh</td></tr>
+        <tr><td class="pt-cell">nunca</td><td>never</td><td class="say">NOON-kuh</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Where they sit in the sentence</h3>
+    <p>Most frequency adverbs go <strong>after</strong> the verb: <span class="pt">Eu janto sempre às oito.</span> Two of them often <strong>open</strong> the sentence, which is a clean, natural pattern for speaking: <span class="pt">normalmente</span> and <span class="pt">às vezes</span>. Never wedge an adverb between a verb and its object.</p>
+
+    <div class="ex"><div class="ptline">Normalmente, levanto-me às sete.</div><div class="en">I usually get up at seven.</div></div>
+    <div class="ex"><div class="ptline">Às vezes, tomo duche à noite.</div><div class="en">Sometimes I take a shower at night.</div></div>
+    <div class="ex"><div class="ptline">Eu nunca me deito antes da meia-noite.</div><div class="en">I never go to bed before midnight. (nunca triggers the pronoun flip)</div></div>
+
+    <div class="card">
+      <span class="tag">Where the two grammar points meet</span>
+      <span class="pt">Nunca</span> and <span class="pt">sempre</span> are both frequency adverbs and pronoun-flip triggers. So <span class="pt">Nunca me lavo à noite</span> puts <span class="pt">me</span> in front. When a frequency adverb sits right before a reflexive verb, expect the flip.
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">SPEAKING</div>
+    <h2>Asking about a routine</h2>
+    <p>The CIPLE speaking task asks and answers exactly these questions. Notice that the question word pulls the pronoun in front of the verb, and the answer puts it back behind.</p>
+    <div class="ex"><div class="ptline">A que horas te levantas? → Levanto-me às sete.</div><div class="en">What time do you get up? Answer: I get up at seven.</div></div>
+    <div class="ex"><div class="ptline">A que horas te deitas? → Deito-me por volta das onze.</div><div class="en">What time do you go to bed? Answer: I go to bed around eleven.</div></div>
+    <div class="ex"><div class="ptline">O que costumas fazer de manhã? → Lavo-me, visto-me e tomo o pequeno-almoço.</div><div class="en">What do you usually do in the morning? Answer: I wash, dress, and have breakfast.</div></div>
+    <div class="card">
+      <span class="tag">Formal version</span>
+      With someone you address formally, swap <span class="pt">tu</span> for <span class="pt">você</span> or <span class="pt">o senhor / a senhora</span> and use the third-person form: <span class="pt">A que horas se levanta?</span> The pronoun is <span class="pt">se</span>, not <span class="pt">te</span>. Formal register is tested on the exam, so practise both.
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">PUT IT TOGETHER</div>
+    <h2>A model routine</h2>
+    <p>Read this aloud. It uses every piece of the session: reflexive verbs in the default and flipped positions, routine vocabulary, time anchors, and frequency adverbs.</p>
+    <div class="ex">
+      <div class="ptline">Normalmente, acordo às sete horas. Levanto-me logo e tomo duche. Visto-me e tomo o pequeno-almoço na cozinha. De manhã, vou trabalhar. À tarde, costumo trabalhar em casa. À noite, janto com a família e deito-me cedo. Ao fim de semana, levanto-me tarde e nunca me deito antes da meia-noite.</div>
+      <div class="en">Usually I wake at seven. I get up straight away and take a shower. I get dressed and have breakfast in the kitchen. In the morning I go to work. In the afternoon I usually work at home. At night I have dinner with the family and go to bed early. At the weekend I get up late and never go to bed before midnight.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">SELF-CHECK</div>
+    <h2>Test yourself</h2>
+    <p>Cover the answers. Write your responses, then open the key.</p>
+
+    <div class="quiz-item">
+      <div class="check-q">Part A — Conjugate the reflexive verb in the default (affirmative) position.</div>
+      <ol class="qs">
+        <li>Eu (levantar-se) ________ às seis.</li>
+        <li>Ela (vestir-se) ________ depois do duche.</li>
+        <li>Nós (deitar-se) ________ tarde.</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <div class="check-q">Part B — Make each sentence negative. Move the pronoun.</div>
+      <ol class="qs">
+        <li>Eu lavo-me à noite. → ________</li>
+        <li>Tu levantas-te cedo. → ________</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <div class="check-q">Part C — Spot the error. One verb is wrongly made reflexive.</div>
+      <ol class="qs">
+        <li>Eu acordo-me às sete e levanto-me logo. → fix it</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <div class="check-q">Part D — Answer in European Portuguese, putting the pronoun in the right place.</div>
+      <ol class="qs">
+        <li>A que horas te levantas? (use 6:30)</li>
+        <li>O que costumas fazer de manhã? (wash, dress, breakfast)</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <div class="check-q">Part E — Translate into European Portuguese.</div>
+      <ol class="qs">
+        <li>I usually get up at seven.</li>
+        <li>Sometimes I take a shower at night.</li>
+        <li>She never goes to bed early.</li>
+      </ol>
+    </div>
+
+    <div class="quiz-item">
+      <div class="check-q">Part F — Applied writing. CIPLE short-text practice (25 to 35 words).</div>
+      <p>Write a short description of your morning routine. Use at least three reflexive verbs and one frequency adverb. Stay inside the 25 to 35 word range, the way the exam requires. A model answer is in the key.</p>
+    </div>
+
+    <details class="answer">
+      <summary>Answer key</summary>
+      <div class="answer-key">
+        <strong>Part A</strong>
+        <ol class="qs">
+          <li>Eu <span class="pt">levanto-me</span> às seis.</li>
+          <li>Ela <span class="pt">veste-se</span> depois do duche.</li>
+          <li>Nós <span class="pt">deitamo-nos</span> tarde. (note the dropped -s)</li>
+        </ol>
+        <strong>Part B</strong>
+        <ol class="qs">
+          <li>Eu <span class="pt">não me lavo</span> à noite.</li>
+          <li>Tu <span class="pt">não te levantas</span> cedo.</li>
+        </ol>
+        <strong>Part C</strong>
+        <ol class="qs">
+          <li><span class="pt">Eu acordo às sete e levanto-me logo.</span> The verb <span class="pt">acordar</span> is not reflexive in Portuguese, so <span class="pt">acordo-me</span> is wrong.</li>
+        </ol>
+        <strong>Part D</strong>
+        <ol class="qs">
+          <li><span class="pt">Levanto-me às seis e meia.</span></li>
+          <li><span class="pt">Lavo-me, visto-me e tomo o pequeno-almoço.</span></li>
+        </ol>
+        <strong>Part E</strong>
+        <ol class="qs">
+          <li><span class="pt">Normalmente, levanto-me às sete.</span></li>
+          <li><span class="pt">Às vezes, tomo duche à noite.</span></li>
+          <li><span class="pt">Ela nunca se deita cedo.</span> (nunca flips the pronoun in front)</li>
+        </ol>
+        <strong>Part F — model answer (30 words)</strong>
+        <ol class="qs">
+          <li><span class="pt">Normalmente, acordo às sete. Levanto-me logo, lavo-me e visto-me. Tomo o pequeno-almoço na cozinha e às vezes leio as notícias. Depois, vou trabalhar. Gosto muito da minha rotina de manhã.</span></li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-no">PRACTICE</div>
+    <h2>Tools that drill this session</h2>
+    <div class="tools-note">
+      <h3>Use these next</h3>
+      <ul>
+        <li><span class="tname">verb-trainer</span> : drills the present-tense stems under the reflexive verbs (levanto, vestes, deita, and so on).</li>
+        <li><span class="tname">sentence-builder</span> : practise word order with frequency adverbs and pronoun placement.</li>
+        <li><span class="tname">situational-phrases</span> : daily-routine phrases in context.</li>
+        <li><span class="tname">listening-trainer</span> : hear routines spoken at natural pace and catch the enclitic pronouns.</li>
+      </ul>
+      <div class="gap-flag">
+        <span class="tag">Tool gap flagged</span>
+        No existing tool drills <strong>reflexive pronoun placement</strong> (enclitic by default, proclitic after não, nunca, sempre, já, ainda, and question words). A dedicated <strong>reflexive-verb / pronoun-placement trainer</strong> is needed: it should present a reflexive verb plus a sentence frame, ask the learner to place me, te, se, or nos, and score whether the pronoun lands before or after the verb based on the trigger. This is queued as a separate build, not built here.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  European Portuguese self-study · Session 9 / 24
+  <div class="credit">Built by Acadia and Alora Holve</div>
+</footer>
+
+<div class="print-footer">European Portuguese · Session 9 / 24 · Daily Routine, Reflexive Verbs, Frequency Adverbs</div>
+
+</body>
+</html>

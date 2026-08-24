@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portuguese - Ser vs Estar</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#6C7782;--line:#DBD3C4;
+    --good:#1E7A52;--good-bg:#E4F1EA;--bad:#B4640A;--bad-bg:#FBEEDD;
+    --ser:#006060;--estar:#B4640A;--radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Lexend Deca",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:22px 16px 70px}
+  .wrap{width:100%;max-width:680px}
+  header{margin-bottom:18px}
+  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
+  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .12s ease}
+  .tab:hover{border-color:var(--teal-bright)}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .panel{display:none}.panel.active{display:block}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 0 rgba(15,28,46,.04),0 6px 22px rgba(15,28,46,.05)}
+  .card h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--navy);margin:0 0 4px}
+  .lead{color:var(--grey);font-size:15px;margin:0 0 16px}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+  @media (max-width:520px){.twocol{grid-template-columns:1fr}}
+  .col{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+  .col.ser{border-top:4px solid var(--ser)}
+  .col.estar{border-top:4px solid var(--estar)}
+  .col h3{margin:0 0 4px;font-family:"Space Grotesk",sans-serif;font-size:19px}
+  .col.ser h3{color:var(--ser)}
+  .col.estar h3{color:var(--estar)}
+  .col .gloss{font-size:13px;color:var(--grey);margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .col ul{margin:0;padding-left:18px}
+  .col li{margin:0 0 7px;font-size:15px}
+  .col li b{color:var(--navy)}
+
+  .rulebox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal-bright);border-radius:0 12px 12px 0;padding:13px 16px;margin:0 0 14px;font-size:16px}
+  .rulebox b{color:var(--teal-deep)}
+  .tipbox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:13px 16px;margin:14px 0 0;font-size:15px}
+  .tipbox b{color:var(--amber)}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:16px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{background:var(--teal-deep);color:#fff;font-weight:700;font-size:13.5px;border-bottom:0}
+  thead th:first-child{border-top-left-radius:9px}thead th:last-child{border-top-right-radius:9px}
+  tbody tr:nth-child(even){background:#fff}
+  .ptword{font-weight:700;color:var(--navy)}
+  .say{font-style:italic;color:var(--teal-deep);font-size:14px}
+  .sform{color:var(--ser);font-weight:700}
+  .eform{color:var(--estar);font-weight:700}
+
+  .pair{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fff}
+  .pair .s{color:var(--ser);font-weight:700}
+  .pair .e{color:var(--estar);font-weight:700}
+  .pair .en{color:var(--grey);font-size:14px;display:block;margin-top:3px}
+
+  .next{margin-top:8px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;padding:13px;cursor:pointer}
+  .next:hover{background:#16273c}
+
+  /* drill */
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px;color:var(--grey);font-weight:600}
+  .bar b{color:var(--good)}
+  .bar button{background:none;border:0;color:var(--grey);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .progress > i{display:block;height:100%;background:var(--teal-bright);transition:width .25s ease}
+  .sentence{font-size:22px;text-align:center;color:var(--navy);margin:8px 0 6px;line-height:1.4}
+  .blank{display:inline-block;min-width:64px;border-bottom:2.5px dashed var(--amber);margin:0 4px}
+  .en{text-align:center;color:var(--grey);font-size:15px;margin:0 0 20px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  .opt{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:700;padding:14px;border-radius:12px;cursor:pointer;transition:all .1s ease}
+  .opt:hover{border-color:var(--teal-bright)}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt:disabled{cursor:default}
+  .explain{min-height:24px;font-size:15px;margin:10px 0 0}
+  .explain .full{color:var(--navy);font-weight:700}
+  .explain .why{display:block;color:var(--grey);margin-top:4px}
+
+  .setup .row{margin:0 0 16px}
+  .setup label.h{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--grey);margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+  .start{margin-top:8px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer}
+  .start:hover{background:#16273c}
+  .result{text-align:center}
+  .result .big{font-size:46px;font-weight:700;color:var(--teal-deep);font-family:"Space Grotesk",sans-serif;line-height:1;margin:6px 0}
+  .result .big span{font-size:22px;color:var(--grey)}
+
+  .hidden{display:none}
+  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  .footdoc a{color:var(--teal-deep)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Português de Portugal</p>
+    <h1>Ser vs Estar</h1>
+    <p class="sub">Two verbs for "to be." Learn which one to use, then drill it in real sentences.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="learn">Learn</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="contrast">Same word, both verbs</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="drill">Drill</button>
+  </div>
+
+  <!-- LEARN -->
+  <section class="panel active" id="learn">
+    <div class="card">
+      <h2>The core idea</h2>
+      <div class="rulebox"><b>ser</b> = what something <b>fundamentally is</b> (identity, defining traits, the permanent). <b>estar</b> = what state or place something <b>is in right now</b> (conditions, location, the temporary).</div>
+      <p class="lead">A quick test: if it is part of what defines the thing, use <span class="sform">ser</span>. If it could change tomorrow or describes a current condition or place, use <span class="eform">estar</span>.</p>
+
+      <div class="twocol">
+        <div class="col ser">
+          <h3>ser</h3>
+          <p class="gloss">the permanent / defining</p>
+          <ul>
+            <li><b>Identity:</b> who or what something is. <i>Eu sou a Dana.</i></li>
+            <li><b>Origin:</b> where you are from. <i>Sou dos Estados Unidos.</i></li>
+            <li><b>Defining traits:</b> <i>Ela é alta.</i> (she is tall)</li>
+            <li><b>Profession:</b> <i>Sou veterinária.</i></li>
+            <li><b>Time and dates:</b> <i>Hoje é segunda.</i></li>
+            <li><b>Possession / material:</b> <i>O livro é meu.</i></li>
+          </ul>
+        </div>
+        <div class="col estar">
+          <h3>estar</h3>
+          <p class="gloss">the state / location</p>
+          <ul>
+            <li><b>Location:</b> where something is right now. <i>Estou em Porto.</i></li>
+            <li><b>Current state:</b> <i>Estou cansada.</i> (I am tired)</li>
+            <li><b>Feelings / mood:</b> <i>Ela está feliz.</i></li>
+            <li><b>Weather (with está):</b> <i>Está frio.</i></li>
+            <li><b>In progress:</b> <i>Estou a comer.</i> (I am eating)</li>
+            <li><b>Result that can change:</b> <i>A porta está aberta.</i></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tipbox"><b>Location exception worth knowing.</b> For <i>where</i> something is, Portuguese uses <span class="eform">estar</span> even for things that do not move much: <i>O hotel está na praça</i> is common, though <i>fica</i> (from ficar) is also used for permanent locations: <i>O hotel fica na praça.</i> Use estar for people and movable things; you will hear ficar for buildings and towns.</div>
+    </div>
+
+    <div class="card">
+      <h2>The forms (present)</h2>
+      <table>
+        <thead><tr><th>Person</th><th>ser</th><th>estar</th></tr></thead>
+        <tbody>
+          <tr><td>eu</td><td><span class="sform">sou</span></td><td><span class="eform">estou</span></td></tr>
+          <tr><td>tu</td><td><span class="sform">és</span></td><td><span class="eform">estás</span></td></tr>
+          <tr><td>ele / ela / você</td><td><span class="sform">é</span></td><td><span class="eform">está</span></td></tr>
+          <tr><td>nós</td><td><span class="sform">somos</span></td><td><span class="eform">estamos</span></td></tr>
+          <tr><td>eles / elas / vocês</td><td><span class="sform">são</span></td><td><span class="eform">estão</span></td></tr>
+        </tbody>
+      </table>
+      <div class="tipbox"><b>Memory hook.</b> <b>est</b>ar and a <b>st</b>ate both start with "st." State → estar.</div>
+      <button class="next" id="toContrast">See how one word flips meaning →</button>
+    </div>
+  </section>
+
+  <!-- CONTRAST -->
+  <section class="panel" id="contrast">
+    <div class="card">
+      <h2>Same adjective, different verb, different meaning</h2>
+      <p class="lead">This is where the choice really matters. The same word means something different depending on whether you use <span class="sform">ser</span> (defining) or <span class="eform">estar</span> (current state).</p>
+
+      <div class="pair"><span class="s">Ele é aborrecido.</span> &nbsp;vs&nbsp; <span class="e">Ele está aborrecido.</span>
+        <span class="en">ser: he is a boring person (trait) · estar: he is bored right now (state)</span></div>
+      <div class="pair"><span class="s">A sopa é boa.</span> &nbsp;vs&nbsp; <span class="e">A sopa está boa.</span>
+        <span class="en">ser: the soup is good (it is a good soup, generally) · estar: the soup tastes good right now</span></div>
+      <div class="pair"><span class="s">Ela é bonita.</span> &nbsp;vs&nbsp; <span class="e">Ela está bonita.</span>
+        <span class="en">ser: she is beautiful (always) · estar: she looks beautiful today</span></div>
+      <div class="pair"><span class="s">És pálido.</span> &nbsp;vs&nbsp; <span class="e">Estás pálido.</span>
+        <span class="en">ser: you are pale-skinned (trait) · estar: you look pale right now (maybe unwell)</span></div>
+      <div class="pair"><span class="s">O café é frio.</span> &nbsp;vs&nbsp; <span class="e">O café está frio.</span>
+        <span class="en">ser: it is iced coffee (a defining kind) · estar: the coffee has gone cold</span></div>
+
+      <div class="tipbox"><b>The pattern.</b> <span class="sform">ser</span> describes the thing itself. <span class="eform">estar</span> describes how it is right now. When in doubt, ask: am I defining it, or describing its current state?</div>
+      <button class="next" id="toDrill">Practise choosing →</button>
+    </div>
+  </section>
+
+  <!-- DRILL -->
+  <section class="panel" id="drill">
+    <div class="card setup" id="drillSetup">
+      <h2>Drill setup</h2>
+      <p class="lead">Fill the blank with the right form of ser or estar. Pick a length.</p>
+      <div class="row">
+        <label class="h">Length</label>
+        <div class="chips" id="lenChips">
+          <button class="chip" data-len="10" aria-pressed="true">10</button>
+          <button class="chip" data-len="20" aria-pressed="false">20</button>
+          <button class="chip" data-len="0" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <button class="start" id="startDrill">Start drill</button>
+    </div>
+
+    <div class="card hidden" id="drillQuiz">
+      <div class="bar">
+        <span>Score <b id="scoreNow">0</b> / <span id="scoreTotal">0</span></span>
+        <span id="counter">1 / 10</span>
+        <button id="quitDrill">End</button>
+      </div>
+      <div class="progress"><i id="progBar" style="width:0%"></i></div>
+      <div class="sentence" id="qSentence"></div>
+      <div class="en" id="qEn"></div>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain"></div>
+      <button class="next hidden" id="nextBtn">Next</button>
+    </div>
+
+    <div class="card result hidden" id="drillResults">
+      <h2>Drill complete</h2>
+      <p class="big"><span id="rPct">0</span>% <span>correct</span></p>
+      <p class="sub" id="rLine"></p>
+      <button class="next" id="restartDrill">New drill</button>
+    </div>
+  </section>
+
+  <p class="footdoc">Portuguese · Ser vs Estar · European Portuguese · <a href="../../index.html">All tools</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll(".tab")];
+function selectTab(n){tabs.forEach(x=>x.setAttribute("aria-selected",x.dataset.panel===n?"true":"false"));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===n));window.scrollTo({top:0,behavior:"smooth"});}
+tabs.forEach(t=>t.onclick=()=>selectTab(t.dataset.panel));
+$("toContrast").onclick=()=>selectTab("contrast");
+$("toDrill").onclick=()=>selectTab("drill");
+
+/* Drill items. blank is filled by `answer` (the correct full form).
+   verb: which verb is correct. other: the tempting wrong form (same person, other verb).
+   why: short reason. */
+const ITEMS=[
+  {pt:["Eu ","","a Dana."], answer:"sou", other:"estou", verb:"ser", en:"I am Dana.", why:"Identity / who you are → ser."},
+  {pt:["","","em Porto."], answer:"Estou", other:"Sou", verb:"estar", en:"I am in Porto.", why:"Location right now → estar."},
+  {pt:["Ela ","","cansada."], answer:"está", other:"é", verb:"estar", en:"She is tired.", why:"A current state → estar."},
+  {pt:["Nós ","","americanos."], answer:"somos", other:"estamos", verb:"ser", en:"We are American.", why:"Origin / identity → ser."},
+  {pt:["Hoje ","","segunda-feira."], answer:"é", other:"está", verb:"ser", en:"Today is Monday.", why:"Days and dates → ser."},
+  {pt:["O café ","","frio."], answer:"está", other:"é", verb:"estar", en:"The coffee is cold (gone cold).", why:"A changed state → estar. (ser would mean iced coffee.)"},
+  {pt:["Ele ","","veterinário."], answer:"é", other:"está", verb:"ser", en:"He is a vet.", why:"Profession → ser."},
+  {pt:["A porta ","","aberta."], answer:"está", other:"é", verb:"estar", en:"The door is open.", why:"A state that can change → estar."},
+  {pt:["Tu ","","alto."], answer:"és", other:"estás", verb:"ser", en:"You are tall.", why:"A defining trait → ser."},
+  {pt:["","","a chover."], answer:"Está", other:"É", verb:"estar", en:"It is raining.", why:"Weather and in-progress → estar."},
+  {pt:["Eles ","","felizes."], answer:"estão", other:"são", verb:"estar", en:"They are happy (right now).", why:"A mood / current feeling → estar."},
+  {pt:["O livro ","","meu."], answer:"é", other:"está", verb:"ser", en:"The book is mine.", why:"Possession → ser."},
+  {pt:["A sopa ","","boa!"], answer:"está", other:"é", verb:"estar", en:"The soup tastes good (right now).", why:"How it is right now → estar. (ser = it is a good soup in general.)"},
+  {pt:["Vocês ","","de onde?"], answer:"são", other:"estão", verb:"ser", en:"Where are you (all) from?", why:"Origin → ser."},
+  {pt:["Eu ","","a comer."], answer:"estou", other:"sou", verb:"estar", en:"I am eating.", why:"Action in progress (estar a + infinitive) → estar."},
+  {pt:["A casa ","","grande."], answer:"é", other:"está", verb:"ser", en:"The house is big.", why:"A defining physical trait → ser."},
+  {pt:["Ela ","","bonita hoje."], answer:"está", other:"é", verb:"estar", en:"She looks beautiful today.", why:"Today specifically → estar. (ser = beautiful always.)"},
+  {pt:["Que horas ","","?"], answer:"são", other:"estão", verb:"ser", en:"What time is it?", why:"Telling time → ser."},
+  {pt:["O hotel ","","na praça."], answer:"está", other:"é", verb:"estar", en:"The hotel is on the square.", why:"Location → estar. (You may also hear fica here.)"},
+  {pt:["Nós ","","prontos."], answer:"estamos", other:"somos", verb:"estar", en:"We are ready.", why:"A current state → estar."},
+];
+
+let len=10, pool=[], idx=0, score=0;
+$("lenChips").querySelectorAll(".chip").forEach(b=>{b.onclick=()=>{$("lenChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");len=+b.dataset.len;};});
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+$("startDrill").onclick=()=>{
+  pool=shuffle(ITEMS.slice());
+  if(len>0) pool=pool.slice(0,len);
+  idx=0;score=0;
+  $("drillSetup").classList.add("hidden");$("drillResults").classList.add("hidden");$("drillQuiz").classList.remove("hidden");
+  $("scoreTotal").textContent=pool.length;
+  showItem();
+};
+
+function showItem(){
+  const it=pool[idx];
+  $("qSentence").innerHTML=`${it.pt[0]}<span class="blank"></span>${it.pt[2]}`;
+  $("qEn").textContent=it.en;
+  $("counter").textContent=`${idx+1} / ${pool.length}`;
+  $("scoreNow").textContent=score;
+  $("progBar").style.width=`${(idx/pool.length)*100}%`;
+  $("explain").innerHTML="";$("nextBtn").classList.add("hidden");
+  const choices=shuffle([it.answer,it.other]);
+  const box=$("opts");box.innerHTML="";
+  choices.forEach(ch=>{const b=document.createElement("button");b.className="opt";b.textContent=ch;b.onclick=()=>answer(b,ch,it);box.appendChild(b);});
+}
+
+function answer(btn,choice,it){
+  [...$("opts").children].forEach(b=>{b.disabled=true;if(b.textContent===it.answer)b.classList.add("correct");});
+  const ok=choice===it.answer;
+  if(ok){score++;$("scoreNow").textContent=score;} else btn.classList.add("wrong");
+  const filled=`${it.pt[0]}${it.answer}${it.pt[2]}`;
+  $("explain").innerHTML=`<span class="full">${filled}</span><span class="why">${it.why}</span>`;
+  $("nextBtn").classList.remove("hidden");$("nextBtn").focus();
+}
+$("nextBtn").onclick=()=>{idx++;if(idx>=pool.length){results();return;}showItem();};
+$("quitDrill").onclick=()=>results();
+function results(){
+  $("drillQuiz").classList.add("hidden");$("drillResults").classList.remove("hidden");
+  const pct=Math.round((score/Math.max(pool.length,1))*100);
+  $("rPct").textContent=pct;$("rLine").textContent=`You got ${score} of ${pool.length}.`;
+}
+$("restartDrill").onclick=()=>{$("drillResults").classList.add("hidden");$("drillSetup").classList.remove("hidden");};
+</script>
+</body>
+</html>

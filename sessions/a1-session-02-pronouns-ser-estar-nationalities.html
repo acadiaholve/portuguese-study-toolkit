@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 2. Subject Pronouns, Ser and Estar, Countries and Nationalities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --ink:#14202E;
+    --teal:#006060;
+    --amber:#C85200;
+    --muted:#4A5A66;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:#FFFFFF;
+    color:var(--ink);
+    font-family:'Lexend Deca',system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    font-size:17px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px 80px;}
+
+  /* ---- Header: white with deep-teal rule, not a navy block ---- */
+  header.hero{
+    background:var(--paper);
+    color:var(--navy);
+    padding:40px 0 30px;
+    margin-bottom:34px;
+    border-bottom:3px solid var(--teal);
+  }
+  .hero-inner{max-width:860px;margin:0 auto;padding:0 22px;}
+  .eyebrow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:0.10em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color:var(--muted);
+    margin:0 0 16px;
+  }
+  .eyebrow .counter{color:var(--navy);}
+  .eyebrow .counter .total{color:var(--teal);}
+  .eyebrow .divider{
+    width:1px;height:14px;background:var(--line);display:inline-block;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(27px,5vw,38px);
+    line-height:1.14;
+    margin:0 0 16px;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .hero-lead{
+    margin:0;
+    font-size:17px;
+    color:var(--muted);
+    max-width:62ch;
+  }
+
+  /* ---- How to use + legend ---- */
+  .howto{margin-bottom:10px;}
+  .legend{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 22px;
+    margin:18px 0 8px;
+  }
+  .legend h3{margin-top:0;}
+  .legend-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px 26px;
+    margin-top:6px;
+  }
+  @media(max-width:560px){.legend-grid{grid-template-columns:1fr;}}
+  .legend-row{display:flex;align-items:flex-start;gap:12px;font-size:15px;}
+  .swatch{
+    flex:0 0 auto;
+    width:22px;height:22px;border-radius:5px;margin-top:1px;
+    background:transparent;
+  }
+  .sw-teal{border:3px solid var(--teal);}
+  .sw-amber{border:3px dashed var(--amber);}
+  .sw-navy{border:3px dotted var(--navy);}
+  .sw-grey{border:1px solid var(--muted);}
+
+  /* ---- Sections ---- */
+  section{margin-top:42px;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    border-bottom:2px solid var(--teal);
+    padding-bottom:9px;
+    margin-bottom:22px;
+  }
+  .sec-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--amber);
+    letter-spacing:0.05em;
+    flex:0 0 auto;
+  }
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:clamp(20px,3.4vw,25px);
+    margin:0;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:18px;
+    color:var(--teal);
+    margin:26px 0 9px;
+  }
+  p{margin:0 0 14px;}
+  .pt{font-weight:600;color:var(--teal);}
+  .em{font-weight:600;color:var(--navy);}
+  .hint{color:var(--muted);font-style:italic;}
+
+  /* ---- Cards: transparent, 1px border, 4px left edge ---- */
+  .card{
+    background:transparent;
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:10px;
+    padding:18px 22px;
+    margin:18px 0;
+  }
+  .card.amber{border-left:4px solid var(--amber);}
+
+  /* ---- Pills: outlined, BR prefix ---- */
+  .pill{
+    display:inline-block;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:500;
+    font-size:13.5px;
+    padding:2px 10px;
+    border-radius:999px;
+    border:1px solid var(--teal);
+    color:var(--teal);
+  }
+  .brz{
+    border:1px dashed var(--amber);
+    color:var(--amber);
+  }
+  .brz::before{content:"BR ";font-weight:700;}
+
+  /* ---- Tables: transparent, navy text, teal underline ---- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15.5px;
+    margin:8px 0 4px;
+  }
+  caption{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    text-align:left;
+    color:var(--navy);
+    font-size:16px;
+    padding-bottom:8px;
+  }
+  th,td{
+    text-align:left;
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  thead th{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--navy);
+    border-bottom:2px solid var(--teal);
+  }
+  thead{display:table-header-group;}
+  td.form,td.ptword{font-weight:600;color:var(--teal);font-family:'Space Grotesk',sans-serif;}
+  .vocab td:nth-child(3){color:var(--muted);font-style:italic;}
+  .vocab-wrap{overflow-x:auto;}
+  .subtle{color:var(--muted);font-weight:400;font-style:normal;font-family:'Lexend Deca',sans-serif;}
+
+  /* ---- ref-table hint ---- */
+  .ref-hint{
+    font-size:13.5px;
+    color:var(--muted);
+    margin:24px 0 4px;
+  }
+  .ref-hint::before{content:"\1F5A8  ";}
+
+  /* ---- Examples ---- */
+  .ex{
+    margin:11px 0;
+    padding-left:15px;
+    border-left:3px solid var(--teal);
+  }
+  .ex .pt{display:block;font-size:17px;}
+  .ex .en{color:var(--muted);font-size:15px;}
+  .ex .why{color:var(--teal);font-size:14px;font-weight:500;margin-top:2px;display:block;}
+
+  /* ---- EP flag ---- */
+  .ep-flag{
+    border:1px solid var(--line);
+    border-left:4px solid var(--amber);
+    border-radius:10px;
+    padding:14px 18px;
+    margin:16px 0;
+    font-size:15.5px;
+  }
+  .ep-flag strong{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--amber);
+    display:block;
+    margin-bottom:4px;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .wrong{color:var(--teal);text-decoration:line-through;}
+  .right{color:var(--teal);font-weight:600;}
+
+  /* ---- Self check ---- */
+  .quiz-item{margin:0 0 16px;}
+  .quiz-q{font-weight:400;}
+  .qnum{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--amber);
+    margin-right:8px;
+  }
+  details.answer{
+    margin-top:18px;
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:10px;
+    padding:2px 22px;
+  }
+  details.answer summary{
+    cursor:pointer;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    color:var(--teal);
+    padding:15px 0;
+    list-style:none;
+  }
+  details.answer summary::-webkit-details-marker{display:none;}
+  details.answer summary::before{content:"+ ";font-weight:700;}
+  details.answer[open] summary::before{content:"\2013 ";}
+  details.answer ol{margin:0 0 16px;padding-left:22px;}
+  details.answer li{margin-bottom:7px;}
+  details.answer .ans{color:var(--teal);font-weight:600;}
+
+  /* ---- Tools note ---- */
+  .tools-note{
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:10px;
+    padding:20px 24px;
+    margin-top:28px;
+  }
+  .tools-note h2{color:var(--teal);}
+  .tools-note .sec-head{border-color:var(--line);}
+  .tool-list{list-style:none;padding:0;margin:12px 0 0;}
+  .tool-list li{
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15.5px;
+  }
+  .tool-list li:last-child{border-bottom:none;}
+  .tool-list code{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    color:var(--teal);
+    font-size:14px;
+  }
+
+  footer{
+    margin-top:54px;
+    padding-top:20px;
+    border-top:2px solid var(--teal);
+    color:var(--muted);
+    font-size:14px;
+  }
+  footer .credit{color:var(--navy);font-weight:600;font-family:'Space Grotesk',sans-serif;}
+  a{color:var(--teal);}
+
+  /* ---- Print running footer (screen-hidden) ---- */
+  .print-footer{display:none;}
+
+  /* ============ PRINT ============ */
+  @page{margin:14mm 14mm 18mm 14mm;}
+  @media print{
+    body{font-size:10.5pt;line-height:1.5;color:#000;}
+    .wrap{padding:0;max-width:none;}
+    header.hero{padding:10px 0 8px;margin-bottom:16px;}
+    .hero-inner{padding:0;}
+    .hero-lead{font-size:10pt;}
+    section{margin-top:20px;}
+    h1{font-size:18pt;}
+    h2{font-size:13pt;}
+    h3{font-size:11.5pt;margin-top:14px;}
+    .card,.ep-flag{padding:10px 14px;margin:10px 0;}
+    th,td{padding:5px 8px;}
+    .ref-hint{display:none;}
+    .card,.quiz-item,.tools-note,.legend,.ep-flag{page-break-inside:avoid;}
+    tr,.ex{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    table{page-break-inside:auto;}
+    thead{display:table-header-group;}
+    details.answer{page-break-inside:avoid;}
+    details.answer summary{display:none;}
+    details.answer[open] summary{display:none;}
+    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .print-footer{
+      display:block;
+      position:fixed;
+      bottom:0;left:0;right:0;
+      font-size:8pt;color:#333;
+      border-top:1px solid #999;
+      padding-top:3px;
+      font-family:'Space Grotesk',sans-serif;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">
+      <span class="counter">Session 2 <span class="total">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese · A1 Foundation</span>
+    </p>
+    <h1>Session 2. Subject Pronouns, Ser and Estar, Countries and Nationalities</h1>
+    <p class="hero-lead">This session gives you the engine of the language: the words for people, the two verbs that both mean "to be," and the way to say where you are from and what you speak. By the end you will be able to introduce yourself with a full, correct sentence.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== HOW TO USE + LEGEND ===== -->
+  <div class="howto">
+    <p>Read each section, study the worked examples, then do the self-check at the end before you open the answer key. The colors below carry meaning, so learn them first.</p>
+    <div class="legend">
+      <h3>What the colors mean</h3>
+      <div class="legend-grid">
+        <div class="legend-row"><span class="swatch sw-teal"></span><span><span class="pt">olá</span> is teal, the Portuguese form to learn.</span></div>
+        <div class="legend-row"><span class="swatch sw-amber"></span><span><span class="pill brz">ônibus</span> amber with a BR tag is a Brazilian form to recognize but not use.</span></div>
+        <div class="legend-row"><span class="swatch sw-navy"></span><span><span class="em">to be</span> is bold navy, an emphasized English term.</span></div>
+        <div class="legend-row"><span class="swatch sw-grey"></span><span><span class="hint">OH-lah</span> is grey italic, a pronunciation hint for an American ear.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 1. PRONOUNS ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Subject pronouns</h2></div>
+    <p>A subject pronoun names who is doing the action. Portuguese has a full set, but a learner needs only the high-frequency ones to start speaking. Portuguese often drops the pronoun, because the verb ending already shows the person. You will see this in every example below.</p>
+
+    <div class="vocab-wrap">
+    <table class="vocab">
+      <thead><tr><th>Portuguese</th><th>English</th><th>Sound (American ear)</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="ptword">eu</td><td>I</td><td>EH-oo</td><td>One syllable, said quickly</td></tr>
+        <tr><td class="ptword">tu</td><td>you (informal)</td><td>too</td><td>Standard in Portugal for friends and family</td></tr>
+        <tr><td class="ptword">você</td><td>you (polite)</td><td>voh-SEH</td><td>Polite or with strangers; takes the same verb form as ele and ela</td></tr>
+        <tr><td class="ptword">ele</td><td>he</td><td>EH-luh</td><td></td></tr>
+        <tr><td class="ptword">ela</td><td>she</td><td>EH-lah</td><td>Said like ele but with a clear final "a"</td></tr>
+        <tr><td class="ptword">nós</td><td>we</td><td>nawsh</td><td>Final s sounds like "sh" in Portugal</td></tr>
+        <tr><td class="ptword">eles</td><td>they (m. or mixed)</td><td>EH-lush</td><td>Any group containing a male uses eles</td></tr>
+        <tr><td class="ptword">elas</td><td>they (all female)</td><td>EH-lash</td><td>Only when every member is female</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>How to address people: the register ladder</h3>
+    <p>Choosing the right "you" is tested on the CIPLE, so learn the ladder now. Portugal uses three levels, from closest to most formal.</p>
+    <div class="card">
+      <p style="margin:0 0 8px;"><span class="pt">tu</span> &nbsp;<span class="hint">closest</span><br>Friends, family, children, peers. It has its own verb forms (tu és, tu estás) that you are learning in this session.</p>
+      <p style="margin:0 0 8px;"><span class="pt">você</span> &nbsp;<span class="hint">polite-neutral</span><br>Someone you do not know well, or an adult you treat with light formality. It takes the same verb form as ele and ela (você é, você está).</p>
+      <p style="margin:0;"><span class="pt">o senhor</span> / <span class="pt">a senhora</span> &nbsp;<span class="hint">most formal</span><br>A clear mark of respect: an official, an older stranger, a shopkeeper you address formally. Also takes the ele/ela verb form (o senhor é, a senhora está).</p>
+    </div>
+
+    <div class="ep-flag">
+      <strong>A Portugal caution about você</strong>
+      Here is a trap textbooks rarely warn about. In Portugal, saying <span class="pt">você</span> straight to someone can sound blunt or even cold, so people often avoid the word and simply drop it, letting the verb carry the meaning. Ask <span class="pt">Fala inglês?</span> rather than <span class="pt">Você fala inglês?</span>. When you do need a respectful "you," reach for <span class="pt">o senhor</span> or <span class="pt">a senhora</span>, or use the person's name. Brazil uses <span class="pill brz">você</span> freely; Portugal treads more lightly.
+    </div>
+
+    <div class="ep-flag">
+      <strong>One form to recognize, not yet produce</strong>
+      In speech and on the listening exam you will hear <span class="pt">a gente</span> used to mean "we" (literally "the people"). It takes the same verb form as ele and ela, so you hear <span class="pt">a gente vai</span> for "we go," not "a gente vamos." It is more common in Brazil but present in Portugal too. Recognize it so it does not confuse you; keep producing <span class="pt">nós</span> yourself. The very formal plural <span class="pt">vós</span> is nearly gone from speech; for "you all" Portugal uses <span class="pt">vocês</span>.
+    </div>
+  </section>
+
+  <!-- ===== 1.5 QUESTIONS YOU WILL BE ASKED ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>The questions you will be asked</h2></div>
+    <p>Knowing how to say "I am American" is only half a conversation. You also have to recognize the question that prompts it. The CIPLE speaking exam opens with the examiner asking you about yourself, and a teacher opens a first class the same way. Learn these as receptive phrases first: understand them when you hear them, then practice answering.</p>
+
+    <div class="vocab-wrap">
+    <table class="vocab">
+      <caption>Personal-identification questions (the CIPLE Part I opener)</caption>
+      <thead><tr><th>Question (formal)</th><th>English</th><th>The tu version</th><th>You answer with</th></tr></thead>
+      <tbody>
+        <tr><td class="ptword">Como se chama?</td><td>What is your name?</td><td class="subtle">Como te chamas?</td><td class="subtle">Chamo-me...</td></tr>
+        <tr><td class="ptword">De onde é?</td><td>Where are you from?</td><td class="subtle">De onde és?</td><td class="subtle">Sou de... / Sou dos...</td></tr>
+        <tr><td class="ptword">Qual é a sua nacionalidade?</td><td>What is your nationality?</td><td class="subtle">Qual é a tua nacionalidade?</td><td class="subtle">Sou americano / americana.</td></tr>
+        <tr><td class="ptword">Onde mora?</td><td>Where do you live?</td><td class="subtle">Onde moras?</td><td class="subtle">Moro em...</td></tr>
+        <tr><td class="ptword">Que línguas fala?</td><td>What languages do you speak?</td><td class="subtle">Que línguas falas?</td><td class="subtle">Falo...</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p class="hint" style="font-size:15px;">Two answers above are set phrases for now: <span class="pt">Chamo-me</span> (covered in Section 07) and <span class="pt">Moro em</span> (I live in). <span class="pt">Moro</span> comes from the verb <span class="pt">morar</span>, whose full present tense arrives in a later session. For now, memorize <span class="pt">Moro em</span> plus your town as one chunk.</p>
+
+    <div class="ep-flag">
+      <strong>A Portugal habit in questions</strong>
+      You will often hear a small <span class="pt">é que</span> slipped into questions: <span class="pt">Como é que se chama?</span> or <span class="pt">De onde é que é?</span>. It adds no meaning and changes no answer; it just keeps the normal word order and sounds natural. Treat <span class="pt">é que</span> as a signal that a plain question is coming, nothing more.
+    </div>
+  </section>
+
+  <!-- ===== 2. SER ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Ser &mdash; the verb of identity</h2></div>
+    <p>Portuguese splits the English verb <span class="em">to be</span> into two verbs. <span class="pt">Ser</span> is the first. Use it for what something fundamentally is: identity, origin, nationality, profession, and stable traits. Think of <span class="pt">ser</span> as the verb for things that define you and do not change from one hour to the next.</p>
+
+    <table>
+      <caption>Ser &mdash; present tense</caption>
+      <thead><tr><th>Pronoun</th><th>Form</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>eu</td><td class="form">sou</td><td class="subtle">I am</td></tr>
+        <tr><td>tu</td><td class="form">és</td><td class="subtle">you are</td></tr>
+        <tr><td>ele / ela / você</td><td class="form">é</td><td class="subtle">he / she is, you are</td></tr>
+        <tr><td>nós</td><td class="form">somos</td><td class="subtle">we are</td></tr>
+        <tr><td>eles / elas / vocês</td><td class="form">são</td><td class="subtle">they are, you all are</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Worked examples</h3>
+    <div class="ex"><span class="pt">Eu sou professora.</span><span class="en">I am a teacher.</span><span class="why">Profession. A defining role, so ser.</span></div>
+    <div class="ex"><span class="pt">Ela é portuguesa.</span><span class="en">She is Portuguese.</span><span class="why">Nationality. Part of identity, so ser.</span></div>
+    <div class="ex"><span class="pt">Nós somos de Lisboa.</span><span class="en">We are from Lisbon.</span><span class="why">Origin of a person, with ser de.</span></div>
+  </section>
+
+  <!-- ===== 3. ESTAR ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Estar &mdash; the verb of state and place</h2></div>
+    <p><span class="pt">Estar</span> is the second <span class="em">to be</span>. Use it for conditions that can change and for where a movable person or thing is right now: feelings, health, weather, and current location. If the situation could be different tomorrow, reach for <span class="pt">estar</span>.</p>
+
+    <table>
+      <caption>Estar &mdash; present tense</caption>
+      <thead><tr><th>Pronoun</th><th>Form</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>eu</td><td class="form">estou</td><td class="subtle">I am</td></tr>
+        <tr><td>tu</td><td class="form">estás</td><td class="subtle">you are</td></tr>
+        <tr><td>ele / ela / você</td><td class="form">está</td><td class="subtle">he / she is, you are</td></tr>
+        <tr><td>nós</td><td class="form">estamos</td><td class="subtle">we are</td></tr>
+        <tr><td>eles / elas / vocês</td><td class="form">estão</td><td class="subtle">they are, you all are</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="font-size:14.5px;">The accents are not optional. Está and estás carry a stressed final syllable, and the accent marks it.</p>
+
+    <h3>Worked examples</h3>
+    <div class="ex"><span class="pt">Eu estou cansada.</span><span class="en">I am tired.</span><span class="why">A passing feeling, so estar.</span></div>
+    <div class="ex"><span class="pt">Eles estão em Portugal.</span><span class="en">They are in Portugal.</span><span class="why">Where a person is right now, with estar em.</span></div>
+    <div class="ex"><span class="pt">Como estás?</span><span class="en">How are you?</span><span class="why">Asking about a current state, the standard greeting.</span></div>
+  </section>
+
+  <!-- ===== 4. SER VS ESTAR ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Choosing between ser and estar</h2></div>
+    <p>This choice is the single most useful thing in the session. The same English word "is" becomes two different Portuguese verbs depending on whether you mean a defining trait or a passing state. The pairs below show how the meaning shifts.</p>
+
+    <div class="card amber">
+      <table>
+        <thead><tr><th>Ser (defining)</th><th>Estar (current)</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">Ele é nervoso.<br><span class="subtle">He is a nervous person by nature.</span></td><td class="ptword">Ele está nervoso.<br><span class="subtle">He is nervous right now.</span></td></tr>
+          <tr><td class="ptword">A sopa é boa.<br><span class="subtle">The soup is good (always, as a dish).</span></td><td class="ptword">A sopa está boa.<br><span class="subtle">The soup tastes good right now.</span></td></tr>
+          <tr><td class="ptword">Sou de Espanha.<br><span class="subtle">I am from Spain (origin).</span></td><td class="ptword">Estou em Espanha.<br><span class="subtle">I am in Spain (right now).</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ep-flag">
+      <strong>A useful third verb to recognize</strong>
+      For the fixed location of a place or building, Portugal often uses a third verb, <span class="pt">ficar</span>: <span class="pt">Lisboa fica em Portugal</span> (Lisbon is in Portugal). You do not have to produce <span class="pt">ficar</span> yet, but recognize it, because you will hear it constantly when asking for directions. A later session covers it in full.
+    </div>
+  </section>
+
+  <!-- ===== 5. COUNTRIES & NATIONALITIES ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Countries and nationalities</h2></div>
+    <p>A nationality word is an adjective, so it changes its ending to match whether you are male or female. The country name does not change, but the nationality does. There are four common patterns. Learn the pattern, not eighty separate words.</p>
+
+    <h3>The four patterns</h3>
+    <div class="vocab-wrap">
+    <table class="vocab">
+      <thead><tr><th>Pattern</th><th>Male</th><th>Female</th><th>Example country</th></tr></thead>
+      <tbody>
+        <tr><td>-ês to -esa</td><td class="ptword">português</td><td class="ptword">portuguesa</td><td>Portugal</td></tr>
+        <tr><td>-ão to -ã</td><td class="ptword">alemão</td><td class="ptword">alemã</td><td>Alemanha (Germany)</td></tr>
+        <tr><td>-ol to -ola</td><td class="ptword">espanhol</td><td class="ptword">espanhola</td><td>Espanha (Spain)</td></tr>
+        <tr><td>-o to -a</td><td class="ptword">italiano</td><td class="ptword">italiana</td><td>Itália (Italy)</td></tr>
+        <tr><td>no change (-a / -e)</td><td class="ptword">belga</td><td class="ptword">belga</td><td>Bélgica (Belgium)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Talking about more than one person</h3>
+    <p>To introduce a couple, a family, or a group, you make the nationality plural by adding -s, or -es after a consonant. This matters the moment you stop talking only about yourself, which the speaking exam expects.</p>
+    <div class="vocab-wrap">
+    <table class="vocab">
+      <thead><tr><th>Singular</th><th>Plural (m.)</th><th>Plural (f.)</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="ptword">americano / americana</td><td class="ptword">americanos</td><td class="ptword">americanas</td><td class="subtle">Somos americanos.</td></tr>
+        <tr><td class="ptword">português / portuguesa</td><td class="ptword">portugueses</td><td class="ptword">portuguesas</td><td class="subtle">Elas são portuguesas.</td></tr>
+        <tr><td class="ptword">inglês / inglesa</td><td class="ptword">ingleses</td><td class="ptword">inglesas</td><td class="subtle">Eles são ingleses.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="ep-flag">
+      <strong>The mixed-group rule</strong>
+      When a group has both men and women, Portuguese uses the masculine plural for the whole group. A mother and father together are <span class="pt">os meus pais são portugueses</span>, even though one is a woman. You only use the feminine plural when every single member is female: <span class="pt">as minhas filhas são americanas</span>. This pairs with the eles and elas you learned earlier: any mixed group is eles, all-female is elas.
+    </div>
+
+    <h3>Core vocabulary</h3>
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="vocab-wrap">
+    <table class="vocab ref-table">
+      <caption>Countries, nationalities, and languages</caption>
+      <thead><tr><th>Country (PT)</th><th>English</th><th>Nationality (m. / f.)</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="ptword">Portugal</td><td>Portugal</td><td>português / portuguesa</td><td>por-too-GESH / por-too-GAY-zuh</td></tr>
+        <tr><td class="ptword">Espanha</td><td>Spain</td><td>espanhol / espanhola</td><td>"nh" sounds like the ny in canyon</td></tr>
+        <tr><td class="ptword">França</td><td>France</td><td>francês / francesa</td><td>The ç sounds like ss</td></tr>
+        <tr><td class="ptword">Alemanha</td><td>Germany</td><td>alemão / alemã</td><td>-ão is nasal, through the nose</td></tr>
+        <tr><td class="ptword">Inglaterra</td><td>England</td><td>inglês / inglesa</td><td>For the USA use americano / americana</td></tr>
+        <tr><td class="ptword">Itália</td><td>Italy</td><td>italiano / italiana</td><td>Regular -o / -a pattern</td></tr>
+        <tr><td class="ptword">os Estados Unidos</td><td>the United States</td><td>americano / americana</td><td>Sou dos Estados Unidos</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="ep-flag">
+      <strong>Two rules worth memorizing</strong>
+      First, the language name is always the male form of the nationality. You speak <span class="pt">português</span>, <span class="pt">inglês</span>, and <span class="pt">francês</span>, whether you are a man or a woman. Second, "American" (<span class="pt">americano</span>) means from the United States, while "English" (<span class="pt">inglês</span>) means from England. They are not interchangeable.
+    </div>
+
+    <div class="card">
+      <p style="margin:0 0 10px;"><strong>Cultural note: the language is bigger than the country</strong></p>
+      <p class="pt" style="margin:0 0 10px;">O português é a língua oficial de nove países. Portugal é pequeno, mas a língua é grande. Um homem de Angola é angolano e fala português. Uma mulher do Brasil é brasileira e fala português. A nacionalidade e a língua não são a mesma coisa.</p>
+      <p class="subtle" style="margin:0 0 10px;">Portuguese is the official language of nine countries. Portugal is small, but the language is large. A man from Angola is Angolan and speaks Portuguese. A woman from Brazil is Brazilian and speaks Portuguese. Nationality and language are not the same thing.</p>
+      <p style="margin:0;">Those nine countries sit on four continents: Portugal in Europe, Brazil in South America, Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe and Equatorial Guinea in Africa, and Timor-Leste in Asia. It is worth knowing before you travel, because the Portuguese you hear in Lisbon is one accent among many, and because the question <span class="pt">De onde é?</span> is asked far more often in a country whose language reaches that far.</p>
+    </div>
+
+    <h3>Saying where you are from</h3>
+    <p>Use <span class="pt">ser de</span> for origin. When the place is a country that takes "the," the <span class="pt">de</span> merges with the article into <span class="pt">do</span>, <span class="pt">da</span>, or <span class="pt">dos</span>. A full contractions session comes later; for now, learn these as set phrases.</p>
+    <div class="ex"><span class="pt">Sou de Lisboa.</span><span class="en">I am from Lisbon. (a city, plain de)</span></div>
+    <div class="ex"><span class="pt">Sou do Brasil. / Sou dos Estados Unidos.</span><span class="en">I am from Brazil. / I am from the United States.</span></div>
+    <div class="ex"><span class="pt">Sou da Alemanha. / Sou de Portugal.</span><span class="en">I am from Germany. / I am from Portugal. (Portugal takes no article)</span></div>
+  </section>
+
+  <!-- ===== 6. PUT IT TOGETHER ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Put it together: introduce yourself</h2></div>
+    <p>You now have every piece needed for a real self-introduction. Notice the European progressive in the last line.</p>
+    <div class="card">
+      <div class="ex"><span class="pt">Olá! Chamo-me Acadia.</span><span class="en">Hello! My name is Acadia.</span><span class="why">The natural Portugal opener. Chamo-me is "I call myself."</span></div>
+      <div class="ex"><span class="pt">Sou americana, dos Estados Unidos.</span><span class="en">I am American, from the United States.</span></div>
+      <div class="ex"><span class="pt">Estou em Portugal e falo inglês e um pouco de português.</span><span class="en">I am in Portugal and I speak English and a little Portuguese.</span></div>
+      <div class="ex"><span class="pt">Estou a aprender português.</span><span class="en">I am learning Portuguese.</span><span class="why">European progressive: estar a plus infinitive.</span></div>
+    </div>
+
+    <div class="ep-flag">
+      <strong>Learn Chamo-me as a fixed phrase</strong>
+      <span class="pt">Chamo-me</span> is the most natural way a Portuguese person gives their name, more common than <span class="pt">Eu sou a Acadia</span>. It comes from a reflexive verb with the pronoun attached after it, machinery that a later session covers in full. For now, simply memorize <span class="pt">Chamo-me</span> plus your name as one unbreakable chunk. You will use it in the very first seconds of the speaking exam.
+    </div>
+
+    <div class="ep-flag">
+      <strong>The most important Portugal marker in this session</strong>
+      To say something is happening right now, Portugal uses <span class="pt">estar a</span> plus the plain verb. Say <span class="right">estou a aprender</span> (I am learning), never <span class="wrong">estou aprendendo</span>. The form with the "-ndo" ending is <span class="pill brz">estou aprendendo</span>, Brazilian, and loses marks on the CIPLE. This single habit signals European Portuguese more than any other.
+    </div>
+  </section>
+
+  <!-- ===== 7. HOW TO HEAR ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>How to hear these words</h2></div>
+    <p>The grey hints after each word are your core reading aid for pronunciation. To hear a real voice, search the word together with "European Portuguese pronunciation." Good places to listen are <a href="https://forvo.com" target="_blank" rel="noopener">Forvo</a> and the <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For the phonetic symbols themselves, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" target="_blank" rel="noopener">Wiktionary Portuguese pronunciation appendix</a> is a clear reading reference.</p>
+
+    <div class="ep-flag">
+      <strong>A listening trap worth drilling early</strong>
+      To an American ear, <span class="pt">ele</span> and <span class="pt">ela</span> sound nearly the same, and so do <span class="pt">eles</span> and <span class="pt">elas</span>. The only difference is the final vowel, a soft "uh" for the masculine (EH-luh, EH-lush) and a clear "ah" for the feminine (EH-lah, EH-lash). In the fast, run-together speech of the CIPLE listening exam, spoken at natural speed with background noise, telling them apart is a real skill, not a footnote. Practice it on purpose: listen for the last vowel, and let context tell you who is meant.
+    </div>
+  </section>
+
+  <!-- ===== 8. SELF CHECK ===== -->
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Self-check</h2></div>
+    <p class="hint">Answer on paper, then open the key. No peeking first; the struggle is where the learning happens.</p>
+
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">1</span>Fill in: Eu ____ de Portugal. (ser or estar?)</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">sou</span>. Origin is a defining trait, so ser. (Eu sou de Portugal.)</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">2</span>Fill in: Nós ____ cansados hoje. (ser or estar?)</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">estamos</span>. Tiredness is a passing state, so estar. (Nós estamos cansados hoje.)</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">3</span>Give the female form: Ele é alemão. Ela é ____.</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">alemã</span>. The -ão ending becomes -ã for the female form.</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">4</span>Choose the Portugal form: "I am learning." (a) Estou aprendendo (b) Estou a aprender</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">(b) Estou a aprender</span>. The European progressive is estar a plus the plain verb. The -ndo form is Brazilian.</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">5</span>Applied. Write a real two-line introduction for yourself: your nationality with ser, and where you are right now with estar.</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body">Sample: <span class="ans">Sou americana. Estou em Portugal.</span> Your nationality takes ser, your current location takes estar. Adjust the nationality and place to your own.</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">6</span>Fill in the contraction: Sou ____ Estados Unidos. (from the USA)</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">dos</span>. De plus os merges into dos. (Sou dos Estados Unidos.)</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">7</span>Conjugate ser for tu, and estar for eles.</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">tu és</span> (ser); <span class="ans">eles estão</span> (estar).</div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">8</span>An examiner asks <span class="pt">De onde é?</span> What is being asked, and how do you answer?</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body">It asks <span class="ans">"Where are you from?"</span> Answer with Sou de plus your place: <span class="ans">Sou dos Estados Unidos.</span> or <span class="ans">Sou de Lisboa.</span></div></details>
+    </div>
+    <div class="quiz-item"><div class="quiz-q"><span class="qnum">9</span>Make it plural: a mother and father from Portugal are "____" (fill in the nationality).</div>
+      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">portugueses</span>. A mixed group takes the masculine plural, so a mother and father together are os meus pais são portugueses.</div></details>
+    </div>
+  </section>
+
+  <!-- ===== TOOLS ===== -->
+  <section class="tools-note">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Practice tools for this session</h2></div>
+    <p>These existing tools in the toolkit drill exactly what this session teaches. Work through them after reading the guide.</p>
+    <ul class="tool-list">
+      <li><a href="../tools/ser-estar/"><code>ser-estar</code></a>. The core drill for choosing between the two verbs and conjugating each. This is the primary tool for the session.</li>
+      <li><a href="../tools/pronunciation/"><code>pronunciation</code></a>. Practice the new sounds, especially the nasal -ão ending in alemão and the final -sh sound in nós and inglês.</li>
+      <li><a href="../tools/situational-phrases/"><code>situational-phrases</code></a>. Rehearse the real exchange: De onde és? What do you speak? Where are you from?</li>
+      <li><a href="../tools/sentence-builder/"><code>sentence-builder</code></a>. Assemble full introduction sentences from the pieces: Sou plus nationality, Sou de plus place, Estou a plus verb.</li>
+      <li><a href="../tools/verb-trainer/"><code>verb-trainer</code></a> and <a href="../tools/conjugation-guide/"><code>conjugation-guide</code></a>. Both reach ser and estar for extra reinforcement of the present-tense forms.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>European Portuguese self-study toolkit · Session 2 / 24 · A1 Foundation. All forms are Portugal (European) Portuguese, checked against Portugal-specific sources. Not yet reviewed by a native European Portuguese speaker. Brazilian forms are flagged for contrast only.</p>
+    <p class="credit">Built by Acadia and Alora Holve.</p>
+  </footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 2 / 24 · Subject Pronouns, Ser and Estar, Countries and Nationalities</div>
+
+</body>
+</html>

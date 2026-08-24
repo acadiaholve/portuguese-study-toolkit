@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portuguese - Vocabulary Flashcards</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#7A8794;--line:#DBD3C4;
+    --good:#1E7A52;--good-bg:#E4F1EA;--radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);color:var(--ink);
+    font-family:"Lexend Deca",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    display:flex;justify-content:center;padding:20px 16px 60px;
+  }
+  .wrap{width:100%;max-width:640px}
+  header{margin-bottom:18px}
+  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:27px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
+  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 0 rgba(15,28,46,.04),0 8px 30px rgba(15,28,46,.06)}
+
+  .field{margin:0 0 18px}
+  .field:last-child{margin-bottom:0}
+  .field > label{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--grey);margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .12s ease}
+  .chip:hover{border-color:var(--teal-bright)}
+  .chip[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:600;cursor:pointer}
+  .toggle input{width:18px;height:18px;accent-color:var(--teal-deep)}
+
+  .start{margin-top:22px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer;transition:background .12s ease}
+  .start:hover{background:#16273c}
+
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--grey);font-weight:600}
+  .bar .known b{color:var(--good)}
+  .bar button{background:none;border:0;color:var(--grey);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px}
+  .bar button:hover{color:var(--navy)}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .progress > i{display:block;height:100%;background:var(--teal-bright);transition:width .25s ease}
+
+  .flash{
+    perspective:1200px;margin-bottom:18px;
+  }
+  .flash-inner{
+    position:relative;width:100%;min-height:210px;cursor:pointer;
+    transition:transform .5s;transform-style:preserve-3d;
+  }
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:26px;border:1.5px solid var(--line);
+  }
+  .face.front{background:#fff}
+  .face.back{background:#FBF4E6;transform:rotateY(180deg)}
+  .cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:12px}
+  .word{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:32px;color:var(--navy);line-height:1.15}
+  .pron{font-style:italic;color:var(--teal-deep);font-size:17px;margin-top:10px}
+  .hintline{font-size:13px;color:var(--grey);margin-top:16px}
+
+  .controls{display:flex;gap:10px;margin-bottom:8px}
+  .btn{flex:1;font:inherit;font-weight:700;font-size:16px;padding:13px;border-radius:11px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.know{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .btn.again{background:#fff;border-color:var(--amber);color:var(--amber)}
+  .btn:hover{filter:brightness(.97)}
+
+  .result h2{font-family:"Space Grotesk",sans-serif;color:var(--navy);font-size:24px;margin:0 0 4px}
+  .result .big{font-size:46px;font-weight:700;color:var(--teal-deep);font-family:"Space Grotesk",sans-serif;line-height:1}
+  .result .big span{font-size:22px;color:var(--grey)}
+  .againbtn{margin-top:20px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;padding:13px;cursor:pointer}
+  .review{margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
+  .review h3{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+  .review ul{list-style:none;margin:0;padding:0}
+  .review li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .review li:last-child{border-bottom:0}
+  .review .p{font-weight:700;color:var(--navy);font-family:"Space Grotesk",sans-serif}
+  .review .e{color:var(--grey)}
+
+  .hidden{display:none}
+  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  .footdoc a{color:var(--teal-deep)}
+  @media (prefers-reduced-motion:reduce){.flash-inner{transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Português de Portugal</p>
+    <h1>Vocabulary Flashcards</h1>
+    <p class="sub">Pick your sessions, flip the cards, and mark what you know. Grows as the course continues.</p>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup" class="card">
+    <div class="field">
+      <label>Sessions</label>
+      <div class="chips" id="sessionChips"></div>
+    </div>
+    <div class="field">
+      <label>Options</label>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="englishFirst"> Show English first</label>
+        <label class="toggle"><input type="checkbox" id="shuffle" checked> Shuffle</label>
+      </div>
+    </div>
+    <button class="start" id="startBtn">Start</button>
+  </section>
+
+  <!-- DECK -->
+  <section id="deck" class="card hidden">
+    <div class="bar">
+      <span class="known">Known <b id="knownNow">0</b> / <span id="deckTotal">0</span></span>
+      <span id="counter">1 / 0</span>
+      <button id="quitBtn">End</button>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+
+    <div class="flash" id="flash">
+      <div class="flash-inner">
+        <div class="face front">
+          <div class="cat" id="fCat">CATEGORY</div>
+          <div class="word" id="fWord">palavra</div>
+          <div class="hintline">tap to flip</div>
+        </div>
+        <div class="face back">
+          <div class="cat" id="bCat">CATEGORY</div>
+          <div class="word" id="bWord">word</div>
+          <div class="pron" id="bPron">[ pronunciation ]</div>
+          <div class="hintline" id="bNote"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn again" id="againBtn2">Still learning</button>
+      <button class="btn know" id="knowBtn">Got it</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card result hidden">
+    <h2>Deck complete</h2>
+    <p class="big"><span id="rKnown">0</span><span> / <i id="rTotal">0</i> known</span></p>
+    <p class="sub" id="rLine"></p>
+    <div class="review hidden" id="reviewWrap">
+      <h3>Still learning</h3>
+      <ul id="reviewList"></ul>
+    </div>
+    <button class="againbtn" id="restartBtn">New deck</button>
+  </section>
+
+  <p class="footdoc">Portuguese Vocabulary Flashcards · European Portuguese · <a href="../../index.html">All tools</a></p>
+</div>
+
+<script>
+/* =====================================================================
+   DATA — add new sessions here. Each session is one object:
+     { session:9, title:"Short topic", cards:[ ... ] }
+   Each card: { pt, en, pron, cat, note? }
+     pt   = Portuguese word/phrase
+     en   = English meaning
+     pron = pronunciation hint for American-English ears
+     cat  = short category label (shown in amber)
+     note = optional extra (e.g. "Brazilian: ...", gender, a usage tip)
+   To add Session 9, copy a session block, change the number, and paste
+   your cards. Nothing else in the file needs editing.
+   ===================================================================== */
+const SESSIONS = [
+  { session:3, title:"Routine & transport", cards:[
+    { pt:"o comboio", en:"the train", pron:"oo kom-BOY-oo", cat:"Transport", note:"Brazilian: o trem" },
+    { pt:"o autocarro", en:"the bus", pron:"oo ow-toh-KAH-rroo", cat:"Transport", note:"Brazilian: o ônibus" },
+    { pt:"o bilhete", en:"the ticket", pron:"oo bee-LYET", cat:"Transport" },
+    { pt:"o passe", en:"the pass", pron:"oo PASS", cat:"Transport" },
+    { pt:"sempre", en:"always", pron:"SEM-pruh", cat:"Frequency" },
+    { pt:"às vezes", en:"sometimes", pron:"ahsh VEH-zush", cat:"Frequency" },
+    { pt:"nunca", en:"never", pron:"NOON-kuh", cat:"Frequency" },
+    { pt:"a pé", en:"on foot", pron:"uh PEH", cat:"Movement" },
+  ]},
+  { session:6, title:"Weather & celebrations", cards:[
+    { pt:"o tempo", en:"the weather", pron:"oo TEM-poo", cat:"Weather", note:"also means 'time'" },
+    { pt:"está a chover", en:"it is raining", pron:"shtah uh shoo-VEHR", cat:"Weather" },
+    { pt:"o sol", en:"the sun", pron:"oo SOL", cat:"Weather" },
+    { pt:"o feriado", en:"the public holiday", pron:"oo fuh-ree-AH-doo", cat:"Celebrations" },
+    { pt:"a festa", en:"the party / festival", pron:"uh FESH-tuh", cat:"Celebrations" },
+  ]},
+  { session:7, title:"Clothing & shopping", cards:[
+    { pt:"a roupa", en:"clothing", pron:"uh ROH-puh", cat:"Clothing" },
+    { pt:"o calçado", en:"footwear", pron:"oo kal-SAH-doo", cat:"Clothing" },
+    { pt:"a mochila", en:"the backpack", pron:"uh moo-SHEE-luh", cat:"Items", note:"uma mochila (feminine)" },
+    { pt:"ficar bem", en:"to fit / suit well", pron:"fee-KAR BENG", cat:"Shopping" },
+    { pt:"precisar de", en:"to need", pron:"pruh-see-ZAR duh", cat:"Phrases" },
+    { pt:"ter de", en:"to have to", pron:"tehr duh", cat:"Phrases", note:"European; not 'ter que'" },
+  ]},
+  { session:8, title:"Post & finances", cards:[
+    { pt:"os correios", en:"the post office", pron:"oosh koo-RRAY-oosh", cat:"Post", note:"CTT is the company" },
+    { pt:"o selo", en:"the stamp", pron:"oo SEH-loo", cat:"Post" },
+    { pt:"a encomenda", en:"the parcel", pron:"uh en-koo-MEN-duh", cat:"Post" },
+    { pt:"o multibanco", en:"the ATM", pron:"oo mool-tee-BAN-koo", cat:"Finance", note:"the Portuguese ATM network" },
+    { pt:"levantar dinheiro", en:"to withdraw money", pron:"luh-van-TAR dee-NYAY-roo", cat:"Finance" },
+    { pt:"a conta", en:"the account / the bill", pron:"uh KON-tuh", cat:"Finance" },
+  ]},
+];
+
+/* ===================== ENGINE ===================== */
+const $ = id => document.getElementById(id);
+let sel = new Set();
+let deck=[], idx=0, known=0, stillLearning=[];
+
+// build session chips (+ an All)
+const allSessions = SESSIONS.map(s=>s.session);
+function makeChip(label,val,pressed){
+  const b=document.createElement("button");
+  b.className="chip"; b.textContent=label;
+  b.setAttribute("aria-pressed",pressed?"true":"false");
+  b.dataset.val=val;
+  b.onclick=()=>toggleChip(b,val);
+  return b;
+}
+const allChip = makeChip("All","all",false);
+$("sessionChips").appendChild(allChip);
+// default to the earliest session so newcomers start small
+const firstSession = SESSIONS.length ? SESSIONS[0].session : "all";
+SESSIONS.forEach((s,i)=>$("sessionChips").appendChild(makeChip("S"+s.session, s.session, i===0)));
+sel.add(String(firstSession));
+
+function toggleChip(btn,val){
+  if(val==="all"){
+    sel=new Set(["all"]);
+    [...$("sessionChips").children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.val==="all"?"true":"false"));
+    return;
+  }
+  sel.delete("all"); allChip.setAttribute("aria-pressed","false");
+  const key=String(val);
+  if(sel.has(key)){ sel.delete(key); btn.setAttribute("aria-pressed","false"); }
+  else { sel.add(key); btn.setAttribute("aria-pressed","true"); }
+  if(sel.size===0){ sel.add("all"); allChip.setAttribute("aria-pressed","true"); }
+}
+
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildDeck(){
+  let cards=[];
+  SESSIONS.forEach(s=>{
+    if(sel.has("all")||sel.has(String(s.session))) cards=cards.concat(s.cards);
+  });
+  if($("shuffle").checked) cards=shuffleArr(cards.slice());
+  return cards;
+}
+
+$("startBtn").onclick=()=>{
+  deck=buildDeck();
+  if(deck.length===0) return;
+  idx=0; known=0; stillLearning=[];
+  $("setup").classList.add("hidden");
+  $("results").classList.add("hidden");
+  $("deck").classList.remove("hidden");
+  $("deckTotal").textContent=deck.length;
+  show();
+};
+
+function show(){
+  const c=deck[idx];
+  $("flash").classList.remove("flipped");
+  const engFirst=$("englishFirst").checked;
+  // front
+  $("fCat").textContent=c.cat||"";
+  $("fWord").textContent=engFirst?c.en:c.pt;
+  // back
+  $("bCat").textContent=c.cat||"";
+  $("bWord").textContent=engFirst?c.pt:c.en;
+  $("bPron").textContent=c.pron?`[ ${c.pron} ]`:"";
+  $("bNote").textContent=c.note||"";
+  $("counter").textContent=`${idx+1} / ${deck.length}`;
+  $("knownNow").textContent=known;
+  $("progBar").style.width=`${(idx/deck.length)*100}%`;
+}
+
+$("flash").onclick=()=>$("flash").classList.toggle("flipped");
+
+function advance(gotIt){
+  if(!gotIt) stillLearning.push(deck[idx]);
+  else known++;
+  idx++;
+  if(idx>=deck.length){ results(); return; }
+  show();
+}
+$("knowBtn").onclick=()=>advance(true);
+$("againBtn2").onclick=()=>advance(false);
+
+function results(){
+  $("deck").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  $("rKnown").textContent=known;
+  $("rTotal").textContent=deck.length;
+  $("rLine").textContent=`You marked ${known} of ${deck.length} as known.`;
+  const wrap=$("reviewWrap"), list=$("reviewList");
+  list.innerHTML="";
+  if(stillLearning.length){
+    wrap.classList.remove("hidden");
+    stillLearning.forEach(c=>{
+      const li=document.createElement("li");
+      li.innerHTML=`<span class="p">${c.pt}</span><span class="e">${c.en}</span>`;
+      list.appendChild(li);
+    });
+  } else wrap.classList.add("hidden");
+}
+
+$("quitBtn").onclick=results;
+$("restartBtn").onclick=()=>{
+  $("results").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+};
+</script>
+</body>
+</html>

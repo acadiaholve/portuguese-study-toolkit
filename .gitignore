@@ -1,0 +1,15 @@
+# macOS Finder metadata. Created automatically, never wanted in a repository.
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows equivalents, in case anyone ever clones this on a PC.
+Thumbs.db
+desktop.ini
+
+# Editor and backup leftovers.
+*.swp
+*~
+.vscode/
+.idea/

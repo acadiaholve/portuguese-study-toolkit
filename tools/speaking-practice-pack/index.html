@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Practice Pack &middot; CIPLE Oral (A2) | European Portuguese Toolkit</title>
+<style>
+  /* ---- Fonts: Space Grotesk (display) + Lexend Deca (body) ---- */
+  @font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: local('Space Grotesk');
+  }
+  @font-face {
+    font-family: 'Lexend Deca';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: local('Lexend Deca');
+  }
+
+  :root {
+    --navy: #0F1C2E;
+    --teal: #006060;
+    --bright-teal: #00B4B4;
+    --amber: #B4640A;
+    --cream: #FBF7EF;
+    --cream-deep: #F2EADA;
+    --ink: #1C2A3A;
+    --line: #C9D2D8;
+    --pt-flag: #00B4B4; /* used to mark Portuguese text */
+    --display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Lexend Deca', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-weight: 350;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* ---- Screen-only toolbar ---- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--navy);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    font-family: var(--display);
+  }
+  .toolbar a, .toolbar button {
+    font-family: var(--body);
+    font-size: 0.9rem;
+  }
+  .toolbar .home {
+    color: var(--bright-teal);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toolbar .home:hover { text-decoration: underline; }
+  .toolbar .label {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-size: 0.95rem;
+  }
+  .print-btn {
+    background: var(--bright-teal);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #2fd0d0; }
+  .print-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+  /* ---- Cover / masthead ---- */
+  .masthead {
+    border: 2px solid var(--navy);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .masthead-top {
+    padding: 34px 36px 30px;
+  }
+  .eyebrow {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    color: var(--bright-teal);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+  .masthead h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 2.3rem;
+    line-height: 1.05;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .masthead .sub {
+    font-size: 1rem;
+    max-width: 54ch;
+    color: #D7E0E4;
+    margin: 0;
+  }
+  .masthead-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .strip-cell {
+    flex: 1 1 25%;
+    min-width: 130px;
+    padding: 14px 18px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .strip-cell:last-child { border-right: none; }
+  .strip-cell .k {
+    font-family: var(--display);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bright-teal);
+    margin: 0 0 3px;
+  }
+  .strip-cell .v {
+    font-size: 0.92rem;
+    color: var(--cream);
+    margin: 0;
+  }
+
+  /* ---- How-to-run callout ---- */
+  .runbox {
+    background: var(--cream-deep);
+    border-left: 5px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+    padding: 22px 26px;
+    margin: 0 0 40px;
+  }
+  .runbox h2 {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    margin: 0 0 12px;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+  .runbox ol { margin: 0; padding-left: 20px; }
+  .runbox li { margin-bottom: 7px; }
+  .runbox p.note {
+    margin: 14px 0 0;
+    font-size: 0.86rem;
+    color: var(--teal);
+  }
+
+  /* ---- Section parts ---- */
+  .part {
+    margin: 0 0 46px;
+    break-inside: avoid;
+  }
+  .part-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 2px solid var(--teal);
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .part-num {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--cream);
+    background: var(--teal);
+    border-radius: 7px;
+    padding: 4px 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .part-head h2 {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    margin: 0;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    flex: 1;
+  }
+  .part-meta {
+    font-family: var(--display);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  .part-aim {
+    font-size: 0.92rem;
+    color: var(--teal);
+    margin: 8px 0 22px;
+  }
+
+  /* ---- Examiner script blocks ---- */
+  .script {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    break-inside: avoid;
+  }
+  .script-label {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--display);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+  }
+  .script-body { padding: 16px 18px 18px; background: #fff; }
+
+  .prompt-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .prompt-row:last-child { border-bottom: none; }
+  .pt {
+    color: var(--navy);
+    font-weight: 450;
+  }
+  .pt::before {
+    content: "PT";
+    font-family: var(--display);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: var(--bright-teal);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 9px;
+    vertical-align: 0.12em;
+  }
+  .en {
+    color: #5C6B78;
+    font-size: 0.86rem;
+    font-style: italic;
+    padding-left: 34px;
+  }
+
+  /* ---- Picture-description cue cards ---- */
+  .cue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cue {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 0;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .cue-illus {
+    background: var(--navy);
+    border-bottom: 1px solid var(--line);
+    display: block;
+    width: 100%;
+  }
+  .cue-illus svg { display: block; width: 100%; height: auto; }
+  .cue-scene {
+    background: var(--cream-deep);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+  .cue-scene .tag {
+    font-family: var(--display);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 4px;
+  }
+  .cue-scene .scene-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--navy);
+    margin: 0;
+  }
+  .cue-body { padding: 14px 16px 16px; }
+  .cue-body .lead {
+    font-size: 0.82rem;
+    color: var(--teal);
+    margin: 0 0 8px;
+  }
+  .cue-body ul { margin: 0 0 10px; padding-left: 18px; }
+  .cue-body li { font-size: 0.9rem; margin-bottom: 4px; }
+  .cue-words {
+    border-top: 1px dashed var(--line);
+    padding-top: 9px;
+    font-size: 0.82rem;
+  }
+  .cue-words .wl {
+    font-family: var(--display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7A8893;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .cue-words .pt-word { color: var(--navy); font-weight: 450; }
+
+  /* ---- Role-play scenario cards ---- */
+  .roleplay {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--bright-teal);
+    border-radius: 0 12px 12px 0;
+    background: #fff;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  .roleplay h3 {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    margin: 0 0 4px;
+    color: var(--navy);
+  }
+  .roleplay .setting {
+    font-size: 0.85rem;
+    color: var(--teal);
+    margin: 0 0 14px;
+  }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .role {
+    background: var(--cream);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+  .role .who {
+    font-family: var(--display);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  .role.a .who { color: var(--teal); }
+  .role.b .who { color: var(--amber); }
+  .role ul { margin: 0; padding-left: 17px; }
+  .role li { font-size: 0.88rem; margin-bottom: 4px; }
+  .roleplay .toolkit {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.84rem;
+  }
+  .toolkit .tl {
+    font-family: var(--display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7A8893;
+    margin-right: 8px;
+  }
+  .toolkit .pt-word { color: var(--navy); }
+
+  /* ---- Scoring sheet ---- */
+  .scoring table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .scoring th, .scoring td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .scoring thead th {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--display);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .scoring tbody tr:last-child td { border-bottom: none; }
+  .scoring .crit { font-weight: 450; color: var(--navy); }
+  .band-row td { font-size: 0.84rem; color: #5C6B78; }
+  .scoring .scale {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .scoring .scale span {
+    width: 22px; height: 22px;
+    border: 1px solid var(--teal);
+    border-radius: 5px;
+    display: inline-block;
+  }
+
+  /* ---- Phrase bank ---- */
+  .bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bank {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 14px 16px 16px;
+    break-inside: avoid;
+  }
+  .bank h3 {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    margin: 0 0 10px;
+    color: var(--teal);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+  .bank .row { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .bank .row:last-child { border-bottom: none; }
+  .bank .pt-word { color: var(--navy); font-weight: 450; display: block; }
+  .bank .gloss { color: #5C6B78; font-size: 0.82rem; font-style: italic; }
+
+  /* ---- Flag note for Brazilian forms ---- */
+  .br-note {
+    background: #FBEFE4;
+    border: 1px dashed var(--amber);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    color: var(--amber);
+    margin: 14px 0 0;
+  }
+  .br-note strong { color: var(--amber); }
+
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin: 0 0 22px;
+  }
+
+  footer.docfoot {
+    margin-top: 54px;
+    border-top: 2px solid var(--navy);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: #5C6B78;
+    font-family: var(--display);
+    letter-spacing: 0.02em;
+  }
+
+  h2.block-title {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    color: var(--navy);
+    border-bottom: 2px solid var(--teal);
+    padding-bottom: 10px;
+    margin: 0 0 18px;
+  }
+
+  /* ---- Print rules ---- */
+  @media print {
+    .toolbar { display: none !important; }
+    body { background: #fff; font-size: 11.5pt; }
+    .wrap { max-width: none; padding: 0; margin: 0; }
+    .masthead { box-shadow: none; }
+    a[href]::after { content: ""; }
+    .part, .script, .cue, .roleplay, .bank, .runbox { break-inside: avoid; }
+    .part { page-break-inside: avoid; }
+    @page { margin: 16mm 14mm; }
+    .page-break { page-break-before: always; }
+  }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 28px 18px 60px; }
+    .cue-grid, .roles, .bank-grid { grid-template-columns: 1fr; }
+    .masthead h1 { font-size: 1.7rem; }
+    .part-head { flex-wrap: wrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <a class="home" href="../../index.html">&larr; Toolkit home</a>
+    <span class="label">Speaking Practice Pack &middot; CIPLE Oral</span>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ============ MASTHEAD ============ -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <p class="eyebrow">European Portuguese Toolkit &middot; Oral Component</p>
+        <h1>Speaking Practice Pack</h1>
+        <p class="sub">An examiner-style script for the CIPLE oral exam, written for a live partner to run aloud. One person plays the examiner, one or two play the candidates. Speaking cannot be drilled on a screen, so this pack is built for paper and for a real conversation across a table.</p>
+      </div>
+      <div class="masthead-strip">
+        <div class="strip-cell">
+          <p class="k">Level</p>
+          <p class="v">Aligned to CEFR A2</p>
+        </div>
+        <div class="strip-cell">
+          <p class="k">Exam weight</p>
+          <p class="v">Oral = 25% of total</p>
+        </div>
+        <div class="strip-cell">
+          <p class="k">Length</p>
+          <p class="v">10 to 15 minutes</p>
+        </div>
+        <div class="strip-cell">
+          <p class="k">Variety</p>
+          <p class="v">European Portuguese</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ HOW TO RUN ============ -->
+    <section class="runbox">
+      <h2>How the partner runs this session</h2>
+      <ol>
+        <li>Decide who is the examiner. The examiner reads the Portuguese prompts aloud and never translates them during a real run. The English glosses are there for preparation only.</li>
+        <li>Sit across from the candidate. Keep a relaxed pace. The aim of the oral component is clear, sufficient communication, not perfect grammar.</li>
+        <li>Work through Part 1, then Part 2, then Part 3 in order. If two candidates are present, the role-play in Part 2 is between them, with the examiner only setting the scene.</li>
+        <li>Use a timer. Target two to three minutes per part. Let the candidate keep talking rather than stopping to correct a verb ending.</li>
+        <li>Note errors quietly and review them after the run, using the scoring sheet on the last page.</li>
+      </ol>
+      <p class="note">This pack is aligned to the published CIPLE oral structure. It is a practice aid, not an official exam paper, and it is not certified by CAPLE.</p>
+    </section>
+
+    <!-- ============ PART 1 ============ -->
+    <section class="part">
+      <div class="part-head">
+        <span class="part-num">Part 1</span>
+        <h2>Personal introduction</h2>
+        <span class="part-meta">2&ndash;3 min</span>
+      </div>
+      <p class="part-aim">The examiner asks the candidate about themselves: identity, family, daily routine, work or study, interests. The candidate gives short, connected answers rather than single words.</p>
+
+      <div class="script">
+        <div class="script-label">Examiner reads aloud &middot; ask six to eight of these</div>
+        <div class="script-body">
+          <div class="prompt-row">
+            <span class="pt">Como se chama e de onde &eacute;?</span>
+            <span class="en">What is your name and where are you from?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">H&aacute; quanto tempo vive em Portugal?</span>
+            <span class="en">How long have you lived in Portugal?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Pode falar-me da sua fam&iacute;lia?</span>
+            <span class="en">Can you tell me about your family?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Como &eacute; um dia normal para si?</span>
+            <span class="en">What is a normal day like for you?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">O que gosta de fazer nos tempos livres?</span>
+            <span class="en">What do you like to do in your free time?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Trabalha ou estuda? O que faz?</span>
+            <span class="en">Do you work or study? What do you do?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Qual &eacute; a sua comida preferida?</span>
+            <span class="en">What is your favourite food?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Porque est&aacute; a aprender portugu&ecirc;s?</span>
+            <span class="en">Why are you learning Portuguese?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="br-note">
+        <strong>European form check:</strong> the examiner uses <span lang="pt">para si</span> (to you, formal), not the Brazilian <span lang="pt">para voc&ecirc;</span>. Breakfast is <span lang="pt">pequeno-almo&ccedil;o</span>, not <span lang="pt">caf&eacute; da manh&atilde;</span>. The candidate should answer with European vocabulary throughout.
+      </div>
+    </section>
+
+    <!-- ============ PART 2 ============ -->
+    <section class="part page-break">
+      <div class="part-head">
+        <span class="part-num">Part 2</span>
+        <h2>Simulated situations and pictures</h2>
+        <span class="part-meta">4&ndash;6 min</span>
+      </div>
+      <p class="part-aim">Two linked tasks. First, the candidate describes a simple everyday scene. Then the candidate takes part in a role-play in a public or personal setting: arranging a meeting, asking for information, or making plans.</p>
+
+      <h2 class="block-title">2A &middot; Picture-description cues</h2>
+      <p class="section-intro">There is no printed photo here, so each card sets a scene in words. The examiner reads the scene aloud, then asks the candidate to describe it for about a minute using the guiding questions. The word list is a safety net for the candidate, not a script.</p>
+
+      <div class="cue-grid">
+
+        <div class="cue">
+          <div class="cue-illus">
+            <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A café counter with a coffee cup, a pastry, and a rising sun through a window.">
+              <title>A café in the morning</title>
+              <desc>A counter with a coffee cup and a pastel de nata, a window showing a rising sun.</desc>
+              <rect x="232" y="22" width="92" height="64" rx="3" fill="none" stroke="#00B4B4" stroke-width="2"/>
+              <line x1="278" y1="22" x2="278" y2="86" stroke="#00B4B4" stroke-width="1.5"/>
+              <circle cx="255" cy="58" r="13" fill="#B4640A"/>
+              <line x1="255" y1="34" x2="255" y2="40" stroke="#B4640A" stroke-width="2"/>
+              <line x1="255" y1="76" x2="255" y2="82" stroke="#B4640A" stroke-width="2"/>
+              <line x1="231" y1="58" x2="237" y2="58" stroke="#B4640A" stroke-width="2"/>
+              <line x1="40" y1="104" x2="360" y2="104" stroke="#FBF7EF" stroke-width="3"/>
+              <path d="M70 104 v-22 h34 v22" fill="none" stroke="#FBF7EF" stroke-width="2.5"/>
+              <path d="M104 86 q12 0 12 9 t-12 9" fill="none" stroke="#FBF7EF" stroke-width="2.5"/>
+              <path d="M74 78 q4 -8 0 -14 M84 78 q4 -8 0 -14 M94 78 q4 -8 0 -14" fill="none" stroke="#00B4B4" stroke-width="1.5"/>
+              <ellipse cx="150" cy="100" rx="22" ry="6" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <path d="M132 100 q18 14 36 0" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <circle cx="150" cy="92" r="4" fill="#B4640A"/>
+            </svg>
+          </div>
+          <div class="cue-scene">
+            <p class="tag">Scene 01 &middot; Daily life</p>
+            <p class="scene-title">A caf&eacute; in the morning</p>
+          </div>
+          <div class="cue-body">
+            <p class="lead">Imagine a small caf&eacute;. Describe what you see and what is happening.</p>
+            <ul>
+              <li>Who is in the caf&eacute;, and what are they doing?</li>
+              <li>What is on the tables?</li>
+              <li>What time of day is it, and how do you know?</li>
+            </ul>
+            <div class="cue-words">
+              <span class="wl">Useful words</span>
+              <span class="pt-word">o balc&atilde;o, a chávena, o pequeno-almo&ccedil;o, o empregado, o cliente, o pastel de nata</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cue">
+          <div class="cue-illus">
+            <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="People waiting at a bus stop in the rain, one holding an umbrella, a bus approaching.">
+              <title>Waiting at a bus stop</title>
+              <desc>A bus stop sign, two people, an umbrella, rain falling, and a bus approaching.</desc>
+              <line x1="40" y1="120" x2="360" y2="120" stroke="#FBF7EF" stroke-width="3"/>
+              <line x1="60" y1="40" x2="60" y2="120" stroke="#00B4B4" stroke-width="3"/>
+              <rect x="48" y="36" width="46" height="22" rx="3" fill="none" stroke="#00B4B4" stroke-width="2"/>
+              <circle cx="71" cy="47" r="6" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <circle cx="150" cy="74" r="8" fill="#FBF7EF"/>
+              <line x1="150" y1="82" x2="150" y2="104" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="150" y1="104" x2="142" y2="120" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="150" y1="104" x2="158" y2="120" stroke="#FBF7EF" stroke-width="2.5"/>
+              <path d="M124 64 q26 -20 52 0" fill="none" stroke="#B4640A" stroke-width="2.5"/>
+              <line x1="150" y1="56" x2="150" y2="64" stroke="#B4640A" stroke-width="2"/>
+              <rect x="250" y="58" width="90" height="46" rx="6" fill="none" stroke="#00B4B4" stroke-width="2.5"/>
+              <rect x="260" y="66" width="20" height="16" rx="2" fill="none" stroke="#00B4B4" stroke-width="1.5"/>
+              <rect x="288" y="66" width="20" height="16" rx="2" fill="none" stroke="#00B4B4" stroke-width="1.5"/>
+              <circle cx="268" cy="108" r="7" fill="none" stroke="#FBF7EF" stroke-width="2.5"/>
+              <circle cx="322" cy="108" r="7" fill="none" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="100" y1="30" x2="94" y2="44" stroke="#00B4B4" stroke-width="1.5"/>
+              <line x1="200" y1="28" x2="194" y2="42" stroke="#00B4B4" stroke-width="1.5"/>
+              <line x1="300" y1="30" x2="294" y2="44" stroke="#00B4B4" stroke-width="1.5"/>
+              <line x1="340" y1="34" x2="334" y2="48" stroke="#00B4B4" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="cue-scene">
+            <p class="tag">Scene 02 &middot; Getting around</p>
+            <p class="scene-title">Waiting at a bus stop</p>
+          </div>
+          <div class="cue-body">
+            <p class="lead">People are waiting for the bus. Describe the scene and the weather.</p>
+            <ul>
+              <li>How many people are waiting, and who are they?</li>
+              <li>What is the weather like?</li>
+              <li>What might each person be carrying?</li>
+            </ul>
+            <div class="cue-words">
+              <span class="wl">Useful words</span>
+              <span class="pt-word">a paragem, o autocarro, o bilhete, a chuva, o guarda-chuva, a mala</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cue">
+          <div class="cue-illus">
+            <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A market stall with a striped awning, crates of fruit and vegetables, and a price sign.">
+              <title>At the market</title>
+              <desc>A market stall under a striped awning with crates of fruit and vegetables and a price sign.</desc>
+              <path d="M60 50 h280 v14 h-280 z" fill="none" stroke="#00B4B4" stroke-width="2"/>
+              <path d="M60 64 q20 16 40 0 q20 16 40 0 q20 16 40 0 q20 16 40 0 q20 16 40 0 q20 16 40 0 q20 16 40 0" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <line x1="70" y1="50" x2="70" y2="40" stroke="#00B4B4" stroke-width="2"/>
+              <line x1="330" y1="50" x2="330" y2="40" stroke="#00B4B4" stroke-width="2"/>
+              <rect x="80" y="96" width="70" height="30" rx="2" fill="none" stroke="#FBF7EF" stroke-width="2"/>
+              <circle cx="98" cy="98" r="7" fill="#B4640A"/>
+              <circle cx="115" cy="98" r="7" fill="#006060"/>
+              <circle cx="132" cy="98" r="7" fill="#B4640A"/>
+              <rect x="170" y="96" width="70" height="30" rx="2" fill="none" stroke="#FBF7EF" stroke-width="2"/>
+              <circle cx="188" cy="98" r="7" fill="#00B4B4"/>
+              <circle cx="205" cy="98" r="7" fill="#B4640A"/>
+              <circle cx="222" cy="98" r="7" fill="#00B4B4"/>
+              <rect x="262" y="92" width="44" height="34" rx="3" fill="none" stroke="#00B4B4" stroke-width="2"/>
+              <text x="284" y="114" font-family="'Space Grotesk',sans-serif" font-size="15" fill="#FBF7EF" text-anchor="middle">&euro;</text>
+            </svg>
+          </div>
+          <div class="cue-scene">
+            <p class="tag">Scene 03 &middot; Shopping</p>
+            <p class="scene-title">At the market</p>
+          </div>
+          <div class="cue-body">
+            <p class="lead">A fruit and vegetable market. Describe the stalls and the people.</p>
+            <ul>
+              <li>What is being sold?</li>
+              <li>What colours can you see?</li>
+              <li>What is one person buying?</li>
+            </ul>
+            <div class="cue-words">
+              <span class="wl">Useful words</span>
+              <span class="pt-word">a banca, a fruta, os legumes, o pre&ccedil;o, o saco, o dinheiro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cue">
+          <div class="cue-illus">
+            <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two people in a kitchen at dinner, one at the stove and one setting a table with plates and glasses.">
+              <title>A family kitchen at dinner</title>
+              <desc>One person cooking at a stove and another setting a table with plates and glasses.</desc>
+              <rect x="44" y="78" width="60" height="42" rx="3" fill="none" stroke="#00B4B4" stroke-width="2"/>
+              <circle cx="60" cy="92" r="5" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <circle cx="88" cy="92" r="5" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <path d="M66 70 q4 -8 0 -14 M78 70 q4 -8 0 -14" fill="none" stroke="#00B4B4" stroke-width="1.5"/>
+              <circle cx="130" cy="60" r="8" fill="#FBF7EF"/>
+              <line x1="130" y1="68" x2="130" y2="92" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="130" y1="74" x2="116" y2="84" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="130" y1="92" x2="122" y2="120" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="130" y1="92" x2="138" y2="120" stroke="#FBF7EF" stroke-width="2.5"/>
+              <ellipse cx="270" cy="112" rx="86" ry="10" fill="none" stroke="#00B4B4" stroke-width="2"/>
+              <ellipse cx="238" cy="110" rx="20" ry="5" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <ellipse cx="300" cy="110" rx="20" ry="5" fill="none" stroke="#B4640A" stroke-width="2"/>
+              <path d="M262 96 v-12 h8 v12" fill="none" stroke="#FBF7EF" stroke-width="2"/>
+              <circle cx="318" cy="58" r="8" fill="#FBF7EF"/>
+              <line x1="318" y1="66" x2="318" y2="92" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="318" y1="74" x2="332" y2="84" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="318" y1="92" x2="310" y2="118" stroke="#FBF7EF" stroke-width="2.5"/>
+              <line x1="318" y1="92" x2="326" y2="118" stroke="#FBF7EF" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="cue-scene">
+            <p class="tag">Scene 04 &middot; Home</p>
+            <p class="scene-title">A family kitchen at dinner</p>
+          </div>
+          <div class="cue-body">
+            <p class="lead">A family is preparing dinner together. Describe who does what.</p>
+            <ul>
+              <li>Who is cooking, and who is setting the table?</li>
+              <li>What food is on the table?</li>
+              <li>How do the people seem to feel?</li>
+            </ul>
+            <div class="cue-words">
+              <span class="wl">Useful words</span>
+              <span class="pt-word">a cozinha, o jantar, o prato, o copo, a fam&iacute;lia, contente</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <h2 class="block-title" style="margin-top:34px;">2B &middot; Role-play scenarios</h2>
+      <p class="section-intro">With two candidates, they play roles A and B to each other. With one candidate, the examiner takes role B. Each card lists what each speaker needs to achieve, plus a small toolkit of phrases.</p>
+
+      <div class="roleplay">
+        <h3>Arranging to meet a friend</h3>
+        <p class="setting">Setting: you want to meet this weekend but you are both busy. Agree on a day, a time, and a place.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Suggest meeting on Saturday.</li>
+              <li>Propose a caf&eacute; you like.</li>
+              <li>Agree on a final time.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Say Saturday is difficult and suggest Sunday.</li>
+              <li>Ask where and at what time.</li>
+              <li>Confirm the plan.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Que tal no s&aacute;bado? &middot; A que horas? &middot; Onde nos encontramos? &middot; Combinado.</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>Asking for directions</h3>
+        <p class="setting">Setting: you are lost in town and need to reach the train station. Ask a passer-by for help.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Politely stop the other person.</li>
+              <li>Ask where the train station is.</li>
+              <li>Ask if it is far and thank them.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Give simple directions: straight on, then left.</li>
+              <li>Say it is about five minutes on foot.</li>
+              <li>Offer a final tip.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Desculpe, onde fica a esta&ccedil;&atilde;o de comboios? &middot; &Eacute; longe? &middot; Siga em frente. &middot; Vire &agrave; esquerda.</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>At the pharmacy</h3>
+        <p class="setting">Setting: you have a headache and need something for it. Speak to the pharmacist.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Explain that you have a headache.</li>
+              <li>Ask what you can take.</li>
+              <li>Ask how much it costs.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Ask since when it has hurt.</li>
+              <li>Suggest a simple remedy and the dose.</li>
+              <li>Give the price.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Tenho dores de cabe&ccedil;a. &middot; O que posso tomar? &middot; Quanto custa? &middot; Tome um comprimido depois das refei&ccedil;&otilde;es.</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>Booking a table at a restaurant</h3>
+        <p class="setting">Setting: you call a restaurant to reserve a table for the weekend. Arrange the details.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Say you want to book a table.</li>
+              <li>Give the day, time, and number of people.</li>
+              <li>Give your name.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Ask for the day and time.</li>
+              <li>Ask how many people.</li>
+              <li>Confirm the reservation.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Queria reservar uma mesa. &middot; Para quantas pessoas? &middot; Para s&aacute;bado, &agrave;s oito. &middot; Est&aacute; reservado.</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>Buying clothes in a shop</h3>
+        <p class="setting">Setting: you are in a clothes shop and want to try on a jacket. Speak to the shop assistant.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Say you are looking for a jacket.</li>
+              <li>Ask if they have your size.</li>
+              <li>Ask where you can try it on.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Ask what colour and size.</li>
+              <li>Point to the fitting room.</li>
+              <li>Tell the price and ask if they will take it.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Procuro um casaco. &middot; Qual &eacute; o seu n&uacute;mero? &middot; Posso experimentar? &middot; Onde &eacute; o provador?</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>Making a doctor&rsquo;s appointment</h3>
+        <p class="setting">Setting: you call the health centre to book an appointment. Speak to the receptionist.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Say you would like an appointment.</li>
+              <li>Explain briefly why.</li>
+              <li>Ask what days are free.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Ask for the patient&rsquo;s name.</li>
+              <li>Offer a day and a time.</li>
+              <li>Ask the candidate to arrive ten minutes early.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Queria marcar uma consulta. &middot; N&atilde;o me sinto bem. &middot; Que dias t&ecirc;m vagas? &middot; Chegue dez minutos antes.</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>At the bank</h3>
+        <p class="setting">Setting: you go to a bank to open an account. Speak to the bank clerk.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Say you want to open an account.</li>
+              <li>Ask what documents you need.</li>
+              <li>Ask if there is a monthly fee.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Ask for an identity document and proof of address.</li>
+              <li>Explain the account is free for the first year.</li>
+              <li>Ask the candidate to sign here.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">Queria abrir uma conta. &middot; Que documentos preciso? &middot; H&aacute; uma comiss&atilde;o mensal? &middot; Assine aqui, por favor.</span>
+        </div>
+      </div>
+
+      <div class="roleplay">
+        <h3>A problem in the flat</h3>
+        <p class="setting">Setting: there is no hot water in your flat. You call the landlord to report it.</p>
+        <div class="roles">
+          <div class="role a">
+            <p class="who">Candidate A</p>
+            <ul>
+              <li>Explain that there is no hot water.</li>
+              <li>Say since when the problem started.</li>
+              <li>Ask when someone can come.</li>
+            </ul>
+          </div>
+          <div class="role b">
+            <p class="who">Candidate B (or examiner)</p>
+            <ul>
+              <li>Ask what exactly is not working.</li>
+              <li>Say you will send a technician.</li>
+              <li>Offer a day and apologise for the trouble.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="toolkit">
+          <span class="tl">Toolkit</span>
+          <span class="pt-word">N&atilde;o h&aacute; &aacute;gua quente. &middot; Come&ccedil;ou ontem. &middot; Quando pode vir algu&eacute;m? &middot; Vou enviar um t&eacute;cnico.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PART 3 ============ -->
+    <section class="part page-break">
+      <div class="part-head">
+        <span class="part-num">Part 3</span>
+        <h2>Conversation on an everyday topic</h2>
+        <span class="part-meta">3&ndash;4 min</span>
+      </div>
+      <p class="part-aim">The examiner opens a short conversation on a familiar theme and asks follow-up questions. The candidate gives opinions and reasons in simple sentences, and keeps the exchange going.</p>
+
+      <div class="script">
+        <div class="script-label">Examiner picks one theme and follows up</div>
+        <div class="script-body">
+          <div class="prompt-row">
+            <span class="pt">Gosta da cidade onde vive? Porqu&ecirc;?</span>
+            <span class="en">Do you like the city where you live? Why?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Prefere o ver&atilde;o ou o inverno? Porqu&ecirc;?</span>
+            <span class="en">Do you prefer summer or winter? Why?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">O que costuma fazer ao fim de semana?</span>
+            <span class="en">What do you usually do at the weekend?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Gosta de cozinhar ou prefere comer fora?</span>
+            <span class="en">Do you like to cook, or do you prefer to eat out?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Como prefere viajar: de carro, de comboio ou de avi&atilde;o?</span>
+            <span class="en">How do you prefer to travel: by car, by train, or by plane?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="script">
+        <div class="script-label">Follow-up nudges &middot; use when answers are too short</div>
+        <div class="script-body">
+          <div class="prompt-row">
+            <span class="pt">Porqu&ecirc;? Pode explicar melhor?</span>
+            <span class="en">Why? Can you explain a little more?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">E na sua terra, como &eacute;?</span>
+            <span class="en">And in your home region, how is it?</span>
+          </div>
+          <div class="prompt-row">
+            <span class="pt">Pode dar um exemplo?</span>
+            <span class="en">Can you give an example?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHRASE BANK ============ -->
+    <section class="part">
+      <h2 class="block-title">Candidate survival phrases</h2>
+      <p class="section-intro">Short repair phrases that keep a conversation moving when the candidate is stuck. Examiners reward a candidate who asks for help in Portuguese over one who falls silent.</p>
+
+      <div class="bank-grid">
+        <div class="bank">
+          <h3>Buying time</h3>
+          <div class="row"><span class="pt-word">Deixe-me pensar.</span><span class="gloss">Let me think.</span></div>
+          <div class="row"><span class="pt-word">Como posso dizer&hellip;</span><span class="gloss">How can I say&hellip;</span></div>
+          <div class="row"><span class="pt-word">Bem, na minha opini&atilde;o&hellip;</span><span class="gloss">Well, in my opinion&hellip;</span></div>
+        </div>
+        <div class="bank">
+          <h3>Asking for help</h3>
+          <div class="row"><span class="pt-word">Pode repetir, por favor?</span><span class="gloss">Can you repeat, please?</span></div>
+          <div class="row"><span class="pt-word">Pode falar mais devagar?</span><span class="gloss">Can you speak more slowly?</span></div>
+          <div class="row"><span class="pt-word">O que significa essa palavra?</span><span class="gloss">What does that word mean?</span></div>
+        </div>
+        <div class="bank">
+          <h3>Giving opinions</h3>
+          <div class="row"><span class="pt-word">Eu acho que&hellip;</span><span class="gloss">I think that&hellip;</span></div>
+          <div class="row"><span class="pt-word">Para mim, &eacute; importante&hellip;</span><span class="gloss">For me, it is important&hellip;</span></div>
+          <div class="row"><span class="pt-word">Prefiro&hellip; porque&hellip;</span><span class="gloss">I prefer&hellip; because&hellip;</span></div>
+        </div>
+        <div class="bank">
+          <h3>Connecting ideas</h3>
+          <div class="row"><span class="pt-word">primeiro&hellip; depois&hellip;</span><span class="gloss">first&hellip; then&hellip;</span></div>
+          <div class="row"><span class="pt-word">tamb&eacute;m / mas / por isso</span><span class="gloss">also / but / so</span></div>
+          <div class="row"><span class="pt-word">por exemplo</span><span class="gloss">for example</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCORING SHEET ============ -->
+    <section class="part scoring page-break">
+      <h2 class="block-title">Partner scoring sheet</h2>
+      <p class="section-intro">Mark each criterion after the run, not during it. The real CIPLE oral is worth 25% of the total, and a candidate must reach at least a quarter of every component to pass overall. Use this sheet to spot weak areas, not to assign an official grade.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>What to listen for</th>
+            <th style="width:140px;">Rating 1&ndash;5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit">Range</td>
+            <td>Enough vocabulary and structures to handle each task.</td>
+            <td><span class="scale"><span></span><span></span><span></span><span></span><span></span></span></td>
+          </tr>
+          <tr>
+            <td class="crit">Accuracy</td>
+            <td>Simple grammar mostly correct; errors do not block meaning.</td>
+            <td><span class="scale"><span></span><span></span><span></span><span></span><span></span></span></td>
+          </tr>
+          <tr>
+            <td class="crit">Fluency</td>
+            <td>Keeps going with natural pauses, not long silences.</td>
+            <td><span class="scale"><span></span><span></span><span></span><span></span><span></span></span></td>
+          </tr>
+          <tr>
+            <td class="crit">Interaction</td>
+            <td>Responds, asks back, and repairs when needed.</td>
+            <td><span class="scale"><span></span><span></span><span></span><span></span><span></span></span></td>
+          </tr>
+          <tr>
+            <td class="crit">Pronunciation</td>
+            <td>Clear enough to understand; intelligible over perfect.</td>
+            <td><span class="scale"><span></span><span></span><span></span><span></span><span></span></span></td>
+          </tr>
+          <tr class="band-row">
+            <td colspan="3">Guide: 1 = struggles throughout &middot; 3 = communicates with effort &middot; 5 = clear and steady at A2.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="br-note">
+        <strong>Marking note:</strong> at A2, content can be simple. A candidate who speaks enough, stays intelligible, and keeps the exchange going is meeting the bar. Reserve low marks for breakdowns in communication, not for small slips.
+      </div>
+    </section>
+
+    <footer class="docfoot">
+      <span>European Portuguese Toolkit &middot; Speaking Practice Pack</span>
+      <span>Aligned to CEFR A2 &middot; Not certified by CAPLE</span>
+    </footer>
+
+  </div>
+</body>
+</html>

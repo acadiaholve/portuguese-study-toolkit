@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 12. House, rooms, furniture, location prepositions, há</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E;
+  --teal-deep:#006060;
+  --amber:#C85200;
+  --cream:#F6F2E9;
+  --paper:#FBF9F4;
+  --ink:#14202E;
+  --muted:#4A5A66;
+  --line:#DCD6C7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Lexend Deca",sans-serif;
+  font-weight:400;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 80px}
+
+/* Header: white with navy text and 3px teal bottom rule */
+header{
+  background:#fff;
+  padding:40px 22px 22px;
+  border-bottom:3px solid var(--teal-deep);
+}
+.header-inner{max-width:860px;margin:0 auto}
+.eyebrow{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.74rem;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.eyebrow .count{color:var(--ink)}
+.eyebrow .count .tot{color:var(--teal-deep)}
+.eyebrow .divider{
+  display:inline-block;
+  width:1px;height:14px;
+  background:var(--line);
+}
+header h1{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;
+  font-size:1.95rem;
+  line-height:1.14;
+  letter-spacing:-.01em;
+  color:var(--navy);
+  margin-bottom:12px;
+}
+header p.sub{
+  font-weight:300;
+  font-size:1.04rem;
+  max-width:600px;
+  color:var(--muted);
+}
+
+/* Sections */
+section{margin-top:46px}
+.kicker{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.74rem;
+  color:var(--teal-deep);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:6px;
+}
+.kicker .num{color:var(--amber)}
+h2{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;
+  font-size:1.45rem;
+  color:var(--navy);
+  letter-spacing:-.01em;
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:2px solid var(--teal-deep);
+  page-break-after:avoid;
+}
+h3{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  font-size:1.1rem;
+  color:var(--teal-deep);
+  margin:26px 0 8px;
+  page-break-after:avoid;
+}
+p{margin-bottom:13px}
+.lead{font-size:1.05rem;color:var(--muted)}
+
+/* Color legend: the only place with filled swatches */
+.legend{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 20px;
+  margin:20px 0;
+  page-break-inside:avoid;
+}
+.legend h3{margin-top:0}
+.legend ul{list-style:none;display:grid;gap:10px;margin-top:10px}
+.legend li{display:flex;align-items:flex-start;gap:12px;font-size:.93rem}
+.swatch{
+  flex:0 0 auto;
+  width:20px;height:20px;border-radius:5px;margin-top:2px;
+}
+.sw-teal{background:var(--teal-deep);border:2px solid var(--teal-deep)}
+.sw-amber{background:var(--amber);border:2px dashed var(--amber)}
+.sw-navy{background:var(--navy);border:2px dotted var(--navy)}
+.sw-grey{background:#fff;border:2px solid var(--muted)}
+.lg-teal{color:var(--teal-deep);font-weight:600}
+.lg-navy{color:var(--navy);font-weight:700}
+.lg-grey{color:var(--muted);font-style:italic}
+
+/* Cards: transparent, 1px border, 4px colored left edge */
+.card{
+  background:transparent;
+  border:1px solid var(--line);
+  border-left:4px solid var(--teal-deep);
+  border-radius:10px;
+  padding:18px 22px;
+  margin:16px 0;
+  page-break-inside:avoid;
+}
+.card.amber{border-left:4px solid var(--amber)}
+
+/* Example rows */
+.ex{
+  border-top:1px solid var(--line);
+  padding:11px 0 9px;
+  page-break-inside:avoid;
+}
+.ex:first-of-type{border-top:none}
+.ex .pt{
+  display:block;
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  color:var(--navy);
+}
+.ex .en{display:block;color:var(--muted);font-size:.92rem}
+.ex .why{
+  display:block;margin-top:4px;
+  font-size:.84rem;color:var(--teal-deep);
+}
+
+/* Tables: transparent, navy text, 2px teal bottom border on header */
+.ref-hint{
+  font-size:.82rem;color:var(--teal-deep);font-style:italic;
+  margin:18px 0 4px;
+}
+.ref-hint::before{content:"\1F5A8  ";font-style:normal}
+.tablewrap{overflow-x:auto;margin:10px 0 16px}
+table{width:100%;border-collapse:collapse;background:transparent;font-size:.92rem;min-width:560px}
+caption{
+  caption-side:top;text-align:left;
+  font-family:"Space Grotesk",sans-serif;font-weight:600;
+  font-size:.88rem;color:var(--teal-deep);
+  padding:0 0 8px;
+}
+th{
+  background:transparent;color:var(--navy);
+  font-family:"Space Grotesk",sans-serif;font-weight:600;
+  text-align:left;padding:9px 12px 8px;
+  font-size:.82rem;letter-spacing:.02em;
+  border-bottom:2px solid var(--teal-deep);
+}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+td.pt{font-weight:600;color:var(--navy);white-space:nowrap}
+td.hint{color:var(--muted);font-style:italic;white-space:nowrap}
+tr{page-break-inside:avoid}
+
+/* BR pill: outlined, with BR prefix via ::before */
+.brz{
+  display:inline-block;
+  font-size:.78rem;color:var(--amber);
+  border:1px solid var(--amber);border-radius:6px;
+  padding:0 7px;margin-top:3px;
+}
+.brz::before{content:"BR "}
+
+/* Notes */
+.note{
+  font-size:.9rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:10px;
+  padding:12px 16px;margin:14px 0;
+  page-break-inside:avoid;
+}
+.note strong{color:var(--teal-deep)}
+
+/* Self-check */
+.quiz-item{
+  border:1px solid var(--line);border-radius:10px;
+  padding:12px 16px;margin:9px 0;
+  page-break-inside:avoid;
+}
+.quiz-item .q{font-weight:500}
+.quiz-item .qn{
+  font-family:"Space Grotesk",sans-serif;
+  color:var(--amber);font-weight:600;margin-right:8px;
+}
+details.answer{
+  margin-top:16px;
+  border:1px solid var(--line);border-left:4px solid var(--teal-deep);
+  border-radius:10px;padding:2px 18px;
+  page-break-inside:avoid;
+}
+details.answer summary{
+  cursor:pointer;
+  font-family:"Space Grotesk",sans-serif;font-weight:600;
+  color:var(--teal-deep);padding:12px 0;list-style:none;
+}
+details.answer summary::-webkit-details-marker{display:none}
+details.answer summary::before{content:"\25B8  ";color:var(--amber)}
+details.answer[open] summary::before{content:"\25BE  "}
+details.answer ol{margin:4px 0 16px 20px}
+details.answer li{margin:6px 0;font-size:.93rem}
+.ak-pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep)}
+
+/* Tools note: transparent, teal left edge, teal heading */
+.tools-note{
+  border:1px solid var(--line);border-left:4px solid var(--teal-deep);
+  border-radius:10px;padding:18px 22px;margin-top:20px;
+  page-break-inside:avoid;
+}
+.tools-note h3{margin-top:0;color:var(--teal-deep)}
+.tools-note .tool-name{
+  font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep);
+}
+.tools-note .gap{
+  margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem;
+}
+.tools-note .gap strong{color:var(--amber)}
+
+footer.foot{
+  margin-top:42px;padding-top:20px;
+  border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--muted);
+}
+footer.foot .credit{color:var(--navy);font-weight:600}
+
+/* Print footer (screen-hidden) */
+.print-footer{display:none}
+
+@media(max-width:560px){
+  header h1{font-size:1.6rem}
+  h2{font-size:1.26rem}
+}
+
+/* ============ PRINT ============ */
+@page{margin:14mm 14mm 18mm 14mm}
+@media print{
+  body{font-size:10.5pt;line-height:1.5;color:#000}
+  .wrap{padding:0 0 10mm}
+  header{padding:0 0 8px;border-bottom:2px solid var(--teal-deep)}
+  header h1{font-size:15pt}
+  header p.sub{font-size:9.5pt}
+  section{margin-top:16px}
+  h2{font-size:12pt;margin-bottom:8px;padding-bottom:6px}
+  h3{font-size:10.8pt;margin:12px 0 4px}
+  .card,.quiz-item,.tools-note,.legend,.note{padding:8px 12px;margin:8px 0}
+  td,th{padding:5px 8px}
+  thead{display:table-header-group}
+  .card,.quiz-item,.tools-note,.legend,.note,tr,.ex{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  details.answer{border-left:3px solid var(--teal-deep)}
+  details.answer[open]>summary,details.answer>summary{display:none}
+  details.answer ol{margin:6px 0 10px 18px}
+  .ref-hint{display:none}
+  .ref-table{page-break-before:always;page-break-inside:avoid}
+  .print-footer{
+    display:block;position:fixed;bottom:0;left:0;right:0;
+    font-size:8pt;color:#000;text-align:center;
+    border-top:.5px solid var(--line);padding-top:3px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">
+      <span class="count">Session 12 <span class="tot">/ 24</span></span>
+      <span class="divider"></span>
+      <span>European Portuguese · A1 Foundation</span>
+    </div>
+    <h1>House, rooms, furniture, location prepositions, há</h1>
+    <p class="sub">Describe where you live, name the rooms and furniture inside, place objects in space, and say what a room contains using há.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HOW TO USE + LEGEND -->
+  <section id="intro">
+    <p class="lead">By the end of this session you will name the rooms of a Portuguese home, list the furniture inside, say exactly where something sits using location prepositions, and state what a room contains with the form há. This session leans on the contractions from Session 7, because almost every location phrase ends in de and contracts with the article that follows.</p>
+
+    <div class="legend">
+      <h3>What the colors mean</h3>
+      <ul>
+        <li><span class="swatch sw-teal"></span><span><span class="lg-teal">a casa de banho</span> teal is the Portuguese form to learn.</span></li>
+        <li><span class="swatch sw-amber"></span><span><span class="brz">banheiro</span> amber with a BR tag is a Brazilian form to recognise but not use.</span></li>
+        <li><span class="swatch sw-navy"></span><span>bold navy marks an <span class="lg-navy">emphasised</span> English term.</span></li>
+        <li><span class="swatch sw-grey"></span><span><span class="lg-grey">KAH-zuh duh BAHN-yoo</span> grey italic is a pronunciation hint for an American ear.</span></li>
+      </ul>
+    </div>
+
+    <div class="note"><strong>Carry this from Session 7:</strong> de + o = do, de + a = da, em + o = no, em + a = na. You will use these in nearly every sentence below. If a phrase ends in de, the next article contracts with it.</div>
+
+    <div class="note"><strong>How to hear any word:</strong> search the word together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--teal-deep)">Wiktionary Portuguese pronunciation appendix</a>.</div>
+  </section>
+
+  <!-- GRAMMAR 1: HÁ -->
+  <section id="ha">
+    <div class="kicker"><span class="num">01</span> Grammar — saying what exists</div>
+    <h2>Há — there is, there are</h2>
+    <p>Há means there is or there are. It comes from the verb haver, and in this use it never changes for singular or plural. The same single word covers one item or many.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">The shape never moves</h3>
+      <p>You do not add an s and you do not switch to a plural form. Há covers both.</p>
+      <div class="ex">
+        <span class="pt">Há uma mesa na cozinha.</span>
+        <span class="en">There is a table in the kitchen.</span>
+        <span class="why">One item. Há plus a singular noun.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">Há três quartos em casa.</span>
+        <span class="en">There are three bedrooms in the house.</span>
+        <span class="why">Many items. Same word: há.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">Não há sofá na sala.</span>
+        <span class="en">There is no sofa in the living room.</span>
+        <span class="why">For the negative, place não in front: não há.</span>
+      </div>
+    </div>
+
+    <h3>Há versus tem</h3>
+    <p>Há states that something exists in a place. Tem (from ter) states that a specific owner has something. Use há to describe a room. Use tem when a named subject possesses the item.</p>
+    <div class="card amber">
+      <div class="ex">
+        <span class="pt">Há um frigorífico na cozinha.</span>
+        <span class="en">There is a refrigerator in the kitchen.</span>
+        <span class="why">Existence in a place. Use há.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">A casa tem dois andares.</span>
+        <span class="en">The house has two floors.</span>
+        <span class="why">A subject (a casa) possesses something. Use tem.</span>
+      </div>
+      <div class="note" style="margin-top:10px;border:none;padding:0"><strong>Brazil contrast:</strong> spoken Brazilian Portuguese often uses tem where Portugal uses há, for example <span class="brz">tem um mercado aqui perto</span>. In Portugal, há is the standard form for existence. Use há, and recognise tem when you hear it.</div>
+    </div>
+
+    <h3>Há also marks past time</h3>
+    <p>You will meet a second use of há later in the course: it can mean ago. Vivo em Lisboa há três anos means I have lived in Lisbon for three years. For this session, focus only on the there is meaning.</p>
+  </section>
+
+  <!-- GRAMMAR 2: LOCATION PREPOSITIONS -->
+  <section id="loc">
+    <div class="kicker"><span class="num">02</span> Grammar — placing things in space</div>
+    <h2>Location prepositions</h2>
+    <p>Most Portuguese location phrases are built from two or three words and end in de. Because they end in de, the article after them contracts. Learn each phrase as a whole unit, including its final de.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="tablewrap ref-table">
+      <table>
+        <caption>Core location phrases (each contracts: de + a = da, de + o = do)</caption>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">em cima de</td><td>on top of</td><td class="hint">eng SEE-muh duh</td></tr>
+          <tr><td class="pt">debaixo de</td><td>under, underneath</td><td class="hint">duh-BYE-shoo duh</td></tr>
+          <tr><td class="pt">ao lado de</td><td>next to, beside</td><td class="hint">ow LAH-doo duh</td></tr>
+          <tr><td class="pt">em frente de</td><td>in front of, opposite</td><td class="hint">eng FREN-tuh duh</td></tr>
+          <tr><td class="pt">atrás de</td><td>behind</td><td class="hint">uh-TRAHSH duh</td></tr>
+          <tr><td class="pt">dentro de</td><td>inside</td><td class="hint">DEN-troo duh</td></tr>
+          <tr><td class="pt">fora de</td><td>outside</td><td class="hint">FOR-uh duh</td></tr>
+          <tr><td class="pt">ao pé de</td><td>close to, by (very European)</td><td class="hint">ow PEH duh</td></tr>
+          <tr><td class="pt">no meio de</td><td>in the middle of</td><td class="hint">noo MAY-oo duh</td></tr>
+          <tr><td class="pt">à volta de</td><td>around (PT, not ao redor de)</td><td class="hint">ah VOL-tuh duh</td></tr>
+          <tr><td class="pt">entre</td><td>between (no de, no contraction)</td><td class="hint">EN-truh</td></tr>
+          <tr><td class="pt">à direita de</td><td>to the right of</td><td class="hint">ah dee-RAY-tuh duh</td></tr>
+          <tr><td class="pt">à esquerda de</td><td>to the left of</td><td class="hint">ah esh-KER-duh duh</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Watch the contraction happen</h3>
+      <div class="ex">
+        <span class="pt">O gato está debaixo da cama.</span>
+        <span class="en">The cat is under the bed.</span>
+        <span class="why">debaixo de + a cama = debaixo da cama.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">A lâmpada está em cima do armário.</span>
+        <span class="en">The lamp is on top of the cupboard.</span>
+        <span class="why">em cima de + o armário = em cima do armário.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">O sofá está entre as duas janelas.</span>
+        <span class="en">The sofa is between the two windows.</span>
+        <span class="why">entre takes no de, so nothing contracts.</span>
+      </div>
+    </div>
+
+    <div class="note"><strong>European choice:</strong> Portugal prefers em frente de and debaixo de. The forms <span class="brz">em frente a</span> and <span class="brz">embaixo de</span> are Brazilian. Also very European: ao pé de for close to, and à volta de for around (Brazil uses <span class="brz">ao redor de</span>). The single words sobre (on) and sob (under) exist but are formal and literary. In speech and on the exam, use em cima de and debaixo de, or plain em for a flat surface (o livro está na mesa).</div>
+  </section>
+
+  <!-- VOCAB: ROOMS -->
+  <section id="rooms">
+    <div class="kicker"><span class="num">03</span> Vocabulary — the rooms</div>
+    <h2>A casa e as divisões</h2>
+    <p>In Portugal the rooms of a home are called divisões. A useful local detail: property listings count only bedrooms and label the home T0, T1, T2 and so on. A T2 has two bedrooms plus a kitchen, living room and bathroom, which are assumed.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="tablewrap ref-table">
+      <table>
+        <caption>Rooms and parts of the home</caption>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">a casa</td><td>house, home</td><td class="hint">KAH-zuh</td><td></td></tr>
+          <tr><td class="pt">o apartamento</td><td>apartment, flat</td><td class="hint">uh-par-tuh-MEN-too</td><td></td></tr>
+          <tr><td class="pt">a divisão</td><td>room (of a home)</td><td class="hint">dee-vee-ZOW</td><td>plural: as divisões</td></tr>
+          <tr><td class="pt">a cozinha</td><td>kitchen</td><td class="hint">koo-ZEEN-yuh</td><td></td></tr>
+          <tr><td class="pt">a sala de estar</td><td>living room</td><td class="hint">SAH-luh duh esh-TAR</td><td>often just a sala</td></tr>
+          <tr><td class="pt">a sala de jantar</td><td>dining room</td><td class="hint">SAH-luh duh zhan-TAR</td><td></td></tr>
+          <tr><td class="pt">o quarto</td><td>bedroom</td><td class="hint">KWAR-too</td><td></td></tr>
+          <tr><td class="pt">a casa de banho</td><td>bathroom</td><td class="hint">KAH-zuh duh BAHN-yoo</td><td><span class="brz">banheiro</span></td></tr>
+          <tr><td class="pt">o corredor</td><td>hallway, corridor</td><td class="hint">koo-rruh-DOR</td><td></td></tr>
+          <tr><td class="pt">a varanda</td><td>balcony</td><td class="hint">vuh-RAN-duh</td><td></td></tr>
+          <tr><td class="pt">o sótão</td><td>attic</td><td class="hint">SOH-tow</td><td></td></tr>
+          <tr><td class="pt">a cave</td><td>basement, cellar</td><td class="hint">KAH-vuh</td><td><span class="brz">porão</span></td></tr>
+          <tr><td class="pt">o jardim</td><td>garden</td><td class="hint">zhar-DEENG</td><td></td></tr>
+          <tr><td class="pt">a garagem</td><td>garage</td><td class="hint">guh-RAH-zhayng</td><td></td></tr>
+          <tr><td class="pt">o escritório</td><td>study, home office</td><td class="hint">esh-kree-TOR-yoo</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VOCAB: FURNITURE -->
+  <section id="furniture">
+    <div class="kicker"><span class="num">04</span> Vocabulary — the furniture</div>
+    <h2>A mobília</h2>
+    <p>A mobília is the furniture as a whole; um móvel is a single piece. The items below are grouped loosely by room so a description holds together.</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Furniture and fittings</caption>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">a mesa</td><td>table</td><td class="hint">MAY-zuh</td><td></td></tr>
+          <tr><td class="pt">a cadeira</td><td>chair</td><td class="hint">kuh-DAY-ruh</td><td></td></tr>
+          <tr><td class="pt">o sofá</td><td>sofa, couch</td><td class="hint">soo-FAH</td><td></td></tr>
+          <tr><td class="pt">a cama</td><td>bed</td><td class="hint">KAH-muh</td><td></td></tr>
+          <tr><td class="pt">o armário</td><td>cupboard, wardrobe</td><td class="hint">ar-MAR-yoo</td><td></td></tr>
+          <tr><td class="pt">a estante</td><td>bookshelf, shelving unit</td><td class="hint">esh-TAN-tuh</td><td></td></tr>
+          <tr><td class="pt">a secretária</td><td>desk</td><td class="hint">suh-kruh-TAR-yuh</td><td>also means secretary</td></tr>
+          <tr><td class="pt">o candeeiro</td><td>lamp</td><td class="hint">kan-dee-AY-roo</td><td><span class="brz">luminária / abajur</span></td></tr>
+          <tr><td class="pt">o tapete</td><td>rug, carpet</td><td class="hint">tuh-PET-uh</td><td></td></tr>
+          <tr><td class="pt">a janela</td><td>window</td><td class="hint">zhuh-NEL-uh</td><td></td></tr>
+          <tr><td class="pt">a porta</td><td>door</td><td class="hint">POR-tuh</td><td></td></tr>
+          <tr><td class="pt">o frigorífico</td><td>refrigerator</td><td class="hint">free-goo-REE-fee-koo</td><td><span class="brz">geladeira</span></td></tr>
+          <tr><td class="pt">o fogão</td><td>stove, cooker</td><td class="hint">foo-GOW</td><td></td></tr>
+          <tr><td class="pt">o lava-loiça</td><td>kitchen sink</td><td class="hint">LAH-vuh LOY-suh</td><td>the basin, not the machine</td></tr>
+          <tr><td class="pt">a máquina de lavar loiça</td><td>dishwasher</td><td class="hint">MAH-kee-nuh duh luh-VAR LOY-suh</td><td></td></tr>
+          <tr><td class="pt">a sanita</td><td>toilet</td><td class="hint">suh-NEE-tuh</td><td><span class="brz">vaso / privada</span></td></tr>
+          <tr><td class="pt">o chuveiro</td><td>shower</td><td class="hint">shoo-VAY-roo</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Spelling note:</strong> you will see both loiça and louça for the crockery and for the sink and dishwasher words built on it (lava-loiça, máquina de lavar loiça). Both spellings are accepted in Portugal; loiça is the more common Portugal spelling.</div>
+  </section>
+
+  <!-- PUT IT TOGETHER -->
+  <section id="together">
+    <div class="kicker"><span class="num">05</span> Worked examples — describe a room</div>
+    <h2>Building a description</h2>
+    <p>A full room description usually does three things: it names what exists (há), it places each item (location preposition), and it agrees the article with the noun. Watch all three at once.</p>
+
+    <div class="card">
+      <div class="ex">
+        <span class="pt">Na sala há um sofá e uma estante.</span>
+        <span class="en">In the living room there is a sofa and a bookshelf.</span>
+        <span class="why">em + a sala = na sala. Há covers both items.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">A estante está à direita do sofá.</span>
+        <span class="en">The bookshelf is to the right of the sofa.</span>
+        <span class="why">à direita de + o sofá = à direita do sofá.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">Há um candeeiro em cima da secretária, ao lado da janela.</span>
+        <span class="en">There is a lamp on the desk, next to the window.</span>
+        <span class="why">Two location phrases chained, each contracting: da secretária, da janela.</span>
+      </div>
+      <div class="ex">
+        <span class="pt">No quarto não há armário, mas há uma cama grande.</span>
+        <span class="en">In the bedroom there is no wardrobe, but there is a big bed.</span>
+        <span class="why">Negative não há, then positive há in one sentence.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELF CHECK -->
+  <section id="check">
+    <div class="kicker"><span class="num">06</span> Self-check</div>
+    <h2>Test yourself</h2>
+    <p>Answer each on paper, then open the key. For the contraction items, write the full contracted form, not the two separate words. The last item is an applied task: build a real description from scratch.</p>
+
+    <div class="quiz-item"><div class="q"><span class="qn">1</span>Fill the gap: ___ uma mesa e quatro cadeiras na cozinha. (there is / there are)</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">2</span>Contract: O candeeiro está em cima de + a secretária.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">3</span>Contract: O cão está debaixo de + a mesa.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">4</span>Choose há or tem: A casa ___ três quartos.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">5</span>Give the European Portuguese word: bathroom.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">6</span>Give the European Portuguese word: refrigerator.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">7</span>Translate: There is a rug between the two chairs.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">8</span>Make it negative: Há um sofá na sala.</div></div>
+    <div class="quiz-item"><div class="q"><span class="qn">9</span>Applied: write three sentences describing your own kitchen. Use há at least once, one location preposition with a correct contraction, and one piece of furniture vocabulary.</div></div>
+
+    <details class="answer">
+      <summary>Show answer key</summary>
+      <ol>
+        <li><span class="ak-pt">Há</span> uma mesa e quatro cadeiras na cozinha. (Há covers singular and plural.)</li>
+        <li>O candeeiro está <span class="ak-pt">em cima da secretária</span>. (de + a = da)</li>
+        <li>O cão está <span class="ak-pt">debaixo da mesa</span>. (de + a = da)</li>
+        <li>A casa <span class="ak-pt">tem</span> três quartos. (A named owner possesses, so tem.)</li>
+        <li><span class="ak-pt">a casa de banho</span></li>
+        <li><span class="ak-pt">o frigorífico</span></li>
+        <li><span class="ak-pt">Há um tapete entre as duas cadeiras.</span> (entre takes no contraction.)</li>
+        <li><span class="ak-pt">Não há um sofá na sala.</span> Many speakers drop the article: Não há sofá na sala.</li>
+        <li>Sample: <span class="ak-pt">Na minha cozinha há uma mesa grande. O frigorífico está ao lado da janela. Há quatro cadeiras à volta da mesa.</span> Check that há appears, one contraction is correct (ao lado da janela), and at least one furniture word is used.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="kicker"><span class="num">07</span> Practice tools</div>
+    <h2>What drills this session</h2>
+    <div class="tools-note">
+      <h3>Tools that already cover part of this session</h3>
+      <p><span class="tool-name">prepositions</span> drills the de and em contractions that every location phrase depends on. Run it first to lock the contraction reflex.</p>
+      <p><span class="tool-name">sentence-builder</span> assembles há plus location phrases into full sentences, which is the exact skill in Section 05.</p>
+      <p><span class="tool-name">gender-agreement</span> reinforces matching the article to each room and furniture noun (o quarto, a cozinha, o frigorífico).</p>
+
+      <div class="gap">
+        <strong>Gap to flag, not yet built:</strong> no tool drills the house and furniture vocabulary itself, and none trains the há-versus-tem choice or location-preposition placement in a room scene. A dedicated house-rooms tool should: (1) flash room and furniture vocabulary with European forms and Brazilian contrasts, (2) drill há versus tem in context, and (3) show a simple room scene and ask the learner to place an object using the correct contracted location phrase. This is a from-scratch build for its own chat, not to be referenced as live until it exists.
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    European Portuguese (Portugal) self-study · Session 12 / 24 · A1 Foundation. All forms verified against Portugal-specific sources; Brazilian variants flagged for contrast only.<br>
+    <span class="credit">Built by Acadia and Alora Holve.</span>
+  </footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 12 / 24 · House, rooms, furniture, location prepositions, há</div>
+
+</body>
+</html>

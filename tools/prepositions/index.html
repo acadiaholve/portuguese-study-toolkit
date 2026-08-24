@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portuguese - Prepositions</title>
+<style>
+  :root{
+    --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#6C7782;--line:#DBD3C4;
+    --good:#1E7A52;--good-bg:#E4F1EA;--bad:#B4640A;--bad-bg:#FBEEDD;--radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Lexend Deca",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:22px 16px 70px}
+  .wrap{width:100%;max-width:680px}
+  header{margin-bottom:18px}
+  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
+  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .12s ease}
+  .tab:hover{border-color:var(--teal-bright)}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .panel{display:none}.panel.active{display:block}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 0 rgba(15,28,46,.04),0 6px 22px rgba(15,28,46,.05)}
+  .card h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--navy);margin:0 0 4px}
+  .card h2 .pp{color:var(--teal-deep)}
+  .lead{color:var(--grey);font-size:15px;margin:0 0 16px}
+
+  .rulebox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal-bright);border-radius:0 12px 12px 0;padding:13px 16px;margin:0 0 14px;font-size:16px}
+  .rulebox b{color:var(--teal-deep)}
+  .tipbox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:13px 16px;margin:14px 0 0;font-size:15px}
+  .tipbox b{color:var(--amber)}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:15.5px}
+  caption{caption-side:top;text-align:left;font-weight:700;color:var(--navy);font-family:"Space Grotesk",sans-serif;padding:0 0 8px;font-size:16px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--teal-deep);color:#fff;font-weight:700;font-size:13px;border-bottom:0}
+  thead th:first-child{border-top-left-radius:9px}thead th:last-child{border-top-right-radius:9px}
+  tbody tr:nth-child(even){background:#fff}
+  .use{font-weight:700;color:var(--navy)}
+  .ptword{font-weight:700;color:var(--navy)}
+  .say{font-style:italic;color:var(--teal-deep);font-size:13.5px}
+  .contraction{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--amber)}
+
+  .next{margin-top:8px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;padding:13px;cursor:pointer}
+  .next:hover{background:#16273c}
+
+  /* drill */
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px;color:var(--grey);font-weight:600}
+  .bar b{color:var(--good)}
+  .bar button{background:none;border:0;color:var(--grey);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .progress > i{display:block;height:100%;background:var(--teal-bright);transition:width .25s ease}
+  .sentence{font-size:21px;text-align:center;color:var(--navy);margin:8px 0 6px;line-height:1.45}
+  .blank{display:inline-block;min-width:54px;border-bottom:2.5px dashed var(--amber);margin:0 4px}
+  .en{text-align:center;color:var(--grey);font-size:15px;margin:0 0 20px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  @media (max-width:430px){.opts{grid-template-columns:1fr}}
+  .opt{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:13px;border-radius:12px;cursor:pointer;transition:all .1s ease}
+  .opt:hover{border-color:var(--teal-bright)}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt:disabled{cursor:default}
+  .explain{min-height:24px;font-size:15px;margin:10px 0 0}
+  .explain .full{color:var(--navy);font-weight:700}
+  .explain .why{display:block;color:var(--grey);margin-top:4px}
+
+  .setup .row{margin:0 0 16px}
+  .setup label.h{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--grey);margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+  .start{margin-top:8px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer}
+  .start:hover{background:#16273c}
+  .result{text-align:center}
+  .result .big{font-size:46px;font-weight:700;color:var(--teal-deep);font-family:"Space Grotesk",sans-serif;line-height:1;margin:6px 0}
+  .result .big span{font-size:22px;color:var(--grey)}
+
+  .hidden{display:none}
+  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  .footdoc a{color:var(--teal-deep)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Português de Portugal</p>
+    <h1>Prepositions</h1>
+    <p class="sub">The small words, por, para, a, de, em, and how they combine. Learn each, then drill choosing the right one.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="uses">What each one does</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="porpara">por vs para</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="contract">Contractions (do, na…)</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="drill">Drill</button>
+  </div>
+
+  <!-- USES -->
+  <section class="panel active" id="uses">
+    <div class="card">
+      <h2>The five small words</h2>
+      <p class="lead">These do the work English spreads across many words (to, for, from, of, at, in, by, through). Learn the main job of each, and most sentences fall into place.</p>
+      <table>
+        <thead><tr><th>Word</th><th>Main jobs</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">a</td><td>to (a destination); at (a time)</td><td>Vou <b>a</b> Lisboa. / <b>às</b> três horas.</td></tr>
+          <tr><td class="ptword">de</td><td>of; from (origin); by (means)</td><td>Sou <b>de</b> Porto. / <b>de</b> comboio.</td></tr>
+          <tr><td class="ptword">em</td><td>in; on; at (a place)</td><td>Estou <b>em</b> casa. / <b>na</b> mesa.</td></tr>
+          <tr><td class="ptword">para</td><td>for (purpose); to (toward, lasting)</td><td>Isto é <b>para</b> ti. / Vou <b>para</b> casa.</td></tr>
+          <tr><td class="ptword">por</td><td>through; by; for (in exchange / duration)</td><td>Passo <b>pela</b> praça. / <b>por</b> uma semana.</td></tr>
+        </tbody>
+      </table>
+      <div class="tipbox"><b>Spanish habit to watch.</b> These mostly match Spanish (a, de, en, para, por), but the contractions and the por/para split work a little differently. Lean on Spanish for the meanings, not the exact forms.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="pp">a</span> and <span class="pp">de</span> with motion</h2>
+      <p class="lead">From your sessions: with movement, these pair up.</p>
+      <table>
+        <tbody>
+          <tr><td class="use">a / para</td><td>to (going there)</td><td>Vou <b>a</b> Lisboa.</td></tr>
+          <tr><td class="use">de</td><td>from (coming from)</td><td>Venho <b>de</b> Lisboa.</td></tr>
+          <tr><td class="use">de … a</td><td>from … to (a range)</td><td><b>de</b> segunda <b>a</b> sexta.</td></tr>
+          <tr><td class="use">por</td><td>through / via</td><td>Vou <b>por</b> Coimbra.</td></tr>
+        </tbody>
+      </table>
+      <button class="next" id="toPorpara">The tricky one: por vs para →</button>
+    </div>
+  </section>
+
+  <!-- POR vs PARA -->
+  <section class="panel" id="porpara">
+    <div class="card">
+      <h2><span class="pp">por</span> vs <span class="pp">para</span></h2>
+      <p class="lead">Both can translate as "for," which is why they are confusing. The split is about direction of the idea.</p>
+      <div class="rulebox"><b>para</b> points forward: a goal, a destination, a purpose, a recipient. <b>por</b> points to the means, the cause, the route, or a span of time, the "how / through / in exchange."</div>
+      <table>
+        <thead><tr><th>Use</th><th>Word</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Purpose / goal ("in order to")</td><td class="contraction">para</td><td>Estudo <b>para</b> aprender. (to learn)</td></tr>
+          <tr><td>Recipient ("for someone")</td><td class="contraction">para</td><td>Isto é <b>para</b> ti.</td></tr>
+          <tr><td>Destination (heading to / for good)</td><td class="contraction">para</td><td>Vou <b>para</b> casa.</td></tr>
+          <tr><td>Deadline ("by / for a time")</td><td class="contraction">para</td><td>É <b>para</b> amanhã.</td></tr>
+          <tr><td>Through / along a route</td><td class="contraction">por</td><td>Passo <b>pela</b> ponte.</td></tr>
+          <tr><td>By means of / cause</td><td class="contraction">por</td><td>Obrigada <b>por</b> tudo. (for everything)</td></tr>
+          <tr><td>In exchange for / price</td><td class="contraction">por</td><td>Paguei dez euros <b>por</b> isto.</td></tr>
+          <tr><td>Duration ("for a span")</td><td class="contraction">por</td><td><b>por</b> uma semana.</td></tr>
+        </tbody>
+      </table>
+      <div class="tipbox"><b>Quick test.</b> Can you replace "for" with "in order to" or "destined for"? Use <b>para</b>. Can you replace it with "through," "by," "because of," or "in exchange for"? Use <b>por</b>.</div>
+      <button class="next" id="toContract">Now the contractions →</button>
+    </div>
+  </section>
+
+  <!-- CONTRACTIONS -->
+  <section class="panel" id="contract">
+    <div class="card">
+      <h2>Contractions: where do, na, pelo come from</h2>
+      <p class="lead">A preposition plus an article merge into one word. This is the do, da, no, na, pelo you keep seeing. They are not new words, just two small words fused.</p>
+
+      <table>
+        <caption>de + article</caption>
+        <thead><tr><th>+ o</th><th>+ a</th><th>+ os</th><th>+ as</th></tr></thead>
+        <tbody><tr>
+          <td><span class="contraction">do</span> <span class="say">(of/from the)</span></td>
+          <td><span class="contraction">da</span></td>
+          <td><span class="contraction">dos</span></td>
+          <td><span class="contraction">das</span></td>
+        </tr></tbody>
+      </table>
+
+      <table>
+        <caption>em + article</caption>
+        <thead><tr><th>+ o</th><th>+ a</th><th>+ os</th><th>+ as</th></tr></thead>
+        <tbody><tr>
+          <td><span class="contraction">no</span> <span class="say">(in/on the)</span></td>
+          <td><span class="contraction">na</span></td>
+          <td><span class="contraction">nos</span></td>
+          <td><span class="contraction">nas</span></td>
+        </tr></tbody>
+      </table>
+
+      <table>
+        <caption>a + article</caption>
+        <thead><tr><th>+ o</th><th>+ a</th><th>+ os</th><th>+ as</th></tr></thead>
+        <tbody><tr>
+          <td><span class="contraction">ao</span> <span class="say">(to the)</span></td>
+          <td><span class="contraction">à</span></td>
+          <td><span class="contraction">aos</span></td>
+          <td><span class="contraction">às</span></td>
+        </tr></tbody>
+      </table>
+
+      <table>
+        <caption>por + article</caption>
+        <thead><tr><th>+ o</th><th>+ a</th><th>+ os</th><th>+ as</th></tr></thead>
+        <tbody><tr>
+          <td><span class="contraction">pelo</span> <span class="say">(through/by the)</span></td>
+          <td><span class="contraction">pela</span></td>
+          <td><span class="contraction">pelos</span></td>
+          <td><span class="contraction">pelas</span></td>
+        </tr></tbody>
+      </table>
+
+      <div class="tipbox"><b>Two to remember.</b> The à carries an accent (a + a = à) and is said a little longer. And <b>para</b> does <i>not</i> contract in standard writing, so it stays <b>para o</b>, <b>para a</b> (though in fast speech you will hear "prò," "prà").</div>
+      <button class="next" id="toDrill">Practise choosing →</button>
+    </div>
+  </section>
+
+  <!-- DRILL -->
+  <section class="panel" id="drill">
+    <div class="card setup" id="drillSetup">
+      <h2>Drill setup</h2>
+      <p class="lead">Fill the blank with the right preposition or contraction. Choose a focus.</p>
+      <div class="row">
+        <label class="h">Focus</label>
+        <div class="chips" id="focusChips"></div>
+      </div>
+      <div class="row">
+        <label class="h">Length</label>
+        <div class="chips" id="lenChips">
+          <button class="chip" data-len="10" aria-pressed="true">10</button>
+          <button class="chip" data-len="20" aria-pressed="false">20</button>
+          <button class="chip" data-len="0" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <button class="start" id="startDrill">Start drill</button>
+    </div>
+
+    <div class="card hidden" id="drillQuiz">
+      <div class="bar">
+        <span>Score <b id="scoreNow">0</b> / <span id="scoreTotal">0</span></span>
+        <span id="counter">1 / 10</span>
+        <button id="quitDrill">End</button>
+      </div>
+      <div class="progress"><i id="progBar" style="width:0%"></i></div>
+      <div class="sentence" id="qSentence"></div>
+      <div class="en" id="qEn"></div>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain"></div>
+      <button class="next hidden" id="nextBtn">Next</button>
+    </div>
+
+    <div class="card result hidden" id="drillResults">
+      <h2>Drill complete</h2>
+      <p class="big"><span id="rPct">0</span>% <span>correct</span></p>
+      <p class="sub" id="rLine"></p>
+      <button class="next" id="restartDrill">New drill</button>
+    </div>
+  </section>
+
+  <p class="footdoc">Portuguese · Prepositions · European Portuguese · <a href="../../index.html">All tools</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll(".tab")];
+function selectTab(n){tabs.forEach(x=>x.setAttribute("aria-selected",x.dataset.panel===n?"true":"false"));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===n));window.scrollTo({top:0,behavior:"smooth"});}
+tabs.forEach(t=>t.onclick=()=>selectTab(t.dataset.panel));
+$("toPorpara").onclick=()=>selectTab("porpara");
+$("toContract").onclick=()=>selectTab("contract");
+$("toDrill").onclick=()=>selectTab("drill");
+
+/* Drill. cat: "porpara" | "contract" | "basic".
+   pt:[before, after]; answer; wrong[]; why. */
+const ITEMS=[
+  // por vs para
+  {cat:"porpara", pt:["Isto é "," ti."], answer:"para", wrong:["por"], en:"This is for you.", why:"Recipient → para."},
+  {cat:"porpara", pt:["Estudo "," aprender."], answer:"para", wrong:["por"], en:"I study (in order) to learn.", why:"Purpose / goal → para."},
+  {cat:"porpara", pt:["Obrigada "," tudo."], answer:"por", wrong:["para"], en:"Thank you for everything.", why:"Cause / 'because of' → por."},
+  {cat:"porpara", pt:["Paguei cinco euros "," o livro."], answer:"por", wrong:["para"], en:"I paid five euros for the book.", why:"In exchange for → por."},
+  {cat:"porpara", pt:["Vou "," casa."], answer:"para", wrong:["por"], en:"I am going home (heading there).", why:"Destination → para."},
+  {cat:"porpara", pt:["Fico aqui "," uma semana."], answer:"por", wrong:["para"], en:"I am staying here for a week.", why:"Duration / a span → por."},
+  {cat:"porpara", pt:["É "," amanhã."], answer:"para", wrong:["por"], en:"It is for tomorrow (deadline).", why:"Deadline → para."},
+  // contractions
+  {cat:"contract", pt:["O livro é "," Acadia."], answer:"da", wrong:["do","de","na"], en:"The book is Acadia's (of the…).", why:"de + a = da."},
+  {cat:"contract", pt:["Estou "," casa."], answer:"em", wrong:["na","no","de"], en:"I am at home.", why:"'casa' here takes plain em, no article: em casa."},
+  {cat:"contract", pt:["O gato está "," mesa."], answer:"na", wrong:["no","da","a"], en:"The cat is on the table.", why:"em + a = na."},
+  {cat:"contract", pt:["Vou "," supermercado."], answer:"ao", wrong:["no","à","o"], en:"I am going to the supermarket.", why:"a + o = ao."},
+  {cat:"contract", pt:["Vamos "," praia."], answer:"à", wrong:["a","na","da"], en:"We are going to the beach.", why:"a + a = à (with accent)."},
+  {cat:"contract", pt:["Passo "," ponte."], answer:"pela", wrong:["pelo","por","na"], en:"I go across the bridge.", why:"por + a = pela."},
+  {cat:"contract", pt:["Venho "," Estados Unidos."], answer:"dos", wrong:["das","do","de"], en:"I come from the United States.", why:"de + os = dos."},
+  {cat:"contract", pt:["As chaves estão "," carro."], answer:"no", wrong:["na","do","ao"], en:"The keys are in the car.", why:"em + o = no."},
+  // basic single prepositions
+  {cat:"basic", pt:["Sou "," Porto."], answer:"de", wrong:["em","a","por"], en:"I am from Porto.", why:"Origin → de."},
+  {cat:"basic", pt:["Vou "," comboio."], answer:"de", wrong:["em","por","a"], en:"I go by train.", why:"Means of transport → de."},
+  {cat:"basic", pt:["A loja abre "," as nove."], answer:"a", wrong:["em","de","por"], en:"The shop opens at nine.", why:"Clock time → a (às nove)."},
+  {cat:"basic", pt:["Trabalho "," segunda a sexta."], answer:"de", wrong:["a","por","em"], en:"I work from Monday to Friday.", why:"de … a range starts with de."},
+  {cat:"basic", pt:["O filme é "," as oito."], answer:"a", wrong:["em","de","por"], en:"The film is at eight.", why:"Clock time → a."},
+];
+
+let focus=new Set(["porpara","contract","basic"]);
+let len=10, pool=[], idx=0, score=0;
+const FOCUS=[{k:"porpara",l:"por vs para"},{k:"contract",l:"Contractions"},{k:"basic",l:"Basic uses"}];
+FOCUS.forEach(f=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=f.l;b.setAttribute("aria-pressed","true");b.dataset.k=f.k;
+  b.onclick=()=>{if(focus.has(f.k)){if(focus.size>1){focus.delete(f.k);b.setAttribute("aria-pressed","false");}}else{focus.add(f.k);b.setAttribute("aria-pressed","true");}};
+  $("focusChips").appendChild(b);
+});
+$("lenChips").querySelectorAll(".chip").forEach(b=>{b.onclick=()=>{$("lenChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");len=+b.dataset.len;};});
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+$("startDrill").onclick=()=>{
+  pool=shuffle(ITEMS.filter(it=>focus.has(it.cat)));
+  if(len>0) pool=pool.slice(0,len);
+  if(pool.length===0) return;
+  idx=0;score=0;
+  $("drillSetup").classList.add("hidden");$("drillResults").classList.add("hidden");$("drillQuiz").classList.remove("hidden");
+  $("scoreTotal").textContent=pool.length;
+  showItem();
+};
+function showItem(){
+  const it=pool[idx];
+  $("qSentence").innerHTML=`${it.pt[0]}<span class="blank"></span>${it.pt[1]}`;
+  $("qEn").textContent=it.en;
+  $("counter").textContent=`${idx+1} / ${pool.length}`;
+  $("scoreNow").textContent=score;
+  $("progBar").style.width=`${(idx/pool.length)*100}%`;
+  $("explain").innerHTML="";$("nextBtn").classList.add("hidden");
+  const choices=shuffle([it.answer,...it.wrong]).slice(0,4);
+  if(!choices.includes(it.answer)) choices[0]=it.answer;
+  const box=$("opts");box.innerHTML="";
+  shuffle(choices).forEach(ch=>{const b=document.createElement("button");b.className="opt";b.textContent=ch;b.onclick=()=>answer(b,ch,it);box.appendChild(b);});
+}
+function answer(btn,choice,it){
+  [...$("opts").children].forEach(b=>{b.disabled=true;if(b.textContent===it.answer)b.classList.add("correct");});
+  const ok=choice===it.answer;
+  if(ok){score++;$("scoreNow").textContent=score;}else btn.classList.add("wrong");
+  const filled=`${it.pt[0]}${it.answer}${it.pt[1]}`;
+  $("explain").innerHTML=`<span class="full">${filled}</span><span class="why">${it.why}</span>`;
+  $("nextBtn").classList.remove("hidden");$("nextBtn").focus();
+}
+$("nextBtn").onclick=()=>{idx++;if(idx>=pool.length){results();return;}showItem();};
+$("quitDrill").onclick=()=>results();
+function results(){
+  $("drillQuiz").classList.add("hidden");$("drillResults").classList.remove("hidden");
+  const pct=Math.round((score/Math.max(pool.length,1))*100);
+  $("rPct").textContent=pct;$("rLine").textContent=`You got ${score} of ${pool.length}.`;
+}
+$("restartDrill").onclick=()=>{$("drillResults").classList.add("hidden");$("drillSetup").classList.remove("hidden");};
+</script>
+</body>
+</html>

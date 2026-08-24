@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 11. Shopping, Clothing, Colours, Money, Prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C2E;
+    --teal:#006060;
+    --amber:#C85200;
+    --cream:#F6F2E9;
+    --paper:#FBF9F4;
+    --ink:#14202E;
+    --grey:#4A5A66;
+    --line:#DCD6C7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Lexend Deca',sans-serif;font-weight:400;
+    color:var(--ink);background:#fff;line-height:1.65;font-size:17px;
+  }
+  .wrap{max-width:830px;margin:0 auto;padding:0 24px 90px}
+
+  /* HEADER — white with teal bottom rule, no navy block */
+  header{background:#fff;border-bottom:3px solid var(--teal);padding:40px 24px 26px}
+  .header-inner{max-width:830px;margin:0 auto}
+  .eyebrow{
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:500;
+    letter-spacing:.04em;font-size:.82rem;color:var(--grey);margin-bottom:14px;
+  }
+  .eyebrow .count{color:var(--navy);font-weight:600}
+  .eyebrow .count .tot{color:var(--teal)}
+  .eyebrow .divider{width:1px;height:14px;background:var(--line)}
+  header h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(1.6rem,4.6vw,2.35rem);line-height:1.12;color:var(--navy);margin-bottom:12px;
+  }
+  header p.lead{font-weight:300;font-size:1.02rem;max-width:62ch;color:var(--grey)}
+
+  /* HOW TO USE + LEGEND */
+  .howto{margin-top:34px}
+  .howto h2{font-size:1.2rem}
+  .legend{
+    border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0 8px;background:transparent;
+  }
+  .legend .lt{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--navy);
+    font-size:.95rem;margin-bottom:12px;
+  }
+  .legend ul{list-style:none;display:grid;gap:10px}
+  .legend li{display:flex;align-items:flex-start;gap:12px;font-size:.92rem}
+  .sw{flex:0 0 auto;width:26px;height:18px;margin-top:3px;background:transparent}
+  .sw.s1{border:2px solid var(--teal)}
+  .sw.s2{border:2px dashed var(--amber)}
+  .sw.s3{border:2px dotted var(--navy)}
+  .sw.s4{border:2px solid var(--grey)}
+  .demo-teal{color:var(--teal);font-weight:600}
+  .demo-emph{color:var(--navy);font-weight:600}
+  .demo-say{color:var(--grey);font-style:italic}
+
+  /* BR pill: outlined, carries "BR " prefix for colorblind safety */
+  .brz{
+    display:inline-block;border:1px dashed var(--amber);color:var(--amber);
+    border-radius:20px;padding:1px 9px;font-size:.82rem;font-weight:500;white-space:nowrap;
+  }
+  .brz::before{content:"BR ";font-weight:700;letter-spacing:.02em}
+
+  /* SECTIONS */
+  section{margin-top:50px}
+  .section-num{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.78rem;
+    letter-spacing:.14em;color:var(--amber);text-transform:uppercase;
+  }
+  h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.5rem;
+    color:var(--navy);margin:6px 0 16px;line-height:1.15;
+  }
+  h3{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.1rem;
+    color:var(--teal);margin:28px 0 10px;
+  }
+  p{margin-bottom:14px}
+  .pt{font-weight:600;color:var(--teal)}
+  strong{color:var(--navy);font-weight:600}
+  .say{color:var(--grey);font-style:italic}
+
+  /* TABLES — transparent, teal underline header, no fill, no zebra */
+  .ref-hint{
+    font-size:.84rem;color:var(--grey);margin:18px 0 4px;font-style:italic;
+  }
+  .ref-hint::before{content:"\1F5A8\FE0F  ";font-style:normal}
+  .table-scroll{overflow-x:auto;margin:10px 0 8px}
+  table{width:100%;border-collapse:collapse;min-width:540px;background:transparent}
+  th{
+    background:transparent;color:var(--navy);
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.84rem;
+    text-align:left;padding:9px 13px;border-bottom:2px solid var(--teal);
+  }
+  td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:.94rem;vertical-align:top;color:var(--ink)}
+  td.ptword{font-weight:600;color:var(--teal);white-space:nowrap}
+  td.sayc{color:var(--grey);font-style:italic}
+
+  /* CALLOUTS — transparent, 1px border, 4px left edge */
+  .card{
+    border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:0 10px 10px 0;padding:15px 19px;margin:18px 0;background:transparent;
+  }
+  .card.amber{border-left-color:var(--amber)}
+  .card .label{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.78rem;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px;
+  }
+  .card.amber .label{color:var(--amber)}
+
+  /* WORKED EXAMPLES */
+  .ex{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:11px 0;background:transparent}
+  .ex .ptline{font-weight:600;color:var(--teal);font-size:1.0rem}
+  .ex .en{color:var(--grey);font-size:.92rem;margin-top:2px}
+  .ex .gloss{font-size:.85rem;color:var(--grey);margin-top:4px}
+
+  /* COLOUR SWATCH GRID (small accents only, outlined cells) */
+  .colourgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .cg{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+  .cg .dot{width:18px;height:18px;border-radius:50%;flex:0 0 auto;border:1px solid var(--line)}
+  .cg .w{font-weight:600;color:var(--teal);font-size:.92rem;line-height:1.2}
+  .cg .e{font-size:.76rem;color:var(--grey)}
+
+  /* SELF CHECK */
+  .quiz-item{margin:14px 0}
+  .quiz-item .qn{color:var(--amber);font-family:'Space Grotesk',sans-serif;font-weight:700;margin-right:8px}
+  details.answer{
+    border:1px solid var(--line);border-radius:10px;padding:2px 18px;margin-top:24px;background:transparent;
+  }
+  details.answer summary{
+    cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);
+    padding:14px 0;list-style:none;
+  }
+  details.answer summary::-webkit-details-marker{display:none}
+  details.answer summary::before{content:"\25B8  "}
+  details.answer[open] summary::before{content:"\25BE  "}
+  details.answer ol{margin:0 0 16px 20px}
+  details.answer li{margin:7px 0;font-size:.94rem}
+
+  /* TOOLS NOTE — transparent, teal left edge */
+  .tools-note{
+    margin-top:40px;border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:0 12px 12px 0;padding:18px 22px;background:transparent;font-size:.95rem;
+  }
+  .tools-note .label{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);
+    display:block;margin-bottom:8px;
+  }
+  .tools-note a{color:var(--amber);font-weight:600;text-decoration:none}
+  .tools-note a:hover{text-decoration:underline}
+
+  footer{
+    margin-top:54px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:.84rem;color:var(--grey);text-align:center;
+  }
+  footer .credit{color:var(--navy);font-weight:600}
+
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+  .print-footer{display:none}
+
+  /* PRINT */
+  @page{margin:14mm 14mm 18mm 14mm}
+  @media print{
+    body{font-size:10.5pt;line-height:1.5;color:#000}
+    header{padding:10px 0 8px;border-bottom:2px solid var(--teal)}
+    header p.lead{font-size:9.5pt}
+    .wrap{padding:0}
+    section{margin-top:20px}
+    h2{page-break-after:avoid}
+    h3{page-break-after:avoid}
+    .card,.quiz-item,.tools-note,.legend,.ex{page-break-inside:avoid}
+    tr{page-break-inside:avoid}
+    thead{display:table-header-group}
+    details.answer{page-break-inside:avoid}
+    details.answer[open] summary,details.answer summary{display:none}
+    details.answer{border:none;padding:0}
+    .ref-table{page-break-before:always;page-break-inside:avoid}
+    .ref-hint{display:none}
+    .print-footer{
+      display:block;position:fixed;bottom:0;left:0;right:0;
+      font-size:8pt;color:#000;border-top:.5pt solid #999;padding-top:3px;text-align:center;
+    }
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">
+      <span class="count">Session 11<span class="tot"> / 24</span></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span>European Portuguese · A1 Foundation</span>
+    </div>
+    <h1>Shopping, Clothing, Colours, Money &amp; Prices</h1>
+    <p class="lead">Walk into a Portuguese shop, name what you want, ask the price, describe colour and size, handle the till and the card machine, and finish the purchase without switching to English.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HOW TO USE + LEGEND -->
+  <div class="howto">
+    <h2>How to use this guide</h2>
+    <p>Read each part, study the worked examples, then run the practice tool named at the end. Everything here is European Portuguese as spoken in Portugal. Where Brazil uses a different word, the Brazilian form is tagged so you can recognise it without reaching for it by mistake. You do not need a class to use this guide, but it sits comfortably beside one: it can be your main path or a support to lessons you already attend.</p>
+
+    <div class="legend">
+      <div class="lt">What the colors mean</div>
+      <ul>
+        <li><span class="sw s1" aria-hidden="true"></span><span><span class="demo-teal">a camisola</span> &nbsp;teal text is the Portuguese form to learn.</span></li>
+        <li><span class="sw s2" aria-hidden="true"></span><span><span class="brz">blusa de frio</span> &nbsp;an amber BR-tagged pill is a Brazilian form to recognise but not use.</span></li>
+        <li><span class="sw s3" aria-hidden="true"></span><span>a <span class="demo-emph">size</span> in bold navy is an emphasised English term.</span></li>
+        <li><span class="sw s4" aria-hidden="true"></span><span><span class="demo-say">kah-mee-ZOH-lah</span> &nbsp;grey italic is a pronunciation hint for an American ear.</span></li>
+      </ul>
+    </div>
+    <p style="font-size:.88rem;color:var(--grey)">To hear any word, search it together with "European Portuguese pronunciation." Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--amber);font-weight:600">Wiktionary Portuguese pronunciation appendix</a> is a useful reading reference.</p>
+  </div>
+
+  <!-- PREREQUISITE NOTE -->
+  <div class="card">
+    <span class="label">Before you start</span>
+    <p style="margin:0">This session leans on two earlier ones. Colours are adjectives, so the gender and number agreement from <strong>Session 3</strong> applies to every one of them. Prices are just numbers with euros attached, so keep <strong>Session 4</strong> (numbers) close. You will also meet the pointing words <span class="pt">este</span> and <span class="pt">esta</span> (this) here in their most common shop use; they are taught in full in Session 18.</p>
+  </div>
+
+  <!-- 1. CLOTHING -->
+  <section id="clothing">
+    <div class="section-num">Part 1</div>
+    <h2>Clothing — a roupa</h2>
+    <p>The general word for clothes is <span class="pt">a roupa</span>, normally used in the singular even when you mean a whole wardrobe. Each garment carries its own gender, so learn the article with the word. The core list below is the one to print and keep.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+      <table>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Say it (US ear)</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">a camisa</td><td>shirt</td><td class="sayc">kah-MEE-zah</td><td></td></tr>
+          <tr><td class="ptword">a t-shirt</td><td>t-shirt</td><td class="sayc">(as in English)</td><td>commonly used in Portugal</td></tr>
+          <tr><td class="ptword">a blusa</td><td>blouse / loose top</td><td class="sayc">BLOO-zah</td><td></td></tr>
+          <tr><td class="ptword">a camisola</td><td>sweater / jumper</td><td class="sayc">kah-mee-ZOH-lah</td><td><span class="brz">camisola = nightgown</span></td></tr>
+          <tr><td class="ptword">o casaco</td><td>coat / jacket</td><td class="sayc">kah-ZAH-koo</td><td></td></tr>
+          <tr><td class="ptword">as calças</td><td>trousers</td><td class="sayc">KAHL-sahsh</td><td>plural, like "trousers"</td></tr>
+          <tr><td class="ptword">os calções</td><td>shorts</td><td class="sayc">kahl-SOYNSH</td><td><span class="brz">o short</span></td></tr>
+          <tr><td class="ptword">a saia</td><td>skirt</td><td class="sayc">SY-ah</td><td></td></tr>
+          <tr><td class="ptword">o vestido</td><td>dress</td><td class="sayc">vesh-TEE-doo</td><td></td></tr>
+          <tr><td class="ptword">o fato</td><td>suit</td><td class="sayc">FAH-too</td><td><span class="brz">o terno</span></td></tr>
+          <tr><td class="ptword">o fato de banho</td><td>swimsuit</td><td class="sayc">FAH-too duh BAH-nyoo</td><td><span class="brz">maiô / biquíni</span></td></tr>
+          <tr><td class="ptword">os sapatos</td><td>shoes</td><td class="sayc">sah-PAH-toosh</td><td></td></tr>
+          <tr><td class="ptword">os ténis</td><td>trainers / sneakers</td><td class="sayc">TEH-neesh</td><td><span class="brz">tênis (spelling)</span></td></tr>
+          <tr><td class="ptword">as botas</td><td>boots</td><td class="sayc">BOH-tahsh</td><td></td></tr>
+          <tr><td class="ptword">as meias</td><td>socks</td><td class="sayc">MAY-ahsh</td><td></td></tr>
+          <tr><td class="ptword">o chapéu</td><td>hat</td><td class="sayc">shah-PEH-oo</td><td></td></tr>
+          <tr><td class="ptword">o cinto</td><td>belt</td><td class="sayc">SEEN-too</td><td></td></tr>
+          <tr><td class="ptword">a gravata</td><td>tie</td><td class="sayc">grah-VAH-tah</td><td></td></tr>
+          <tr><td class="ptword">o casaco de ganga</td><td>denim jacket</td><td class="sayc">duh GAHN-gah</td><td><span class="brz">jeans / jaqueta jeans</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card amber">
+      <span class="label">Four European words worth memorising</span>
+      <p style="margin:0"><span class="pt">camisola</span> means sweater, not nightgown. <span class="pt">fato</span> is a suit, not terno. <span class="pt">ténis</span> keeps its accent. <span class="pt">ganga</span> is denim, where Brazil borrows "jeans." Using the Brazilian word in any of these costs marks on the CIPLE and marks you instantly as a non-Portugal speaker.</p>
+    </div>
+
+    <h3>Two verbs for putting on</h3>
+    <p>Portuguese splits the act of putting clothes on by what goes on the body versus the feet.</p>
+    <div class="ex">
+      <div class="ptline">Vou vestir o casaco.</div>
+      <div class="en">I am going to put on the coat.</div>
+      <div class="gloss">vestir = to put on body clothing</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">Vou calçar os sapatos.</div>
+      <div class="en">I am going to put on my shoes.</div>
+      <div class="gloss">calçar = to put on footwear. The same verb names your shoe size, below.</div>
+    </div>
+
+    <h3>What it is made of</h3>
+    <p>Shop labels and assistants describe an item by its material with <span class="pt">de</span>: uma camisa <span class="pt">de algodão</span>, um casaco <span class="pt">de lã</span>. These are worth recognising on a tag even before you can produce them.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Say it (US ear)</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">o algodão</td><td>cotton</td><td class="sayc">ahl-goh-DOWNG</td><td></td></tr>
+          <tr><td class="ptword">a lã</td><td>wool</td><td class="sayc">lah (nasal)</td><td></td></tr>
+          <tr><td class="ptword">a ganga</td><td>denim</td><td class="sayc">GAHN-gah</td><td><span class="brz">jeans</span></td></tr>
+          <tr><td class="ptword">o couro / a pele</td><td>leather</td><td class="sayc">KOH-roo / pel</td><td>pele also means skin</td></tr>
+          <tr><td class="ptword">a seda</td><td>silk</td><td class="sayc">SEH-dah</td><td></td></tr>
+          <tr><td class="ptword">o linho</td><td>linen</td><td class="sayc">LEE-nyoo</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. COLOURS -->
+  <section id="colours">
+    <div class="section-num">Part 2</div>
+    <h2>Colours — as cores</h2>
+    <p>A colour is an adjective, so it agrees with its noun in <strong>gender</strong> and <strong>number</strong>. This is the Session 3 rule applied to one tidy set of words.</p>
+
+    <div class="colourgrid">
+      <div class="cg"><span class="dot" style="background:#c0392b"></span><span><span class="w">vermelho / vermelha</span><br><span class="e">red</span></span></div>
+      <div class="cg"><span class="dot" style="background:#2471a3"></span><span><span class="w">azul</span><br><span class="e">blue</span></span></div>
+      <div class="cg"><span class="dot" style="background:#1e8449"></span><span><span class="w">verde</span><br><span class="e">green</span></span></div>
+      <div class="cg"><span class="dot" style="background:#f1c40f"></span><span><span class="w">amarelo / amarela</span><br><span class="e">yellow</span></span></div>
+      <div class="cg"><span class="dot" style="background:#111"></span><span><span class="w">preto / preta</span><br><span class="e">black</span></span></div>
+      <div class="cg"><span class="dot" style="background:#fff;border:1px solid var(--grey)"></span><span><span class="w">branco / branca</span><br><span class="e">white</span></span></div>
+      <div class="cg"><span class="dot" style="background:#7d3c98"></span><span><span class="w">roxo / roxa</span><br><span class="e">purple</span></span></div>
+      <div class="cg"><span class="dot" style="background:#e67e22"></span><span><span class="w">cor de laranja</span><br><span class="e">orange</span></span></div>
+      <div class="cg"><span class="dot" style="background:#ec7faf"></span><span><span class="w">cor de rosa</span><br><span class="e">pink</span></span></div>
+      <div class="cg"><span class="dot" style="background:#6e4b2a"></span><span><span class="w">castanho / castanha</span><br><span class="e">brown</span></span></div>
+      <div class="cg"><span class="dot" style="background:#7f8c8d"></span><span><span class="w">cinzento / cinzenta</span><br><span class="e">grey</span></span></div>
+      <div class="cg"><span class="dot" style="background:#1b3a6b"></span><span><span class="w">azul-escuro</span><br><span class="e">dark blue</span></span></div>
+    </div>
+
+    <div class="card amber">
+      <span class="label">Two Portugal colour words</span>
+      <p style="margin:0"><span class="pt">castanho</span> is brown, not <span class="brz">marrom</span>. <span class="pt">cinzento</span> is grey, not <span class="brz">cinza</span>. These two come up constantly with clothing and are reliable giveaways of which Portuguese you speak.</p>
+    </div>
+
+    <h3>How agreement works</h3>
+    <p>Colours ending in <strong>-o</strong> change for gender and number: <span class="pt">o casaco preto</span>, <span class="pt">a saia preta</span>, <span class="pt">os sapatos pretos</span>, <span class="pt">as botas pretas</span>.</p>
+    <p>Colours ending in <strong>-e</strong> or a consonant do not change for gender, only for number: <span class="pt">verde / verdes</span>, <span class="pt">azul / azuis</span>. So <span class="pt">o vestido verde</span> and <span class="pt">a camisola verde</span> share one form.</p>
+    <p>The "cor de" colours never change at all: <span class="pt">as meias cor de rosa</span> stays exactly as written.</p>
+
+    <div class="ex">
+      <div class="ptline">Quero uma camisola azul e umas calças castanhas.</div>
+      <div class="en">I want a blue sweater and brown trousers.</div>
+      <div class="gloss">azul does not shift for gender; castanhas agrees with feminine plural calças.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">Tem este vestido em vermelho?</div>
+      <div class="en">Do you have this dress in red?</div>
+      <div class="gloss">"em + colour" is the natural way to ask for an item in another colour.</div>
+    </div>
+  </section>
+
+  <!-- 3. SIZES -->
+  <section id="sizes">
+    <div class="section-num">Part 3</div>
+    <h2>Sizes — tamanhos e números</h2>
+    <p>Portugal uses the European sizing system, which is the French-based standard shared across Spain, France, and most of the continent. Two different words carry the idea of "size," and mixing them marks you as a learner.</p>
+    <p>For clothing, the word is <span class="pt">o tamanho</span>. Shops use letters (<span class="pt">P, M, G</span> for small, medium, large) or European numbers (36, 38, 40 and up). For shoes, Portuguese does not use "tamanho." It uses <span class="pt">o número</span> with the verb <span class="pt">calçar</span>, the same verb that means "to put on footwear."</p>
+
+    <div class="card">
+      <span class="label">The two size questions</span>
+      <p style="margin:0 0 6px"><span class="pt">Que tamanho veste?</span> &nbsp;What size do you wear? (clothing)</p>
+      <p style="margin:0"><span class="pt">Que número calça?</span> &nbsp;What shoe size do you take? (footwear)</p>
+    </div>
+
+    <div class="ex">
+      <div class="ptline">Visto o tamanho M. / Visto o 38.</div>
+      <div class="en">I wear size M. / I wear a 38.</div>
+      <div class="gloss">vestir for clothing sizes.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">Calço o 39.</div>
+      <div class="en">I take a size 39 (shoes).</div>
+      <div class="gloss">calçar for shoe sizes. A size 8 in the US women system is roughly a 39 here; sizes vary by brand, so try them on.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">Tem em tamanho maior? Este fica-me apertado.</div>
+      <div class="en">Do you have it in a bigger size? This one is tight on me.</div>
+      <div class="gloss">maior = bigger, menor = smaller; apertado = tight, largo = loose.</div>
+    </div>
+  </section>
+
+  <!-- 4. MONEY AND PRICES -->
+  <section id="money">
+    <div class="section-num">Part 4</div>
+    <h2>Money &amp; prices — o dinheiro e os preços</h2>
+    <p>Portugal uses the euro (<span class="pt">o euro</span>) and cents (<span class="pt">os cêntimos</span>). A price like 4,50 € is read <span class="pt">quatro euros e cinquenta</span>. The comma is the decimal separator across Portugal, and the cents part is usually said without repeating "cêntimos."</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Say it (US ear)</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">o dinheiro</td><td>money / cash</td><td class="sayc">dee-NYAY-roo</td></tr>
+          <tr><td class="ptword">o euro / os euros</td><td>euro / euros</td><td class="sayc">EH-oo-roo</td></tr>
+          <tr><td class="ptword">os cêntimos</td><td>cents</td><td class="sayc">SEN-tee-moosh</td></tr>
+          <tr><td class="ptword">o preço</td><td>price</td><td class="sayc">PRAY-soo</td></tr>
+          <tr><td class="ptword">caro / cara</td><td>expensive</td><td class="sayc">KAH-roo</td></tr>
+          <tr><td class="ptword">barato / barata</td><td>cheap</td><td class="sayc">bah-RAH-too</td></tr>
+          <tr><td class="ptword">os saldos</td><td>the sales</td><td class="sayc">SAHL-doosh</td></tr>
+          <tr><td class="ptword">o desconto</td><td>discount</td><td class="sayc">desh-KON-too</td></tr>
+          <tr><td class="ptword">a montra</td><td>shop window</td><td class="sayc">MON-trah</td></tr>
+          <tr><td class="ptword">o talão</td><td>till receipt</td><td class="sayc">tah-LOWNG</td></tr>
+          <tr><td class="ptword">a fatura</td><td>invoice / formal receipt</td><td class="sayc">fah-TOO-rah</td></tr>
+          <tr><td class="ptword">o troco</td><td>change (money back)</td><td class="sayc">TROH-koo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card amber">
+      <span class="label">Portugal vs Brazil at the till</span>
+      <p style="margin:0">Portugal says <span class="pt">montra</span> for shop window, where Brazil says <span class="brz">vitrine</span>. Portugal says <span class="pt">saldos</span> for sales, where Brazil often says <span class="brz">liquidação</span>. And read nineteen as <span class="pt">dezanove</span>, never <span class="brz">dezenove</span>.</p>
+    </div>
+
+    <h3>Paying in Portugal: Multibanco and MB WAY</h3>
+    <p>This is the part most courses skip, and it is the part you meet at every single till. Card payment in Portugal runs on the national <span class="pt">Multibanco</span> network, so the cashier may ask <span class="pt">"Tem cartão Multibanco?"</span> rather than naming Visa or Mastercard. Most people now pay by phone using <span class="pt">MB WAY</span>, an app tied to the card. You will also be asked, almost every time, whether you want the receipt issued under a tax number.</p>
+
+    <div class="ex">
+      <div class="ptline">— Como deseja pagar?</div>
+      <div class="en">How would you like to pay?</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">— Com cartão, se faz favor. / Pago com MB WAY.</div>
+      <div class="en">By card, please. / I will pay with MB WAY.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">— Quer fatura com contribuinte?</div>
+      <div class="en">Do you want the receipt under a tax number?</div>
+      <div class="gloss">"contribuinte" here means your NIF, the Portuguese tax number. If you do not have one, you answer: Não, obrigado/a.</div>
+    </div>
+    <div class="card">
+      <span class="label">Reading a price aloud</span>
+      <p style="margin:0">19,99 € becomes <span class="pt">dezanove euros e noventa e nove</span>. 4,50 € becomes <span class="pt">quatro euros e cinquenta</span>. A round 12,00 € is simply <span class="pt">doze euros</span>.</p>
+    </div>
+  </section>
+
+  <!-- 5. REGISTER -->
+  <section id="register">
+    <div class="section-num">Part 5</div>
+    <h2>Who you are talking to — tu, você, o senhor</h2>
+    <p>A shop is a formal setting with a stranger, so the way you address the assistant matters. Portuguese has a ladder of formality, and the CIPLE tests whether you can pick the right rung. Getting this wrong is not rude in a dangerous way, but it sounds off, and the exam rewards the correct register.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Form</th><th>Use it for</th><th>Verb takes</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">tu</td><td>a friend, a child, family, someone your age you know</td><td>2nd person: tu queres</td></tr>
+          <tr><td class="ptword">você</td><td>polite but neutral; a colleague, a younger stranger</td><td>3rd person: você quer</td></tr>
+          <tr><td class="ptword">o senhor / a senhora</td><td>most respectful; an older person, an official, formal service</td><td>3rd person: o senhor quer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In a shop, the safe default is the third-person polite form. You rarely say "você" out loud to the assistant; instead you drop the pronoun and let the third-person verb carry the politeness, or you use <span class="pt">o senhor / a senhora</span> for an older assistant. The assistant will address you the same way back.</p>
+    <div class="ex">
+      <div class="ptline">Pode ajudar-me, se faz favor?</div>
+      <div class="en">Could you help me, please?</div>
+      <div class="gloss">Third-person "pode" with no pronoun is polite and natural. "se faz favor" is the Portugal phrasing of "please," more common than "por favor" in service.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">A senhora tem isto em azul?</div>
+      <div class="en">Do you (madam) have this in blue?</div>
+      <div class="gloss">Using a senhora to an older assistant is warm and respectful, not stiff.</div>
+    </div>
+  </section>
+
+  <!-- 6. SHOP PHRASES -->
+  <section id="phrases">
+    <div class="section-num">Part 6</div>
+    <h2>In the shop — frases úteis</h2>
+    <p>These lines carry a whole purchase. Learn them as fixed blocks. Print this table with the clothing list as your pocket sheet.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="table-scroll ref-table">
+      <table>
+        <thead><tr><th>Portuguese</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">Bom dia. Só estou a ver, obrigado/a.</td><td>Good morning. I am just looking, thank you.</td></tr>
+          <tr><td class="ptword">Pode ajudar-me, se faz favor?</td><td>Could you help me, please?</td></tr>
+          <tr><td class="ptword">Quanto custa?</td><td>How much does it cost?</td></tr>
+          <tr><td class="ptword">Quanto custam estes sapatos?</td><td>How much do these shoes cost?</td></tr>
+          <tr><td class="ptword">Posso experimentar?</td><td>May I try it on?</td></tr>
+          <tr><td class="ptword">Onde fica o provador?</td><td>Where is the fitting room?</td></tr>
+          <tr><td class="ptword">Tem em tamanho M?</td><td>Do you have it in size M?</td></tr>
+          <tr><td class="ptword">Que número calça?</td><td>What shoe size do you take?</td></tr>
+          <tr><td class="ptword">Tem este casaco em azul?</td><td>Do you have this coat in blue?</td></tr>
+          <tr><td class="ptword">Fica-me bem? / Fica-lhe muito bem.</td><td>Does it suit me? / It suits you very well.</td></tr>
+          <tr><td class="ptword">Este fica-me apertado / largo.</td><td>This one is tight / loose on me.</td></tr>
+          <tr><td class="ptword">É muito caro. Tem desconto?</td><td>It is too expensive. Is there a discount?</td></tr>
+          <tr><td class="ptword">Levo este.</td><td>I will take this one.</td></tr>
+          <tr><td class="ptword">Mais alguma coisa? / É só, obrigado/a.</td><td>Anything else? / That is all, thank you.</td></tr>
+          <tr><td class="ptword">Está a ser atendido/a?</td><td>Are you being helped? (assistant to you)</td></tr>
+          <tr><td class="ptword">Queria meio quilo, se faz favor.</td><td>I would like half a kilo, please. (market produce)</td></tr>
+          <tr><td class="ptword">Posso pagar com cartão? / com MB WAY?</td><td>May I pay by card? / with MB WAY?</td></tr>
+          <tr><td class="ptword">Pode dar-me um talão?</td><td>Can you give me a receipt?</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="label">European structure — estar a + infinitive</span>
+      <p style="margin:0"><span class="pt">Só estou a ver</span> means "I am just looking." Portugal builds the present continuous with <strong>estar a + infinitive</strong>, where Brazil would say <span class="brz">estou olhando</span>. You meet this fully in Session 14; the shop phrase is worth banking now.</p>
+    </div>
+
+    <h3>A short worked dialogue</h3>
+    <div class="ex"><div class="ptline">— Bom dia. Em que posso ajudar?</div><div class="en">Good morning. How can I help?</div></div>
+    <div class="ex"><div class="ptline">— Bom dia. Quanto custa esta camisola?</div><div class="en">Good morning. How much is this sweater?</div></div>
+    <div class="ex"><div class="ptline">— Custa vinte e nove euros. Está nos saldos.</div><div class="en">It costs twenty-nine euros. It is on sale.</div></div>
+    <div class="ex"><div class="ptline">— Tem em azul, no tamanho M?</div><div class="en">Do you have it in blue, in size M?</div></div>
+    <div class="ex"><div class="ptline">— Temos. O provador é ali. ... Fica-lhe muito bem.</div><div class="en">We do. The fitting room is there. ... It suits you very well.</div></div>
+    <div class="ex"><div class="ptline">— Levo esta. Posso pagar com MB WAY?</div><div class="en">I will take this one. May I pay with MB WAY?</div></div>
+    <div class="ex"><div class="ptline">— Com certeza. Quer fatura com contribuinte?</div><div class="en">Of course. Do you want the receipt under a tax number?</div></div>
+
+    <div class="card amber">
+      <span class="label">A word on bargaining</span>
+      <p style="margin:0">Portugal is mostly a fixed-price country. In normal shops, malls, and chains, you do not haggle, and pushing for a lower price reads as rude. Asking <span class="pt">Tem desconto?</span> once is fine. At an open-air <span class="pt">feira</span> (street market) you can gently ask <span class="pt">Faz um bom preço?</span> for handmade or second-hand goods, but even there the bargaining is light. Knowing when not to bargain is part of sounding local.</p>
+    </div>
+  </section>
+
+  <!-- 7. RETURNS -->
+  <section id="returns">
+    <div class="section-num">Part 7</div>
+    <h2>Returns &amp; exchanges — trocas e devoluções</h2>
+    <p>This is the interaction most courses skip and most learners dread: going back to swap a size or return something. The vocabulary is distinct, and the Brazilian words for it are different, so learn the Portugal set.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Say it (US ear)</th></tr></thead>
+        <tbody>
+          <tr><td class="ptword">trocar</td><td>to exchange (for another size or item)</td><td class="sayc">troo-KAR</td></tr>
+          <tr><td class="ptword">a troca</td><td>the exchange</td><td class="sayc">TROH-kah</td></tr>
+          <tr><td class="ptword">devolver</td><td>to return (give back)</td><td class="sayc">deh-vohl-VEHR</td></tr>
+          <tr><td class="ptword">a devolução</td><td>the return</td><td class="sayc">deh-voh-loo-SOWNG</td></tr>
+          <tr><td class="ptword">o reembolso</td><td>the refund</td><td class="sayc">reh-eng-BOHL-soo</td></tr>
+          <tr><td class="ptword">com defeito</td><td>faulty / defective</td><td class="sayc">kong deh-FAY-too</td></tr>
+          <tr><td class="ptword">o prazo</td><td>the time limit / deadline</td><td class="sayc">PRAH-zoo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="label">How it works in Portugal</span>
+      <p style="margin:0 0 6px">Keep the <span class="pt">talão</span>, since you almost always need it to exchange or return. For purchases made online, you have a statutory right to return within <strong>14 days</strong>. For an ordinary in-store change of mind, a shop is not legally required to refund, but most accept an exchange or store credit within their own window, so ask about the <span class="pt">prazo</span>. A faulty item is different: you are entitled to a remedy, and the phrase to lead with is <span class="pt">está com defeito</span>.</p>
+    </div>
+
+    <div class="ex">
+      <div class="ptline">Queria trocar isto por um tamanho maior. Aqui está o talão.</div>
+      <div class="en">I would like to exchange this for a bigger size. Here is the receipt.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">Posso devolver isto? Está com defeito.</div>
+      <div class="en">Can I return this? It is faulty.</div>
+    </div>
+    <div class="ex">
+      <div class="ptline">Qual é o prazo para trocas?</div>
+      <div class="en">What is the time limit for exchanges?</div>
+    </div>
+
+    <div class="card amber">
+      <span class="label">Brazil contrast</span>
+      <p style="margin:0">At a Brazilian till the refund on a card is an <span class="brz">estorno</span> and a credit slip is a <span class="brz">vale-troca</span>. In Portugal you ask about a <span class="pt">reembolso</span> or a <span class="pt">troca</span>. The tax number you may be asked for is the <span class="pt">contribuinte (NIF)</span>, not the Brazilian <span class="brz">CPF</span>.</p>
+    </div>
+  </section>
+
+  <!-- WRITING TIE-IN -->
+  <section id="writing">
+    <div class="section-num">Exam link</div>
+    <h2>Using this on the CIPLE writing task</h2>
+    <p>The short writing task asks for 25 to 35 words. Shopping is a common prompt. The skill is to hit the range, not to write more. Here is a 31-word answer describing a purchase, inside the band.</p>
+    <div class="ex">
+      <div class="ptline">No sábado, comprei uma camisola azul nos saldos. Custou vinte euros. Também precisava de sapatos, mas não calço o número certo. Paguei com MB WAY e pedi fatura com contribuinte.</div>
+      <div class="en">On Saturday I bought a blue sweater on sale. It cost twenty euros. I also needed shoes, but they did not have my size. I paid with MB WAY and asked for a receipt under my tax number.</div>
+      <div class="gloss">31 words. Notice the past tense (comprei, custou, paguei) lands in Session 15; for now, read it as a target to grow into.</div>
+    </div>
+  </section>
+
+  <!-- SELF CHECK -->
+  <section id="selfcheck">
+    <div class="section-num">Check yourself</div>
+    <h2>Self-check</h2>
+    <p>Answer on paper, then open the key. Item 9 is applied: say it out loud as if you were at the till.</p>
+
+    <div class="quiz-item"><span class="qn">1.</span> Give the Portugal word for "sweater," and what the same word means in Brazil.</div>
+    <div class="quiz-item"><span class="qn">2.</span> Make "the black skirt" agree: a saia ____.</div>
+    <div class="quiz-item"><span class="qn">3.</span> Make "brown trousers" agree: as calças ____.</div>
+    <div class="quiz-item"><span class="qn">4.</span> Translate, using the Portugal word for grey: "I want a grey coat."</div>
+    <div class="quiz-item"><span class="qn">5.</span> Which word and verb name a shoe size, and which name a clothing size?</div>
+    <div class="quiz-item"><span class="qn">6.</span> Read this price aloud in European Portuguese: 19,50 €.</div>
+    <div class="quiz-item"><span class="qn">7.</span> Give the Portugal words for "shop window" and "the sales."</div>
+    <div class="quiz-item"><span class="qn">8.</span> Which form do you use to address an older shop assistant respectfully?</div>
+    <div class="quiz-item"><span class="qn">9.</span> Out loud: ask to pay by MB WAY and say no to the tax-number receipt.</div>
+    <div class="quiz-item"><span class="qn">10.</span> Say you want to exchange something for a bigger size, then ask the time limit for exchanges.</div>
+
+    <details class="answer">
+      <summary>Show answer key</summary>
+      <ol>
+        <li><span class="pt">a camisola</span>. In Brazil the same word means a nightgown.</li>
+        <li><span class="pt">a saia preta</span> (feminine singular).</li>
+        <li><span class="pt">as calças castanhas</span> (feminine plural; castanho, not marrom).</li>
+        <li><span class="pt">Quero um casaco cinzento.</span></li>
+        <li>Shoes: <span class="pt">o número</span> with <span class="pt">calçar</span> (Que número calça?). Clothing: <span class="pt">o tamanho</span> with <span class="pt">vestir</span> (Que tamanho veste?).</li>
+        <li><span class="pt">dezanove euros e cinquenta</span> (dezanove, not dezenove).</li>
+        <li><span class="pt">a montra</span> (shop window); <span class="pt">os saldos</span> (the sales).</li>
+        <li><span class="pt">o senhor / a senhora</span>, with the third-person verb.</li>
+        <li><span class="pt">Posso pagar com MB WAY? ... Não, obrigado/a.</span> (to "Quer fatura com contribuinte?")</li>
+        <li><span class="pt">Queria trocar isto por um tamanho maior. Qual é o prazo para trocas?</span></li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- TOOLS -->
+  <div class="tools-note">
+    <span class="label">Practice tools that drill this session</span>
+    <p style="margin:0 0 8px">Built for Session 11: <a href="../tools/shopping-clothing-colors/index.html">shopping-clothing-colours</a>, which drills the vocabulary, a colour-agreement exercise, price reading, the clothing-versus-shoe size split, a returns-and-exchanges exercise, and a full guided shop dialogue including the card machine, the tax-number question, and a return visit.</p>
+    <p style="margin:0">Reinforce with existing tools: <a href="../tools/gender-agreement/index.html">gender-agreement</a> for colour agreement, <a href="../tools/numbers-time-dates/index.html">numbers-time-dates</a> for euro prices, and <a href="../tools/situational-phrases/index.html">situational-phrases</a> for the shop phrases.</p>
+  </div>
+
+  <footer>
+    European Portuguese · Session 11 / 24 · A1 Foundation<br>
+    All forms verified against Portugal-specific sources.<br>
+    <span class="credit">Built by Acadia and Alora Holve</span>
+  </footer>
+
+</div>
+
+<div class="print-footer">European Portuguese · Session 11 / 24 · Shopping, Clothing, Colours, Money, Prices</div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European Portuguese Study Toolkit</title>
+<meta name="description" content="A free, open European Portuguese study toolkit: 24 study guides and 16 practice tools, aligned to CEFR A1 and A2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E; --teal:#006060; --teal-bright:#00B4B4; --amber:#C85200;
+  --cream:#F6F2E9; --paper:#FBF9F4; --ink:#14202E; --muted:#5F6C7A;
+  --line:#DCD6C7; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);
+  font-family:"Lexend Deca",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,60px) clamp(16px,4vw,32px) 80px}
+.eyebrow{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.74rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:clamp(2rem,6vw,3rem);line-height:1.04;letter-spacing:-.015em;color:var(--navy)}
+.lede{margin-top:14px;max-width:62ch;color:var(--muted);font-size:1.05rem;font-weight:300}
+h2{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--teal);
+  margin:44px 0 16px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.08rem;
+  color:var(--navy);line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tool{display:block;text-decoration:none;color:inherit;background:var(--paper);
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  transition:transform .16s ease,border-color .16s ease}
+.tool p{margin-top:7px;font-size:.88rem;color:var(--muted);font-weight:300;line-height:1.45}
+.tool:hover{transform:translateY(-3px);border-color:var(--teal-bright)}
+.tool:focus-visible,.ses:focus-visible,footer a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.track{display:grid;gap:6px}
+.ses{display:flex;gap:14px;align-items:baseline;text-decoration:none;color:inherit;
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 15px;
+  transition:border-color .14s ease}
+.ses:hover{border-color:var(--teal-bright)}
+.num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.78rem;
+  letter-spacing:.06em;color:var(--teal);flex:none;width:56px}
+.stitle{font-size:.94rem}
+.note{margin-top:44px;padding:18px 20px;background:var(--paper);
+  border:1px solid var(--line);border-left:3px solid var(--teal-bright);
+  border-radius:0 10px 10px 0;font-size:.92rem;color:var(--muted);font-weight:300}
+.note strong{color:var(--navy);font-weight:600}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--muted);font-weight:300}
+footer b{color:var(--navy);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">A1 / A2 · Português de Portugal</p>
+  <h1>European Portuguese<br>Study Toolkit</h1>
+  <p class="lede">A free, open set of study guides and practice tools for the Portuguese of Portugal, built session by session. Everything opens in a browser, works offline, and needs no account. Aligned to the public CEFR A1 and A2 framework, not an official certification.</p>
+
+  <h2>A1 track — the foundation</h2>
+  <div class="track">
+      <a class="ses" href="sessions/a1-session-01-sounds-alphabet-greetings.html">
+        <span class="num">A1 01</span>
+        <span class="stitle">Sounds, alphabet, sound rules, greetings</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-02-pronouns-ser-estar-nationalities.html">
+        <span class="num">A1 02</span>
+        <span class="stitle">Subject pronouns, ser and estar, nationalities</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-03-articles-gender-plurals.html">
+        <span class="num">A1 03</span>
+        <span class="stitle">Articles, gender, and noun plurals</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-04-numbers-dates-time.html">
+        <span class="num">A1 04</span>
+        <span class="stitle">Numbers, days, months, dates, telling time</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-05-present-tense-regular-verbs.html">
+        <span class="num">A1 05</span>
+        <span class="stitle">Present tense: regular verbs</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-06-ter-ir-irregulars-possessives.html">
+        <span class="num">A1 06</span>
+        <span class="stitle">Ter, ir, core irregular verbs, possessives</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-07-prepositions-contractions.html">
+        <span class="num">A1 07</span>
+        <span class="stitle">Prepositions and the contractions</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-08-family-physical-description.html">
+        <span class="num">A1 08</span>
+        <span class="stitle">Family, physical description, ser / estar / ter</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-09-daily-routine-reflexives-frequency.html">
+        <span class="num">A1 09</span>
+        <span class="stitle">Daily routine, reflexive verbs, frequency adverbs</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-10-food-meals-cafe-restaurant.html">
+        <span class="num">A1 10</span>
+        <span class="stitle">Food, meals, café and restaurant, quantities</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-11-shopping-clothing-colors-money.html">
+        <span class="num">A1 11</span>
+        <span class="stitle">Shopping, clothing, colors, money and prices</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-12-house-rooms-location-ha.html">
+        <span class="num">A1 12</span>
+        <span class="stitle">House, rooms, furniture, location, há</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-13-town-directions-transport.html">
+        <span class="num">A1 13</span>
+        <span class="stitle">Town, directions, transport</span>
+      </a>
+      <a class="ses" href="sessions/a1-session-14-estar-a-questions-negation-review.html">
+        <span class="num">A1 14</span>
+        <span class="stitle">Estar a + infinitive, question and negation review</span>
+      </a>
+  </div>
+
+  <h2>A2 track — building toward CIPLE</h2>
+  <div class="track">
+      <a class="ses" href="sessions/a2-session-15-preterito-perfeito.html">
+        <span class="num">A2 15</span>
+        <span class="stitle">Pretérito perfeito, the simple past</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-16-imperfeito-versus-preterito.html">
+        <span class="num">A2 16</span>
+        <span class="stitle">Imperfeito, and imperfect versus preterite</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-17-object-pronouns-enclisis.html">
+        <span class="num">A2 17</span>
+        <span class="stitle">Object pronouns and enclitic placement</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-18-demonstratives-contractions.html">
+        <span class="num">A2 18</span>
+        <span class="stitle">Demonstratives and their contractions</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-19-comparatives-superlatives.html">
+        <span class="num">A2 19</span>
+        <span class="stitle">Comparatives and superlatives</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-20-near-and-simple-future.html">
+        <span class="num">A2 20</span>
+        <span class="stitle">Near and simple future, expressing plans</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-21-health-body-doctor-imperative.html">
+        <span class="num">A2 21</span>
+        <span class="stitle">Health, body, doctor and pharmacy, the imperative</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-22-work-services-formal-register.html">
+        <span class="num">A2 22</span>
+        <span class="stitle">Work, services, post office and bank, formal register</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-23-ciple-reading-writing.html">
+        <span class="num">A2 23</span>
+        <span class="stitle">CIPLE reading and writing</span>
+      </a>
+      <a class="ses" href="sessions/a2-session-24-ciple-listening-speaking-mock.html">
+        <span class="num">A2 24</span>
+        <span class="stitle">CIPLE listening and speaking, full mock under timing</span>
+      </a>
+  </div>
+
+  <h2>Learn and drill</h2>
+  <div class="grid">
+      <a class="tool" href="tools/flashcards/index.html">
+        <h3>Vocabulary Flashcards</h3>
+        <p>Flip cards by session, with pronunciation hints. Mark the ones you know.</p>
+      </a>
+      <a class="tool" href="tools/verb-trainer/index.html">
+        <h3>Verb Conjugation Trainer</h3>
+        <p>Fill-in drill across present, past, and imperative. Filter by verb group and by how far you have studied.</p>
+      </a>
+      <a class="tool" href="tools/conjugation-guide/index.html">
+        <h3>Conjugation Study Guide</h3>
+        <p>The regular -ar, -er, and -ir patterns, plus the irregulars to learn before testing.</p>
+      </a>
+      <a class="tool" href="tools/pronunciation/index.html">
+        <h3>Pronunciation Trainer</h3>
+        <p>The European sound rules, then a drill on identifying them.</p>
+      </a>
+  </div>
+
+  <h2>Grammar and usage</h2>
+  <div class="grid">
+      <a class="tool" href="tools/ser-estar/index.html">
+        <h3>Ser vs Estar</h3>
+        <p>The defining-versus-state logic, how one word flips meaning, then drill in context.</p>
+      </a>
+      <a class="tool" href="tools/prepositions/index.html">
+        <h3>Prepositions</h3>
+        <p>por, para, a, de, em, the contractions, and por versus para untangled.</p>
+      </a>
+      <a class="tool" href="tools/gender-agreement/index.html">
+        <h3>Gender and Agreement</h3>
+        <p>o or a, making adjectives agree, and forming plurals.</p>
+      </a>
+      <a class="tool" href="tools/sentence-builder/index.html">
+        <h3>Sentence Builder</h3>
+        <p>Word order, questions, negatives, and the connectors that join ideas.</p>
+      </a>
+      <a class="tool" href="tools/imperfect-past/index.html">
+        <h3>Imperfect Past</h3>
+        <p>The was-doing and used-to-do past, and when to use it over the preterite.</p>
+      </a>
+  </div>
+
+  <h2>Everyday fluency</h2>
+  <div class="grid">
+      <a class="tool" href="tools/situational-phrases/index.html">
+        <h3>Situational Phrases</h3>
+        <p>Real lines for the café, CTT, Multibanco, directions, the pharmacy, and transport.</p>
+      </a>
+      <a class="tool" href="tools/shopping-clothing-colors/index.html">
+        <h3>Shopping, Clothing and Colors</h3>
+        <p>Naming what you want, asking the price, and getting the color and size to agree.</p>
+      </a>
+      <a class="tool" href="tools/numbers-time-dates/index.html">
+        <h3>Numbers, Time and Dates</h3>
+        <p>Prices, the clock, dates, and quantities, drilled quick-fire until they are automatic.</p>
+      </a>
+      <a class="tool" href="tools/listening-trainer/index.html">
+        <h3>Listening Trainer</h3>
+        <p>Train your ear for swallowed vowels, sh-endings, and run-together speech.</p>
+      </a>
+  </div>
+
+  <h2>Exam preparation (CIPLE A2)</h2>
+  <div class="grid">
+      <a class="tool" href="tools/reading-writing/index.html">
+        <h3>Reading and Writing</h3>
+        <p>Read everyday texts and answer comprehension questions, then write the two timed text types.</p>
+      </a>
+      <a class="tool" href="tools/listening-exam/index.html">
+        <h3>Listening Exam</h3>
+        <p>A short dialogue or announcement at natural speed, played twice, then questions.</p>
+      </a>
+      <a class="tool" href="tools/speaking-practice-pack/index.html">
+        <h3>Speaking Practice Pack</h3>
+        <p>A printable examiner-style script for a live partner to run: introduction, picture description, role-play, and conversation.</p>
+      </a>
+  </div>
+
+  <div class="note">
+    <strong>European Portuguese only.</strong> Where a form differs sharply from Brazilian usage, the guides and tools flag it with a BR tag. Forms are aligned to CEFR A1 and A2, not certified by CAPLE. No native European Portuguese speaker has reviewed these guides yet, so verify any uncertain phrase against a Portugal-specific source before relying on it. See <a href="CONTRIBUTORS.md" style="color:var(--teal)">CONTRIBUTORS</a> for how the work is divided and what has been checked.
+  </div>
+
+  <footer>
+    <p>Built by <b>Acadia and Alora Holve</b>. Published on GitHub Pages under the MIT license. See <a href="CONTRIBUTORS.md" style="color:var(--teal)">CONTRIBUTORS</a> for how the two of us divide the work, and <a href="CHANGELOG.md" style="color:var(--teal)">CHANGELOG</a> for the dated record of what was added when.</p>
+  </footer>
+</div>
+</body>
+</html>

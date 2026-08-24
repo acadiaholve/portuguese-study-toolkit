@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. A1. Session 4. Numbers, Days, Months, Dates, Telling Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --teal: #006060;
+    --amber: #C85200;
+    --cream: #F6F2E9;
+    --paper: #FBF9F4;
+    --ink: #14202E;
+    --muted: #4A5A66;
+    --line: #DCD6C7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lexend Deca', system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- Header: white, navy text, 3px teal bottom rule (no navy block) ---- */
+  header.hero {
+    padding: 38px 0 22px;
+    border-bottom: 3px solid var(--teal);
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: .04em;
+    font-size: .82rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .eyebrow .count { color: var(--navy); }
+  .eyebrow .count .of { color: var(--teal); }
+  .eyebrow .divider { width: 1px; height: 15px; background: var(--line); display: inline-block; }
+  header.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4.6vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -.015em;
+    color: var(--navy);
+    max-width: 20ch;
+  }
+  header.hero .sub {
+    margin-top: 14px;
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  /* ---- Section scaffolding ---- */
+  section { padding: 30px 0 4px; }
+  .kicker {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: .76rem;
+    letter-spacing: .12em;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 3.2vw, 1.72rem);
+    color: var(--navy);
+    margin: 5px 0 14px;
+    line-height: 1.18;
+    letter-spacing: -.01em;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    color: var(--teal);
+    margin: 24px 0 8px;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 13px; }
+  p.lead { font-size: 1.04rem; color: var(--muted); }
+  strong { font-weight: 600; }
+  /* meaning cues */
+  .pt { color: var(--teal); font-weight: 500; }          /* the Portuguese form to learn */
+  .en { color: var(--navy); font-weight: 600; }          /* emphasised English term */
+  .hint { color: var(--muted); font-style: italic; }     /* pronunciation hint */
+
+  /* ---- Brazilian-form pill: outlined amber, BR text prefix ---- */
+  .brz {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: .82rem;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    padding: 1px 9px 1px 7px;
+    white-space: nowrap;
+  }
+  .brz::before { content: "BR "; font-weight: 700; font-size: .72em; letter-spacing: .04em; }
+
+  /* ---- Callout cards: transparent, 1px border, 4px colored left edge ---- */
+  .card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 13px 17px;
+    margin: 16px 0;
+    font-size: .96rem;
+    page-break-inside: avoid;
+  }
+  .card.amber { border-left-color: var(--amber); }
+  .card .tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .card.amber .tag { color: var(--amber); }
+
+  /* ---- Legend box ---- */
+  .legend {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    page-break-inside: avoid;
+  }
+  .legend h3 { margin: 0 0 10px; color: var(--navy); font-size: 1rem; }
+  .legend ul { list-style: none; display: grid; gap: 9px; }
+  .legend li { display: flex; align-items: flex-start; gap: 11px; font-size: .93rem; }
+  .swatch {
+    flex: 0 0 auto;
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    margin-top: 1px;
+    background: #fff;
+  }
+  .sw-teal { border: 2px solid var(--teal); }
+  .sw-amber { border: 2px dashed var(--amber); }
+  .sw-navy { border: 2px dotted var(--navy); }
+  .sw-grey { border: 1.5px solid var(--muted); }
+
+  /* ---- Tables: transparent, navy text, 2px teal bottom border on header, no fill/zebra ---- */
+  .ref-hint {
+    font-size: .82rem;
+    color: var(--muted);
+    font-style: italic;
+    margin: 14px 0 4px;
+  }
+  .ref-hint::before { content: "\1F5A8\FE0F  "; font-style: normal; }
+  .tbl-scroll { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 440px; }
+  caption {
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 0 0 8px;
+    font-size: .97rem;
+  }
+  thead { display: table-header-group; }
+  th {
+    color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 12px 7px;
+    font-size: .82rem;
+    letter-spacing: .02em;
+    border-bottom: 2px solid var(--teal);
+  }
+  td { padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  td.ptcell { font-weight: 500; color: var(--teal); }
+  td.hintcell { color: var(--muted); font-style: italic; font-size: .9rem; }
+
+  /* ---- Number grid (outlined cells, no fill) ---- */
+  .numgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+    gap: 7px;
+    margin: 14px 0;
+  }
+  .numcell {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 11px;
+  }
+  .numcell .d {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--amber);
+    font-size: 1rem;
+  }
+  .numcell .w { color: var(--teal); font-weight: 500; font-size: .9rem; }
+
+  /* ---- Worked examples: transparent, teal left edge ---- */
+  .ex {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 17px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+  .ex .exlabel {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 9px;
+  }
+  .ex .line { margin-bottom: 8px; page-break-inside: avoid; }
+  .ex .line:last-child { margin-bottom: 0; }
+  .ex .ptx { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--navy); font-size: 1.02rem; }
+  .ex .enx { color: var(--muted); font-size: .9rem; }
+
+  /* ---- Self-check ---- */
+  .check {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px 6px;
+    margin: 16px 0;
+  }
+  .check ol { margin: 0 0 6px 20px; }
+  .check li { margin-bottom: 9px; page-break-inside: avoid; }
+  details.answer {
+    margin-top: 6px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  details.answer summary {
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--teal);
+    list-style: none;
+  }
+  details.answer summary::-webkit-details-marker { display: none; }
+  details.answer summary::before { content: "\25B8  "; color: var(--amber); }
+  details.answer[open] summary::before { content: "\25BE  "; }
+  details.answer ol { margin-top: 11px; }
+
+  /* ---- Tools note: transparent, teal left edge, teal heading ---- */
+  .tools-note {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 18px;
+    margin: 26px 0 8px;
+    page-break-inside: avoid;
+  }
+  .tools-note h3 { color: var(--teal); margin: 0 0 6px; }
+  .tools-note .toolname { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--navy); }
+
+  footer.foot {
+    border-top: 1px solid var(--line);
+    margin-top: 34px;
+    padding: 18px 0 44px;
+    color: var(--muted);
+    font-size: .84rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer.foot .credit { font-weight: 500; color: var(--ink); }
+
+  a.skip { position: absolute; left: -999px; }
+  a.skip:focus { left: 12px; top: 12px; background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 6px; z-index: 9; border: 1px solid var(--teal); }
+
+  .print-footer { display: none; }
+
+  /* ---- Reference tables: start a fresh page in print, stay whole ---- */
+  .ref-table { page-break-inside: avoid; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    section { padding: 26px 0 4px; }
+  }
+
+  /* =================== PRINT =================== */
+  @page { margin: 14mm 14mm 18mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; line-height: 1.5; color: #000; }
+    .wrap { max-width: none; padding: 0; }
+    a.skip { display: none; }
+    header.hero { padding: 0 0 10px; margin-bottom: 4px; }
+    header.hero h1 { font-size: 18pt; }
+    header.hero .sub { font-size: 10pt; }
+    section { padding: 12px 0 2px; }
+    h2 { font-size: 13pt; }
+    h3 { font-size: 11pt; margin: 12px 0 5px; }
+    .card, .ex, .check, .tools-note, .legend { padding: 9px 12px; margin: 9px 0; }
+    td, th { padding: 4px 8px; }
+    .numgrid { gap: 4px; }
+    .numcell { padding: 5px 8px; }
+    /* force answer keys open and hide their toggles so the key prints complete */
+    details.answer { border-top: 1px solid #999; }
+    details.answer > summary { display: none; }
+    details.answer[open] > summary, details.answer > summary { display: none; }
+    details.answer { display: block; }
+    details.answer:not([open]) > *:not(summary) { display: revert; }
+    h2, h3 { page-break-after: avoid; }
+    .card, .ex, .check, .tools-note, .legend, tr, .line, .quiz-item { page-break-inside: avoid; }
+    thead { display: table-header-group; }
+    /* reference tables each begin a fresh page */
+    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-hint { display: none; }
+    .print-footer {
+      display: block;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      font-size: 8pt;
+      color: #444;
+      border-top: .5pt solid #999;
+      padding-top: 2pt;
+    }
+    footer.foot { border-top: .5pt solid #999; }
+  }
+  /* Make all answer keys print fully open regardless of screen state */
+  @media print { details.answer[open], details.answer { } details.answer > *:not(summary){display:block !important;} }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="count">Session 4 <span class="of">/ 24</span></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span>European Portuguese &middot; A1 Foundation</span>
+    </div>
+    <h1>Numbers, Days, Months, Dates, Telling Time</h1>
+    <p class="sub">The numerical backbone of everyday Portuguese: counting to one hundred, ordering with first to tenth, naming the days and months the Portugal way, writing and saying a date, reading and asking the time, giving a phone number, and saying a price in euros and c&ecirc;ntimos.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section>
+    <p class="lead">This is a long session because numbers reach into everything: prices, dates, clocks, phone numbers, floors, and forms. You do not need to finish it in one sitting. Work through one part, stop, and come back. Each part stands on its own, and the reference tables are built to print as single sheets you can keep beside you.</p>
+
+    <div class="card">
+      <span class="tag">How to use this guide</span>
+      Read each grammar point, study the table, then say the worked examples aloud. The forms in <span class="pt">teal</span> are the ones to learn. Finish each part by checking yourself against the self-check at the end. When you are ready to drill, the practice tool is named in the teal box near the bottom.
+    </div>
+
+    <div class="legend">
+      <h3>What the colours mean</h3>
+      <ul>
+        <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="pt">teal text</span> is the Portuguese form to learn and use.</span></li>
+        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>an amber pill with a <span class="brz">tag</span> marks a Brazilian form to recognise but not use.</span></li>
+        <li><span class="swatch sw-navy" aria-hidden="true"></span><span><span class="en">bold navy</span> is an emphasised English term.</span></li>
+        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">grey italic</span> is a pronunciation hint for an American English ear.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">How to hear any word</span>
+      The grey hints get you close. To hear a real Portugal voice, search the word together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--teal)">Wiktionary Portuguese pronunciation appendix</a> is a reading reference.
+    </div>
+  </section>
+
+  <!-- ============ PART 1: CARDINAL NUMBERS ============ -->
+  <section>
+    <div class="kicker">Part 1</div>
+    <h2>Cardinal numbers 0 to 100</h2>
+    <p>Cardinal numbers are the counting numbers: one, two, three. You use them for prices, ages, phone numbers, quantities, dates, and the hour. Learn zero to fifteen as fixed words, then everything else follows a pattern.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="ref-table">
+    <h3>Zero to fifteen &mdash; memorise these</h3>
+    <div class="numgrid">
+      <div class="numcell"><span class="d">0</span><br><span class="w">zero</span></div>
+      <div class="numcell"><span class="d">1</span><br><span class="w">um / uma</span></div>
+      <div class="numcell"><span class="d">2</span><br><span class="w">dois / duas</span></div>
+      <div class="numcell"><span class="d">3</span><br><span class="w">tr&ecirc;s</span></div>
+      <div class="numcell"><span class="d">4</span><br><span class="w">quatro</span></div>
+      <div class="numcell"><span class="d">5</span><br><span class="w">cinco</span></div>
+      <div class="numcell"><span class="d">6</span><br><span class="w">seis</span></div>
+      <div class="numcell"><span class="d">7</span><br><span class="w">sete</span></div>
+      <div class="numcell"><span class="d">8</span><br><span class="w">oito</span></div>
+      <div class="numcell"><span class="d">9</span><br><span class="w">nove</span></div>
+      <div class="numcell"><span class="d">10</span><br><span class="w">dez</span></div>
+      <div class="numcell"><span class="d">11</span><br><span class="w">onze</span></div>
+      <div class="numcell"><span class="d">12</span><br><span class="w">doze</span></div>
+      <div class="numcell"><span class="d">13</span><br><span class="w">treze</span></div>
+      <div class="numcell"><span class="d">14</span><br><span class="w">catorze</span></div>
+      <div class="numcell"><span class="d">15</span><br><span class="w">quinze</span></div>
+    </div>
+    <h3 style="margin-top:18px;">Sixteen to one hundred</h3>
+    <div class="numgrid">
+      <div class="numcell"><span class="d">16</span><br><span class="w">dezasseis</span></div>
+      <div class="numcell"><span class="d">17</span><br><span class="w">dezassete</span></div>
+      <div class="numcell"><span class="d">18</span><br><span class="w">dezoito</span></div>
+      <div class="numcell"><span class="d">19</span><br><span class="w">dezanove</span></div>
+      <div class="numcell"><span class="d">20</span><br><span class="w">vinte</span></div>
+      <div class="numcell"><span class="d">30</span><br><span class="w">trinta</span></div>
+      <div class="numcell"><span class="d">40</span><br><span class="w">quarenta</span></div>
+      <div class="numcell"><span class="d">50</span><br><span class="w">cinquenta</span></div>
+      <div class="numcell"><span class="d">60</span><br><span class="w">sessenta</span></div>
+      <div class="numcell"><span class="d">70</span><br><span class="w">setenta</span></div>
+      <div class="numcell"><span class="d">80</span><br><span class="w">oitenta</span></div>
+      <div class="numcell"><span class="d">90</span><br><span class="w">noventa</span></div>
+      <div class="numcell"><span class="d">100</span><br><span class="w">cem</span></div>
+    </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Gender</span>
+      Only <span class="pt">um / uma</span> (1) and <span class="pt">dois / duas</span> (2) change for gender. Everything else stays the same. Say <span class="pt">duas casas</span> for two houses, not dois casas. This agreement carries to the end of any longer number: <span class="pt">vinte e uma alunas</span> (twenty-one female students).
+    </div>
+
+    <div class="card amber">
+      <span class="tag">Portugal vs Brazil</span>
+      The teens 16, 17, 19 are the clearest split between the two varieties. Portugal uses the linking vowel <strong>a</strong>: <span class="pt">dezasseis, dezassete, dezanove</span>. Brazil uses <strong>e</strong>: <span class="brz">dezesseis</span> <span class="brz">dezessete</span> <span class="brz">dezenove</span>. The e-forms are understood but mark you as a learner of Brazilian materials, which can cost marks on the CIPLE. Number 18, <span class="pt">dezoito</span>, is the same in both. For 14, Portugal prefers <span class="pt">catorze</span> over the Brazilian <span class="brz">quatorze</span>.
+    </div>
+
+    <h3>Joining the parts</h3>
+    <p>From 21 to 99, write three separate words joined by <span class="pt">e</span> (and). No hyphens, no fusion: <span class="pt">vinte e um</span>, <span class="pt">trinta e cinco</span>, <span class="pt">noventa e nove</span>.</p>
+    <div class="card">
+      <span class="tag">cem or cento</span>
+      Use <span class="pt">cem</span> for exactly 100, alone or before a noun: <span class="pt">cem euros</span>. Use <span class="pt">cento</span> when a smaller number follows: <span class="pt">cento e vinte</span> (120), <span class="pt">cento e um</span> (101).
+    </div>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; numbers</div>
+      <div class="line"><span class="ptx">Comprei dezasseis ovos no mercado.</span><br><span class="enx">I bought sixteen eggs at the market.</span></div>
+      <div class="line"><span class="ptx">A minha filha tem catorze anos.</span><br><span class="enx">My daughter is fourteen years old.</span></div>
+      <div class="line"><span class="ptx">Somos vinte e duas pessoas.</span><br><span class="enx">There are twenty-two of us.</span></div>
+    </div>
+
+    <div class="card amber">
+      <span class="tag">One more Portugal vs Brazil note</span>
+      When reading numbers aloud (phone numbers, addresses), Brazil often replaces <span class="pt">seis</span> (6) with <span class="brz">meia</span> (from meia d&uacute;zia, half a dozen). Portugal does not do this. In Portugal, six is always <span class="pt">seis</span>.
+    </div>
+  </section>
+
+  <!-- ============ PART 2: ORDINAL NUMBERS ============ -->
+  <section>
+    <div class="kicker">Part 2</div>
+    <h2>Ordinal numbers, first to tenth</h2>
+    <p>Ordinal numbers show position in a series: first, second, third. You need them for floors of a building, the order of things, and rankings. Unlike the counting numbers, ordinals always agree in gender and number with the noun, so they have four endings: <span class="pt">-o, -a, -os, -as</span>.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="ref-table tbl-scroll">
+      <table>
+        <caption>Ordinals 1st to 10th (masculine form shown)</caption>
+        <thead><tr><th>Number</th><th>Portuguese</th><th>Sound hint (US ear)</th></tr></thead>
+        <tbody>
+          <tr><td>1.&ordm;</td><td class="ptcell">primeiro</td><td class="hintcell">pree-MAY-roo</td></tr>
+          <tr><td>2.&ordm;</td><td class="ptcell">segundo</td><td class="hintcell">suh-GOON-doo</td></tr>
+          <tr><td>3.&ordm;</td><td class="ptcell">terceiro</td><td class="hintcell">tehr-SAY-roo</td></tr>
+          <tr><td>4.&ordm;</td><td class="ptcell">quarto</td><td class="hintcell">KWAR-too</td></tr>
+          <tr><td>5.&ordm;</td><td class="ptcell">quinto</td><td class="hintcell">KEEN-too</td></tr>
+          <tr><td>6.&ordm;</td><td class="ptcell">sexto</td><td class="hintcell">SAYSH-too</td></tr>
+          <tr><td>7.&ordm;</td><td class="ptcell">s&eacute;timo</td><td class="hintcell">SEH-tee-moo</td></tr>
+          <tr><td>8.&ordm;</td><td class="ptcell">oitavo</td><td class="hintcell">oy-TAH-voo</td></tr>
+          <tr><td>9.&ordm;</td><td class="ptcell">nono</td><td class="hintcell">NOH-noo</td></tr>
+          <tr><td>10.&ordm;</td><td class="ptcell">d&eacute;cimo</td><td class="hintcell">DEH-see-moo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">How they agree</span>
+      Change the ending to match the noun: <span class="pt">o primeiro andar</span> (the first floor, masculine), <span class="pt">a primeira vez</span> (the first time, feminine), <span class="pt">as primeiras semanas</span> (the first weeks, feminine plural). In writing, ordinals are often shortened with a small raised mark: <span class="pt">1.&ordm; andar</span> for masculine, <span class="pt">1.&ordf; aula</span> for feminine.
+    </div>
+
+    <div class="card">
+      <span class="tag">Where you will use these</span>
+      Floors of a building are the most common everyday use: <span class="pt">Moro no quinto andar.</span> (I live on the fifth floor.) They also cover order and rankings: <span class="pt">a terceira porta</span> (the third door), <span class="pt">o segundo lugar</span> (second place).
+    </div>
+
+    <div class="card amber">
+      <span class="tag">Do not use ordinals for dates</span>
+      English says "the fifteenth of March", but Portuguese uses the plain counting number for the day: <span class="pt">quinze de mar&ccedil;o</span>, not d&eacute;cimo quinto. The one exception is the first of the month, which uses <span class="pt">primeiro</span>. More on this in Part 5.
+    </div>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; ordinals</div>
+      <div class="line"><span class="ptx">O restaurante fica no primeiro andar.</span><br><span class="enx">The restaurant is on the first floor.</span></div>
+      <div class="line"><span class="ptx">&Eacute; a segunda vez que venho a Portugal.</span><br><span class="enx">It is the second time I have come to Portugal.</span></div>
+      <div class="line"><span class="ptx">Vira na terceira rua &agrave; direita.</span><br><span class="enx">Turn at the third street on the right.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 3: DAYS ============ -->
+  <section>
+    <div class="kicker">Part 3</div>
+    <h2>The days of the week</h2>
+    <p>Portuguese counts most of its weekdays. Sunday is treated as day one, so Monday becomes the "second" day, and so on up to Friday. Saturday and Sunday keep their own names. The weekday word is built from a number plus <span class="pt">-feira</span>.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="ref-table tbl-scroll">
+      <table>
+        <caption>Days of the week &mdash; os dias da semana</caption>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Sound hint (US ear)</th><th>Gender</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">domingo</td><td>Sunday</td><td class="hintcell">doo-MEEN-goo</td><td>m.</td></tr>
+          <tr><td class="ptcell">segunda-feira</td><td>Monday</td><td class="hintcell">suh-GOON-duh FAY-ruh</td><td>f.</td></tr>
+          <tr><td class="ptcell">ter&ccedil;a-feira</td><td>Tuesday</td><td class="hintcell">TEHR-suh FAY-ruh</td><td>f.</td></tr>
+          <tr><td class="ptcell">quarta-feira</td><td>Wednesday</td><td class="hintcell">KWAR-tuh FAY-ruh</td><td>f.</td></tr>
+          <tr><td class="ptcell">quinta-feira</td><td>Thursday</td><td class="hintcell">KEEN-tuh FAY-ruh</td><td>f.</td></tr>
+          <tr><td class="ptcell">sexta-feira</td><td>Friday</td><td class="hintcell">SAYSH-tuh FAY-ruh</td><td>f.</td></tr>
+          <tr><td class="ptcell">s&aacute;bado</td><td>Saturday</td><td class="hintcell">SAH-buh-doo</td><td>m.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Drop the -feira in speech</span>
+      In everyday talk people drop <span class="pt">-feira</span>. You will hear <span class="pt">Vejo-te na segunda</span> rather than the full form. Keep the full <span class="pt">-feira</span> for formal writing and clear dates.
+    </div>
+
+    <h3>"On Monday" &mdash; two constructions with a real difference</h3>
+    <p>Portuguese marks a distinction English does not. The preposition <span class="pt">em</span> contracts with the article to <span class="pt">na</span> (feminine) or <span class="pt">no</span> (masculine); the preposition <span class="pt">a</span> contracts to <span class="pt">&agrave;</span> or <span class="pt">ao</span>. Watch the accent on <span class="pt">&agrave;</span>: it carries the whole meaning.</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Specific day versus habitual</caption>
+        <thead><tr><th>Form</th><th>Meaning</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">na segunda</td><td>this or next Monday (one specific day)</td><td><span class="pt">Vou ao banco na segunda.</span></td></tr>
+          <tr><td class="ptcell">&agrave; segunda</td><td>on Mondays (every Monday, a habit)</td><td><span class="pt">&Agrave; segunda jogo futebol.</span></td></tr>
+          <tr><td class="ptcell">no domingo</td><td>this or next Sunday</td><td><span class="pt">No domingo vamos almo&ccedil;ar fora.</span></td></tr>
+          <tr><td class="ptcell">aos s&aacute;bados</td><td>on Saturdays (habitual, masculine)</td><td><span class="pt">Aos s&aacute;bados descanso.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Lowercase</span>
+      Days of the week are written lowercase in the middle of a sentence: <span class="pt">Hoje &eacute; quinta-feira</span>, not Quinta-feira. Capitalise only at the start of a sentence.
+    </div>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; days</div>
+      <div class="line"><span class="ptx">Hoje &eacute; sexta-feira, amanh&atilde; &eacute; s&aacute;bado.</span><br><span class="enx">Today is Friday, tomorrow is Saturday.</span></div>
+      <div class="line"><span class="ptx">Trabalho de segunda a sexta.</span><br><span class="enx">I work Monday to Friday.</span></div>
+      <div class="line"><span class="ptx">&Agrave; quinta tenho aula de portugu&ecirc;s.</span><br><span class="enx">On Thursdays I have a Portuguese class.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 4: MONTHS ============ -->
+  <section>
+    <div class="kicker">Part 4</div>
+    <h2>The months of the year</h2>
+    <p>The months are close to their English cousins, which makes them quick to learn. Like the days, they are written lowercase under the current spelling rules.</p>
+
+    <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+    <div class="ref-table tbl-scroll">
+      <table>
+        <caption>Months &mdash; os meses</caption>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Sound hint (US ear)</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">janeiro</td><td>January</td><td class="hintcell">zhuh-NAY-roo</td></tr>
+          <tr><td class="ptcell">fevereiro</td><td>February</td><td class="hintcell">fuh-vuh-RAY-roo</td></tr>
+          <tr><td class="ptcell">mar&ccedil;o</td><td>March</td><td class="hintcell">MAR-soo</td></tr>
+          <tr><td class="ptcell">abril</td><td>April</td><td class="hintcell">uh-BREEL</td></tr>
+          <tr><td class="ptcell">maio</td><td>May</td><td class="hintcell">MY-oo</td></tr>
+          <tr><td class="ptcell">junho</td><td>June</td><td class="hintcell">ZHOO-nyoo</td></tr>
+          <tr><td class="ptcell">julho</td><td>July</td><td class="hintcell">ZHOO-lyoo</td></tr>
+          <tr><td class="ptcell">agosto</td><td>August</td><td class="hintcell">uh-GOSH-too</td></tr>
+          <tr><td class="ptcell">setembro</td><td>September</td><td class="hintcell">suh-TEM-broo</td></tr>
+          <tr><td class="ptcell">outubro</td><td>October</td><td class="hintcell">oh-TOO-broo</td></tr>
+          <tr><td class="ptcell">novembro</td><td>November</td><td class="hintcell">noo-VEM-broo</td></tr>
+          <tr><td class="ptcell">dezembro</td><td>December</td><td class="hintcell">duh-ZEM-broo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Lowercase, and "in" a month</span>
+      Write <span class="pt">em mar&ccedil;o</span>, <span class="pt">em agosto</span>, never March or August capitalised inside a sentence. To say something happens "in" a month, use <span class="pt">em</span>: <span class="pt">As f&eacute;rias s&atilde;o em agosto.</span> (The holidays are in August.)
+    </div>
+  </section>
+
+  <!-- ============ PART 5: DATES ============ -->
+  <section>
+    <div class="kicker">Part 5</div>
+    <h2>Writing and saying the date</h2>
+    <p>Portugal writes dates day first: <span class="en">DD/MM/YYYY</span>. So 15/03/2026 is the fifteenth of March 2026. The US order month-first is never used and would be misread, so always lead with the day.</p>
+
+    <h3>Cardinals for the day, not ordinals</h3>
+    <p>Unlike English "the fifteenth", Portuguese uses the plain counting number for the day: <span class="pt">quinze de mar&ccedil;o</span> (literally "fifteen of March"). The one exception is the first of the month, which is normally the ordinal <span class="pt">primeiro</span>: <span class="pt">primeiro de maio</span> (the first of May).</p>
+
+    <h3>The pattern</h3>
+    <p>Join the parts with <span class="pt">de</span>: <span class="en">day + de + month + de + year</span>. Read the year as one whole number.</p>
+
+    <h3>Reading the year</h3>
+    <p>The year is said as a single number, with <span class="pt">e</span> (and) before the final two digits: 2026 is <span class="pt">dois mil e vinte e seis</span>, and 1992 is <span class="pt">mil novecentos e noventa e dois</span>.</p>
+    <div class="card amber">
+      <span class="tag">A trap for English speakers</span>
+      Portuguese never splits the year into two pairs the way English says "nineteen eighty-five". It is always <span class="pt">mil novecentos e oitenta e cinco</span>, never dezanove oitenta e cinco. Resist the instinct to say 2026 as "twenty twenty-six"; say the whole number, <span class="pt">dois mil e vinte e seis</span>.
+    </div>
+
+    <div class="tbl-scroll">
+      <table>
+        <caption>Saying a date</caption>
+        <thead><tr><th>Written</th><th>Said</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>15/03/2026</td><td class="ptcell">quinze de mar&ccedil;o de dois mil e vinte e seis</td><td>15 March 2026</td></tr>
+          <tr><td>01/05/2026</td><td class="ptcell">primeiro de maio</td><td>1 May</td></tr>
+          <tr><td>1985</td><td class="ptcell">mil novecentos e oitenta e cinco</td><td>1985 (as one number)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Saying today's date: Estamos a&hellip;</span>
+      To say what today's date is, Portugal uses <span class="pt">Estamos a</span> plus the date, with the preposition <span class="pt">a</span> (not em). <span class="pt">Estamos a quinze de mar&ccedil;o.</span> means "It is the fifteenth of March." You will also hear <span class="pt">Hoje &eacute; dia quinze.</span> for "Today is the fifteenth."
+    </div>
+
+    <h3>Asking the date</h3>
+    <p>You need the questions as well as the answers. The common ones in Portugal:</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Asking about the day and date</caption>
+        <thead><tr><th>Portuguese</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">Que dia &eacute; hoje?</td><td>What day is it today?</td></tr>
+          <tr><td class="ptcell">A quantos estamos?</td><td>What is the date today? (literally "at how many are we")</td></tr>
+          <tr><td class="ptcell">Qual &eacute; a data?</td><td>What is the date?</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; dates</div>
+      <div class="line"><span class="ptx">Hoje &eacute; segunda-feira, quinze de mar&ccedil;o.</span><br><span class="enx">Today is Monday, the fifteenth of March.</span></div>
+      <div class="line"><span class="ptx">O meu anivers&aacute;rio &eacute; no dia seis de outubro.</span><br><span class="enx">My birthday is on the sixth of October.</span></div>
+      <div class="line"><span class="ptx">Nasci em mil novecentos e oitenta e tr&ecirc;s.</span><br><span class="enx">I was born in nineteen eighty-three.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 6: TELLING THE TIME ============ -->
+  <section>
+    <div class="kicker">Part 6</div>
+    <h2>Telling and asking the time</h2>
+    <p>Clock time uses the verb <span class="pt">ser</span> (to be), never <span class="pt">estar</span>. The verb agrees with the hour: singular for one o'clock, plural for everything else.</p>
+
+    <h3>&Eacute; for one, S&atilde;o for the rest</h3>
+    <div class="tbl-scroll">
+      <table>
+        <caption>The basic frame</caption>
+        <thead><tr><th>Time</th><th>Portuguese</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1:00</td><td class="ptcell">&Eacute; uma hora.</td><td>singular: one hour</td></tr>
+          <tr><td>2:00</td><td class="ptcell">S&atilde;o duas horas.</td><td>plural; note duas, feminine</td></tr>
+          <tr><td>3:00</td><td class="ptcell">S&atilde;o tr&ecirc;s horas.</td><td>plural</td></tr>
+          <tr><td>12:00 noon</td><td class="ptcell">&Eacute; meio-dia.</td><td>singular, its own word</td></tr>
+          <tr><td>12:00 midnight</td><td class="ptcell">&Eacute; meia-noite.</td><td>singular, its own word</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <span class="tag">Feminine hours</span>
+      Because <span class="pt">hora</span> is feminine, the number agrees: <span class="pt">uma</span> and <span class="pt">duas</span>, not um and dois. So 2:00 is <span class="pt">s&atilde;o duas</span>.
+    </div>
+
+    <h3>Minutes: e for past, menos or para for to</h3>
+    <p>For minutes after the hour, add them with <span class="pt">e</span>. For minutes before the next hour, Portugal uses either <span class="pt">menos</span> (less) or a <span class="pt">para</span> (to) construction. Both are correct; the choice is partly regional, with the north favouring <span class="pt">menos</span> and the south favouring <span class="pt">para</span>.</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Minutes past and to</caption>
+        <thead><tr><th>Time</th><th>Portuguese</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>3:15</td><td class="ptcell">S&atilde;o tr&ecirc;s e um quarto. / S&atilde;o tr&ecirc;s e quinze.</td><td>quarter past three</td></tr>
+          <tr><td>3:30</td><td class="ptcell">S&atilde;o tr&ecirc;s e meia.</td><td>half past three</td></tr>
+          <tr><td>3:20</td><td class="ptcell">S&atilde;o tr&ecirc;s e vinte.</td><td>twenty past three</td></tr>
+          <tr><td>3:45</td><td class="ptcell">S&atilde;o quatro menos um quarto.</td><td>quarter to four (menos)</td></tr>
+          <tr><td>3:45</td><td class="ptcell">&Eacute; um quarto para as quatro.</td><td>quarter to four (para)</td></tr>
+          <tr><td>3:00 sharp</td><td class="ptcell">S&atilde;o tr&ecirc;s em ponto.</td><td>three o'clock sharp</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Half is meia, not meio</span>
+      "Half past" is <span class="pt">e meia</span> (short for meia hora, half an hour), feminine to agree with hora. Do not say e meio for the clock.
+    </div>
+
+    <div class="card">
+      <span class="tag">No AM or PM</span>
+      Portuguese has no AM/PM. Add the part of day: <span class="pt">da manh&atilde;</span> (in the morning), <span class="pt">da tarde</span> (in the afternoon), <span class="pt">da noite</span> (at night), <span class="pt">da madrugada</span> (small hours). Timetables and formal speech use the 24-hour clock: <span class="pt">O comboio sai &agrave;s dezassete horas.</span> (The train leaves at 17:00.)
+    </div>
+
+    <h3>Reading a 24-hour timetable aloud</h3>
+    <p>Signs, schedules, and shop hours use the 24-hour clock, but people say the time in 12-hour periods. To convert, subtract twelve from any hour past noon and add the part of day.</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>24-hour written, 12-hour spoken</caption>
+        <thead><tr><th>On the sign</th><th>Said aloud</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>13h00</td><td class="ptcell">uma da tarde</td><td>one in the afternoon</td></tr>
+          <tr><td>15h30</td><td class="ptcell">tr&ecirc;s e meia da tarde</td><td>half past three in the afternoon</td></tr>
+          <tr><td>20h00</td><td class="ptcell">oito da noite</td><td>eight at night</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Asking the time</h3>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Asking what time it is</caption>
+        <thead><tr><th>Portuguese</th><th>English</th><th>Register</th></tr></thead>
+        <tbody>
+          <tr><td class="ptcell">Que horas s&atilde;o?</td><td>What time is it?</td><td>standard, use anywhere</td></tr>
+          <tr><td class="ptcell">Tem horas, por favor?</td><td>Do you have the time, please?</td><td>casual, polite to a stranger</td></tr>
+          <tr><td class="ptcell">A que horas&hellip;?</td><td>At what time does it&hellip;?</td><td>asking when something happens</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>"At" what time &mdash; the contraction &agrave;s</h3>
+    <p>To say an event happens <span class="en">at</span> a time, use <span class="pt">&agrave;s</span> (a + as) for plural hours and <span class="pt">&agrave;</span> for one o'clock: <span class="pt">&agrave;s tr&ecirc;s</span> (at three), <span class="pt">&agrave; uma</span> (at one), <span class="pt">ao meio-dia</span> (at noon).</p>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; time</div>
+      <div class="line"><span class="ptx">S&atilde;o quatro e meia da tarde.</span><br><span class="enx">It is half past four in the afternoon.</span></div>
+      <div class="line"><span class="ptx">A que horas abre a loja? &Agrave;s nove em ponto.</span><br><span class="enx">What time does the shop open? At nine sharp.</span></div>
+      <div class="line"><span class="ptx">O autocarro chega ao meio-dia.</span><br><span class="enx">The bus arrives at noon.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 7: PHONE NUMBERS ============ -->
+  <section>
+    <div class="kicker">Part 7</div>
+    <h2>Giving a phone number</h2>
+    <p>A Portuguese phone number has nine digits and a mobile always starts with 9. When reading a number aloud, Portugal tends to group the digits rather than rattle off every single one, often in threes following the written 9XX XXX XXX shape, and sometimes joining a pair into a single small number.</p>
+
+    <div class="card amber">
+      <span class="tag">Portugal vs Brazil</span>
+      Remember the six rule from Part 1. Brazil often says <span class="brz">meia</span> for six when reading numbers. Portugal keeps <span class="pt">seis</span>. Use <span class="pt">seis</span> for the digit 6 in a phone number.
+    </div>
+
+    <div class="card">
+      <span class="tag">Answering the phone</span>
+      In Portugal people answer with <span class="pt">Estou?</span> or <span class="pt">Estou sim?</span> (literally "I am?"), not the Brazilian <span class="brz">Al&ocirc;</span>. The masculine digit forms are standard: say <span class="pt">um</span> and <span class="pt">dois</span>, not uma and duas, for phone digits.
+    </div>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; phone numbers</div>
+      <div class="line"><span class="ptx">O meu n&uacute;mero &eacute; nove um dois, tr&ecirc;s quatro cinco, seis sete oito.</span><br><span class="enx">My number is 912 345 678.</span></div>
+      <div class="line"><span class="ptx">Qual &eacute; o seu n&uacute;mero de telem&oacute;vel?</span><br><span class="enx">What is your mobile number? (telem&oacute;vel, not the Brazilian celular)</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 8: PRICES ============ -->
+  <section>
+    <div class="kicker">Part 8</div>
+    <h2>Saying a price in euros</h2>
+    <p>Portugal uses the euro. The currency unit is the <span class="pt">euro</span> and the cents are <span class="pt">c&ecirc;ntimos</span>. To say a price, give the euros, then <span class="pt">e</span> (and), then the cents.</p>
+
+    <h3>The decimal comma</h3>
+    <p>This is a correctness point that trips up English speakers. Portugal writes the decimal with a <span class="en">comma</span>, not a point, and uses a point to group thousands. So a price tag reading <span class="pt">15,50&nbsp;&euro;</span> is fifteen euros and fifty cents, not fifteen thousand euros. The separators are the reverse of the English convention.</p>
+    <div class="card amber">
+      <span class="tag">Read the tag correctly</span>
+      English: 1,234.56 (comma for thousands, point for decimals). Portugal: <span class="pt">1.234,56</span> (point for thousands, comma for decimals). On a menu, <span class="pt">2,50&nbsp;&euro;</span> means two euros fifty, a normal coffee-and-pastry price, not a large sum.
+    </div>
+
+    <div class="tbl-scroll">
+      <table>
+        <caption>Saying prices</caption>
+        <thead><tr><th>Price</th><th>Portuguese</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>1,20 &euro;</td><td class="ptcell">um euro e vinte c&ecirc;ntimos</td><td>one euro twenty</td></tr>
+          <tr><td>2,50 &euro;</td><td class="ptcell">dois euros e cinquenta c&ecirc;ntimos</td><td>two euros fifty</td></tr>
+          <tr><td>14,50 &euro;</td><td class="ptcell">catorze euros e cinquenta c&ecirc;ntimos</td><td>fourteen euros fifty</td></tr>
+          <tr><td>18,00 &euro;</td><td class="ptcell">dezoito euros</td><td>eighteen euros</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <span class="tag">Asking the price</span>
+      <span class="pt">Quanto custa?</span> (How much does it cost?) for one thing, <span class="pt">Quanto custam?</span> for more than one. The answer often starts with <span class="pt">S&atilde;o&hellip;</span> or <span class="pt">Custa&hellip;</span>: <span class="pt">S&atilde;o dezoito euros.</span>
+    </div>
+
+    <div class="ex">
+      <div class="exlabel">Worked examples &mdash; prices</div>
+      <div class="line"><span class="ptx">Quanto custa o pequeno-almo&ccedil;o? S&atilde;o tr&ecirc;s euros e cinquenta.</span><br><span class="enx">How much is breakfast? Three euros fifty. (pequeno-almo&ccedil;o, not the Brazilian caf&eacute; da manh&atilde;)</span></div>
+      <div class="line"><span class="ptx">O bilhete de comboio custa vinte e dois euros e trinta c&ecirc;ntimos.</span><br><span class="enx">The train ticket costs twenty-two euros thirty.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ COMMON ERRORS ============ -->
+  <section>
+    <div class="kicker">Before the self-check</div>
+    <h2>Common slips to avoid</h2>
+    <p>These are the mistakes a learner makes most often with this material. Knowing them in advance is the fastest way to stop making them.</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Watch out for these</caption>
+        <thead><tr><th>Slip</th><th>Correct Portugal form</th></tr></thead>
+        <tbody>
+          <tr><td>Writing the Brazilian <span class="brz">dezesseis</span></td><td class="ptcell">dezasseis (with a)</td></tr>
+          <tr><td>Saying <em>e meio</em> for half past</td><td class="ptcell">e meia (feminine, agrees with hora)</td></tr>
+          <tr><td>Using <em>estar</em> for the time</td><td class="ptcell">ser: &Eacute; uma, S&atilde;o duas</td></tr>
+          <tr><td>Splitting the year into pairs (twenty twenty-six)</td><td class="ptcell">dois mil e vinte e seis (one number)</td></tr>
+          <tr><td>Reading 15,50 &euro; as a thousands figure</td><td class="ptcell">fifteen euros fifty (comma is the decimal)</td></tr>
+          <tr><td>Using an ordinal for a date (d&eacute;cimo quinto de mar&ccedil;o)</td><td class="ptcell">quinze de mar&ccedil;o (cardinal); only the 1st is primeiro</td></tr>
+          <tr><td>Saying <span class="brz">meia</span> for six in a phone number</td><td class="ptcell">seis (Portugal keeps the full word)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ SELF-CHECK ============ -->
+  <section>
+    <div class="kicker">Check yourself</div>
+    <h2>Self-check</h2>
+    <p>Write or say your answer in European Portuguese, then open the key. Spelling counts: this is where the Portugal forms are tested. The last items are applied tasks, the kind the CIPLE itself uses.</p>
+    <div class="check">
+      <ol>
+        <li>Write the number <span class="en">16</span> in words (Portugal form).</li>
+        <li>Write <span class="en">55</span> in words.</li>
+        <li>Give the ordinal for <span class="en">5th</span>, then say "the fifth floor".</li>
+        <li>Say <span class="en">"Today is Tuesday."</span></li>
+        <li>Say <span class="en">"On Mondays I work"</span> (habitual).</li>
+        <li>Say the date <span class="en">15/03/2026</span> in full, including the year.</li>
+        <li>Say <span class="en">"It is half past four in the afternoon."</span></li>
+        <li>Ask <span class="en">"What time does the shop open?"</span></li>
+        <li><strong>Applied:</strong> say your own phone number aloud, grouping the digits the Portugal way (and remember six is seis).</li>
+        <li><strong>Applied:</strong> a caf&eacute; receipt reads <span class="en">3,80 &euro;</span>. Say the price aloud in full.</li>
+      </ol>
+      <details class="answer">
+        <summary>Show answer key</summary>
+        <ol>
+          <li><span class="pt">dezasseis</span> (not dezesseis)</li>
+          <li><span class="pt">cinquenta e cinco</span></li>
+          <li><span class="pt">quinto</span>; <span class="pt">o quinto andar</span></li>
+          <li><span class="pt">Hoje &eacute; ter&ccedil;a-feira.</span></li>
+          <li><span class="pt">&Agrave; segunda trabalho.</span> (note the accent on &agrave;)</li>
+          <li><span class="pt">quinze de mar&ccedil;o de dois mil e vinte e seis</span></li>
+          <li><span class="pt">S&atilde;o quatro e meia da tarde.</span></li>
+          <li><span class="pt">A que horas abre a loja?</span></li>
+          <li>Example: <span class="pt">nove um dois, tr&ecirc;s quatro cinco, seis sete oito</span> (your own digits, six said as seis)</li>
+          <li><span class="pt">tr&ecirc;s euros e oitenta c&ecirc;ntimos</span></li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <div class="tools-note">
+    <h3>Drill this session</h3>
+    <p style="margin-bottom:0;">The existing toolkit tool that practises this session is <span class="toolname">numbers-time-dates</span>, which drills numbers, days, months, dates, and the clock. For sounding out the number, day, and month words, <span class="toolname">pronunciation</span> helps, and <span class="toolname">listening-trainer</span> lets you hear prices, dates, and times. No new tool is required for Session 4, and nothing in this guide was left unverified.</p>
+  </div>
+
+  <footer class="foot">
+    <span>European Portuguese &middot; Session 4 / 24</span>
+    <span class="credit">Built by Acadia and Alora Holve</span>
+  </footer>
+
+</main>
+
+<div class="print-footer">European Portuguese &middot; Session 4 / 24 &middot; Numbers, Days, Months, Dates, Telling Time</div>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gender & Agreement — European Portuguese Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;
+  --cream:#F5F1E6;--cream-deep:#ECE5D2;--ink:#0F1C2E;
+  --line:rgba(15,28,46,.14);--shadow:0 10px 40px rgba(15,28,46,.10);
+  --fem:#9A3B8E; /* a distinct accent for feminine, used sparingly */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(0,180,180,.07), transparent 55%),
+    radial-gradient(100% 70% at 0% 100%, rgba(180,100,10,.06), transparent 55%),
+    var(--cream);
+  color:var(--ink);font-family:"Lexend Deca",system-ui,sans-serif;
+  font-weight:400;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,32px) 80px}
+
+header.top{margin-bottom:28px}
+.eyebrow{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.04;letter-spacing:-.01em;color:var(--navy)}
+.lede{margin-top:12px;max-width:58ch;color:rgba(15,28,46,.74);font-weight:300;font-size:1.02rem}
+
+.topics{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
+.topic-btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.84rem;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.5);color:var(--navy);cursor:pointer;transition:all .16s ease;display:flex;align-items:center;gap:7px}
+.topic-btn:hover{border-color:var(--teal)}
+.topic-btn[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.topic-btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.topic-btn .n{font-size:.7rem;opacity:.7}
+
+details.teach{margin-bottom:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(0,180,180,.05),rgba(0,96,96,.03));overflow:hidden}
+details.teach summary{cursor:pointer;padding:15px 20px;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}
+details.teach summary::-webkit-details-marker{display:none}
+details.teach summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
+details.teach[open] summary::before{transform:rotate(90deg)}
+details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+.teach-body{padding:0 20px 18px;font-size:.94rem;color:rgba(15,28,46,.8);font-weight:300}
+.teach-body p{margin-bottom:9px}
+.teach-body strong{color:var(--navy);font-weight:600}
+.teach-body .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
+.teach-body .rule{margin-top:12px;padding:11px 14px;background:rgba(255,255,255,.55);border-left:3px solid var(--bright);border-radius:9px;font-size:.9rem}
+.teach-body .warn{margin-top:10px;padding:10px 14px;background:rgba(180,100,10,.08);border-left:3px solid var(--amber);border-radius:9px;font-size:.88rem}
+.teach-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+.teach-body th,.teach-body td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.teach-body th{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.teach-body td .end{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--amber)}
+
+.card{background:linear-gradient(180deg,#fff,#fffdf7);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,4vw,32px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--bright))}
+.task-tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.progress{margin-left:auto;font-size:.74rem;color:rgba(15,28,46,.5);letter-spacing:.04em;text-transform:none}
+.score{font-size:.74rem;color:rgba(15,28,46,.5);letter-spacing:.04em;text-transform:none;margin-left:10px}
+
+.prompt{margin-bottom:18px}
+.prompt-label{font-size:.78rem;color:rgba(15,28,46,.55);margin-bottom:6px;font-weight:500}
+.prompt-word{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.6rem,4.6vw,2.2rem);color:var(--navy);line-height:1.15}
+.prompt-en{font-size:.95rem;color:rgba(15,28,46,.6);margin-top:4px;font-weight:300}
+
+/* two-choice (o / a) */
+.binary{display:flex;gap:12px;margin-bottom:6px}
+.bin{flex:1;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.5rem;padding:18px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:all .14s ease}
+.bin:hover:not(:disabled){border-color:var(--bright);transform:translateY(-2px)}
+.bin:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.bin:disabled{cursor:default}
+.bin small{display:block;font-family:"Lexend Deca",sans-serif;font-weight:400;font-size:.72rem;color:rgba(15,28,46,.5);margin-top:4px}
+.bin.correct{border-color:var(--teal);background:rgba(0,96,96,.09);color:var(--teal)}
+.bin.wrong{border-color:var(--amber);background:rgba(180,100,10,.09);color:var(--amber)}
+
+/* multi-choice (agreement forms) */
+.options{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.opt{text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.1rem;color:var(--navy);transition:all .14s ease}
+.opt:hover:not(:disabled){border-color:var(--bright);transform:translateY(-1px)}
+.opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--teal);background:rgba(0,96,96,.08);color:var(--teal)}
+.opt.wrong{border-color:var(--amber);background:rgba(180,100,10,.08);color:var(--amber)}
+
+.feedback{margin-top:14px;font-size:.92rem;min-height:1.3em;line-height:1.45}
+.feedback.ok{color:var(--teal)}
+.feedback.no{color:var(--amber)}
+.feedback .why{display:block;margin-top:4px;color:rgba(15,28,46,.7);font-weight:300}
+.feedback .tag{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:6px;margin-left:6px}
+.tag.m{background:rgba(0,96,96,.12);color:var(--teal)}
+.tag.f{background:rgba(154,59,142,.14);color:var(--fem)}
+
+.controls{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+.btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.92rem;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;transition:all .15s ease}
+.btn-primary{background:var(--navy);color:var(--cream)}
+.btn-primary:hover:not(:disabled){background:#1a2d44}
+.btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.tip{font-size:.82rem;color:rgba(15,28,46,.55);margin-left:auto}
+
+details.guide{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.5);overflow:hidden}
+details.guide summary{cursor:pointer;padding:16px 20px;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
+details.guide[open] summary::before{transform:rotate(90deg)}
+details.guide summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+.guide-body{padding:0 20px 20px;font-size:.94rem;color:rgba(15,28,46,.78);font-weight:300}
+.guide-body p{margin-bottom:10px}
+.guide-body strong{color:var(--navy);font-weight:600}
+
+footer{margin-top:40px;text-align:center;font-size:.8rem;color:rgba(15,28,46,.45);font-weight:300}
+footer a{color:var(--teal);text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media (max-width:520px){.tip{margin-left:0;width:100%}.binary{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">European Portuguese Toolkit</div>
+    <h1>Gender &amp; Agreement</h1>
+    <p class="lede">Every noun is masculine or feminine, and the words around it must match. Learn to hear the gender, pick the right article, and make adjectives agree.</p>
+  </header>
+
+  <div class="topics" role="group" aria-label="Choose a skill">
+    <button class="topic-btn" data-topic="article" aria-pressed="true">o or a? <span class="n"></span></button>
+    <button class="topic-btn" data-topic="agree" aria-pressed="false">Make it agree <span class="n"></span></button>
+    <button class="topic-btn" data-topic="plural" aria-pressed="false">Plurals <span class="n"></span></button>
+  </div>
+
+  <details class="teach" id="teach"></details>
+
+  <div class="card" id="card" aria-live="polite"></div>
+
+  <details class="guide">
+    <summary>How to use this tool</summary>
+    <div class="guide-body">
+      <p>Open <strong>the short lesson</strong> first for the pattern you are drilling, then work the cards. The running score in the card header tracks the current set.</p>
+      <p><strong>o or a?</strong> shows a noun. Pick its article. The ending is a strong clue, but the exceptions are where the learning is, so the feedback names them.</p>
+      <p><strong>Make it agree</strong> gives a noun and an adjective; pick the adjective form that matches the noun in gender and number.</p>
+      <p><strong>Plurals</strong> drills turning a singular noun-plus-article into its plural. The rules group by ending.</p>
+      <p>Feedback marks gender with a small tag, teal for masculine and a separate colour for feminine, so the pattern builds visually over time.</p>
+    </div>
+  </details>
+
+  <footer>
+    European Portuguese study toolkit · aligned to CEFR A1/A2 · <a href="../../index.html">back to all tools</a>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   TEACHING NOTES
+===================================================================== */
+const TEACH={
+  article:{
+    title:"Reading the gender of a noun",
+    html:`
+      <p>Every Portuguese noun has a gender, even objects. The article tells you which: <span class="pt">o</span> for masculine, <span class="pt">a</span> for feminine. English has no equivalent, so this is pure memory work at first, with the endings as a strong guide.</p>
+      <table>
+        <tr><th>Ending</th><th>Usually</th><th>Example</th></tr>
+        <tr><td><span class="end">-o</span></td><td>masculine</td><td><span class="pt">o livro</span> the book</td></tr>
+        <tr><td><span class="end">-a</span></td><td>feminine</td><td><span class="pt">a mesa</span> the table</td></tr>
+        <tr><td><span class="end">-ção</span></td><td>feminine</td><td><span class="pt">a estação</span> the station</td></tr>
+        <tr><td><span class="end">-dade</span></td><td>feminine</td><td><span class="pt">a cidade</span> the city</td></tr>
+        <tr><td><span class="end">-agem</span></td><td>feminine</td><td><span class="pt">a viagem</span> the trip</td></tr>
+      </table>
+      <div class="warn"><strong>The traps.</strong> Some common words break the ending rule. <span class="pt">o dia</span> (day), <span class="pt">o mapa</span> (map), and <span class="pt">o problema</span> end in -a but are masculine. <span class="pt">a mão</span> (hand) and <span class="pt">a tribo</span> end otherwise but are feminine. Learn these as exceptions.</div>
+      <div class="rule">When you learn a new noun, learn it <strong>with its article</strong>: not <span class="pt">livro</span> but <span class="pt">o livro</span>. The article is part of the word in your memory.</div>`
+  },
+  agree:{
+    title:"Making adjectives agree",
+    html:`
+      <p>The adjective must match the noun in <strong>gender and number</strong>. It usually comes after the noun, and its ending shifts to agree.</p>
+      <table>
+        <tr><th></th><th>Singular</th><th>Plural</th></tr>
+        <tr><th>Masculine</th><td><span class="pt">o carro vermelho</span></td><td><span class="pt">os carros vermelhos</span></td></tr>
+        <tr><th>Feminine</th><td><span class="pt">a casa vermelha</span></td><td><span class="pt">as casas vermelhas</span></td></tr>
+      </table>
+      <div class="rule"><strong>Adjectives ending in -o</strong> have four forms: -o, -a, -os, -as. The article, noun, and adjective all line up: <span class="pt">as casas brancas</span>.</div>
+      <div class="warn"><strong>Adjectives ending in -e or a consonant</strong> do not change for gender, only for number. <span class="pt">grande</span> is the same for both: <span class="pt">o carro grande</span>, <span class="pt">a casa grande</span>, then <span class="pt">grandes</span> in the plural.</div>`
+  },
+  plural:{
+    title:"Making nouns plural",
+    html:`
+      <p>The article also changes: <span class="pt">o</span> becomes <span class="pt">os</span>, <span class="pt">a</span> becomes <span class="pt">as</span>. The noun ending follows a few rules by its last letter.</p>
+      <table>
+        <tr><th>Ends in</th><th>Rule</th><th>Example</th></tr>
+        <tr><td>vowel</td><td>add <span class="end">-s</span></td><td><span class="pt">o gato → os gatos</span></td></tr>
+        <tr><td><span class="end">-r, -z, -s</span></td><td>add <span class="end">-es</span></td><td><span class="pt">a flor → as flores</span></td></tr>
+        <tr><td><span class="end">-m</span></td><td>becomes <span class="end">-ns</span></td><td><span class="pt">o homem → os homens</span></td></tr>
+        <tr><td><span class="end">-al, -ol, -ul</span></td><td>drop -l, add <span class="end">-is</span></td><td><span class="pt">o animal → os animais</span></td></tr>
+      </table>
+      <div class="warn"><strong>-ão is the tricky one.</strong> It splits three ways: <span class="pt">a mão → as mãos</span>, <span class="pt">o pão → os pães</span>, <span class="pt">a estação → as estações</span>. The most common pattern is -ão to -ões, but learn the frequent words by heart.</div>`
+  }
+};
+
+/* =====================================================================
+   DATA
+   gender: "m" or "f". Verify forms against session vocabulary.
+===================================================================== */
+const NOUNS=[
+  {pt:"livro", en:"book", g:"m", why:"Ends in -o, the typical masculine ending."},
+  {pt:"mesa", en:"table", g:"f", why:"Ends in -a, the typical feminine ending."},
+  {pt:"casa", en:"house", g:"f", why:"Ends in -a, feminine."},
+  {pt:"carro", en:"car", g:"m", why:"Ends in -o, masculine."},
+  {pt:"estação", en:"station", g:"f", why:"The -ção ending is reliably feminine."},
+  {pt:"cidade", en:"city", g:"f", why:"The -dade ending is feminine."},
+  {pt:"dia", en:"day", g:"m", why:"A trap: ends in -a but is masculine. o dia."},
+  {pt:"mapa", en:"map", g:"m", why:"A trap: ends in -a but is masculine. o mapa."},
+  {pt:"problema", en:"problem", g:"m", why:"A trap: -ema words from Greek are masculine. o problema."},
+  {pt:"mão", en:"hand", g:"f", why:"A trap: ends in -ão but is feminine. a mão."},
+  {pt:"viagem", en:"trip", g:"f", why:"The -agem ending is feminine."},
+  {pt:"pão", en:"bread", g:"m", why:"Ends in -ão and is masculine here. o pão."},
+  {pt:"flor", en:"flower", g:"f", why:"a flor. Many -or nouns are feminine, though not all."},
+  {pt:"café", en:"coffee", g:"m", why:"o café. Masculine."},
+  {pt:"água", en:"water", g:"f", why:"a água. Feminine, despite the singular a-a clash in speech."},
+  {pt:"comboio", en:"train", g:"m", why:"o comboio. Masculine. The Portugal word for train."},
+];
+
+/* agreement: noun + adjective. options are the four candidate adj forms. */
+const AGREE=[
+  {art:"o", noun:"carro", en:"the red car", base:"vermelho", answer:"vermelho", options:["vermelho","vermelha","vermelhos","vermelhas"], note:"Masculine singular noun takes the -o form."},
+  {art:"a", noun:"casa", en:"the red house", base:"vermelho", answer:"vermelha", options:["vermelho","vermelha","vermelhos","vermelhas"], note:"Feminine singular noun takes the -a form."},
+  {art:"as", noun:"casas", en:"the white houses", base:"branco", answer:"brancas", options:["branco","branca","brancos","brancas"], note:"Feminine plural, so -as."},
+  {art:"os", noun:"livros", en:"the new books", base:"novo", answer:"novos", options:["novo","nova","novos","novas"], note:"Masculine plural, so -os."},
+  {art:"a", noun:"mesa", en:"the big table", base:"grande", answer:"grande", options:["grande","granda","grandes","grandos"], note:"grande ends in -e, so it does not change for gender. Singular stays grande."},
+  {art:"os", noun:"carros", en:"the big cars", base:"grande", answer:"grandes", options:["grande","granda","grandes","grandos"], note:"grande does not change for gender, but plural adds -s: grandes."},
+  {art:"a", noun:"cidade", en:"the beautiful city", base:"bonito", answer:"bonita", options:["bonito","bonita","bonitos","bonitas"], note:"Feminine singular, so -a."},
+  {art:"o", noun:"café", en:"the hot coffee", base:"quente", answer:"quente", options:["quente","quenta","quentes","quentos"], note:"quente ends in -e, no gender change. Singular stays quente."},
+];
+
+/* plurals: singular art+noun -> plural art+noun */
+const PLURAL=[
+  {sg:"o gato", pl:"os gatos", en:"the cat", rule:"Ends in a vowel, so add -s. o becomes os."},
+  {sg:"a flor", pl:"as flores", en:"the flower", rule:"Ends in -r, so add -es. a becomes as."},
+  {sg:"o homem", pl:"os homens", en:"the man", rule:"Ends in -m, which becomes -ns."},
+  {sg:"o animal", pl:"os animais", en:"the animal", rule:"Ends in -al, so drop -l and add -is."},
+  {sg:"a mão", pl:"as mãos", en:"the hand", rule:"This -ão word pluralises to -ãos. Learn it by heart."},
+  {sg:"o pão", pl:"os pães", en:"the bread", rule:"This -ão word pluralises to -ães. Learn it by heart."},
+  {sg:"a estação", pl:"as estações", en:"the station", rule:"The common -ão to -ões pattern."},
+  {sg:"a cidade", pl:"as cidades", en:"the city", rule:"Ends in a vowel, so add -s."},
+];
+
+/* ---------------- state ---------------- */
+let topic="article";
+let pool=[];let idx=0;let right=0;let done=0;
+
+const card=document.getElementById("card");
+const teach=document.getElementById("teach");
+
+const COUNTS={article:NOUNS.length,agree:AGREE.length,plural:PLURAL.length};
+document.querySelectorAll(".topic-btn").forEach(b=>{b.querySelector(".n").textContent=COUNTS[b.dataset.topic];});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+document.querySelectorAll(".topic-btn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    topic=b.dataset.topic;
+    document.querySelectorAll(".topic-btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.topic===topic?"true":"false"));
+    right=0;done=0;renderTeach();buildPool();render();
+  });
+});
+
+function renderTeach(){const t=TEACH[topic];teach.innerHTML=`<summary>The short lesson — ${t.title}</summary><div class="teach-body">${t.html}</div>`;}
+
+function buildPool(){
+  if(topic==="article")pool=shuffle(NOUNS);
+  else if(topic==="agree")pool=shuffle(AGREE);
+  else pool=shuffle(PLURAL);
+  idx=0;
+}
+
+const LABEL={article:"o or a?",agree:"Make it agree",plural:"Plurals"};
+
+function header(counter){
+  return `<div class="task-tag">${LABEL[topic]}<span class="progress">${counter}</span><span class="score">${right}/${done} correct</span></div>`;
+}
+
+function render(){
+  if(!pool.length)buildPool();
+  const item=pool[idx];
+  const counter=`${idx+1} / ${pool.length}`;
+  if(topic==="article")renderArticle(item,counter);
+  else if(topic==="agree")renderAgree(item,counter);
+  else renderPlural(item,counter);
+}
+
+function genTag(g){return g==="m"?`<span class="tag m">masculine</span>`:`<span class="tag f">feminine</span>`;}
+
+function renderArticle(item,counter){
+  card.innerHTML=`
+    ${header(counter)}
+    <div class="prompt">
+      <div class="prompt-label">Which article?</div>
+      <div class="prompt-word">___ ${item.pt}</div>
+      <div class="prompt-en">${item.en}</div>
+    </div>
+    <div class="binary" id="bin">
+      <button class="bin" data-v="m">o<small>masculine</small></button>
+      <button class="bin" data-v="f">a<small>feminine</small></button>
+    </div>
+    <div class="feedback" id="fb" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn btn-primary" id="next" style="display:none">Next</button>
+      <span class="tip">The ending is a clue. The traps are the lesson.</span>
+    </div>`;
+  const fb=document.getElementById("fb");
+  let answered=false;
+  document.querySelectorAll("#bin .bin").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(answered)return;answered=true;done++;
+      const ok=b.dataset.v===item.g;if(ok)right++;
+      document.querySelectorAll("#bin .bin").forEach(x=>{
+        x.disabled=true;
+        if(x.dataset.v===item.g)x.classList.add("correct");
+      });
+      if(!ok)b.classList.add("wrong");
+      fb.className="feedback "+(ok?"ok":"no");
+      const correctArt=item.g==="m"?"o":"a";
+      fb.innerHTML=`${ok?"Correto.":"Not quite."} It is <strong>${correctArt} ${item.pt}</strong> ${genTag(item.g)}<span class="why">${item.why}</span>`;
+      showNext();
+    });
+  });
+}
+
+function renderAgree(item,counter){
+  const opts=shuffle(item.options);
+  card.innerHTML=`
+    ${header(counter)}
+    <div class="prompt">
+      <div class="prompt-label">Complete the phrase</div>
+      <div class="prompt-word">${item.art} ${item.noun} ____</div>
+      <div class="prompt-en">${item.en} · base form: ${item.base}</div>
+    </div>
+    <div class="options" id="opts">
+      ${opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join("")}
+    </div>
+    <div class="feedback" id="fb" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn btn-primary" id="next" style="display:none">Next</button>
+      <span class="tip">Match gender and number.</span>
+    </div>`;
+  const fb=document.getElementById("fb");
+  let answered=false;
+  document.querySelectorAll("#opts .opt").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(answered)return;answered=true;done++;
+      const ok=b.dataset.v===item.answer;if(ok)right++;
+      document.querySelectorAll("#opts .opt").forEach(x=>{
+        x.disabled=true;
+        if(x.dataset.v===item.answer)x.classList.add("correct");
+      });
+      if(!ok)b.classList.add("wrong");
+      fb.className="feedback "+(ok?"ok":"no");
+      fb.innerHTML=`${ok?"Correto.":"Not quite."} <strong>${item.art} ${item.noun} ${item.answer}</strong><span class="why">${item.note}</span>`;
+      showNext();
+    });
+  });
+}
+
+function renderPlural(item,counter){
+  // build distractors by lightly mangling the correct plural
+  const correct=item.pl;
+  const distractors=makePluralDistractors(item);
+  const opts=shuffle([correct,...distractors]);
+  card.innerHTML=`
+    ${header(counter)}
+    <div class="prompt">
+      <div class="prompt-label">Make it plural</div>
+      <div class="prompt-word">${item.sg}</div>
+      <div class="prompt-en">${item.en}</div>
+    </div>
+    <div class="options" id="opts">
+      ${opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join("")}
+    </div>
+    <div class="feedback" id="fb" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn btn-primary" id="next" style="display:none">Next</button>
+      <span class="tip">The article changes too.</span>
+    </div>`;
+  const fb=document.getElementById("fb");
+  let answered=false;
+  document.querySelectorAll("#opts .opt").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(answered)return;answered=true;done++;
+      const ok=b.dataset.v===correct;if(ok)right++;
+      document.querySelectorAll("#opts .opt").forEach(x=>{
+        x.disabled=true;
+        if(x.dataset.v===correct)x.classList.add("correct");
+      });
+      if(!ok)b.classList.add("wrong");
+      fb.className="feedback "+(ok?"ok":"no");
+      fb.innerHTML=`${ok?"Correto.":"Not quite."} <strong>${correct}</strong><span class="why">${item.rule}</span>`;
+      showNext();
+    });
+  });
+}
+
+function makePluralDistractors(item){
+  const [art,noun]=item.pl.split(" ");
+  const sgArt=item.sg.split(" ")[0];
+  const sgNoun=item.sg.split(" ")[1];
+  const set=new Set();
+  // wrong: naive +s on singular noun, keep right article
+  set.add(`${art} ${sgNoun}s`);
+  // wrong: right plural noun but unchanged singular article
+  set.add(`${sgArt} ${noun}`);
+  // wrong: naive -es everywhere
+  set.add(`${art} ${sgNoun}es`);
+  set.delete(item.pl);
+  return [...set].slice(0,2);
+}
+
+function showNext(){
+  const n=document.getElementById("next");
+  n.style.display="inline-block";
+  n.addEventListener("click",advance);
+  // refresh score in header
+  document.querySelector(".score").textContent=`${right}/${done} correct`;
+}
+
+function advance(){idx++;if(idx>=pool.length)buildPool();render();}
+
+/* init */
+renderTeach();buildPool();render();
+</script>
+</body>
+</html>
