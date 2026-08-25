@@ -3,6 +3,21 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-24 — Correction to the palette claim in the entry below
+- The correction dated 24 August states that the verb trainer and its instructions
+  page share a palette variant used nowhere else in this repository. That is not
+  true and is withdrawn. Seven files carry --ink #1B2733 and --line #DBD3C4: the
+  conjugation guide, flashcards, prepositions, pronunciation, ser-estar, the verb
+  trainer, and the verb trainer's instructions page.
+- Those values are the earlier house palette for the tools, against #14202E and
+  #DCD6C7 in the study guides. The tools differing from the guides is a house-style
+  matter for the tool pass, not evidence that anything came from elsewhere.
+- The conclusion of that correction is unchanged. Every HTML file in this repository
+  was written for this project. What settled it was the owner's own account of how
+  the material was built, not the palette.
+- Both earlier entries stay as written. This project corrects the record forward
+  rather than editing what was already published.
+
 ## 2026-08-24 — Session 4
 - Conformed Session 4 to house style: American spelling in seven places, and the
   three practice tools named in the guide are now links.
