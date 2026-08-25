@@ -3,6 +3,35 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-24 — Session 4
+- Conformed Session 4 to house style: American spelling in seven places, and the
+  three practice tools named in the guide are now links.
+- Split the single answer key into ten per-item reveals, matching the pattern
+  already used in Sessions 1, 5, 8, 15, 17, 18 and 19.
+- Removed a claim that nothing in the guide was left unverified, which
+  CONTRIBUTORS.md contradicts. It sat in the tools note rather than the footer,
+  where the same claim was found in Sessions 1 and 2.
+- Removed an unsourced claim that the choice between menos and para for telling
+  the time is regional, north against south. Both forms are correct and both are
+  kept; only the geographic claim is gone.
+- Removed a claim that Portuguese speakers sometimes join a pair of digits when
+  reading a phone number, which the guide gave no example of.
+- Added a cultural note on how dates are written in Portugal and on the national
+  and municipal feriados.
+- Accessibility: amber colored text in four places and is now teal on the Part
+  labels and the amber card labels, and navy on the Brazilian-form pills and the
+  digits in the number grid, where teal would have contradicted the guide's own
+  legend. Amber keeps every border, the dashed swatch and the reveal marker.
+- Standardized the self-check labels to the Sessions 1 and 3 form: a Self-check
+  label over a Test yourself heading.
+- CEFR-ALIGNMENT.md now records that Session 4 also gives phone numbers and euro
+  prices, with Session 11 covering shopping and prices in full. The file had
+  credited prices to Session 11 alone while Session 4 was already teaching them.
+- The answer key now prints. Printed on 25 August with the key closed, the ten
+  questions appeared and every answer was missing. No CSS rule can open a closed
+  reveal, so the guide now carries a short script that opens them for printing
+  and restores the reader's state after. Four dead CSS declarations removed.
+
 ## 2026-08-24 — Correction to the 23 August entry
 - The 23 August entry stated that tools/verb-trainer/index.html was a practice tool
   from an outside course. That is incorrect and is withdrawn. There was no outside

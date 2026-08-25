@@ -75,7 +75,7 @@
     font-weight: 700;
     font-size: .76rem;
     letter-spacing: .12em;
-    color: var(--amber);
+    color: var(--teal);
     text-transform: uppercase;
   }
   h2 {
@@ -101,7 +101,7 @@
   strong { font-weight: 600; }
   /* meaning cues */
   .pt { color: var(--teal); font-weight: 500; }          /* the Portuguese form to learn */
-  .en { color: var(--navy); font-weight: 600; }          /* emphasised English term */
+  .en { color: var(--navy); font-weight: 600; }          /* emphasized English term */
   .hint { color: var(--muted); font-style: italic; }     /* pronunciation hint */
 
   /* ---- Brazilian-form pill: outlined amber, BR text prefix ---- */
@@ -110,7 +110,7 @@
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 500;
     font-size: .82rem;
-    color: var(--amber);
+    color: var(--navy);
     border: 1px solid var(--amber);
     border-radius: 999px;
     padding: 1px 9px 1px 7px;
@@ -139,7 +139,7 @@
     display: block;
     margin-bottom: 4px;
   }
-  .card.amber .tag { color: var(--amber); }
+  .card.amber .tag { color: var(--teal); }
 
   /* ---- Legend box ---- */
   .legend {
@@ -213,7 +213,7 @@
   .numcell .d {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    color: var(--amber);
+    color: var(--navy);
     font-size: 1rem;
   }
   .numcell .w { color: var(--teal); font-weight: 500; font-size: .9rem; }
@@ -266,6 +266,10 @@
   details.answer summary::before { content: "\25B8  "; color: var(--amber); }
   details.answer[open] summary::before { content: "\25BE  "; }
   details.answer ol { margin-top: 11px; }
+  /* per-item reveals inside the self-check sit tight under their question */
+  .check li details.answer { margin-top: 5px; border-top: none; padding-top: 0; }
+  .check li details.answer summary { font-size: .88rem; font-weight: 500; }
+  .check li details.answer .key { margin-top: 5px; font-size: .95rem; }
 
   /* ---- Tools note: transparent, teal left edge, teal heading ---- */
   .tools-note {
@@ -278,6 +282,10 @@
   }
   .tools-note h3 { color: var(--teal); margin: 0 0 6px; }
   .tools-note .toolname { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--navy); }
+  .tools-note a.toolname { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+  .tools-note a.toolname:focus-visible, details.answer summary:focus-visible, a[href]:focus-visible {
+    outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 3px;
+  }
 
   footer.foot {
     border-top: 1px solid var(--line);
@@ -326,7 +334,6 @@
     details.answer > summary { display: none; }
     details.answer[open] > summary, details.answer > summary { display: none; }
     details.answer { display: block; }
-    details.answer:not([open]) > *:not(summary) { display: revert; }
     h2, h3 { page-break-after: avoid; }
     .card, .ex, .check, .tools-note, .legend, tr, .line, .quiz-item { page-break-inside: avoid; }
     thead { display: table-header-group; }
@@ -345,7 +352,6 @@
     footer.foot { border-top: .5pt solid #999; }
   }
   /* Make all answer keys print fully open regardless of screen state */
-  @media print { details.answer[open], details.answer { } details.answer > *:not(summary){display:block !important;} }
 </style>
 </head>
 <body>
@@ -374,11 +380,11 @@
     </div>
 
     <div class="legend">
-      <h3>What the colours mean</h3>
+      <h3>What the colors mean</h3>
       <ul>
         <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="pt">teal text</span> is the Portuguese form to learn and use.</span></li>
-        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>an amber pill with a <span class="brz">tag</span> marks a Brazilian form to recognise but not use.</span></li>
-        <li><span class="swatch sw-navy" aria-hidden="true"></span><span><span class="en">bold navy</span> is an emphasised English term.</span></li>
+        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>an amber pill with a <span class="brz">tag</span> marks a Brazilian form to recognize but not use.</span></li>
+        <li><span class="swatch sw-navy" aria-hidden="true"></span><span><span class="en">bold navy</span> is an emphasized English term.</span></li>
         <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">grey italic</span> is a pronunciation hint for an American English ear.</span></li>
       </ul>
     </div>
@@ -397,7 +403,7 @@
 
     <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
     <div class="ref-table">
-    <h3>Zero to fifteen &mdash; memorise these</h3>
+    <h3>Zero to fifteen &mdash; memorize these</h3>
     <div class="numgrid">
       <div class="numcell"><span class="d">0</span><br><span class="w">zero</span></div>
       <div class="numcell"><span class="d">1</span><br><span class="w">um / uma</span></div>
@@ -653,6 +659,12 @@
       </table>
     </div>
 
+    <div class="card">
+      <span class="tag">Cultural note &mdash; datas e feriados</span>
+      <p style="margin-bottom:8px;"><span class="pt">Em Portugal escreve-se primeiro o dia e depois o m&ecirc;s: 25/04/1974. O dia 25 de abril &eacute; feriado nacional e celebra a Revolu&ccedil;&atilde;o dos Cravos. Outros feriados nacionais s&atilde;o o 10 de junho, Dia de Portugal, e o 1 de dezembro, Dia da Restaura&ccedil;&atilde;o da Independ&ecirc;ncia. Cada cidade tem tamb&eacute;m o seu feriado municipal: no Porto &eacute; o dia 24 de junho, dia de S&atilde;o Jo&atilde;o.</span></p>
+      <p style="margin-bottom:0;">In Portugal the day is written before the month: 25/04/1974. The 25th of April is a national holiday and marks the Carnation Revolution. Other national holidays are the 10th of June, Portugal Day, and the 1st of December, Restoration of Independence Day. Each city also has its own municipal holiday: in Porto it is the 24th of June, Saint John's day.</p>
+    </div>
+
     <div class="ex">
       <div class="exlabel">Worked examples &mdash; dates</div>
       <div class="line"><span class="ptx">Hoje &eacute; segunda-feira, quinze de mar&ccedil;o.</span><br><span class="enx">Today is Monday, the fifteenth of March.</span></div>
@@ -687,7 +699,7 @@
     </div>
 
     <h3>Minutes: e for past, menos or para for to</h3>
-    <p>For minutes after the hour, add them with <span class="pt">e</span>. For minutes before the next hour, Portugal uses either <span class="pt">menos</span> (less) or a <span class="pt">para</span> (to) construction. Both are correct; the choice is partly regional, with the north favouring <span class="pt">menos</span> and the south favouring <span class="pt">para</span>.</p>
+    <p>For minutes after the hour, add them with <span class="pt">e</span>. For minutes before the next hour, Portugal uses either <span class="pt">menos</span> (less) or a <span class="pt">para</span> (to) construction. Both are used in Portugal and both are correct, so learn to recognize each and pick whichever you find easier to say.</p>
     <div class="tbl-scroll">
       <table>
         <caption>Minutes past and to</caption>
@@ -755,7 +767,7 @@
   <section>
     <div class="kicker">Part 7</div>
     <h2>Giving a phone number</h2>
-    <p>A Portuguese phone number has nine digits and a mobile always starts with 9. When reading a number aloud, Portugal tends to group the digits rather than rattle off every single one, often in threes following the written 9XX XXX XXX shape, and sometimes joining a pair into a single small number.</p>
+    <p>A Portuguese phone number has nine digits and a mobile always starts with 9. When reading a number aloud, Portugal tends to group the digits rather than rattle off every single one, usually in threes following the written 9XX XXX XXX shape.</p>
 
     <div class="card amber">
       <span class="tag">Portugal vs Brazil</span>
@@ -836,44 +848,49 @@
 
   <!-- ============ SELF-CHECK ============ -->
   <section>
-    <div class="kicker">Check yourself</div>
-    <h2>Self-check</h2>
+    <div class="kicker">Self-check</div>
+    <h2>Test yourself</h2>
     <p>Write or say your answer in European Portuguese, then open the key. Spelling counts: this is where the Portugal forms are tested. The last items are applied tasks, the kind the CIPLE itself uses.</p>
     <div class="check">
       <ol>
-        <li>Write the number <span class="en">16</span> in words (Portugal form).</li>
-        <li>Write <span class="en">55</span> in words.</li>
-        <li>Give the ordinal for <span class="en">5th</span>, then say "the fifth floor".</li>
-        <li>Say <span class="en">"Today is Tuesday."</span></li>
-        <li>Say <span class="en">"On Mondays I work"</span> (habitual).</li>
-        <li>Say the date <span class="en">15/03/2026</span> in full, including the year.</li>
-        <li>Say <span class="en">"It is half past four in the afternoon."</span></li>
-        <li>Ask <span class="en">"What time does the shop open?"</span></li>
-        <li><strong>Applied:</strong> say your own phone number aloud, grouping the digits the Portugal way (and remember six is seis).</li>
-        <li><strong>Applied:</strong> a caf&eacute; receipt reads <span class="en">3,80 &euro;</span>. Say the price aloud in full.</li>
+        <li>Write the number <span class="en">16</span> in words (Portugal form).
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">dezasseis</span> (not dezesseis)</div></details>
+        </li>
+        <li>Write <span class="en">55</span> in words.
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">cinquenta e cinco</span></div></details>
+        </li>
+        <li>Give the ordinal for <span class="en">5th</span>, then say "the fifth floor".
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">quinto</span>; <span class="pt">o quinto andar</span></div></details>
+        </li>
+        <li>Say <span class="en">"Today is Tuesday."</span>
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">Hoje &eacute; ter&ccedil;a-feira.</span></div></details>
+        </li>
+        <li>Say <span class="en">"On Mondays I work"</span> (habitual).
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">&Agrave; segunda trabalho.</span> (note the accent on &agrave;)</div></details>
+        </li>
+        <li>Say the date <span class="en">15/03/2026</span> in full, including the year.
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">quinze de mar&ccedil;o de dois mil e vinte e seis</span></div></details>
+        </li>
+        <li>Say <span class="en">"It is half past four in the afternoon."</span>
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">S&atilde;o quatro e meia da tarde.</span></div></details>
+        </li>
+        <li>Ask <span class="en">"What time does the shop open?"</span>
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">A que horas abre a loja?</span></div></details>
+        </li>
+        <li><strong>Applied:</strong> say your own phone number aloud, grouping the digits the Portugal way (and remember six is seis).
+          <details class="answer"><summary>Show answer</summary><div class="key">Example: <span class="pt">nove um dois, tr&ecirc;s quatro cinco, seis sete oito</span> (your own digits, six said as seis)</div></details>
+        </li>
+        <li><strong>Applied:</strong> a caf&eacute; receipt reads <span class="en">3,80 &euro;</span>. Say the price aloud in full.
+          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">tr&ecirc;s euros e oitenta c&ecirc;ntimos</span></div></details>
+        </li>
       </ol>
-      <details class="answer">
-        <summary>Show answer key</summary>
-        <ol>
-          <li><span class="pt">dezasseis</span> (not dezesseis)</li>
-          <li><span class="pt">cinquenta e cinco</span></li>
-          <li><span class="pt">quinto</span>; <span class="pt">o quinto andar</span></li>
-          <li><span class="pt">Hoje &eacute; ter&ccedil;a-feira.</span></li>
-          <li><span class="pt">&Agrave; segunda trabalho.</span> (note the accent on &agrave;)</li>
-          <li><span class="pt">quinze de mar&ccedil;o de dois mil e vinte e seis</span></li>
-          <li><span class="pt">S&atilde;o quatro e meia da tarde.</span></li>
-          <li><span class="pt">A que horas abre a loja?</span></li>
-          <li>Example: <span class="pt">nove um dois, tr&ecirc;s quatro cinco, seis sete oito</span> (your own digits, six said as seis)</li>
-          <li><span class="pt">tr&ecirc;s euros e oitenta c&ecirc;ntimos</span></li>
-        </ol>
-      </details>
     </div>
   </section>
 
   <!-- ============ TOOLS ============ -->
   <div class="tools-note">
     <h3>Drill this session</h3>
-    <p style="margin-bottom:0;">The existing toolkit tool that practises this session is <span class="toolname">numbers-time-dates</span>, which drills numbers, days, months, dates, and the clock. For sounding out the number, day, and month words, <span class="toolname">pronunciation</span> helps, and <span class="toolname">listening-trainer</span> lets you hear prices, dates, and times. No new tool is required for Session 4, and nothing in this guide was left unverified.</p>
+    <p style="margin-bottom:0;">The existing toolkit tool that practices this session is <a class="toolname" href="../tools/numbers-time-dates/">numbers-time-dates</a>, which drills numbers, days, months, dates, and the clock. For sounding out the number, day, and month words, <a class="toolname" href="../tools/pronunciation/">pronunciation</a> helps, and <a class="toolname" href="../tools/listening-trainer/">listening-trainer</a> lets you hear prices, dates, and times. No new tool is required for Session 4.</p>
   </div>
 
   <footer class="foot">
@@ -884,6 +901,35 @@
 </main>
 
 <div class="print-footer">European Portuguese &middot; Session 4 / 24 &middot; Numbers, Days, Months, Dates, Telling Time</div>
+
+
+<script>
+/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
+   cannot be opened by CSS in any browser, so the keys printed blank. This opens
+   every key when a print begins and restores the reader's own state afterward. */
+(function () {
+  var opened = [];
+  function expand() {
+    opened = [];
+    var all = document.querySelectorAll("details");
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
+    }
+  }
+  function restore() {
+    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
+    opened = [];
+  }
+  window.addEventListener("beforeprint", expand);
+  window.addEventListener("afterprint", restore);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+})();
+</script>
 
 </body>
 </html>

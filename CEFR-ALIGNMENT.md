@@ -23,9 +23,9 @@ person speaks slowly and helps.
 | 1 | Sounds, alphabet, sound rules, greetings, classroom language | Recognizing and producing the sounds; greeting and taking leave |
 | 2 | Subject pronouns, ser and estar, countries and nationalities | Saying who you are and where you are from. Introduces `estar a` + infinitive as a set phrase for a self-introduction; session 14 covers it in full |
 | 3 | Articles, gender, noun plurals | The grammatical base everything else rests on |
-| 4 | Numbers, days, months, dates, telling time | Numbers, dates, and clock time |
-| 5 | Present tense, regular verbs | Talking about what you do |
-| 6 | Ter, ir, core irregular verbs, possessives | The high-frequency irregulars; saying what you have |
+| 4 | Numbers, days, months, dates, telling time | Numbers, dates, and clock time. Also gives phone numbers and euro prices as everyday uses of number; session 11 covers shopping and prices in full |
+| 5 | Present tense, regular verbs | Talking about what you do. Also introduces negation with não and yes/no questions by intonation, which session 14 reviews |
+| 6 | Ter, ir, core irregular verbs, possessives | The high-frequency irregulars; saying what you have. Also gives the near future with ir + infinitive, which session 20 covers in full |
 | 7 | Prepositions and the contractions | Place and direction, and the Portugal contracted forms |
 | 8 | Family, physical description, ser / estar / ter for description | Describing people you know |
 | 9 | Daily routine, reflexive verbs, frequency adverbs | Describing habits and routine |
