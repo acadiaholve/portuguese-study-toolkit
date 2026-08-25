@@ -15,7 +15,7 @@
     --cream: #F6F2E9;
     --paper: #FBF9F4;
     --ink: #14202E;
-    --grey: #4A5A66;
+    --muted: #4A5A66;
     --line: #DCD6C7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,7 +61,7 @@
     color: var(--navy);
     margin-bottom: 0.6rem;
   }
-  .hero .sub { font-weight: 300; font-size: 1.02rem; color: var(--grey); max-width: 62ch; }
+  .hero .sub { font-weight: 300; font-size: 1.02rem; color: var(--muted); max-width: 62ch; }
 
   h2 {
     font-family: 'Space Grotesk', sans-serif;
@@ -85,11 +85,11 @@
   /* Inline meaning cues */
   .pt { color: var(--teal); font-weight: 500; }
   strong, .en-term { font-weight: 600; color: var(--navy); }
-  .pron { font-style: italic; color: var(--grey); }
+  .pron { font-style: italic; color: var(--muted); }
   .brz {
     display: inline-block;
     border: 1px solid var(--amber);
-    color: var(--amber);
+    color: var(--navy);
     border-radius: 999px;
     padding: 0.02rem 0.5rem;
     font-size: 0.86rem;
@@ -118,7 +118,7 @@
   .sw-teal { border: 2px solid var(--teal); }
   .sw-amber { border: 2px dashed var(--amber); }
   .sw-navy { border: 2px dotted var(--navy); }
-  .sw-grey { border: 2px double var(--grey); }
+  .sw-grey { border: 2px double var(--muted); }
 
   /* Callout cards: transparent, 1px line border, 4px colored left edge */
   .card {
@@ -140,7 +140,7 @@
     color: var(--teal);
     margin-bottom: 0.35rem;
   }
-  .card.amber .label { color: var(--amber); }
+  .card.amber .label { color: var(--teal); }
 
   /* Tables: transparent, navy headers, deep-teal bottom border, no fill, no zebra */
   table {
@@ -175,11 +175,11 @@
     color: var(--ink);
   }
   .verb-table td:first-child { font-weight: 500; color: var(--navy); }
-  .verb-table .ending { color: var(--amber); font-weight: 600; }
+  .verb-table .ending { color: var(--teal); font-weight: 600; }
 
   .ref-hint {
     font-size: 0.82rem;
-    color: var(--grey);
+    color: var(--muted);
     font-style: italic;
     margin: 1.4rem 0 0.2rem;
   }
@@ -192,7 +192,7 @@
     margin: 0.6rem 0;
     font-size: 0.99rem;
   }
-  .ex .en { display: block; color: var(--grey); font-size: 0.9rem; margin-top: 0.2rem; }
+  .ex .en { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
   .ex b { color: var(--teal); font-weight: 600; }
 
   /* Self-check */
@@ -239,13 +239,18 @@
   ul.clean li { margin-bottom: 0.45rem; }
 
   a { color: var(--teal); }
+  a:focus-visible, details summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
   footer.guide-footer {
     margin-top: 3rem;
     padding-top: 1.3rem;
     border-top: 1px solid var(--line);
     font-size: 0.86rem;
-    color: var(--grey);
+    color: var(--muted);
   }
   footer.guide-footer .credit { color: var(--navy); font-weight: 500; }
 
@@ -267,6 +272,7 @@
     td, th { padding: 0.3rem 0.5rem; }
     details.answer[open] .ans, details.answer .ans { padding: 0 0.5rem 0.4rem; }
     details.answer summary { display: none; }
+    /* answer keys print in full whether or not the reader opened them */
     details.answer .ans::before { content: attr(data-q) "  \2192  "; color: #000; font-weight: 400; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .ref-hint { display: none; }
@@ -275,7 +281,7 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       font-size: 8pt;
-      color: var(--grey);
+      color: var(--muted);
       border-top: 0.5pt solid var(--line);
       padding-top: 2pt;
     }
@@ -305,8 +311,8 @@
     <h3>What the colors mean</h3>
     <ul>
       <li><span class="swatch sw-teal"></span><span><span class="pt">teal text</span> = the Portuguese form to learn.</span></li>
-      <li><span class="swatch sw-amber"></span><span>an amber pill such as <span class="brz">café da manhã</span> = a Brazilian form to recognise but not use.</span></li>
-      <li><span class="swatch sw-navy"></span><span><span class="en-term">bold navy</span> = an emphasised English term.</span></li>
+      <li><span class="swatch sw-amber"></span><span>an amber pill such as <span class="brz">café da manhã</span> = a Brazilian form to recognize but not use.</span></li>
+      <li><span class="swatch sw-navy"></span><span><span class="en-term">bold navy</span> = an emphasized English term.</span></li>
       <li><span class="swatch sw-grey"></span><span><span class="pron">grey italic</span> = a pronunciation hint for an American ear.</span></li>
     </ul>
   </div>
@@ -375,7 +381,7 @@
   </div>
 
   <div class="card">
-    <span class="label">The shortcut worth memorising</span>
+    <span class="label">The shortcut worth memorizing</span>
     The <span class="pt">-er</span> and <span class="pt">-ir</span> families share every present-tense ending except one. The only difference is the <span class="pt">nós</span> form: <span class="pt">com<strong>emos</strong></span> versus <span class="pt">part<strong>imos</strong></span>. Learn that single contrast and you have both families.
   </div>
 
@@ -396,7 +402,13 @@
 
   <div class="card">
     <span class="label">The error to never make</span>
-    <span class="pt">Você</span> and <span class="pt">o senhor</span> use the <span class="pt">ele/ela</span> form. The form <span class="pt">você falas</span> is wrong. When in doubt with someone you do not know, use <span class="pt">você</span> or <span class="pt">o senhor</span> plus the third-person form, which is the safer, more polite choice.
+    <span class="pt">Você</span> and <span class="pt">o senhor</span> use the <span class="pt">ele/ela</span> form. The form <span class="pt">você falas</span> is wrong. With someone you do not know, the safe choice in Portugal is <span class="pt">o senhor</span> or <span class="pt">a senhora</span> plus the third-person form. <span class="pt">Você</span> is more variable in Portugal than most textbooks suggest, and some speakers hear it as cold or too direct, so avoiding it with a stranger costs you nothing.
+  </div>
+
+  <div class="card">
+    <span class="label">Cultural note &mdash; como se trata as pessoas</span>
+    <p style="margin-bottom:0.5rem;"><span class="pt">Em Portugal, muitas vezes n&atilde;o se usa pronome nenhum. Em vez de dizer <em>voc&ecirc; quer um caf&eacute;?</em>, as pessoas dizem <em>A Maria quer um caf&eacute;?</em>, com o nome, ou <em>Quer um caf&eacute;?</em>, s&oacute; com o verbo. Numa loja ou num caf&eacute;, ouve-se <em>O senhor deseja?</em> ou <em>A senhora j&aacute; foi atendida?</em>. O verbo na terceira pessoa faz todo o trabalho.</span></p>
+    <p style="margin-bottom:0;">In Portugal people often use no pronoun at all. Instead of saying <em>voc&ecirc; quer um caf&eacute;?</em>, they use the person's name, <em>A Maria quer um caf&eacute;?</em>, or just the verb, <em>Quer um caf&eacute;?</em>. In a shop or a caf&eacute; you will hear <em>O senhor deseja?</em> or <em>A senhora j&aacute; foi atendida?</em>. The third-person verb does all the work, which is exactly the form you have just learned.</p>
   </div>
 
   <h2>4. The pronoun is optional</h2>
@@ -415,7 +427,7 @@
   <div class="ex">Falas português? <b>Não, não falo.</b><span class="en">Do you speak Portuguese? No, I do not.</span></div>
 
   <h3>Asking a yes/no question: same words, rising voice</h3>
-  <p>A yes/no question in Portugal Portuguese uses the same word order as a statement. You do not flip anything and you do not add a helper word. In speech you simply raise your pitch at the end, and in writing you add a question mark. There is no opening mark.</p>
+  <p>A yes/no question in European Portuguese uses the same word order as a statement. You do not flip anything and you do not add a helper word. In speech you simply raise your pitch at the end, and in writing you add a question mark. There is no opening mark.</p>
   <div class="ex">Statement: <b>Falas português.</b><span class="en">You speak Portuguese.</span></div>
   <div class="ex">Question: <b>Falas português?</b><span class="en">Do you speak Portuguese? (same words, rising intonation)</span></div>
 
@@ -537,6 +549,35 @@
 </main>
 
 <div class="print-footer">European Portuguese · Session 5 / 24 · Present Tense: Regular Verbs</div>
+
+
+<script>
+/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
+   cannot be opened by CSS in any browser, so the keys printed blank. This opens
+   every key when a print begins and restores the reader's own state afterward. */
+(function () {
+  var opened = [];
+  function expand() {
+    opened = [];
+    var all = document.querySelectorAll("details");
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
+    }
+  }
+  function restore() {
+    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
+    opened = [];
+  }
+  window.addEventListener("beforeprint", expand);
+  window.addEventListener("afterprint", restore);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+})();
+</script>
 
 </body>
 </html>

@@ -3,6 +3,33 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-24 — Session 5
+- Conformed Session 5 to house style: American spelling in three places.
+- Corrected the advice on addressing a stranger. The guide recommended você as
+  the safer, more polite choice. In Portugal o senhor and a senhora are the safe
+  choice, and você is heard by some speakers as cold or too direct, so the
+  guidance now says so.
+- Added a cultural note on how people are addressed in Portugal, where the
+  pronoun is often dropped entirely in favor of a name, a title, or the bare
+  third-person verb.
+- Accessibility: amber colored text in three places. The verb-table ending column
+  is now teal, since the endings are Portuguese forms to learn and teal is what
+  teal means in this guide. The amber card labels are teal. The Brazilian-form
+  pills are navy, where teal would have contradicted the legend. Amber keeps the
+  pill border, the card edge and the dashed swatch.
+- Keyboard focus now reaches the four tool links, the two external links and the
+  fifteen answer reveals, none of which had a focus style.
+- Normalized the CSS variable names to the house set: --grey is now --muted.
+- The fifteen answer reveals now print in full whether or not the reader opened
+  them. Printed on 25 August with them closed, the guide produced fifteen empty
+  boxes: the question sits inside the reveal summary, so hiding the summary lost
+  the question as well as the answer. No CSS rule can open a closed reveal, so
+  the guide now carries a short script that opens them for printing. Its own
+  data-q print design was already correct and had simply never rendered, and it
+  now prints each item as question then answer on one line.
+- CEFR-ALIGNMENT.md now records that Session 5 also introduces negation and
+  yes/no questions, with Session 14 reviewing them.
+
 ## 2026-08-24 — Correction to the palette claim in the entry below
 - The correction dated 24 August states that the verb trainer and its instructions
   page share a palette variant used nowhere else in this repository. That is not
