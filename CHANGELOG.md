@@ -5,6 +5,17 @@ newest at the top.
 
 ## 2026-08-28
 
+- Session 9 conformed to house style. Spelling, CSS variable names, amber removed
+  from all text per ruling 3a, focus states, per-item answer reveals, tool links,
+  and a cultural note on Portuguese meal times.
+- Session 9 content pass. Corrected a rule claiming every frequency adverb moves
+  the reflexive pronoun in front of the verb, which the guide's own worked example
+  contradicted. Replaced a trigger example that carried Brazilian word order.
+- Adopted Session 2's wrong-form class for incorrect Portuguese forms, which had
+  been marked with the class the legend reserves for correct ones.
+- Noted in CEFR-ALIGNMENT that session 9 introduces pronoun placement and session
+  17 covers it in full, matching how sessions 2, 4 and 6 already point forward.
+
 ### Flashcards tool conformed
 - The four decks were chipped by the retired class numbering. They now carry the
   24-session numbering: clothing and shopping is Session 11, post and finances is
