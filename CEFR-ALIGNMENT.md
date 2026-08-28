@@ -26,7 +26,7 @@ person speaks slowly and helps.
 | 4 | Numbers, days, months, dates, telling time | Numbers, dates, and clock time. Also gives phone numbers and euro prices as everyday uses of number; session 11 covers shopping and prices in full |
 | 5 | Present tense, regular verbs | Talking about what you do. Also introduces negation with não and yes/no questions by intonation, which session 14 reviews |
 | 6 | Ter, ir, core irregular verbs, possessives | The high-frequency irregulars; saying what you have. Also gives the near future with ir + infinitive, which session 20 covers in full |
-| 7 | Prepositions and the contractions | Place and direction, and the Portugal contracted forms |
+| 7 | Prepositions and the contractions | Place and direction, and the Portugal contracted forms. Also introduces the fused com + pronoun forms |
 | 8 | Family, physical description, ser / estar / ter for description | Describing people you know. Also gives age with ter + anos, and the estar com + noun pattern for passing physical states |
 | 9 | Daily routine, reflexive verbs, frequency adverbs | Describing habits and routine |
 | 10 | Food, meals, café and restaurant, quantities | Ordering, and the everyday café exchange |

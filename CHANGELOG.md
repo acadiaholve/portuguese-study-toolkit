@@ -22,6 +22,11 @@ newest at the top.
 - CEFR-ALIGNMENT.md now records that Session 8 also gives age with ter plus anos and
   the estar com plus noun pattern for passing physical states.
 
+### Session 7 CEFR row amended
+- The Session 7 row now records the fused com plus pronoun forms, comigo through
+  convosco, which the guide teaches and the row did not name. Held from the Session 7
+  conform pass and made as its own commit.
+
 ## 2026-08-28
 ### Session 7 conformed
 - Prepositions and the contractions brought to house style under checklists A and C.
