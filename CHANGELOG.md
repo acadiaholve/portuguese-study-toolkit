@@ -3,6 +3,46 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-28
+### Session 7 conformed
+- Prepositions and the contractions brought to house style under checklists A and C.
+- Replaced one Brazilian form in a worked example and corrected the tagging of `pra`.
+- Removed a forward reference to a session the toolkit does not have.
+- The self-check now reveals answers one item at a time.
+- The answer key now prints. This was measured by printing, not by reading CSS.
+
+## 2026-08-24 — Session 6
+- Conformed Session 6 to house style: American spelling in four places, and the
+  three practice tools named in the guide are now links.
+- Split the single answer key into ten per-item reveals, matching the pattern
+  already used in Sessions 1, 4, 5, 8, 15, 17, 18 and 19.
+- Removed the BR tag from ter que. The guide's own text says ter que is common in
+  Portugal and not an error, while the tag marked it as a Brazilian form not to
+  use, so the card contradicted itself. ter de remains the recommended default.
+- Corrected the pronunciation of têm. The table gave it a two-syllable hint while
+  the card beside it said the singular and plural sound the same. Both now say
+  the same thing: they are very close, the plural is a little longer in careful
+  speech, and the difference really lives in writing.
+- Softened the claim that saudade is a uniquely Portuguese word. It is a
+  Portuguese word, used across the language, and the point being made is that it
+  has no single English equivalent.
+- Corrected the self-check sample answer, labeled 29 words when it is 25.
+- Added a cultural note on saudade in everyday Portuguese speech.
+- Accessibility: the amber card labels are now teal, and the Brazilian-form pills
+  are navy, where teal would have contradicted the legend. Amber keeps the pill
+  border, the card edge and the dashed swatch. Keyboard focus now reaches every
+  link and every reveal.
+- The answer key now prints in full whether or not the reader opened it. Printed
+  on 25 August with the key closed, the ten questions appeared and every answer
+  was missing. No CSS rule can open a closed reveal, so the guide now carries a
+  short script that opens them for printing. One dead declaration removed.
+- Renamed the future possessives tool from possessive-trainer to possessives,
+  matching the slug the conform brief already fixes for it.
+- Normalized the CSS variable names to the house set: --teal-deep is now --teal
+  and --grey is now --muted.
+- CEFR-ALIGNMENT.md now records that Session 6 also gives the near future with
+  ir plus infinitive, with Session 20 covering it in full.
+
 ## 2026-08-24 — Session 5
 - Conformed Session 5 to house style: American spelling in three places.
 - Corrected the advice on addressing a stranger. The guide recommended você as
