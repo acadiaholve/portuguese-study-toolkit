@@ -5,6 +5,21 @@ newest at the top.
 
 ## 2026-08-28
 
+
+- Running footer switched off in print across all 24 guides. Checklist A item 14
+  prescribed a bottom @page margin, and that mechanism does not act: a
+  position:fixed footer anchors to the page area, which is what an @page margin
+  shrinks, so the margin moves the footer and the text down together. A negative
+  offset measured worse. Measured across all 24 guides before any edit, 23 of
+  which carried the rule; the entry below naming only Sessions 4 and 9 predates
+  that measurement. All 24 now carry one identical comment recording the
+  decision, and the print-footer div stays in the markup. Sessions 8 and 24 also
+  hid the document footer in print, and both had that suppression removed.
+  Session 1 carried a 4mm bottom offset, the only nonzero value. The 18mm
+  reserved margin is unchanged. A loose printed page from the middle of a guide
+  no longer names its session; restoring a repeating footer needs a tfoot
+  mechanism and belongs to the shared stylesheet job.
+
 - Session 10 conformed to house style. Spelling, CSS variable names, amber removed
   from all text per ruling 3a, focus states, per-item answer reveals, tool links,
   and a cultural note on the bica, the cimbalino, the counter and the pastelaria.

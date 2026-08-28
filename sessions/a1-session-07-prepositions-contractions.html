@@ -276,16 +276,18 @@
     details.answer > summary { display: none; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .ref-hint { display: none; }
-    .print-footer {
-      display: block;
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      font-size: 8.5pt;
-      color: #000;
-      border-top: 0.5pt solid #000;
-      padding-top: 2pt;
-      text-align: center;
-    }
+    /* Checklist A item 14. The running footer is deliberately OFF in print, and the
+       .print-footer div is kept in the markup so this is a decision rather than an
+       oversight. A position:fixed footer anchors to the page AREA, which is what an
+       @page margin shrinks, so the margin moves the footer and the last line of text
+       down together and the footer eats the text. Measured 28 August on Session 10
+       with the full 18mm reserved. A negative bottom offset was then measured and is
+       worse: Chrome moved the footer to the TOP of the following page, across
+       question 1. The same mechanism was measured in all 24 guides on 28 August and
+       removed from all 24 in one sweep. Restoring a repeating footer needs a tfoot
+       mechanism, which is a structural change and belongs to the shared stylesheet
+       job. The document footer at the end of the guide still identifies the file on
+       paper. */
   }
 </style>
 </head>
