@@ -6,8 +6,8 @@
 <title>Portuguese - Vocabulary Flashcards</title>
 <style>
   :root{
-    --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
-    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#7A8794;--line:#DBD3C4;
+    --navy:#0F1C2E;--teal:#006060;--teal-bright:#00B4B4;--amber:#C85200;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--muted:#4A5A66;--line:#DBD3C4;
     --good:#1E7A52;--good-bg:#E4F1EA;--radius:14px;
   }
   *{box-sizing:border-box}
@@ -20,30 +20,32 @@
   }
   .wrap{width:100%;max-width:640px}
   header{margin-bottom:18px}
-  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 4px}
   h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:27px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
-  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+  .sub{color:var(--muted);font-size:15px;margin:6px 0 0}
 
   .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 0 rgba(15,28,46,.04),0 8px 30px rgba(15,28,46,.06)}
 
   .field{margin:0 0 18px}
   .field:last-child{margin-bottom:0}
-  .field > label{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--grey);margin:0 0 8px}
+  .field > label{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 8px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .12s ease}
+  .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;cursor:pointer;transition:all .12s ease}
   .chip:hover{border-color:var(--teal-bright)}
-  .chip[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip[aria-pressed="true"]::before{content:"✓";font-weight:700}
 
+  .fieldnote{font-size:13px;color:var(--muted);margin:10px 0 0}
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .toggle{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:600;cursor:pointer}
-  .toggle input{width:18px;height:18px;accent-color:var(--teal-deep)}
+  .toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink);font-weight:600;cursor:pointer}
+  .toggle input{width:24px;height:24px;accent-color:var(--teal)}
 
   .start{margin-top:22px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer;transition:background .12s ease}
   .start:hover{background:#16273c}
 
-  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--grey);font-weight:600}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--muted);font-weight:600}
   .bar .known b{color:var(--good)}
-  .bar button{background:none;border:0;color:var(--grey);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px}
+  .bar button{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px 8px;min-height:44px}
   .bar button:hover{color:var(--navy)}
   .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
   .progress > i{display:block;height:100%;background:var(--teal-bright);transition:width .25s ease}
@@ -54,6 +56,7 @@
   .flash-inner{
     position:relative;width:100%;min-height:210px;cursor:pointer;
     transition:transform .5s;transform-style:preserve-3d;
+    display:block;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;
   }
   .flash.flipped .flash-inner{transform:rotateY(180deg)}
   .face{
@@ -63,32 +66,39 @@
   }
   .face.front{background:#fff}
   .face.back{background:#FBF4E6;transform:rotateY(180deg)}
-  .cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:12px}
+  .cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px}
   .word{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:32px;color:var(--navy);line-height:1.15}
-  .pron{font-style:italic;color:var(--teal-deep);font-size:17px;margin-top:10px}
-  .hintline{font-size:13px;color:var(--grey);margin-top:16px}
+  .pron{font-style:italic;color:var(--teal);font-size:17px;margin-top:10px}
+  .hintline{font-size:13px;color:var(--muted);margin-top:16px}
 
   .controls{display:flex;gap:10px;margin-bottom:8px}
   .btn{flex:1;font:inherit;font-weight:700;font-size:16px;padding:13px;border-radius:11px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
   .btn.know{background:var(--good-bg);border-color:var(--good);color:var(--good)}
-  .btn.again{background:#fff;border-color:var(--amber);color:var(--amber)}
+  .btn.again{background:#fff;border-color:var(--amber);color:var(--navy)}
   .btn:hover{filter:brightness(.97)}
 
+  /* Focus. 2px outline at 2px offset, navy on every surface this tool uses. */
+  .chip:focus-visible,.toggle input:focus-visible,.start:focus-visible,
+  .bar button:focus-visible,.flash-inner:focus-visible,.btn:focus-visible,
+  .againbtn:focus-visible,.footdoc a:focus-visible{
+    outline:2px solid var(--navy);outline-offset:2px;border-radius:8px;
+  }
+
   .result h2{font-family:"Space Grotesk",sans-serif;color:var(--navy);font-size:24px;margin:0 0 4px}
-  .result .big{font-size:46px;font-weight:700;color:var(--teal-deep);font-family:"Space Grotesk",sans-serif;line-height:1}
-  .result .big span{font-size:22px;color:var(--grey)}
+  .result .big{font-size:46px;font-weight:700;color:var(--teal);font-family:"Space Grotesk",sans-serif;line-height:1}
+  .result .big span{font-size:22px;color:var(--muted)}
   .againbtn{margin-top:20px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;padding:13px;cursor:pointer}
   .review{margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
-  .review h3{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+  .review h3{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
   .review ul{list-style:none;margin:0;padding:0}
   .review li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
   .review li:last-child{border-bottom:0}
   .review .p{font-weight:700;color:var(--navy);font-family:"Space Grotesk",sans-serif}
-  .review .e{color:var(--grey)}
+  .review .e{color:var(--muted)}
 
   .hidden{display:none}
-  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
-  .footdoc a{color:var(--teal-deep)}
+  .footdoc{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+  .footdoc a{color:var(--teal)}
   @media (prefers-reduced-motion:reduce){.flash-inner{transition:none}*{transition:none!important}}
 </style>
 </head>
@@ -105,6 +115,7 @@
     <div class="field">
       <label>Sessions</label>
       <div class="chips" id="sessionChips"></div>
+      <p class="fieldnote">Weather sits outside the numbered sessions. No guide covers it yet.</p>
     </div>
     <div class="field">
       <label>Options</label>
@@ -126,11 +137,11 @@
     <div class="progress"><i id="progBar" style="width:0%"></i></div>
 
     <div class="flash" id="flash">
-      <div class="flash-inner">
+      <button type="button" class="flash-inner" id="flashBtn" aria-pressed="false">
         <div class="face front">
           <div class="cat" id="fCat">CATEGORY</div>
           <div class="word" id="fWord">palavra</div>
-          <div class="hintline">tap to flip</div>
+          <div class="hintline">tap or press Enter to flip</div>
         </div>
         <div class="face back">
           <div class="cat" id="bCat">CATEGORY</div>
@@ -138,7 +149,7 @@
           <div class="pron" id="bPron">[ pronunciation ]</div>
           <div class="hintline" id="bNote"></div>
         </div>
-      </div>
+      </button>
     </div>
 
     <div class="controls">
@@ -164,50 +175,55 @@
 
 <script>
 /* =====================================================================
-   DATA — add new sessions here. Each session is one object:
-     { session:9, title:"Short topic", cards:[ ... ] }
+   DATA — add new decks here. Each deck is one object:
+     { key:"14", label:"S14", title:"Short topic", cards:[ ... ] }
+   key   = what the chip selects. Use the session number as a string.
+   label = what the chip reads. "S14" for a session, a word for a deck
+           that belongs to no session, as the Weather deck does.
    Each card: { pt, en, pron, cat, note? }
      pt   = Portuguese word/phrase
      en   = English meaning
      pron = pronunciation hint for American-English ears
-     cat  = short category label (shown in amber)
+     cat  = short category label
      note = optional extra (e.g. "Brazilian: ...", gender, a usage tip)
-   To add Session 9, copy a session block, change the number, and paste
-   your cards. Nothing else in the file needs editing.
+   Numbers are the 24-session numbering. The retired class numbering must
+   never appear here. Keep decks in ascending order; unnumbered decks last.
    ===================================================================== */
-const SESSIONS = [
-  { session:3, title:"Routine & transport", cards:[
-    { pt:"o comboio", en:"the train", pron:"oo kom-BOY-oo", cat:"Transport", note:"Brazilian: o trem" },
-    { pt:"o autocarro", en:"the bus", pron:"oo ow-toh-KAH-rroo", cat:"Transport", note:"Brazilian: o ônibus" },
-    { pt:"o bilhete", en:"the ticket", pron:"oo bee-LYET", cat:"Transport" },
-    { pt:"o passe", en:"the pass", pron:"oo PASS", cat:"Transport" },
+const DECKS = [
+  { key:"9", label:"S9", title:"How often", cards:[
     { pt:"sempre", en:"always", pron:"SEM-pruh", cat:"Frequency" },
     { pt:"às vezes", en:"sometimes", pron:"ahsh VEH-zush", cat:"Frequency" },
     { pt:"nunca", en:"never", pron:"NOON-kuh", cat:"Frequency" },
-    { pt:"a pé", en:"on foot", pron:"uh PEH", cat:"Movement" },
   ]},
-  { session:6, title:"Weather & celebrations", cards:[
-    { pt:"o tempo", en:"the weather", pron:"oo TEM-poo", cat:"Weather", note:"also means 'time'" },
-    { pt:"está a chover", en:"it is raining", pron:"shtah uh shoo-VEHR", cat:"Weather" },
-    { pt:"o sol", en:"the sun", pron:"oo SOL", cat:"Weather" },
-    { pt:"o feriado", en:"the public holiday", pron:"oo fuh-ree-AH-doo", cat:"Celebrations" },
-    { pt:"a festa", en:"the party / festival", pron:"uh FESH-tuh", cat:"Celebrations" },
-  ]},
-  { session:7, title:"Clothing & shopping", cards:[
+  { key:"11", label:"S11", title:"Clothing and shopping", cards:[
     { pt:"a roupa", en:"clothing", pron:"uh ROH-puh", cat:"Clothing" },
     { pt:"o calçado", en:"footwear", pron:"oo kal-SAH-doo", cat:"Clothing" },
     { pt:"a mochila", en:"the backpack", pron:"uh moo-SHEE-luh", cat:"Items", note:"uma mochila (feminine)" },
     { pt:"ficar bem", en:"to fit / suit well", pron:"fee-KAR BENG", cat:"Shopping" },
     { pt:"precisar de", en:"to need", pron:"pruh-see-ZAR duh", cat:"Phrases" },
-    { pt:"ter de", en:"to have to", pron:"tehr duh", cat:"Phrases", note:"European; not 'ter que'" },
+    { pt:"ter de", en:"to have to", pron:"tehr duh", cat:"Phrases", note:"'ter que' is also common in Portugal" },
   ]},
-  { session:8, title:"Post & finances", cards:[
+  { key:"13", label:"S13", title:"Transport", cards:[
+    { pt:"o comboio", en:"the train", pron:"oo kom-BOY-oo", cat:"Transport", note:"Brazilian: o trem" },
+    { pt:"o autocarro", en:"the bus", pron:"oo ow-toh-KAH-rroo", cat:"Transport", note:"Brazilian: o ônibus" },
+    { pt:"o bilhete", en:"the ticket", pron:"oo bee-LYET", cat:"Transport" },
+    { pt:"o passe", en:"the pass", pron:"oo PASS", cat:"Transport" },
+    { pt:"a pé", en:"on foot", pron:"uh PEH", cat:"Movement" },
+  ]},
+  { key:"22", label:"S22", title:"Post and finances", cards:[
     { pt:"os correios", en:"the post office", pron:"oosh koo-RRAY-oosh", cat:"Post", note:"CTT is the company" },
     { pt:"o selo", en:"the stamp", pron:"oo SEH-loo", cat:"Post" },
     { pt:"a encomenda", en:"the parcel", pron:"uh en-koo-MEN-duh", cat:"Post" },
     { pt:"o multibanco", en:"the ATM", pron:"oo mool-tee-BAN-koo", cat:"Finance", note:"the Portuguese ATM network" },
     { pt:"levantar dinheiro", en:"to withdraw money", pron:"luh-van-TAR dee-NYAY-roo", cat:"Finance" },
     { pt:"a conta", en:"the account / the bill", pron:"uh KON-tuh", cat:"Finance" },
+  ]},
+  { key:"weather", label:"Weather", title:"Weather and celebrations", cards:[
+    { pt:"o tempo", en:"the weather", pron:"oo TEM-poo", cat:"Weather", note:"also means 'time'" },
+    { pt:"está a chover", en:"it is raining", pron:"shtah uh shoo-VEHR", cat:"Weather" },
+    { pt:"o sol", en:"the sun", pron:"oo SOL", cat:"Weather" },
+    { pt:"o feriado", en:"the public holiday", pron:"oo fuh-ree-AH-doo", cat:"Celebrations" },
+    { pt:"a festa", en:"the party / festival", pron:"uh FESH-tuh", cat:"Celebrations" },
   ]},
 ];
 
@@ -216,8 +232,7 @@ const $ = id => document.getElementById(id);
 let sel = new Set();
 let deck=[], idx=0, known=0, stillLearning=[];
 
-// build session chips (+ an All)
-const allSessions = SESSIONS.map(s=>s.session);
+// build the deck chips (+ an All)
 function makeChip(label,val,pressed){
   const b=document.createElement("button");
   b.className="chip"; b.textContent=label;
@@ -228,10 +243,9 @@ function makeChip(label,val,pressed){
 }
 const allChip = makeChip("All","all",false);
 $("sessionChips").appendChild(allChip);
-// default to the earliest session so newcomers start small
-const firstSession = SESSIONS.length ? SESSIONS[0].session : "all";
-SESSIONS.forEach((s,i)=>$("sessionChips").appendChild(makeChip("S"+s.session, s.session, i===0)));
-sel.add(String(firstSession));
+// default to the earliest deck so newcomers start small
+DECKS.forEach((d,i)=>$("sessionChips").appendChild(makeChip(d.label, d.key, i===0)));
+sel.add(DECKS.length ? DECKS[0].key : "all");
 
 function toggleChip(btn,val){
   if(val==="all"){
@@ -250,8 +264,8 @@ function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 
 function buildDeck(){
   let cards=[];
-  SESSIONS.forEach(s=>{
-    if(sel.has("all")||sel.has(String(s.session))) cards=cards.concat(s.cards);
+  DECKS.forEach(d=>{
+    if(sel.has("all")||sel.has(d.key)) cards=cards.concat(d.cards);
   });
   if($("shuffle").checked) cards=shuffleArr(cards.slice());
   return cards;
@@ -271,6 +285,7 @@ $("startBtn").onclick=()=>{
 function show(){
   const c=deck[idx];
   $("flash").classList.remove("flipped");
+  $("flashBtn").setAttribute("aria-pressed","false");
   const engFirst=$("englishFirst").checked;
   // front
   $("fCat").textContent=c.cat||"";
@@ -285,7 +300,10 @@ function show(){
   $("progBar").style.width=`${(idx/deck.length)*100}%`;
 }
 
-$("flash").onclick=()=>$("flash").classList.toggle("flipped");
+$("flashBtn").onclick=()=>{
+  const flipped=$("flash").classList.toggle("flipped");
+  $("flashBtn").setAttribute("aria-pressed",flipped?"true":"false");
+};
 
 function advance(gotIt){
   if(!gotIt) stillLearning.push(deck[idx]);

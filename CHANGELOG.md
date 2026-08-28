@@ -4,6 +4,26 @@ All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
 ## 2026-08-28
+
+### Flashcards tool conformed
+- The four decks were chipped by the retired class numbering. They now carry the
+  24-session numbering: clothing and shopping is Session 11, post and finances is
+  Session 22, and the old routine deck is split into Session 9 for the frequency
+  adverbs and Session 13 for transport, because one chip cannot name two sessions.
+- The weather deck takes a Weather chip rather than a number. No session teaches
+  weather, and a line under the chips now says so.
+- Corrected the note on ter de, which said ter que is not European. The Session 6
+  conform had already settled that ter que is common in Portugal.
+- Accessibility: the category label and the Still learning label were amber on a
+  light surface, at 4.02:1 and 4.40:1. They are now teal and navy, and amber keeps
+  the button border. The muted grey behind seven pieces of reading text measured
+  3.29:1 and moves to the value the guides use.
+- Keyboard focus now reaches every control, and the flip card is a real button, so
+  a card can be flipped without a mouse for the first time.
+- A selected chip now carries a check mark as well as a fill color.
+- The End button, the chips and the two checkboxes now meet the 44 pixel target.
+- No card was added, removed or rewritten. The deck rebuild is a separate job.
+
 ### Session 8 conformed
 - Family and physical description brought to house style under checklists A and C.
 - Corrected a self-contradiction on tem and tem with a circumflex. The table gave a
