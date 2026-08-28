@@ -27,7 +27,7 @@ person speaks slowly and helps.
 | 5 | Present tense, regular verbs | Talking about what you do. Also introduces negation with não and yes/no questions by intonation, which session 14 reviews |
 | 6 | Ter, ir, core irregular verbs, possessives | The high-frequency irregulars; saying what you have. Also gives the near future with ir + infinitive, which session 20 covers in full |
 | 7 | Prepositions and the contractions | Place and direction, and the Portugal contracted forms |
-| 8 | Family, physical description, ser / estar / ter for description | Describing people you know |
+| 8 | Family, physical description, ser / estar / ter for description | Describing people you know. Also gives age with ter + anos, and the estar com + noun pattern for passing physical states |
 | 9 | Daily routine, reflexive verbs, frequency adverbs | Describing habits and routine |
 | 10 | Food, meals, café and restaurant, quantities | Ordering, and the everyday café exchange |
 | 11 | Shopping, clothing, colors, money, prices | Buying things and handling prices |

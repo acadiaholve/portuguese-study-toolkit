@@ -10,7 +10,7 @@
 <style>
   :root {
     --navy: #0F1C2E;
-    --deep-teal: #006060;
+    --teal: #006060;
     --amber: #C85200;
     --cream: #F6F2E9;
     --paper: #FBF9F4;
@@ -36,7 +36,7 @@
   /* ---------- HEADER: white, navy text, teal bottom rule ---------- */
   header {
     background: #ffffff;
-    border-bottom: 3px solid var(--deep-teal);
+    border-bottom: 3px solid var(--teal);
     padding: 40px 0 26px;
   }
   .eyebrow {
@@ -52,7 +52,7 @@
     gap: 14px;
     margin-bottom: 16px;
   }
-  .eyebrow .count b { color: var(--deep-teal); font-weight: 600; }
+  .eyebrow .count b { color: var(--teal); font-weight: 600; }
   .eyebrow .divider { width: 1px; height: 14px; background: var(--line); display: inline-block; }
   header h1 {
     font-family: 'Space Grotesk', sans-serif;
@@ -75,7 +75,7 @@
     letter-spacing: 0.13em;
     text-transform: uppercase;
     font-size: 0.72rem;
-    color: var(--deep-teal);
+    color: var(--teal);
     margin-bottom: 10px;
     display: flex; align-items: center; gap: 10px;
   }
@@ -89,7 +89,7 @@
   h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.14rem; margin: 26px 0 9px; color: var(--navy); }
   p { margin-bottom: 13px; max-width: 70ch; }
   strong { font-weight: 600; color: var(--navy); }
-  .pt { color: var(--deep-teal); font-weight: 500; }
+  .pt { color: var(--teal); font-weight: 500; }
   .hintword { color: var(--muted); font-style: italic; }
   ul.plain { margin: 0 0 13px 1.15em; }
   ul.plain li { margin-bottom: 6px; max-width: 68ch; }
@@ -98,7 +98,7 @@
   .brz {
     display: inline-block;
     font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500; font-size: 0.82rem; color: var(--amber);
+    font-weight: 500; font-size: 0.82rem; color: var(--navy);
     border: 1px solid var(--amber); border-radius: 999px;
     padding: 1px 9px; line-height: 1.45; white-space: nowrap;
   }
@@ -110,43 +110,43 @@
   .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; }
   .legend-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
   .swatch { flex: none; width: 22px; height: 22px; border-radius: 5px; margin-top: 1px; background: transparent; }
-  .swatch.s-teal  { border: 2px solid var(--deep-teal); }
+  .swatch.s-teal  { border: 2px solid var(--teal); }
   .swatch.s-amber { border: 2px dashed var(--amber); }
   .swatch.s-navy  { border: 2px dotted var(--navy); }
   .swatch.s-grey  { border: 2px double var(--muted); }
 
   /* ---------- CALLOUT CARDS ---------- */
-  .card { border: 1px solid var(--line); border-left: 4px solid var(--deep-teal); border-radius: 0 9px 9px 0; padding: 14px 18px; margin: 18px 0; background: transparent; }
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 0 9px 9px 0; padding: 14px 18px; margin: 18px 0; background: transparent; }
   .card.amber { border-left-color: var(--amber); }
   .card .tag {
     font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.7rem;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep-teal); display: block; margin-bottom: 6px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 6px;
   }
-  .card.amber .tag { color: var(--amber); }
+  .card.amber .tag { color: var(--teal); }
   .card p:last-child { margin-bottom: 0; }
 
   /* ---------- TABLES ---------- */
-  .ref-hint { font-size: 0.82rem; color: var(--deep-teal); font-weight: 400; margin: 22px 0 6px; display: flex; align-items: center; gap: 7px; }
+  .ref-hint { font-size: 0.82rem; color: var(--teal); font-weight: 400; margin: 22px 0 6px; display: flex; align-items: center; gap: 7px; }
   .ref-hint::before { content: "\2399"; font-size: 1rem; }
   .table-scroll { overflow-x: auto; margin: 14px 0; }
   table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 540px; }
   thead th {
     background: transparent; color: var(--navy);
     font-family: 'Space Grotesk', sans-serif; font-weight: 600; text-align: left;
-    padding: 9px 13px; font-size: 0.82rem; letter-spacing: 0.01em; border-bottom: 2px solid var(--deep-teal);
+    padding: 9px 13px; font-size: 0.82rem; letter-spacing: 0.01em; border-bottom: 2px solid var(--teal);
   }
   tbody td { padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  td.cpt { font-weight: 500; color: var(--deep-teal); white-space: nowrap; }
+  td.cpt { font-weight: 500; color: var(--teal); white-space: nowrap; }
   td.chint { font-style: italic; color: var(--muted); }
   td.same { color: var(--muted); }
   .conj-table table { min-width: 420px; }
   .conj-table td.eng { color: var(--muted); }
 
   /* ---------- WORKED EXAMPLES ---------- */
-  .ex { border: 1px solid var(--line); border-left: 4px solid var(--deep-teal); border-radius: 0 9px 9px 0; padding: 12px 16px; margin: 11px 0; }
+  .ex { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 0 9px 9px 0; padding: 12px 16px; margin: 11px 0; }
   .ex .ptline { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--navy); font-size: 1rem; }
   .ex .en { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
-  .ex .why { margin-top: 7px; font-size: 0.88rem; color: var(--deep-teal); }
+  .ex .why { margin-top: 7px; font-size: 0.88rem; color: var(--teal); }
 
   /* ---------- SELF CHECK ---------- */
   details.answer { border: 1px solid var(--line); border-radius: 9px; margin: 10px 0; overflow: hidden; }
@@ -155,15 +155,15 @@
   details.answer summary .q { max-width: 62ch; }
   details.answer summary .reveal {
     font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase;
-    color: var(--deep-teal); border: 1px solid var(--deep-teal); border-radius: 999px; padding: 3px 11px; white-space: nowrap;
+    color: var(--teal); border: 1px solid var(--teal); border-radius: 999px; padding: 3px 11px; white-space: nowrap;
   }
-  details.answer[open] summary .reveal { color: var(--amber); border-color: var(--amber); }
-  details.answer .ans { padding: 0 16px 14px; color: var(--deep-teal); font-weight: 500; max-width: 70ch; }
-  .qnum { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--amber); margin-right: 8px; }
+  details.answer[open] summary .reveal { color: var(--teal); border-color: var(--amber); }
+  details.answer .ans { padding: 0 16px 14px; color: var(--teal); font-weight: 500; max-width: 70ch; }
+  .qnum { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--teal); margin-right: 8px; }
 
   /* ---------- TOOLS NOTE ---------- */
-  .tools-note { border: 1px solid var(--line); border-left: 4px solid var(--deep-teal); border-radius: 0 10px 10px 0; padding: 18px 20px; }
-  .tools-note h3 { margin-top: 0; color: var(--deep-teal); }
+  .tools-note { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; padding: 18px 20px; }
+  .tools-note h3 { margin-top: 0; color: var(--teal); }
   .tools-note ul { margin: 8px 0 0 1.15em; }
   .tools-note li { margin-bottom: 6px; }
 
@@ -171,6 +171,15 @@
   footer { border-top: 1px solid var(--line); text-align: center; padding: 22px 0; font-size: 0.85rem; color: var(--muted); }
   footer .cred { color: var(--navy); font-weight: 500; }
   .print-footer { display: none; }
+
+  /* ---------- LINKS ---------- */
+  .tools-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- FOCUS STATES ---------- */
+  a:focus-visible,
+  details.answer summary:focus-visible {
+    outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 4px;
+  }
 
   /* ---------- PRINT ---------- */
   @media print {
@@ -228,15 +237,15 @@
     <h3>What the colors mean</h3>
     <div class="legend-grid">
       <div class="legend-item"><span class="swatch s-teal"></span><span><span class="pt">teal text</span> is the Portuguese form to learn.</span></div>
-      <div class="legend-item"><span class="swatch s-amber"></span><span>an amber <span class="brz">marrom</span> pill is a Brazilian form to recognise but not use.</span></div>
-      <div class="legend-item"><span class="swatch s-navy"></span><span><strong>bold navy</strong> is an emphasised English term.</span></div>
+      <div class="legend-item"><span class="swatch s-amber"></span><span>an amber <span class="brz">marrom</span> pill is a Brazilian form to recognize but not use.</span></div>
+      <div class="legend-item"><span class="swatch s-navy"></span><span><strong>bold navy</strong> is an emphasized English term.</span></div>
       <div class="legend-item"><span class="swatch s-grey"></span><span><span class="hintword">grey italic</span> is a pronunciation hint for an American ear.</span></div>
     </div>
   </div>
 
   <div class="card">
     <span class="tag">How to hear any word</span>
-    <p>The written hints after each word are your core reading aid. To hear a real voice, search the word together with European Portuguese pronunciation. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the Wiktionary Portuguese pronunciation appendix is a useful reference at <span class="pt">en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation</span>.</p>
+    <p>The written hints after each word are your core reading aid. To hear a real voice, search the word together with European Portuguese pronunciation. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the Wiktionary Portuguese pronunciation appendix is a useful reference at en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation.</p>
   </div>
 </section>
 
@@ -300,13 +309,13 @@
         <tr><td class="cpt">tu</td><td class="cpt">tens</td><td class="chint">taynsh</td><td class="eng">tens o cabelo curto</td></tr>
         <tr><td class="cpt">ele / ela / você</td><td class="cpt">tem</td><td class="chint">tayn</td><td class="eng">ela tem barba? não</td></tr>
         <tr><td class="cpt">nós</td><td class="cpt">temos</td><td class="chint">TEH-moosh</td><td class="eng">temos os olhos claros</td></tr>
-        <tr><td class="cpt">eles / elas / vocês</td><td class="cpt">têm</td><td class="chint">tay-AYN</td><td class="eng">eles têm o cabelo escuro</td></tr>
+        <tr><td class="cpt">eles / elas / vocês</td><td class="cpt">têm</td><td class="chint">tayn, a little longer than tem</td><td class="eng">eles têm o cabelo escuro</td></tr>
       </tbody>
     </table>
   </div>
   <div class="card">
     <span class="tag">The têm trap</span>
-    <p><span class="pt">tem</span> (he, she, you have) and <span class="pt">têm</span> (they, you all have) sound almost the same but are written differently. The circumflex on <span class="pt">têm</span> marks the plural. Get this right in writing and you avoid a frequent A2 error.</p>
+    <p><span class="pt">tem</span> (he, she, you have) and <span class="pt">têm</span> (they, you all have) are very close in speech. The plural is a little longer in careful speech, and in ordinary speech the two are hard to tell apart, so the difference really lives in writing. The circumflex on <span class="pt">têm</span> marks the plural. Get this right in writing and you avoid a frequent A2 error.</p>
   </div>
 
   <h3>Age also uses ter, not ser</h3>
@@ -332,7 +341,7 @@
     <li>Adjectives ending in <strong>-e</strong> or a consonant usually stay the same: <span class="pt">forte</span> (strong), <span class="pt">jovem</span> (young), <span class="pt">azul</span> (blue).</li>
     <li>For more than one person, add <strong>-s</strong>: <span class="pt">Eles são altos.</span> <span class="pt">Elas são altas.</span></li>
   </ul>
-  <p>Colours on eyes or hair agree with the body part, not the person. <span class="pt">Olhos</span> is masculine plural, so <span class="pt">olhos castanhos</span>. <span class="pt">Cabelo</span> is masculine singular, so <span class="pt">cabelo castanho</span>.</p>
+  <p>Colors on eyes or hair agree with the body part, not the person. <span class="pt">Olhos</span> is masculine plural, so <span class="pt">olhos castanhos</span>. <span class="pt">Cabelo</span> is masculine singular, so <span class="pt">cabelo castanho</span>.</p>
   <div class="ex">
     <div class="ptline">A Maria é alta e magra. Tem o cabelo castanho e olhos verdes.</div>
     <div class="en">Maria is tall and thin. She has brown hair and green eyes.</div>
@@ -358,7 +367,7 @@
   <ul class="plain">
     <li><span class="pt">tu</span> is informal, for family, friends, children, and peers. The matching your is <span class="pt">o teu / a tua</span>. <span class="pt">Como é o teu pai?</span></li>
     <li><span class="pt">você</span> is a polite you for someone at a slight distance. In Portugal it can sound cool or even abrupt to some ears, so use it with care. The matching your is <span class="pt">o seu / a sua</span>.</li>
-    <li><span class="pt">o senhor / a senhora</span> is the respectful form for elders, officials, and strangers you want to honour. You often drop the pronoun and just use the third person verb. <span class="pt">Como está, senhora Costa?</span> The matching your is also <span class="pt">o seu / a sua</span>.</li>
+    <li><span class="pt">o senhor / a senhora</span> is the respectful form for elders, officials, and strangers you want to honor. You often drop the pronoun and just use the third person verb. <span class="pt">Como está, senhora Costa?</span> The matching your is also <span class="pt">o seu / a sua</span>.</li>
   </ul>
   <div class="card amber">
     <span class="tag">Contrast with Brazil</span>
@@ -425,7 +434,7 @@
         <tr><td class="cpt">o cabelo</td><td>hair (ter)</td><td class="chint">ka-BEH-loo</td><td class="same">same</td></tr>
         <tr><td class="cpt">os olhos</td><td>eyes (ter)</td><td class="chint">OL-yoosh</td><td class="same">same</td></tr>
         <tr><td class="cpt">castanho</td><td>brown (hair, eyes)</td><td class="chint">kash-TAN-yoo</td><td class="cbr">Brazil uses <span class="brz">marrom</span> for brown objects, but castanho for hair and eyes</td></tr>
-        <tr><td class="cpt">loiro</td><td>blonde</td><td class="chint">LOY-roo</td><td class="same">also spelled louro</td></tr>
+        <tr><td class="cpt">loiro</td><td>blonde; also spelled louro in Portugal</td><td class="chint">LOY-roo</td><td class="same">same</td></tr>
         <tr><td class="cpt">ruivo</td><td>red-haired</td><td class="chint">HOO-ee-voo</td><td class="same">same</td></tr>
         <tr><td class="cpt">curto / comprido</td><td>short / long (hair)</td><td class="chint">KOOR-too / kom-PREE-doo</td><td class="cbr">Brazil often says <span class="brz">longo</span> for long</td></tr>
         <tr><td class="cpt">liso / encaracolado</td><td>straight / curly</td><td class="chint">LEE-zoo / en-ka-ra-koo-LA-doo</td><td class="cbr"><span class="brz">cacheado</span> common in Brazil for curly</td></tr>
@@ -446,6 +455,18 @@
     <span class="tag">Portugal words to keep</span>
     <p><span class="pt">giro</span> and <span class="pt">gira</span> are the everyday Portugal words for cute or good-looking, heard constantly in Portugal and rarely in Brazil. <span class="pt">comprido</span> for long hair is the natural Portugal choice over <span class="pt">longo</span>. And <span class="pt">simpático</span> means friendly or nice, not the false friend sympathetic.</p>
   </div>
+</section>
+
+<!-- ========== CULTURAL NOTE ========== -->
+<section>
+  <div class="kicker">Cultural note</div>
+  <h2>A quem é que ele puxou?</h2>
+  <div class="card">
+    <span class="tag">Em Portugal</span>
+    <p><span class="pt">Quando um bebé nasce, toda a gente quer saber a quem é que ele puxou. Puxar a alguém quer dizer parecer-se com essa pessoa. As pessoas dizem “puxou à mãe” ou “tem os olhos do pai”. É uma conversa de família muito comum.</span></p>
+    <p>In Portugal, when a baby is born, everyone wants to know who the baby takes after. <span class="pt">Puxar a</span> someone means to look like that person. People say she takes after her mother, or he has his father’s eyes. It is a very common family conversation.</p>
+  </div>
+  <p><span class="pt">bebé</span> and <span class="pt">toda a gente</span> are the Portugal forms, against <span class="brz">bebê</span> and <span class="brz">todo mundo</span>. And <span class="pt">puxou à mãe</span> is the Session 7 contraction at work: <span class="pt">a</span> plus <span class="pt">a</span> gives <span class="pt">à</span>.</p>
 </section>
 
 <!-- ========== WORKED EXAMPLES ========== -->
@@ -478,6 +499,13 @@
   <h2>Test yourself</h2>
   <p>Answer in your head or on paper, then tap to reveal. The key explains the verb choice, not only the word.</p>
 
+  <noscript>
+    <div class="card">
+      <span class="tag">Printing with scripting turned off</span>
+      <p>Open every answer below before you print. A closed answer cannot be opened for printing without scripting, so the keys would print blank.</p>
+    </div>
+  </noscript>
+
   <details class="answer">
     <summary><span class="q"><span class="qnum">1</span>Choose the verb: A minha mãe ___ olhos castanhos.</span><span class="reveal">Answer</span></summary>
     <div class="ans"><span class="pt">tem</span>. Eyes are a noun the person has, so ter.</div>
@@ -505,11 +533,11 @@
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">6</span>Fix the Brazilian habit: Meu pai tem 60 anos.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">O meu pai tem sessenta anos.</span> Portugal keeps the article before the possessive. Age correctly uses ter.</div>
+    <div class="ans"><span class="pt">O meu pai tem 60 anos.</span> Portugal keeps the article before the possessive. Age correctly uses ter.</div>
   </details>
 
   <details class="answer">
-    <summary><span class="q"><span class="qnum">7</span>Ask formally, to an elderly neighbour, how she is doing. Then ask what her son is like.</span><span class="reveal">Answer</span></summary>
+    <summary><span class="q"><span class="qnum">7</span>Ask formally, to an elderly neighbor, how she is doing. Then ask what her son is like.</span><span class="reveal">Answer</span></summary>
     <div class="ans"><span class="pt">Como está, senhora Costa?</span> for the present state, using the respectful form with the pronoun dropped. Then <span class="pt">Como é o seu filho?</span> using o seu for the formal your. Avoid <span class="pt">você</span> in this register.</div>
   </details>
 
@@ -531,11 +559,11 @@
   <div class="tools-note">
     <h3>Open these now</h3>
     <ul>
-      <li><strong>ser-estar</strong>: the central choice of this session, ser versus estar for trait versus present state.</li>
-      <li><strong>verb-trainer</strong> and <strong>conjugation-guide</strong>: conjugating ter across all persons, including the têm circumflex.</li>
-      <li><strong>gender-agreement</strong>: switching adjective endings between masculine, feminine, and plural.</li>
-      <li><strong>situational-phrases</strong>: introducing and describing family members, and asking como é and como está.</li>
-      <li><strong>pronunciation</strong>: the avô versus avó pair and the nasal endings in irmão and família.</li>
+      <li><strong><a href="../tools/ser-estar/">ser-estar</a></strong>: the central choice of this session, ser versus estar for trait versus present state.</li>
+      <li><strong><a href="../tools/verb-trainer/">verb-trainer</a></strong> and <strong><a href="../tools/conjugation-guide/">conjugation-guide</a></strong>: conjugating ter across all persons, including the têm circumflex.</li>
+      <li><strong><a href="../tools/gender-agreement/">gender-agreement</a></strong>: switching adjective endings between masculine, feminine, and plural.</li>
+      <li><strong><a href="../tools/situational-phrases/">situational-phrases</a></strong>: introducing and describing family members, and asking como é and como está.</li>
+      <li><strong><a href="../tools/pronunciation/">pronunciation</a></strong>: the avô versus avó pair and the nasal endings in irmão and família.</li>
     </ul>
   </div>
   <div class="card amber">
@@ -567,6 +595,21 @@
     for (var i = 0; i < all.length; i++) {
       if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
     }
+  }
+  /* Ruling 3 bars color as the only signal for a state, so the label says which
+     state it is in as well as changing color. */
+  function label(d) {
+    var r = d.querySelector("summary .reveal");
+    if (!r) { return; }
+    if (!r.getAttribute("data-shut")) { r.setAttribute("data-shut", r.textContent); }
+    r.textContent = d.open ? "Hide" : r.getAttribute("data-shut");
+  }
+  var reveals = document.querySelectorAll("details.answer");
+  for (var k = 0; k < reveals.length; k++) {
+    (function (d) {
+      label(d);
+      d.addEventListener("toggle", function () { label(d); });
+    })(reveals[k]);
   }
   function restore() {
     for (var i = 0; i < opened.length; i++) { opened[i].open = false; }

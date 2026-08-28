@@ -3,6 +3,25 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+### Session 8 conformed
+- Family and physical description brought to house style under checklists A and C.
+- Corrected a self-contradiction on tem and tem with a circumflex. The table gave a
+  two-syllable pronunciation hint while the card beside it said the two sound almost
+  the same. Both now say the same thing, which is the wording Session 6 already uses.
+- Moved louro out of the Brazil note column. It is a Portugal spelling variant, and
+  the column said the opposite.
+- The six practice tools named in the guide are now links. All six exist.
+- Accessibility: the amber card tag and question numbers are now teal, and the
+  Brazilian-form pills are navy, where teal would have contradicted the legend. Amber
+  keeps every border and the dashed swatch. Keyboard focus now reaches every link and
+  every reveal. The answer reveal also changes its label from Answer to Hide, so its
+  open and closed states are not told apart by color alone.
+- Added a noscript line telling a reader with scripting off to open the keys before
+  printing.
+- Added a cultural note on puxar a, the everyday way of saying who a child takes after.
+- CEFR-ALIGNMENT.md now records that Session 8 also gives age with ter plus anos and
+  the estar com plus noun pattern for passing physical states.
+
 ## 2026-08-28
 ### Session 7 conformed
 - Prepositions and the contractions brought to house style under checklists A and C.
