@@ -15,7 +15,7 @@
     --cream:#F6F2E9;
     --paper:#FBF9F4;
     --ink:#14202E;
-    --grey:#4A5A66;
+    --muted:#4A5A66;
     --line:#DCD6C7;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -47,7 +47,7 @@
     font-family:'Space Grotesk',sans-serif;font-weight:700;
     font-size:29px;line-height:1.18;color:var(--navy);margin-bottom:12px;
   }
-  header.top p.intro{color:var(--grey);font-size:16px;font-weight:300;}
+  header.top p.intro{color:var(--muted);font-size:16px;font-weight:300;}
 
   h2{
     font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;
@@ -58,7 +58,7 @@
     color:var(--teal);margin:22px 0 6px;
   }
   p{margin:10px 0;}
-  .lead{color:var(--grey);}
+  .lead{color:var(--muted);}
   strong.en{color:var(--navy);font-weight:600;}
 
   .card{
@@ -70,7 +70,7 @@
     font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
     color:var(--teal);margin-bottom:4px;
   }
-  .card.amber h4{color:var(--amber);}
+  .card.amber h4{color:var(--teal);}
 
   .legend{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0;}
   .legend h4{
@@ -80,18 +80,19 @@
   .legend ul{list-style:none;display:grid;gap:9px;}
   .legend li{display:flex;align-items:flex-start;gap:11px;font-size:15px;}
   .swatch{flex:0 0 auto;width:20px;height:20px;border-radius:5px;margin-top:1px;}
-  .sw-teal{background:var(--teal);border:2px solid var(--teal);}
-  .sw-amber{background:var(--amber);border:2px dashed var(--amber);}
-  .sw-navy{background:var(--navy);border:2px dotted var(--navy);}
-  .sw-grey{background:var(--grey);border:2px solid var(--grey);}
+  .sw-teal{border:2px solid var(--teal);}
+  .sw-amber{border:2px dashed var(--amber);}
+  .sw-navy{border:2px dotted var(--navy);}
+  .sw-grey{border:2px solid var(--muted);}
+  .sw-wrong{border:3px double var(--navy);}
 
   .ptword{color:var(--teal);font-weight:600;}
   .brz{
-    display:inline-block;border:1px solid var(--amber);color:var(--amber);
+    display:inline-block;border:1px solid var(--amber);color:var(--navy);
     border-radius:999px;padding:1px 9px 1px 8px;font-size:13px;font-weight:500;white-space:nowrap;
   }
   .brz::before{content:"BR ";font-weight:600;}
-  .sayhint{color:var(--grey);font-style:italic;}
+  .sayhint{color:var(--muted);font-style:italic;}
 
   table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;}
   caption{
@@ -104,7 +105,7 @@
   }
   td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
   td.pt{font-weight:600;color:var(--navy);white-space:nowrap;}
-  td.say{color:var(--grey);font-style:italic;}
+  td.say{color:var(--muted);font-style:italic;}
   td.br .brz{margin:0;}
 
   .ref-hint{font-size:13.5px;color:var(--teal);font-weight:500;margin:18px 0 2px;}
@@ -115,20 +116,38 @@
     border-radius:8px;padding:10px 15px;margin:9px 0;
   }
   .ex .pt{font-weight:600;color:var(--navy);}
-  .ex .en{color:var(--grey);font-size:15px;}
+  .ex .en{color:var(--muted);font-size:15px;}
 
   .quiz-item{margin:11px 0;padding-left:2px;}
   .quiz-item .q{font-weight:500;}
   ol.quiz{margin:6px 0 6px 22px;}
   ol.quiz li{margin:9px 0;padding-left:5px;}
-  details.answer{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:16px 0;}
-  details.answer summary{
-    cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;
-    color:var(--teal);padding:13px 0;font-size:15px;
+  details.answer{
+    border:1px solid var(--line);border-radius:10px;padding:2px 16px;margin:10px 0;
+    page-break-inside:avoid;
   }
-  details.answer[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px;}
-  details.answer ol{margin:6px 0 16px 20px;}
-  details.answer li{margin:6px 0;}
+  details.answer summary{
+    cursor:pointer;font-family:'Lexend Deca',sans-serif;font-weight:400;
+    color:var(--ink);padding:12px 0;font-size:16px;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+  }
+  details.answer summary::-webkit-details-marker{display:none;}
+  details.answer summary .q{max-width:62ch;font-weight:500;}
+  details.answer summary .reveal{
+    font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--teal);border:1px solid var(--teal);
+    border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  details.answer[open] summary .reveal{border-color:var(--amber);}
+  details.answer .ans{padding:0 0 14px;max-width:70ch;}
+  .qnum{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);margin-right:8px;}
+  .wrong{color:var(--navy);text-decoration:line-through;font-weight:500;}
+
+  /* ---------- FOCUS STATES (checklist A item 12) ---------- */
+  a:focus-visible,
+  details.answer summary:focus-visible{
+    outline:2px solid var(--navy);outline-offset:2px;border-radius:4px;
+  }
 
   .tools-note{
     border:1px solid var(--line);border-left:4px solid var(--teal);
@@ -141,6 +160,7 @@
   .pill{
     display:inline-block;border:1px solid var(--teal);color:var(--teal);
     border-radius:999px;padding:3px 13px;font-size:14px;font-weight:500;margin:3px 5px 3px 0;
+    text-decoration:none;
   }
   code{
     background:transparent;border:1px solid var(--line);border-radius:5px;
@@ -148,7 +168,7 @@
   }
 
   footer{
-    color:var(--grey);font-size:13px;margin-top:36px;padding-top:18px;
+    color:var(--muted);font-size:13px;margin-top:36px;padding-top:18px;
     border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;
   }
   footer .credit{font-weight:500;color:var(--navy);}
@@ -167,15 +187,22 @@
     .card,.quiz-item,.tools-note,.legend,tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
     thead{display:table-header-group;}
-    details.answer summary{display:none;}
-    details.answer{border:1px solid #bbb;padding:6px 12px;}
-    details.answer[open] summary{border:none;}
+    details.answer{border:1px solid #bbb;padding:6px 12px;margin:8px 0;}
+    details.answer summary .reveal{display:none;}
+    details.answer .ans{display:block;padding:6px 0 10px;}
     .ref-hint{display:none;}
     .ref-table{page-break-before:always;page-break-inside:avoid;}
-    .print-footer{
-      display:block;position:fixed;bottom:0;left:0;right:0;
-      font-size:8.5pt;color:#555;text-align:center;padding-top:4px;border-top:1px solid #ccc;
-    }
+    /* Checklist A item 14. The running footer is deliberately OFF in print, and the
+       .print-footer div is kept in the markup so this is a decision rather than an
+       oversight. A position:fixed footer anchors to the page AREA, which is what an
+       @page margin shrinks, so the margin moves the footer and the last line of text
+       down together and the footer eats the text. Measured 28 August on Session 10
+       with the full 18mm reserved. A negative bottom offset was then measured and is
+       worse: Chrome moved the footer to the TOP of the following page, across
+       question 1. Sessions 4 and 9 carry the identical rule and have the same defect.
+       Restoring a repeating footer needs a tfoot mechanism, which is a structural
+       change and belongs to the shared stylesheet job. The document footer at the end
+       of the guide still identifies the file on paper. */
     footer{margin-top:18px;}
   }
 </style>
@@ -194,15 +221,16 @@
 </header>
 
 <h2>How to use this guide</h2>
-<p class="lead">Read each point, study its table, then say the examples aloud. The single most useful thing here is one sentence frame you reuse for every order, introduced in section 4. The self-check at the end has an applied speaking task and a short CIPLE-style writing task. The colours below carry fixed meanings throughout.</p>
+<p class="lead">Read each point, study its table, then say the examples aloud. The single most useful thing here is one sentence frame you reuse for every order, introduced in section 4. The self-check at the end has an applied speaking task and a short CIPLE-style writing task. The colors below carry fixed meanings throughout.</p>
 
 <div class="legend">
-  <h4>What the colours mean</h4>
+  <h4>What the colors mean</h4>
   <ul>
-    <li><span class="swatch sw-teal"></span><span><span class="ptword">Teal</span> is the Portuguese form to learn and use. Example: <span class="ptword">o pequeno-almoço</span>.</span></li>
-    <li><span class="swatch sw-amber"></span><span>Amber with a BR tag is a Brazilian form to recognise but not use. Example: <span class="brz">café da manhã</span>.</span></li>
-    <li><span class="swatch sw-navy"></span><span>Bold navy marks an emphasised <strong class="en">English term</strong>.</span></li>
-    <li><span class="swatch sw-grey"></span><span>Grey italic is a <span class="sayhint">pronunciation hint</span> for an American ear.</span></li>
+    <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="ptword">Teal</span> is the Portuguese form to learn and use. Example: <span class="ptword">o pequeno-almoço</span>.</span></li>
+    <li><span class="swatch sw-amber" aria-hidden="true"></span><span>An amber pill with a BR tag is a Brazilian form to recognize but not use. Example: <span class="brz">café da manhã</span>. The BR tag marks it even without color.</span></li>
+    <li><span class="swatch sw-navy" aria-hidden="true"></span><span>Bold navy marks an emphasized <strong class="en">English term</strong>.</span></li>
+    <li><span class="swatch sw-grey" aria-hidden="true"></span><span>Grey italic is a <span class="sayhint">pronunciation hint</span> for an American ear.</span></li>
+    <li><span class="swatch sw-wrong" aria-hidden="true"></span><span>A struck-through form such as <span class="wrong">ter o pequeno-almoço</span> is incorrect. It is shown so you recognize the mistake, never to be used.</span></li>
   </ul>
 </div>
 
@@ -235,7 +263,7 @@
 
 <h3>The verbs for meals, hunger, and thirst</h3>
 <p>English uses one verb, to have, for every meal and for hunger. Portuguese does not. Two rules keep a learner from a common, markable error.</p>
-<p>First, meals do not take <span class="ptword">ter</span> (to have). Each meal has its own verb: <span class="ptword">tomar o pequeno-almoço</span> (to have breakfast), <span class="ptword">almoçar</span> (to have lunch), <span class="ptword">lanchar</span> (to have an afternoon snack), and <span class="ptword">jantar</span> (to have dinner). Saying <span class="ptword">ter o pequeno-almoço</span> sounds like you own a breakfast.</p>
+<p>First, meals do not take <span class="ptword">ter</span> (to have). Each meal has its own verb: <span class="ptword">tomar o pequeno-almoço</span> (to have breakfast), <span class="ptword">almoçar</span> (to have lunch), <span class="ptword">lanchar</span> (to have an afternoon snack), and <span class="ptword">jantar</span> (to have dinner). Saying <span class="wrong">ter o pequeno-almoço</span> sounds like you own a breakfast.</p>
 <p>Second, hunger and thirst do take <span class="ptword">ter</span>, not <span class="ptword">estar</span>. Say <span class="ptword">tenho fome</span> (I am hungry) and <span class="ptword">tenho sede</span> (I am thirsty). The form <span class="ptword">estou com fome</span> is also correct and common, but <span class="ptword">tenho fome</span> is the cleaner Portugal statement.</p>
 <div class="ex"><span class="pt">Tomo sempre o pequeno-almoço antes de sair de casa.</span><br><span class="en">I always have breakfast before leaving home.</span></div>
 <div class="ex"><span class="pt">Tenho fome. A que horas almoçamos?</span><br><span class="en">I am hungry. What time do we have lunch?</span></div>
@@ -257,7 +285,7 @@
     <tr><td class="pt">os legumes</td><td>vegetables</td><td class="say">luh-GOO-mush</td><td class="br">same</td></tr>
     <tr><td class="pt">a salada</td><td>salad</td><td class="say">sah-LAH-dah</td><td class="br">same</td></tr>
     <tr><td class="pt">o queijo</td><td>cheese</td><td class="say">KAY-zhoo</td><td class="br">same</td></tr>
-    <tr><td class="pt">o presunto</td><td>cured ham</td><td class="say">pruh-ZOON-too</td><td class="br">same word</td></tr>
+    <tr><td class="pt">o presunto</td><td>cured ham</td><td class="say">pruh-ZOON-too</td><td class="br">same word, cooked ham in Brazil</td></tr>
     <tr><td class="pt">o arroz</td><td>rice</td><td class="say">ah-ROHSH</td><td class="br">same</td></tr>
     <tr><td class="pt">as batatas fritas</td><td>chips, fries</td><td class="say">bah-TAH-tash FREE-tash</td><td class="br">same</td></tr>
     <tr><td class="pt">grelhado / cozido / assado</td><td>grilled / boiled / roasted</td><td class="say">gruh-LYAH-doo</td><td class="br">same</td></tr>
@@ -279,7 +307,7 @@
     <tr><td class="pt">o leite</td><td>milk</td><td class="say">LAY-tuh</td><td class="br">same</td></tr>
     <tr><td class="pt">o vinho tinto</td><td>red wine</td><td class="say">VEEN-yoo TEEN-too</td><td class="br">same</td></tr>
     <tr><td class="pt">a cerveja</td><td>beer</td><td class="say">sehr-VEH-zhah</td><td class="br">same</td></tr>
-    <tr><td class="pt">um fino</td><td>small draught beer (Porto)</td><td class="say">FEE-noo</td><td class="br">Lisbon: imperial</td></tr>
+    <tr><td class="pt">um fino</td><td>small draught beer (Porto; Lisbon and the south say <span class="ptword">uma imperial</span>)</td><td class="say">FEE-noo</td><td class="br">—</td></tr>
   </tbody>
 </table>
 
@@ -309,6 +337,12 @@
 <div class="card">
   <h4>The Porto note</h4>
   <p style="margin:2px 0 0;">An espresso is <span class="ptword">um café</span> everywhere, <span class="ptword">uma bica</span> in Lisbon, and <span class="ptword">um cimbalino</span> in Porto. A learner can always just say <span class="ptword">um café</span> and be understood anywhere. Since the family is Porto-based, both <span class="ptword">um café</span> and <span class="ptword">um cimbalino</span> are local.</p>
+</div>
+
+<div class="card">
+  <h4>Cultural note: the counter and the pastelaria</h4>
+  <p style="margin:2px 0 0;"><span class="ptword">Em Portugal, um café é uma bebida pequena e forte. Em Lisboa, muitas pessoas dizem uma bica. No Porto, dizem um cimbalino. Muita gente toma o café de pé, ao balcão, e paga menos. A pastelaria é parte do dia: as pessoas vão de manhã, ao meio-dia e à tarde.</span></p>
+  <p style="margin:8px 0 0;color:var(--muted);font-size:15px;">In Portugal a café is a small, strong drink. In Lisbon many people say <em>uma bica</em>. In Porto they say <em>um cimbalino</em>. A lot of people drink their coffee standing at the counter, and pay less for it. The pastelaria is part of the day: people go in the morning, at midday, and in the afternoon.</p>
 </div>
 
 <h2>4. Ordering, the one frame to learn</h2>
@@ -394,7 +428,7 @@
     <tr><td class="pt">meio quilo de…</td><td>half a kilo of…</td><td class="say">MAY-oo KEE-loo duh</td></tr>
     <tr><td class="pt">uma dúzia de…</td><td>a dozen of…</td><td class="say">DOO-zee-ah duh</td></tr>
     <tr><td class="pt">meia dúzia de…</td><td>half a dozen (six) of…</td><td class="say">MAY-ah DOO-zee-ah duh</td></tr>
-    <tr><td class="pt">um litro de…</td><td>a litre of…</td><td class="say">LEE-troo duh</td></tr>
+    <tr><td class="pt">um litro de…</td><td>a liter of…</td><td class="say">LEE-troo duh</td></tr>
     <tr><td class="pt">uma garrafa de…</td><td>a bottle of…</td><td class="say">gah-RAH-fah duh</td></tr>
     <tr><td class="pt">um pacote de…</td><td>a packet of…</td><td class="say">pah-KOH-tuh duh</td></tr>
     <tr><td class="pt">uma fatia de…</td><td>a slice of…</td><td class="say">fah-TEE-ah duh</td></tr>
@@ -422,46 +456,89 @@
 </div>
 
 <h2>8. Self-check</h2>
-<p class="lead">Answer without looking back, then open the key. The last two items are applied tasks.</p>
-<ol class="quiz">
-  <li class="quiz-item"><span class="q">Give the European word for breakfast and the Brazilian word it replaces.</span></li>
-  <li class="quiz-item"><span class="q">English says "have breakfast." Why is "ter o pequeno-almoço" wrong, and what is the correct verb? Then say "I am hungry" the Portugal way.</span></li>
-  <li class="quiz-item"><span class="q">What is the one polite frame you reuse to order anything?</span></li>
-  <li class="quiz-item"><span class="q">You want a tall milky coffee in a glass. What do you order?</span></li>
-  <li class="quiz-item"><span class="q">Give the Portugal words for menu, bill, and waiter.</span></li>
-  <li class="quiz-item"><span class="q">Why will a Portuguese server not bring the bill on their own?</span></li>
-  <li class="quiz-item"><span class="q">The bread and olives arrive at the start of the meal. What are they called, and are they free?</span></li>
-  <li class="quiz-item"><span class="q">You want still water in a bottle. How do you order it?</span></li>
-  <li class="quiz-item"><span class="q">Order half a kilo of fish politely.</span></li>
-  <li class="quiz-item"><span class="q">Applied speaking: greet the staff, order a coffee and a pastel de nata, then ask for the bill. Say all of it aloud, then write it.</span></li>
-  <li class="quiz-item"><span class="q">Applied writing (CIPLE short task, 25 to 35 words): write a short message to a friend inviting them for a coffee, saying where and at what time. Count your words and hit the range.</span></li>
-</ol>
+<p class="lead">Answer without looking back, then open each key. Every question has its own. The last two items are applied tasks.</p>
+<noscript>
+  <div class="card amber">
+    <h4>Printing with scripting turned off</h4>
+    <p style="margin:2px 0 0;">Open every answer below before you print. A closed answer cannot be opened for printing without scripting, so the keys would print blank.</p>
+  </div>
+</noscript>
 
-<details class="answer">
-  <summary>Show answer key</summary>
-  <ol>
-    <li>Portugal: o pequeno-almoço · Brazil: café da manhã</li>
-    <li>Meals do not take ter; the verb is tomar o pequeno-almoço (and almoçar, lanchar, jantar for the others). "I am hungry" is Tenho fome (also Estou com fome).</li>
-    <li>Queria ___, se faz favor.</li>
-    <li>um galão</li>
-    <li>menu: a ementa · bill: a conta · waiter: o empregado de mesa</li>
-    <li>Because in Portugal the bill is brought only when the customer asks; bringing it unrequested would be rude, and the customer is never rushed.</li>
-    <li>The couvert (bread, olives, cheese). It is not free; it appears as a small line on the bill, and you may politely decline it.</li>
-    <li>Uma garrafa de água sem gás, se faz favor.</li>
-    <li>Queria meio quilo de peixe, se faz favor.</li>
-    <li>Olá, bom dia. Queria um café e um pastel de nata, se faz favor. ... A conta, se faz favor. (A natural variant ends with Obrigado or Obrigada.)</li>
-    <li>Model (29 words): "Olá! Queres ir tomar um café comigo amanhã? Podemos encontrar-nos na pastelaria da praça às quatro da tarde. Diz-me se podes. Um abraço." Count yours and adjust to land between 25 and 35.</li>
-  </ol>
-</details>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">1</span>Give the European word for breakfast and the Brazilian word it replaces.</span><span class="reveal">Answer</span></summary>
+    <div class="ans">Portugal: o pequeno-almoço · Brazil: café da manhã</div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">2</span>English says “have breakfast.” Why is <span class="wrong">ter o pequeno-almoço</span> wrong, and what is the correct verb? Then say “I am hungry” the Portugal way.</span><span class="reveal">Answer</span></summary>
+    <div class="ans">Meals do not take <span class="ptword">ter</span>; the verb is <span class="ptword">tomar o pequeno-almoço</span> (and <span class="ptword">almoçar</span>, <span class="ptword">lanchar</span>, <span class="ptword">jantar</span> for the others). “I am hungry” is <span class="ptword">Tenho fome</span> (also <span class="ptword">Estou com fome</span>).</div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">3</span>What is the one polite frame you reuse to order anything?</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="ptword">Queria ___, se faz favor.</span></div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">4</span>You want a tall milky coffee in a glass. What do you order?</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="ptword">um galão</span></div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">5</span>Give the Portugal words for menu, bill, and waiter.</span><span class="reveal">Answer</span></summary>
+    <div class="ans">menu: <span class="ptword">a ementa</span> · bill: <span class="ptword">a conta</span> · waiter: <span class="ptword">o empregado de mesa</span></div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">6</span>Why will a Portuguese server not bring the bill on their own?</span><span class="reveal">Answer</span></summary>
+    <div class="ans">Because in Portugal the bill is brought only when the customer asks; bringing it unrequested would be rude, and the customer is never rushed.</div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">7</span>The bread and olives arrive at the start of the meal. What are they called, and are they free?</span><span class="reveal">Answer</span></summary>
+    <div class="ans">The <span class="ptword">couvert</span> (bread, olives, cheese). It is not free; it appears as a small line on the bill, and you may politely decline it.</div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">8</span>You want still water in a bottle. How do you order it?</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="ptword">Uma garrafa de água sem gás, se faz favor.</span></div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">9</span>Order half a kilo of fish politely.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="ptword">Queria meio quilo de peixe, se faz favor.</span></div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">10</span>Applied speaking: greet the staff, order a coffee and a pastel de nata, then ask for the bill. Say all of it aloud, then write it.</span><span class="reveal">Answer</span></summary>
+    <div class="ans"><span class="ptword">Olá, bom dia. Queria um café e um pastel de nata, se faz favor.</span> … <span class="ptword">A conta, se faz favor.</span> A natural variant ends with <span class="ptword">Obrigado</span> or <span class="ptword">Obrigada</span>.</div>
+  </details>
+</div>
+<div class="quiz-item">
+  <details class="answer">
+    <summary><span class="q"><span class="qnum">11</span>Applied writing (CIPLE short task, 25 to 35 words): write a short message to a friend inviting them for a coffee, saying where and at what time. Count your words and hit the range.</span><span class="reveal">Answer</span></summary>
+    <div class="ans">Model, 29 words: <span class="ptword">Olá! Queres ir tomar um café comigo amanhã à tarde? Podemos encontrar-nos na pastelaria da praça às quatro horas. Fica perto da tua casa. Diz-me se podes. Um abraço.</span> Count yours and adjust to land between 25 and 35.</div>
+  </details>
+</div>
 
 <div class="tools-note">
   <h4>Practice tools for this session</h4>
   <p>Two tools already in the toolkit drill this session directly. No new tool is needed.</p>
   <p style="margin-top:8px;">
-    <span class="pill">situational-phrases</span>
-    <span class="pill">numbers-time-dates</span>
+    <a class="pill" href="../tools/situational-phrases/">situational-phrases</a>
+    <a class="pill" href="../tools/numbers-time-dates/">numbers-time-dates</a>
   </p>
-  <p style="margin-top:8px;font-size:15px;">Open <code>situational-phrases</code> for the café and restaurant setting to drill the queria frame, ordering, and asking for the bill. Open <code>numbers-time-dates</code> to drill reading euro-and-cent prices aloud, which is how the bill arrives.</p>
+  <p style="margin-top:8px;font-size:15px;">Open <a href="../tools/situational-phrases/"><code>situational-phrases</code></a> for the café and restaurant setting to drill the queria frame, ordering, and asking for the bill. Open <a href="../tools/numbers-time-dates/"><code>numbers-time-dates</code></a> to drill reading euro-and-cent prices aloud, which is how the bill arrives.</p>
 </div>
 
 <footer>

@@ -5,6 +5,20 @@ newest at the top.
 
 ## 2026-08-28
 
+- Session 10 conformed to house style. Spelling, CSS variable names, amber removed
+  from all text per ruling 3a, focus states, per-item answer reveals, tool links,
+  and a cultural note on the bica, the cimbalino, the counter and the pastelaria.
+- Session 10 content pass. Moved a Portugal-internal regional variant out of the
+  Brazilian-contrast column, corrected a gloss implying presunto means the same in
+  both countries, marked an incorrect verb form with the wrong-form class, and
+  rebuilt a model answer labelled 29 words that was 23, below the range its own
+  task set.
+- Running footer switched off in print on Session 10. A position:fixed footer
+  anchors to the page area, which is what an @page margin shrinks, so the margin
+  moves the footer and the text down together. Measured with the full 18mm
+  reserved, and a negative offset measured worse. Sessions 4 and 9 carry the same
+  rule and the same defect.
+
 - Session 9 conformed to house style. Spelling, CSS variable names, amber removed
   from all text per ruling 3a, focus states, per-item answer reveals, tool links,
   and a cultural note on Portuguese meal times.
