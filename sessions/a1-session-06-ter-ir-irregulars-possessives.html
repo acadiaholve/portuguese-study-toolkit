@@ -10,12 +10,12 @@
 <style>
   :root {
     --navy: #0F1C2E;
-    --teal-deep: #006060;
+    --teal: #006060;
     --amber: #C85200;
     --cream: #F6F2E9;
     --paper: #FBF9F4;
     --ink: #14202E;
-    --grey: #4A5A66;
+    --muted: #4A5A66;
     --line: #DCD6C7;
   }
 
@@ -39,7 +39,7 @@
   /* Header */
   header {
     background: var(--paper);
-    border-bottom: 3px solid var(--teal-deep);
+    border-bottom: 3px solid var(--teal);
     margin: 0 -20px 36px;
     padding: 34px 20px 26px;
   }
@@ -57,7 +57,7 @@
     color: var(--navy);
     margin-bottom: 12px;
   }
-  .eyebrow .count-total { color: var(--teal-deep); }
+  .eyebrow .count-total { color: var(--teal); }
   .eyebrow .divider {
     width: 1px;
     height: 15px;
@@ -73,7 +73,7 @@
     margin: 0 0 8px;
   }
   .subtitle {
-    color: var(--grey);
+    color: var(--muted);
     font-size: 1.02rem;
     margin: 0;
   }
@@ -86,7 +86,7 @@
     font-size: 1.5rem;
     margin: 44px 0 6px;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--teal-deep);
+    border-bottom: 2px solid var(--teal);
   }
   h3 {
     font-family: 'Space Grotesk', sans-serif;
@@ -97,13 +97,13 @@
   }
   p { margin: 12px 0; }
 
-  a { color: var(--teal-deep); }
+  a { color: var(--teal); }
 
   /* Inline cue classes */
-  .pt { color: var(--teal-deep); font-weight: 500; }
+  .pt { color: var(--teal); font-weight: 500; }
   .brz {
     display: inline-block;
-    color: var(--amber);
+    color: var(--navy);
     border: 1px solid var(--amber);
     border-radius: 999px;
     padding: 0 9px;
@@ -113,12 +113,12 @@
   }
   .brz::before { content: "BR "; font-weight: 600; }
   .eng { color: var(--navy); font-weight: 600; }
-  .hint { color: var(--grey); font-style: italic; }
+  .hint { color: var(--muted); font-style: italic; }
 
   /* Cards */
   .card {
     border: 1px solid var(--line);
-    border-left: 4px solid var(--teal-deep);
+    border-left: 4px solid var(--teal);
     border-radius: 4px;
     padding: 16px 20px;
     margin: 20px 0;
@@ -134,10 +134,10 @@
     font-size: 0.78rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--teal-deep);
+    color: var(--teal);
     margin: 0 0 6px;
   }
-  .card.amber .card-label { color: var(--amber); }
+  .card.amber .card-label { color: var(--teal); }
 
   /* Legend */
   .legend {
@@ -165,10 +165,10 @@
     position: relative;
     top: 2px;
   }
-  .swatch.s-teal { border: 2px solid var(--teal-deep); }
+  .swatch.s-teal { border: 2px solid var(--teal); }
   .swatch.s-amber { border: 2px dashed var(--amber); }
   .swatch.s-navy { border: 2px dotted var(--navy); }
-  .swatch.s-grey { border: 1px solid var(--grey); border-bottom: 2px solid var(--grey); }
+  .swatch.s-grey { border: 1px solid var(--muted); border-bottom: 2px solid var(--muted); }
 
   /* Tables */
   .table-scroll { overflow-x: auto; margin: 18px 0; }
@@ -183,7 +183,7 @@
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
     color: var(--navy);
-    border-bottom: 2px solid var(--teal-deep);
+    border-bottom: 2px solid var(--teal);
     padding: 9px 12px;
     background: transparent;
     vertical-align: bottom;
@@ -197,7 +197,7 @@
 
   .ref-hint {
     font-size: 0.86rem;
-    color: var(--grey);
+    color: var(--muted);
     font-style: italic;
     margin: 24px 0 4px;
   }
@@ -210,14 +210,14 @@
     border-left: 2px solid var(--line);
   }
   .ex .pt-line { font-weight: 500; }
-  .ex .en-line { color: var(--grey); font-size: 0.96rem; }
+  .ex .en-line { color: var(--muted); font-size: 0.96rem; }
 
   /* Pills row */
   .pills { margin: 4px 0 0; }
   .pill {
     display: inline-block;
-    border: 1px solid var(--teal-deep);
-    color: var(--teal-deep);
+    border: 1px solid var(--teal);
+    color: var(--teal);
     border-radius: 999px;
     padding: 1px 11px;
     font-size: 0.86rem;
@@ -235,12 +235,12 @@
   .quiz-num {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
-    color: var(--teal-deep);
+    color: var(--teal);
     margin-right: 6px;
   }
   details.answer {
     border: 1px solid var(--line);
-    border-left: 4px solid var(--teal-deep);
+    border-left: 4px solid var(--teal);
     border-radius: 4px;
     margin: 26px 0 0;
     padding: 0 18px;
@@ -256,17 +256,38 @@
   details.answer summary::-webkit-details-marker { display: none; }
   details.answer summary::before {
     content: "\25B8  ";
-    color: var(--teal-deep);
+    color: var(--teal);
   }
   details.answer[open] summary::before { content: "\25BE  "; }
   details.answer .answer-body { padding: 0 0 16px; }
   details.answer ol { margin: 0; padding-left: 22px; }
   details.answer li { margin: 7px 0; }
+  /* per-item reveals inside the self-check sit tight under their question */
+  .quiz-item details.answer.inline {
+    border: none;
+    border-left: 2px solid var(--line);
+    border-radius: 0;
+    margin: 6px 0 0;
+    padding: 0 0 0 12px;
+  }
+  .quiz-item details.answer.inline summary {
+    font-family: 'Lexend Deca', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--teal);
+    padding: 2px 0;
+  }
+  .quiz-item details.answer.inline .answer-body { padding: 4px 0 2px; font-size: 0.96rem; }
+  a:focus-visible, details summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
   /* Tools note */
   .tools-note {
     border: 1px solid var(--line);
-    border-left: 4px solid var(--teal-deep);
+    border-left: 4px solid var(--teal);
     border-radius: 4px;
     padding: 16px 20px;
     margin: 34px 0 0;
@@ -274,7 +295,7 @@
   }
   .tools-note h3 {
     margin: 0 0 8px;
-    color: var(--teal-deep);
+    color: var(--teal);
     font-size: 1.05rem;
   }
   .tools-note p:last-child { margin-bottom: 0; }
@@ -284,7 +305,7 @@
     margin-top: 50px;
     padding-top: 18px;
     border-top: 1px solid var(--line);
-    color: var(--grey);
+    color: var(--muted);
     font-size: 0.9rem;
     display: flex;
     justify-content: space-between;
@@ -316,7 +337,8 @@
     table, .examples { page-break-inside: auto; }
     details.answer { page-break-inside: avoid; }
     details.answer summary { display: none; }
-    details.answer { border-left-color: var(--teal-deep); }
+    /* answer keys print in full whether or not the reader opened them */
+    details.answer { border-left-color: var(--teal); }
     .ref-hint { display: none; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .print-footer {
@@ -326,7 +348,7 @@
       left: 0;
       right: 0;
       font-size: 8pt;
-      color: var(--grey);
+      color: var(--muted);
       text-align: center;
       border-top: 1px solid var(--line);
       padding-top: 3px;
@@ -353,14 +375,14 @@
 
   <section id="how-to-use">
     <h2>How to use this guide</h2>
-    <p>Read each grammar point, study the worked examples, then test yourself at the end. This session is heavier than most, because four high-frequency tools arrive together. Take the verbs first and the possessives second. You do not need to memorise everything in one sitting. The two reference tables are built to print on their own as desk sheets you return to.</p>
+    <p>Read each grammar point, study the worked examples, then test yourself at the end. This session is heavier than most, because four high-frequency tools arrive together. Take the verbs first and the possessives second. You do not need to memorize everything in one sitting. The two reference tables are built to print on their own as desk sheets you return to.</p>
 
     <div class="legend">
       <h3>What the colors mean</h3>
       <ul>
         <li><span class="swatch s-teal" aria-hidden="true"></span> <span class="pt">teal word</span>: the Portuguese form to learn and use.</li>
-        <li><span class="swatch s-amber" aria-hidden="true"></span> <span class="brz">trem</span>: a Brazilian form to recognise but not use. The "BR" tag marks it.</li>
-        <li><span class="swatch s-navy" aria-hidden="true"></span> a <span class="eng">bold navy</span> term: an emphasised English word.</li>
+        <li><span class="swatch s-amber" aria-hidden="true"></span> <span class="brz">trem</span>: a Brazilian form to recognize but not use. The "BR" tag marks it.</li>
+        <li><span class="swatch s-navy" aria-hidden="true"></span> a <span class="eng">bold navy</span> term: an emphasized English word.</li>
         <li><span class="swatch s-grey" aria-hidden="true"></span> <span class="hint">TEH-noo</span>: a pronunciation hint for an American English ear.</li>
       </ul>
     </div>
@@ -386,14 +408,14 @@
         <tr><td>tu</td><td><span class="pt">tens</span></td><td><span class="hint">taynsh</span></td><td>Tu tens tempo?</td></tr>
         <tr><td>ele / ela / você</td><td><span class="pt">tem</span></td><td><span class="hint">taym</span></td><td>Ela tem dois filhos.</td></tr>
         <tr><td>nós</td><td><span class="pt">temos</span></td><td><span class="hint">TEH-moosh</span></td><td>Nós temos fome.</td></tr>
-        <tr><td>eles / elas / vocês</td><td><span class="pt">têm</span></td><td><span class="hint">tay-aym</span></td><td>Eles têm uma casa.</td></tr>
+        <tr><td>eles / elas / vocês</td><td><span class="pt">têm</span></td><td><span class="hint">taym, a little longer</span></td><td>Eles têm uma casa.</td></tr>
       </tbody>
     </table>
     </div>
 
     <div class="card amber">
       <p class="card-label">Spelling trap: tem versus têm</p>
-      <p>The singular <span class="pt">tem</span> (he, she, it has) and the plural <span class="pt">têm</span> (they have) sound the same in speech, but the plural carries a circumflex accent. This is the single most common writing mistake with this verb. On the CIPLE, the reading and writing part is worth 45 percent, so the accent matters. When the subject is <span class="pt">eles</span>, <span class="pt">elas</span>, or <span class="pt">vocês</span>, write <span class="pt">têm</span>.</p>
+      <p>The singular <span class="pt">tem</span> (he, she, it has) and the plural <span class="pt">têm</span> (they have) are very close in speech. In careful Portugal speech the plural is a little longer, and in ordinary conversation the two are often identical, which is why the difference really lives in writing: the plural carries a circumflex accent. This is the single most common writing mistake with this verb. On the CIPLE, the reading and writing part is worth 45 percent, so the accent matters. When the subject is <span class="pt">eles</span>, <span class="pt">elas</span>, or <span class="pt">vocês</span>, write <span class="pt">têm</span>.</p>
     </div>
 
     <h3>Ter for age, states, and feelings</h3>
@@ -408,7 +430,7 @@
     </div>
     <div class="ex">
       <div class="pt-line">Ela tem saudades da família.</div>
-      <div class="en-line">She misses her family. <span class="pt">Saudade</span> is a uniquely Portuguese word for a deep longing.</div>
+      <div class="en-line">She misses her family. <span class="pt">Saudade</span> is a Portuguese word for a deep longing, often said to have no single English equivalent.</div>
     </div>
     <div class="pills">
       <span class="pill">ter fome (be hungry)</span>
@@ -432,7 +454,7 @@
     </div>
     <div class="card">
       <p class="card-label">de or que?</p>
-      <p>You will also hear <span class="pt">ter que</span> (for example, <span class="pt">tenho que ir</span>). In everyday Portugal speech it is common and not an error. For writing, and as your safe default, use <span class="pt">ter de</span> <span class="brz">ter que</span>. It is never wrong, and it is the form preferred in careful Portuguese. Keep one linker only: never <span class="pt">ter de que</span>.</p>
+      <p>You will also hear <span class="pt">ter que</span> (for example, <span class="pt">tenho que ir</span>). In everyday Portugal speech it is common in Portugal and not an error, and it is not a Brazilianism. For writing, and as your safe default, use <span class="pt">ter de</span>. It is never wrong, and it is the form preferred in careful Portuguese. Keep one linker only: never <span class="pt">ter de que</span>.</p>
     </div>
   </section>
 
@@ -549,6 +571,12 @@
       <div class="en-line">My friend, stay calm! No article when calling out to a person.</div>
     </div>
 
+    <div class="card">
+      <p class="card-label">Cultural note &mdash; saudade</p>
+      <p><span class="pt">A palavra <em>saudade</em> aparece todos os dias em Portugal, e n&atilde;o s&oacute; no fado. Diz-se <em>tenho saudades tuas</em> a um amigo, <em>tenho saudades de casa</em> longe de casa, e <em>que saudades!</em> quando se fala de um tempo que j&aacute; passou. N&atilde;o &eacute; uma palavra triste nem solene: &eacute; uma palavra normal, que se usa &agrave; mesa e ao telefone.</span></p>
+      <p>The word <em>saudade</em> turns up every day in Portugal, and not only in fado. You say <em>tenho saudades tuas</em> to a friend, <em>tenho saudades de casa</em> when you are away, and <em>que saudades!</em> about a time that has passed. It is not a sad or solemn word. It is an ordinary one, used at the table and on the phone, and it takes <span class="pt">ter</span>, like the other states in this session.</p>
+    </div>
+
     <h3>Which possessive, and the register it carries</h3>
     <p>The second-person possessive encodes how formally you are treating someone, so it ties straight into the <span class="pt">tu</span> / <span class="pt">você</span> / <span class="pt">o senhor</span> ladder. <span class="pt">tu</span> is informal "you" (friends, family, children). <span class="pt">você</span> is more neutral or polite. <span class="pt">o senhor</span> or <span class="pt">a senhora</span> is formal and respectful (a stranger, an official, an elder). The CIPLE tests whether you can move between these registers, so the choice is not cosmetic.</p>
     <ul>
@@ -588,40 +616,43 @@
     <h2>Self-check</h2>
     <p>Cover the answer key and work through these. The last item is a short writing task, the kind the CIPLE rewards.</p>
 
-    <div class="quiz-item"><span class="q"><span class="quiz-num">1.</span>Fill in the correct form of <span class="pt">ter</span>: Nós ______ dois gatos.</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">2.</span>Singular or plural accent? "They have three children": Eles ______ tr&ecirc;s filhos. (tem / têm)</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">3.</span>Say "I am twenty years old" in Portuguese.</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">4.</span>Fix this sentence: <span class="pt">Tenho ir ao banco.</span></span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">5.</span>Turn into the near future with <span class="pt">ir</span> + infinitive: "We are going to study." (estudar)</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">6.</span>Which is the Portugal form for "there are many people": <span class="pt">tem muita gente</span> or <span class="pt">há muita gente</span>?</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">7.</span>Add the article if European Portuguese needs one: "My mother is a teacher." ______ mãe é professora.</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">8.</span>Choose <span class="pt">teu</span> or <span class="pt">seu</span> for a friend: "Is this your phone?" Este é o ______ telemóvel?</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">9.</span>The <span class="pt">eu</span> form of <span class="pt">fazer</span> is ______.</span></div>
-    <div class="quiz-item"><span class="q"><span class="quiz-num">10.</span>Applied writing. In 25 to 35 words, write two true sentences about yourself in European Portuguese. Use <span class="pt">ter</span> for your age in one, and <span class="pt">ter de</span> + infinitive for something you have to do this week in the other.</span></div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">1.</span>Fill in the correct form of <span class="pt">ter</span>: Nós ______ dois gatos.</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">temos</span>. N&oacute;s temos dois gatos.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">2.</span>Singular or plural accent? "They have three children": Eles ______ tr&ecirc;s filhos. (tem / têm)</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">t&ecirc;m</span>, with the circumflex, because the subject is plural.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">3.</span>Say "I am twenty years old" in Portuguese.</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">Tenho vinte anos.</span> Age always uses <span class="pt">ter</span>, never <span class="pt">ser</span>.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">4.</span>Fix this sentence: <span class="pt">Tenho ir ao banco.</span></span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">Tenho de ir ao banco.</span> The linker <span class="pt">de</span> is required.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">5.</span>Turn into the near future with <span class="pt">ir</span> + infinitive: "We are going to study." (estudar)</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">Vamos estudar.</span></div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">6.</span>Which is the Portugal form for "there are many people": <span class="pt">tem muita gente</span> or <span class="pt">há muita gente</span>?</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">h&aacute; muita gente</span>. <span class="pt">h&aacute;</span> (from <span class="pt">haver</span>) is the Portugal form for "there is" and "there are." Using <span class="pt">tem</span> this way is Brazilian.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">7.</span>Add the article if European Portuguese needs one: "My mother is a teacher." ______ mãe é professora.</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">A minha m&atilde;e &eacute; professora.</span> European Portuguese keeps the article before the possessive.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">8.</span>Choose <span class="pt">teu</span> or <span class="pt">seu</span> for a friend: "Is this your phone?" Este é o ______ telemóvel?</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">teu</span>. Este &eacute; o teu telem&oacute;vel? You use <span class="pt">teu</span> with a friend (the <span class="pt">tu</span> register). Note the Portugal word <span class="pt">telem&oacute;vel</span>, not <span class="brz">celular</span>.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">9.</span>The <span class="pt">eu</span> form of <span class="pt">fazer</span> is ______.</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body"><span class="pt">fa&ccedil;o</span>.</div></details>
+    </div>
+    <div class="quiz-item"><span class="q"><span class="quiz-num">10.</span>Applied writing. In 25 to 35 words, write two true sentences about yourself in European Portuguese. Use <span class="pt">ter</span> for your age in one, and <span class="pt">ter de</span> + infinitive for something you have to do this week in the other.</span>
+      <details class="answer inline"><summary>Show answer</summary><div class="answer-body">Sample answer (25 words): <span class="pt">Tenho trinta e cinco anos e moro no Porto. Esta semana tenho de estudar portugu&ecirc;s todos os dias, porque quero fazer o exame em breve.</span> Check that your age uses <span class="pt">ter</span>, your obligation uses <span class="pt">ter de</span> plus an infinitive, and you landed inside the word range.</div></details>
+    </div>
 
-    <details class="answer">
-      <summary>Answer key</summary>
-      <div class="answer-body">
-        <ol>
-          <li><span class="pt">temos</span>. Nós temos dois gatos.</li>
-          <li><span class="pt">têm</span>, with the circumflex, because the subject is plural.</li>
-          <li><span class="pt">Tenho vinte anos.</span> Age always uses <span class="pt">ter</span>, never <span class="pt">ser</span>.</li>
-          <li><span class="pt">Tenho de ir ao banco.</span> The linker <span class="pt">de</span> is required.</li>
-          <li><span class="pt">Vamos estudar.</span></li>
-          <li><span class="pt">há muita gente</span>. <span class="pt">há</span> (from <span class="pt">haver</span>) is the Portugal form for "there is" and "there are." Using <span class="pt">tem</span> this way is Brazilian.</li>
-          <li><span class="pt">A minha mãe é professora.</span> European Portuguese keeps the article before the possessive.</li>
-          <li><span class="pt">teu</span>. Este é o teu telemóvel? You use <span class="pt">teu</span> with a friend (the <span class="pt">tu</span> register). Note the Portugal word <span class="pt">telemóvel</span>, not <span class="brz">celular</span>.</li>
-          <li><span class="pt">faço</span>.</li>
-          <li>Sample answer (29 words): <span class="pt">Tenho trinta e cinco anos e moro no Porto. Esta semana tenho de estudar portugu&ecirc;s todos os dias, porque quero fazer o exame em breve.</span> Check that your age uses <span class="pt">ter</span>, your obligation uses <span class="pt">ter de</span> plus an infinitive, and you landed inside the word range.</li>
-        </ol>
-      </div>
-    </details>
   </section>
 
   <div class="tools-note">
     <h3>Which tools drill this session</h3>
-    <p>Practise the eight verbs with the <strong>verb-trainer</strong> and the <strong>conjugation-guide</strong>. Drill the possessive agreement endings (meu, minha, meus, minhas) with the <strong>gender-agreement</strong> tool, since the matching logic is the same.</p>
-    <p>A dedicated <strong>possessive-trainer</strong> is the natural home for the article rule, the two drop cases, and the <span class="pt">teu</span> versus <span class="pt">seu</span> register choice. That tool does not exist in the toolkit yet and is noted as a future build.</p>
+    <p>Practice the eight verbs with the <a href="../tools/verb-trainer/">verb-trainer</a> and the <a href="../tools/conjugation-guide/">conjugation-guide</a>. Drill the possessive agreement endings (meu, minha, meus, minhas) with the <a href="../tools/gender-agreement/">gender-agreement</a> tool, since the matching logic is the same.</p>
+    <p>A dedicated <strong>possessives</strong> tool is the natural home for the article rule, the two drop cases, and the <span class="pt">teu</span> versus <span class="pt">seu</span> register choice. That tool does not exist in the toolkit yet and is noted as a future build.</p>
   </div>
 
   <footer>
@@ -632,6 +663,35 @@
 </div>
 
 <div class="print-footer">European Portuguese &middot; Session 6 / 24 &middot; Ter, ir, core irregular verbs, possessives</div>
+
+
+<script>
+/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
+   cannot be opened by CSS in any browser, so the keys printed blank. This opens
+   every key when a print begins and restores the reader's own state afterward. */
+(function () {
+  var opened = [];
+  function expand() {
+    opened = [];
+    var all = document.querySelectorAll("details");
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
+    }
+  }
+  function restore() {
+    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
+    opened = [];
+  }
+  window.addEventListener("beforeprint", expand);
+  window.addEventListener("afterprint", restore);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+})();
+</script>
 
 </body>
 </html>
