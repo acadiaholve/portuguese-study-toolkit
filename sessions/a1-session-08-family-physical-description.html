@@ -185,9 +185,11 @@
     tr { page-break-inside: avoid; }
     thead { display: table-header-group; }
     table { min-width: 0; }
-    details.answer summary { display: none; }
+    /* The question lives inside the summary, so the summary must print. Only the
+       toggle label is hidden. The script at the end of the body opens every reveal,
+       which is the only way a closed reveal can be opened for print. */
+    details.answer summary .reveal { display: none; }
     details.answer .ans { padding: 6px 12px 10px; display: block; }
-    details.answer:not([open]) > .ans { display: block; }
     .ref-hint { display: none; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .print-footer { display: block; position: fixed; bottom: 0; left: 0; right: 0; font-size: 8.5pt; color: #333; text-align: center; border-top: 0.5pt solid #999; padding-top: 3px; }
@@ -551,6 +553,35 @@
 </footer>
 
 <div class="print-footer">European Portuguese &middot; Session 8 / 24 &middot; Family, Physical Description, ser/estar/ter for Description</div>
+
+
+<script>
+/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
+   cannot be opened by CSS in any browser, so the keys printed blank. This opens
+   every key when a print begins and restores the reader's own state afterward. */
+(function () {
+  var opened = [];
+  function expand() {
+    opened = [];
+    var all = document.querySelectorAll("details");
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
+    }
+  }
+  function restore() {
+    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
+    opened = [];
+  }
+  window.addEventListener("beforeprint", expand);
+  window.addEventListener("afterprint", restore);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+})();
+</script>
 
 </body>
 </html>

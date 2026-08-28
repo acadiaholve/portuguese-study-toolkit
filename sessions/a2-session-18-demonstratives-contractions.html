@@ -648,5 +648,34 @@
 
 <div class="print-footer">European Portuguese · Session 18 / 24 · Demonstratives and their contractions</div>
 
+
+<script>
+/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
+   cannot be opened by CSS in any browser, so the keys printed blank. This opens
+   every key when a print begins and restores the reader's own state afterward. */
+(function () {
+  var opened = [];
+  function expand() {
+    opened = [];
+    var all = document.querySelectorAll("details");
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
+    }
+  }
+  function restore() {
+    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
+    opened = [];
+  }
+  window.addEventListener("beforeprint", expand);
+  window.addEventListener("afterprint", restore);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("print");
+    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+})();
+</script>
+
 </body>
 </html>

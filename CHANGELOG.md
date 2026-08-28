@@ -11,6 +11,20 @@ newest at the top.
 - The self-check now reveals answers one item at a time.
 - The answer key now prints. This was measured by printing, not by reading CSS.
 
+### Answer keys now print in every guide
+- The self-check answer keys are collapsed reveals. Printed with the keys closed,
+  they came out blank in every guide, because a closed reveal cannot be opened by
+  CSS in any browser: `open` is an attribute, not a style.
+- Every guide now carries a short script that opens the reveals when a print
+  begins and restores the reader's own open and closed state afterward.
+- Dead CSS declarations that appeared to handle this, and did not, were removed.
+- Session 8 needed a different fix: its question text sits inside the reveal
+  summary alongside the toggle label, so the print rule now hides only the label
+  and the question prints.
+- Verified by printing Sessions 1, 2, 4, 5, 6 and 8, covering all three
+  mechanisms. The defect had previously been recorded as fixed on the strength of
+  reading the CSS.
+
 ## 2026-08-24 — Session 6
 - Conformed Session 6 to house style: American spelling in four places, and the
   three practice tools named in the guide are now links.
