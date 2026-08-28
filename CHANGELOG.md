@@ -3,6 +3,7 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-28
 ### Session 8 conformed
 - Family and physical description brought to house style under checklists A and C.
 - Corrected a self-contradiction on tem and tem with a circumflex. The table gave a
@@ -27,7 +28,7 @@ newest at the top.
   convosco, which the guide teaches and the row did not name. Held from the Session 7
   conform pass and made as its own commit.
 
-## 2026-08-28
+
 ### Session 7 conformed
 - Prepositions and the contractions brought to house style under checklists A and C.
 - Replaced one Brazilian form in a worked example and corrected the tagging of `pra`.
