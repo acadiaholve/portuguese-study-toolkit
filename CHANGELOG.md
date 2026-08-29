@@ -3,6 +3,18 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-29
+
+### Session 8 — family and physical description
+
+- The answer keys now sit outside their reveals, as siblings. The print
+  stylesheet shows them directly, so nothing is added to the document after the
+  browser has counted its sheets. This fixes the print truncation that cut the
+  practice tools section and the document footer from paper.
+- The print script is retired. The ruling 3 label toggle is unchanged.
+- The noscript printing notice is removed, because the keys now print with
+  scripting turned off.
+
 ## 2026-08-28
 
 
