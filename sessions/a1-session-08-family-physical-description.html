@@ -158,7 +158,17 @@
     color: var(--teal); border: 1px solid var(--teal); border-radius: 999px; padding: 3px 11px; white-space: nowrap;
   }
   details.answer[open] summary .reveal { color: var(--teal); border-color: var(--amber); }
-  details.answer .ans { padding: 0 16px 14px; color: var(--teal); font-weight: 500; max-width: 70ch; }
+  /* Option 1, the sibling answer. The answer lives outside the reveal, so the
+     document does not grow when a print begins. On screen it shows only while the
+     reveal above it is open, which is what the reader sees today. */
+  details.answer + .ans {
+    display: none;
+    padding: 0 16px 14px; color: var(--teal); font-weight: 500;
+    border: 1px solid var(--line); border-top: none; border-radius: 0 0 9px 9px;
+    margin: -10px 0 10px;
+  }
+  details.answer[open] + .ans { display: block; }
+  details.answer[open] { border-bottom: none; border-radius: 9px 9px 0 0; }
   .qnum { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--teal); margin-right: 8px; }
 
   /* ---------- TOOLS NOTE ---------- */
@@ -198,7 +208,8 @@
        toggle label is hidden. The script at the end of the body opens every reveal,
        which is the only way a closed reveal can be opened for print. */
     details.answer summary .reveal { display: none; }
-    details.answer .ans { padding: 6px 12px 10px; display: block; }
+    details.answer + .ans { display: block; padding: 6px 12px 10px; }
+    details.answer { border-bottom: none; border-radius: 9px 9px 0 0; }
     .ref-hint { display: none; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -509,57 +520,51 @@
   <h2>Test yourself</h2>
   <p>Answer in your head or on paper, then tap to reveal. The key explains the verb choice, not only the word.</p>
 
-  <noscript>
-    <div class="card">
-      <span class="tag">Printing with scripting turned off</span>
-      <p>Open every answer below before you print. A closed answer cannot be opened for printing without scripting, so the keys would print blank.</p>
-    </div>
-  </noscript>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">1</span>Choose the verb: A minha mãe ___ olhos castanhos.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">tem</span>. Eyes are a noun the person has, so ter.</div>
   </details>
+    <div class="ans"><span class="pt">tem</span>. Eyes are a noun the person has, so ter.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">2</span>Conjugate ter: Eles ___ o cabelo escuro.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">têm</span>, with the circumflex, because the subject is plural.</div>
   </details>
+    <div class="ans"><span class="pt">têm</span>, with the circumflex, because the subject is plural.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">3</span>Choose the verb: O meu irmão ___ alto.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">é</span>. Tall is a lasting trait, so ser.</div>
   </details>
+    <div class="ans"><span class="pt">é</span>. Tall is a lasting trait, so ser.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">4</span>One sentence, three verbs. Translate: My sister is tall, has green eyes, and is tired today.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">A minha irmã é alta, tem olhos verdes e hoje está cansada.</span> ser for the lasting trait, ter for the eyes, estar for the state today, all agreeing as feminine.</div>
   </details>
+    <div class="ans"><span class="pt">A minha irmã é alta, tem olhos verdes e hoje está cansada.</span> ser for the lasting trait, ter for the eyes, estar for the state today, all agreeing as feminine.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">5</span>Make it feminine: O meu primo é loiro e magro.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">A minha prima é loira e magra.</span> Both adjectives switch -o to -a, and primo becomes prima. The article also switches: o meu becomes a minha.</div>
   </details>
+    <div class="ans"><span class="pt">A minha prima é loira e magra.</span> Both adjectives switch -o to -a, and primo becomes prima. The article also switches: o meu becomes a minha.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">6</span>Fix the Brazilian habit: Meu pai tem 60 anos.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">O meu pai tem 60 anos.</span> Portugal keeps the article before the possessive. Age correctly uses ter.</div>
   </details>
+    <div class="ans"><span class="pt">O meu pai tem 60 anos.</span> Portugal keeps the article before the possessive. Age correctly uses ter.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">7</span>Ask formally, to an elderly neighbor, how she is doing. Then ask what her son is like.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">Como está, senhora Costa?</span> for the present state, using the respectful form with the pronoun dropped. Then <span class="pt">Como é o seu filho?</span> using o seu for the formal your. Avoid <span class="pt">você</span> in this register.</div>
   </details>
+    <div class="ans"><span class="pt">Como está, senhora Costa?</span> for the present state, using the respectful form with the pronoun dropped. Then <span class="pt">Como é o seu filho?</span> using o seu for the formal your. Avoid <span class="pt">você</span> in this register.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">8</span>Translate, looking-like a relative: I look like my mother, and my brother takes after our father.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="pt">Pareço-me com a minha mãe, e o meu irmão puxou ao nosso pai.</span> parecer-se com for resemblance, puxar a for takes after, with the article kept before each possessive.</div>
   </details>
+    <div class="ans"><span class="pt">Pareço-me com a minha mãe, e o meu irmão puxou ao nosso pai.</span> parecer-se com for resemblance, puxar a for takes after, with the article kept before each possessive.</div>
 
   <details class="answer">
     <summary><span class="q"><span class="qnum">9</span>Applied task. Write a 25 to 35 word description of one family member, using ser, ter, and estar at least once each, an age, and one Portugal-specific word.</span><span class="reveal">Model</span></summary>
-    <div class="ans"><span class="pt">A minha tia chama-se Sofia e tem quarenta anos. Ela é baixa e tem o cabelo castanho e comprido. É muito gira. Hoje está com pressa porque trabalha à tarde.</span> (30 words. Uses ser, ter, estar com, an age, plus the Portugal words comprido and gira.)</div>
   </details>
+    <div class="ans"><span class="pt">A minha tia chama-se Sofia e tem quarenta anos. Ela é baixa e tem o cabelo castanho e comprido. É muito gira. Hoje está com pressa porque trabalha à tarde.</span> (30 words. Uses ser, ter, estar com, an age, plus the Portugal words comprido and gira.)</div>
 </section>
 
 <!-- ========== TOOLS NOTE ========== -->
@@ -594,18 +599,10 @@
 
 
 <script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
+/* Checklist A item 13 no longer needs a print script. The answer sits outside the
+   reveal and the print stylesheet shows it, so nothing is added to the document
+   after Chrome has counted its sheets. What remains here is ruling 3 only. */
 (function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
   /* Ruling 3 bars color as the only signal for a state, so the label says which
      state it is in as well as changing color. */
   function label(d) {
@@ -620,18 +617,6 @@
       label(d);
       d.addEventListener("toggle", function () { label(d); });
     })(reveals[k]);
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
   }
 })();
 </script>
