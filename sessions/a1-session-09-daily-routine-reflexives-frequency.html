@@ -251,7 +251,19 @@
     border-radius:999px;padding:3px 11px;white-space:nowrap;
   }
   details.answer[open] summary .reveal{border-color:var(--amber);}
-  details.answer .ans{padding:0 0 14px;max-width:70ch;}
+  /* Option 1, the sibling answer. The answer lives outside the reveal, so the
+     document does not grow when a print begins. On screen it shows only while the
+     reveal above it is open, which is what the reader sees today. The horizontal
+     padding is restored here because the answer no longer sits inside the
+     reveal's padding box. */
+  details.answer + .ans{
+    display:none;
+    padding:0 18px 14px;
+    border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;
+    margin:-10px 0 10px;
+  }
+  details.answer[open] + .ans{display:block;}
+  details.answer[open]{border-bottom:none;border-radius:10px 10px 0 0;}
   .qnum{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);margin-right:8px;}
   details.answer summary::-webkit-details-marker{display:none;}
 
@@ -317,9 +329,11 @@
     thead{display:table-header-group;}
     details.answer{border:1px solid var(--line);}
     /* Per-item reveals: the question must stay on paper, so hide only the
-       label. The script below is what opens the answers. */
+       label. The answer is a sibling of the reveal and this block shows it, so
+       no script is involved in printing. */
     details.answer summary .reveal{display:none;}
-    details.answer .ans{display:block;padding:6px 0 10px;}
+    details.answer + .ans{display:block;padding:6px 18px 10px;}
+    details.answer{border-bottom:none;border-radius:10px 10px 0 0;}
     .ref-hint{display:none;}
     .ref-table{page-break-before:always;page-break-inside:avoid;}
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -600,83 +614,76 @@
     <h2>Test yourself</h2>
     <p>Answer in your head or on paper, then open each key. Every question has its own.</p>
 
-    <noscript>
-      <div class="card">
-        <span class="tag">Printing with scripting turned off</span>
-        Open every answer below before you print. A closed answer cannot be opened for printing without scripting, so the keys would print blank.
-      </div>
-    </noscript>
-
     <div class="quiz-item">
       <div class="check-q">Part A — Conjugate the reflexive verb in the default (affirmative) position.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">1</span>Eu (levantar-se) ________ às seis.</span><span class="reveal">Answer</span></summary>
-        <div class="ans">Eu <span class="pt">levanto-me</span> às seis.</div>
       </details>
+      <div class="ans">Eu <span class="pt">levanto-me</span> às seis.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">2</span>Ela (vestir-se) ________ depois do duche.</span><span class="reveal">Answer</span></summary>
-        <div class="ans">Ela <span class="pt">veste-se</span> depois do duche.</div>
       </details>
+      <div class="ans">Ela <span class="pt">veste-se</span> depois do duche.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">3</span>Nós (deitar-se) ________ tarde.</span><span class="reveal">Answer</span></summary>
-        <div class="ans">Nós <span class="pt">deitamo-nos</span> tarde. The verb drops its final <span class="pt">-s</span> before <span class="pt">-nos</span>, so <span class="wrong">deitamos-nos</span> is wrong.</div>
       </details>
+      <div class="ans">Nós <span class="pt">deitamo-nos</span> tarde. The verb drops its final <span class="pt">-s</span> before <span class="pt">-nos</span>, so <span class="wrong">deitamos-nos</span> is wrong.</div>
     </div>
 
     <div class="quiz-item">
       <div class="check-q">Part B — Make each sentence negative. Move the pronoun.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">4</span>Eu lavo-me à noite. → ________</span><span class="reveal">Answer</span></summary>
-        <div class="ans">Eu <span class="pt">não me lavo</span> à noite.</div>
       </details>
+      <div class="ans">Eu <span class="pt">não me lavo</span> à noite.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">5</span>Tu levantas-te cedo. → ________</span><span class="reveal">Answer</span></summary>
-        <div class="ans">Tu <span class="pt">não te levantas</span> cedo.</div>
       </details>
+      <div class="ans">Tu <span class="pt">não te levantas</span> cedo.</div>
     </div>
 
     <div class="quiz-item">
       <div class="check-q">Part C — Spot the error. One verb is wrongly made reflexive.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">6</span>Eu acordo-me às sete e levanto-me logo. → fix it</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Eu acordo às sete e levanto-me logo.</span> The verb <span class="pt">acordar</span> is not reflexive in Portuguese, so <span class="wrong">acordo-me</span> is wrong.</div>
       </details>
+      <div class="ans"><span class="pt">Eu acordo às sete e levanto-me logo.</span> The verb <span class="pt">acordar</span> is not reflexive in Portuguese, so <span class="wrong">acordo-me</span> is wrong.</div>
     </div>
 
     <div class="quiz-item">
       <div class="check-q">Part D — Answer in European Portuguese, putting the pronoun in the right place.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">7</span>A que horas te levantas? (use 6:30)</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Levanto-me às seis e meia.</span></div>
       </details>
+      <div class="ans"><span class="pt">Levanto-me às seis e meia.</span></div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">8</span>O que costumas fazer de manhã? (wash, dress, breakfast)</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Lavo-me, visto-me e tomo o pequeno-almoço.</span></div>
       </details>
+      <div class="ans"><span class="pt">Lavo-me, visto-me e tomo o pequeno-almoço.</span></div>
     </div>
 
     <div class="quiz-item">
       <div class="check-q">Part E — Translate into European Portuguese.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">9</span>I usually get up at seven.</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Normalmente, levanto-me às sete.</span> The comma is a pause, so the pronoun stays behind the verb.</div>
       </details>
+      <div class="ans"><span class="pt">Normalmente, levanto-me às sete.</span> The comma is a pause, so the pronoun stays behind the verb.</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">10</span>Sometimes I take a shower at night.</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Às vezes, tomo duche à noite.</span></div>
       </details>
+      <div class="ans"><span class="pt">Às vezes, tomo duche à noite.</span></div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">11</span>She never goes to bed early.</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Ela nunca se deita cedo.</span> <span class="pt">Nunca</span> is a trigger sitting immediately before the verb, so the pronoun flips in front.</div>
       </details>
+      <div class="ans"><span class="pt">Ela nunca se deita cedo.</span> <span class="pt">Nunca</span> is a trigger sitting immediately before the verb, so the pronoun flips in front.</div>
     </div>
 
     <div class="quiz-item">
       <div class="check-q">Part F — Applied writing. CIPLE short-text practice (25 to 35 words).</div>
       <details class="answer">
         <summary><span class="q"><span class="qnum">12</span>Write a short description of your morning routine. Use at least three reflexive verbs and one frequency adverb. Stay inside the 25 to 35 word range, the way the exam requires.</span><span class="reveal">Answer</span></summary>
-        <div class="ans"><span class="pt">Normalmente, acordo às sete. Levanto-me logo, lavo-me e visto-me. Tomo o pequeno-almoço na cozinha e às vezes leio as notícias. Depois, vou trabalhar. Gosto muito da minha rotina de manhã.</span> Thirty words, three reflexive verbs, two frequency adverbs.</div>
       </details>
+      <div class="ans"><span class="pt">Normalmente, acordo às sete. Levanto-me logo, lavo-me e visto-me. Tomo o pequeno-almoço na cozinha e às vezes leio as notícias. Depois, vou trabalhar. Gosto muito da minha rotina de manhã.</span> Thirty words, three reflexive verbs, two frequency adverbs.</div>
     </div>
   </section>
 
@@ -709,9 +716,9 @@
 
 
 <script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
+/* Checklist A item 13 no longer needs a print script. The answer sits outside the
+   reveal and the print stylesheet shows it, so nothing is added to the document
+   after Chrome has counted its sheets. What remains here is ruling 3 only. */
 (function () {
   /* Checklist A item 11 companion, from Session 8. Open and closed differ only
      by the border color of the label, so the label states it in words too. */
@@ -727,27 +734,6 @@
       label(d);
       d.addEventListener("toggle", function () { label(d); });
     })(reveals[k]);
-  }
-
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
   }
 })();
 </script>
