@@ -5,6 +5,19 @@ newest at the top.
 
 ## 2026-08-29
 
+### Session 10 — food, meals, cafe and restaurant, quantities
+
+- The answer keys now sit outside their reveals, as siblings. The print
+  stylesheet shows them directly, so nothing is added to the document after the
+  browser has counted its sheets. Verified by printing: eleven answers visible
+  on paper, the tools section and the document footer.
+- The reveal label now switches between Answer and Hide, per ruling 3. Open and
+  closed previously differed only by the label's border color, which ruling 3
+  bars. The function is the one already in use on Sessions 8 and 9.
+- The print script is retired.
+- The noscript printing notice is removed, because the keys now print with
+  scripting turned off.
+
 ### Session 9 — daily routine, reflexive verbs, frequency adverbs
 
 - The answer keys now sit outside their reveals, as siblings. The print

@@ -139,7 +139,19 @@
     border-radius:999px;padding:3px 11px;white-space:nowrap;
   }
   details.answer[open] summary .reveal{border-color:var(--amber);}
-  details.answer .ans{padding:0 0 14px;max-width:70ch;}
+  /* Option 1, the sibling answer. The answer lives outside the reveal, so the
+     document does not grow when a print begins. On screen it shows only while the
+     reveal above it is open, which is what the reader sees today. The horizontal
+     padding is restored here because the answer no longer sits inside the
+     reveal's padding box. */
+  details.answer + .ans{
+    display:none;
+    padding:0 16px 14px;
+    border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;
+    margin:-10px 0 10px;
+  }
+  details.answer[open] + .ans{display:block;}
+  details.answer[open]{border-bottom:none;border-radius:10px 10px 0 0;}
   .qnum{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);margin-right:8px;}
   .wrong{color:var(--navy);text-decoration:line-through;font-weight:500;}
 
@@ -189,7 +201,10 @@
     thead{display:table-header-group;}
     details.answer{border:1px solid #bbb;padding:6px 12px;margin:8px 0;}
     details.answer summary .reveal{display:none;}
-    details.answer .ans{display:block;padding:6px 0 10px;}
+    details.answer + .ans{
+      display:block;padding:6px 12px 10px;margin:-8px 0 8px;border-color:#bbb;
+    }
+    details.answer{border-bottom:none;border-radius:10px 10px 0 0;}
     .ref-hint{display:none;}
     .ref-table{page-break-before:always;page-break-inside:avoid;}
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -458,78 +473,71 @@
 
 <h2>8. Self-check</h2>
 <p class="lead">Answer without looking back, then open each key. Every question has its own. The last two items are applied tasks.</p>
-<noscript>
-  <div class="card amber">
-    <h4>Printing with scripting turned off</h4>
-    <p style="margin:2px 0 0;">Open every answer below before you print. A closed answer cannot be opened for printing without scripting, so the keys would print blank.</p>
-  </div>
-</noscript>
-
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">1</span>Give the European word for breakfast and the Brazilian word it replaces.</span><span class="reveal">Answer</span></summary>
-    <div class="ans">Portugal: o pequeno-almoço · Brazil: café da manhã</div>
   </details>
+  <div class="ans">Portugal: o pequeno-almoço · Brazil: café da manhã</div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">2</span>English says “have breakfast.” Why is <span class="wrong">ter o pequeno-almoço</span> wrong, and what is the correct verb? Then say “I am hungry” the Portugal way.</span><span class="reveal">Answer</span></summary>
-    <div class="ans">Meals do not take <span class="ptword">ter</span>; the verb is <span class="ptword">tomar o pequeno-almoço</span> (and <span class="ptword">almoçar</span>, <span class="ptword">lanchar</span>, <span class="ptword">jantar</span> for the others). “I am hungry” is <span class="ptword">Tenho fome</span> (also <span class="ptword">Estou com fome</span>).</div>
   </details>
+  <div class="ans">Meals do not take <span class="ptword">ter</span>; the verb is <span class="ptword">tomar o pequeno-almoço</span> (and <span class="ptword">almoçar</span>, <span class="ptword">lanchar</span>, <span class="ptword">jantar</span> for the others). “I am hungry” is <span class="ptword">Tenho fome</span> (also <span class="ptword">Estou com fome</span>).</div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">3</span>What is the one polite frame you reuse to order anything?</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="ptword">Queria ___, se faz favor.</span></div>
   </details>
+  <div class="ans"><span class="ptword">Queria ___, se faz favor.</span></div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">4</span>You want a tall milky coffee in a glass. What do you order?</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="ptword">um galão</span></div>
   </details>
+  <div class="ans"><span class="ptword">um galão</span></div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">5</span>Give the Portugal words for menu, bill, and waiter.</span><span class="reveal">Answer</span></summary>
-    <div class="ans">menu: <span class="ptword">a ementa</span> · bill: <span class="ptword">a conta</span> · waiter: <span class="ptword">o empregado de mesa</span></div>
   </details>
+  <div class="ans">menu: <span class="ptword">a ementa</span> · bill: <span class="ptword">a conta</span> · waiter: <span class="ptword">o empregado de mesa</span></div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">6</span>Why will a Portuguese server not bring the bill on their own?</span><span class="reveal">Answer</span></summary>
-    <div class="ans">Because in Portugal the bill is brought only when the customer asks; bringing it unrequested would be rude, and the customer is never rushed.</div>
   </details>
+  <div class="ans">Because in Portugal the bill is brought only when the customer asks; bringing it unrequested would be rude, and the customer is never rushed.</div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">7</span>The bread and olives arrive at the start of the meal. What are they called, and are they free?</span><span class="reveal">Answer</span></summary>
-    <div class="ans">The <span class="ptword">couvert</span> (bread, olives, cheese). It is not free; it appears as a small line on the bill, and you may politely decline it.</div>
   </details>
+  <div class="ans">The <span class="ptword">couvert</span> (bread, olives, cheese). It is not free; it appears as a small line on the bill, and you may politely decline it.</div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">8</span>You want still water in a bottle. How do you order it?</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="ptword">Uma garrafa de água sem gás, se faz favor.</span></div>
   </details>
+  <div class="ans"><span class="ptword">Uma garrafa de água sem gás, se faz favor.</span></div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">9</span>Order half a kilo of fish politely.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="ptword">Queria meio quilo de peixe, se faz favor.</span></div>
   </details>
+  <div class="ans"><span class="ptword">Queria meio quilo de peixe, se faz favor.</span></div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">10</span>Applied speaking: greet the staff, order a coffee and a pastel de nata, then ask for the bill. Say all of it aloud, then write it.</span><span class="reveal">Answer</span></summary>
-    <div class="ans"><span class="ptword">Olá, bom dia. Queria um café e um pastel de nata, se faz favor.</span> … <span class="ptword">A conta, se faz favor.</span> A natural variant ends with <span class="ptword">Obrigado</span> or <span class="ptword">Obrigada</span>.</div>
   </details>
+  <div class="ans"><span class="ptword">Olá, bom dia. Queria um café e um pastel de nata, se faz favor.</span> … <span class="ptword">A conta, se faz favor.</span> A natural variant ends with <span class="ptword">Obrigado</span> or <span class="ptword">Obrigada</span>.</div>
 </div>
 <div class="quiz-item">
   <details class="answer">
     <summary><span class="q"><span class="qnum">11</span>Applied writing (CIPLE short task, 25 to 35 words): write a short message to a friend inviting them for a coffee, saying where and at what time. Count your words and hit the range.</span><span class="reveal">Answer</span></summary>
-    <div class="ans">Model, 29 words: <span class="ptword">Olá! Queres ir tomar um café comigo amanhã à tarde? Podemos encontrar-nos na pastelaria da praça às quatro horas. Fica perto da tua casa. Diz-me se podes. Um abraço.</span> Count yours and adjust to land between 25 and 35.</div>
   </details>
+  <div class="ans">Model, 29 words: <span class="ptword">Olá! Queres ir tomar um café comigo amanhã à tarde? Podemos encontrar-nos na pastelaria da praça às quatro horas. Fica perto da tua casa. Diz-me se podes. Um abraço.</span> Count yours and adjust to land between 25 and 35.</div>
 </div>
 
 <div class="tools-note">
@@ -551,29 +559,24 @@
 <div class="print-footer">European Portuguese · Session 10 / 24 · Food, Meals, Café and Restaurant, Quantities</div>
 
 <script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
+/* Ruling 3 bars color as the only signal for a state. Open and closed differed
+   only by the border color of the label, so the label now states it in words
+   too. Carried from Session 8, where the same function is in use. There is no
+   print script: the answer is a sibling of the reveal and the print stylesheet
+   shows it. */
 (function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
+  function label(d) {
+    var r = d.querySelector("summary .reveal");
+    if (!r) { return; }
+    if (!r.getAttribute("data-shut")) { r.setAttribute("data-shut", r.textContent); }
+    r.textContent = d.open ? "Hide" : r.getAttribute("data-shut");
   }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
+  var reveals = document.querySelectorAll("details.answer");
+  for (var k = 0; k < reveals.length; k++) {
+    (function (d) {
+      label(d);
+      d.addEventListener("toggle", function () { label(d); });
+    })(reveals[k]);
   }
 })();
 </script>
