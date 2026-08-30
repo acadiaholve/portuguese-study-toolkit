@@ -3,6 +3,21 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-30
+
+### Session 1 — sounds, alphabet, greetings
+
+- The answer keys now sit outside their reveals, as siblings. The print
+  stylesheet shows them directly, so nothing is added to the document after the
+  browser has counted its sheets. Verified by printing: ten answers visible on
+  paper, the tools section and the document footer.
+- The print block now hides the reveal outright rather than styling it. This
+  guide's summary carries no text, so the reveal would otherwise have printed as
+  an empty bordered strip above every answer. The answer carries the border.
+- The print script is retired. The ruling 3 label toggle is unchanged.
+- Screen appearance is unchanged. The horizontal padding was already on the
+  answer, so nothing moved.
+
 ## 2026-08-29
 
 ### Session 10 — food, meals, cafe and restaurant, quantities

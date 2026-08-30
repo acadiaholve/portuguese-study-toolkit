@@ -274,7 +274,20 @@
   details.answer summary::-webkit-details-marker { display: none; }
   details.answer summary::before { content: "Show answer  +"; }
   details.answer[open] summary::before { content: "Hide answer  −"; }
-  details.answer .ans-body { padding: 0 14px 12px; color: var(--ink); font-size: 0.95rem; }
+  /* The answer key is a SIBLING of the reveal, not a child of it. On screen it shows
+     only while the reveal above it is open, which is what the reader sees today. In
+     print it is always visible, with no script involved. */
+  details.answer + .ans-body {
+    display: none;
+    padding: 0 14px 12px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+  }
+  details.answer[open] + .ans-body { display: block; }
+  details.answer[open] { border-bottom: none; border-radius: 5px 5px 0 0; }
 
   /* Tools note */
   .tools-note {
@@ -360,10 +373,16 @@
       border: 1px solid var(--teal);
       margin-top: 10px;
     }
-    /* Open every answer so the printed key is complete */
-    details.answer { border: 1px solid var(--line); }
-    details.answer .ans-body { display: block !important; padding: 4px 14px 10px; }
-    details.answer summary { display: none; }
+    /* The reveal was already summary-hidden in print, so the stub goes entirely and
+       the key carries the border itself. The key prints whether or not the reader
+       opened it, because it is a sibling rather than a child of the reveal. */
+    details.answer { display: none; }
+    details.answer + .ans-body {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 4px 14px 10px;
+    }
     /* Keep small blocks whole; let long tables and example lists flow to fill pages */
     .card, .quiz-item, .tools-note, .legend { page-break-inside: avoid; }
     /* Repeat the header row when a long table continues onto the next page */
@@ -681,52 +700,52 @@
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">1</span>Spell your first initial out loud using the Portuguese letter name. What is the name of the letter <strong>J</strong>?</p>
-      <details class="answer"><summary></summary><div class="ans-body">The letter J is named <span class="pt">jota</span> ("ZHO-tuh"). Its sound in words is the "zh" of measure, as in <span class="pt">jardim</span> (garden).</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body">The letter J is named <span class="pt">jota</span> ("ZHO-tuh"). Its sound in words is the "zh" of measure, as in <span class="pt">jardim</span> (garden).</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">2</span>How is the final <strong>s</strong> in <span class="pt">português</span> pronounced in Portugal, and how does that differ from Brazil?</p>
-      <details class="answer"><summary></summary><div class="ans-body">In Portugal it is "sh": "por-too-GESH". In most of Brazil it is a plain "s": "por-too-GES".</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body">In Portugal it is "sh": "por-too-GESH". In most of Brazil it is a plain "s": "por-too-GES".</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">3</span>Say the difference in sound between <span class="pt">caça</span> and <span class="pt">casa</span>.</p>
-      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">caça</span> (hunt) has the ç, an "s" sound: "KAH-suh". <span class="pt">casa</span> (house) has an s between vowels, a "z" sound: "KAH-zuh".</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body"><span class="pt">caça</span> (hunt) has the ç, an "s" sound: "KAH-suh". <span class="pt">casa</span> (house) has an s between vowels, a "z" sound: "KAH-zuh".</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">4</span>It is 4 in the afternoon. Which greeting do you use?</p>
-      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">Boa tarde</span>. It runs from around midday until dusk.</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body"><span class="pt">Boa tarde</span>. It runs from around midday until dusk.</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">5</span>A woman wants to say "I am well, thank you". What does she say, and what would a man say instead?</p>
-      <details class="answer"><summary></summary><div class="ans-body">She says <span class="pt">Estou bem, obrigada</span>. A man says <span class="pt">Estou bem, obrigado</span>. The thank-you word agrees with the speaker.</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body">She says <span class="pt">Estou bem, obrigada</span>. A man says <span class="pt">Estou bem, obrigado</span>. The thank-you word agrees with the speaker.</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">6</span>You are chatting casually with a friend in Portugal. Do you ask <span class="pt">Como está?</span> or <span class="pt">Como estás?</span>, and why?</p>
-      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">Como estás?</span>. With a friend you use the informal <span class="pt">tu</span> form. <span class="pt">Como está?</span> is the polite or formal version.</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body"><span class="pt">Como estás?</span>. With a friend you use the informal <span class="pt">tu</span> form. <span class="pt">Como está?</span> is the polite or formal version.</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">7</span>Translate: "Can you repeat, please?"</p>
-      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">Pode repetir, por favor?</span></div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body"><span class="pt">Pode repetir, por favor?</span></div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">8</span>Which Portugal verb means "to understand", and what is the Brazilian preference?</p>
-      <details class="answer"><summary></summary><div class="ans-body">Portugal favors <span class="pt">perceber</span> (<span class="pt">Não percebo</span> = "I do not understand"). Brazil prefers <span class="brz">entender</span>.</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body">Portugal favors <span class="pt">perceber</span> (<span class="pt">Não percebo</span> = "I do not understand"). Brazil prefers <span class="brz">entender</span>.</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">9</span>Spell the word <span class="pt">olá</span> out loud using the Portuguese letter names, as if giving it on the phone.</p>
-      <details class="answer"><summary></summary><div class="ans-body">ó, ele, á, with the acute accents on the o and the a. Said as the letter names: "ó, EH-luh, á". Spelling a real word aloud is the practical test of knowing the alphabet.</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body">ó, ele, á, with the acute accents on the o and the a. Said as the letter names: "ó, EH-luh, á". Spelling a real word aloud is the practical test of knowing the alphabet.</div>
     </div>
 
     <div class="quiz-item">
       <p class="quiz-q"><span class="qn">10</span>Without any accent mark, where does the stress fall in <span class="pt">janela</span> (window) and in <span class="pt">falar</span> (to speak)? Why?</p>
-      <details class="answer"><summary></summary><div class="ans-body"><span class="pt">janela</span> is stressed on the second-to-last syllable (ja-NE-la) because it ends in -a. <span class="pt">falar</span> is stressed on the last syllable (fa-LAR) because it ends in a consonant. Neither needs an accent, because both follow the default.</div></details>
+      <details class="answer"><summary></summary></details><div class="ans-body"><span class="pt">janela</span> is stressed on the second-to-last syllable (ja-NE-la) because it ends in -a. <span class="pt">falar</span> is stressed on the last syllable (fa-LAR) because it ends in a consonant. Neither needs an accent, because both follow the default.</div>
     </div>
   </section>
 
@@ -752,33 +771,6 @@
 <div class="print-footer">European Portuguese · Session 1 / 24 · Sounds, Alphabet, Sound Rules, Greetings, Classroom Language</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
