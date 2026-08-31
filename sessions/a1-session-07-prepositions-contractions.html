@@ -215,7 +215,23 @@
   details.answer[open] summary::before { content: "▾ "; }
   details.answer ol { margin: 0.9rem 0 0.2rem 1.3rem; }
   details.answer li { margin-bottom: 0.45rem; font-size: 0.92rem; }
-  details.answer .key { margin-top: 0.5rem; font-size: 0.92rem; }
+  /* The answer key sits outside the reveal, as its next sibling, so the print
+     stylesheet can show it directly without anything being opened first. On
+     screen the reveal supplies the top of the box and the key the bottom, and
+     the two read as one box. The key's former top margin is now its own top
+     padding, which renders identically inside a transparent bordered box. */
+  details.answer + .key {
+    display: none;
+    margin: -0.9rem 0 0.9rem;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-left: 4px solid var(--teal);
+    border-bottom-right-radius: 6px;
+    font-size: 0.92rem;
+  }
+  details.answer[open] + .key { display: block; }
+  details.answer[open] { border-bottom: none; border-bottom-right-radius: 0; padding-bottom: 0; }
   /* per-item reveals inside the self-check sit tight under their question */
   .self-check li details.answer { margin: 0.4rem 0 0.9rem; padding: 0.5rem 0.95rem; }
   .self-check li details.answer summary { font-size: 0.88rem; }
@@ -270,10 +286,20 @@
     h2, h3 { page-break-after: avoid; }
     .card, .quiz-item, .tools-note, .legend, tr, .ex { page-break-inside: avoid; }
     thead { display: table-header-group; }
-    details.answer { page-break-inside: avoid; }
-    /* the toggles are noise on paper. A closed reveal cannot be opened by CSS,
-       so the script at the end of the body opens every key before printing. */
-    details.answer > summary { display: none; }
+    /* The reveal carries nothing but its toggle, which is noise on paper, so it
+       is hidden outright. The key is its sibling and prints directly, whether or
+       not the reader opened it, so nothing is added to the document after the
+       browser has counted its sheets. The key carries the border here. */
+    details.answer { display: none; }
+    details.answer + .key {
+      display: block;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 6px 6px 0;
+      padding: 1rem 0.95rem 0.5rem;
+      margin: 0.4rem 0 0.9rem;
+      page-break-inside: avoid;
+    }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -569,35 +595,34 @@
 
   <h2>7. Self-check</h2>
   <p>Part A asks you to fill each blank with the correct contracted form. Watch item 9: not every blank takes a contraction. Part B asks you to write your own sentences, which is the skill the CIPLE writing tasks reward. Each item carries its own key, so open one only after you have written your answer.</p>
-  <noscript><p style="font-size:0.88rem;color:var(--muted)">Scripting is turned off, so the answer keys will print blank unless you open each one first.</p></noscript>
   <p style="font-weight:600;color:var(--navy);margin-bottom:0.4rem">Part A : fill the blank</p>
   <ol class="self-check">
     <li class="quiz-item">O carro <span class="blank"></span> meu irmão é azul. <span class="pron">(de + o)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">do</span> : O carro do meu irmão é azul.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">do</span> : O carro do meu irmão é azul.</div>
     </li>
     <li class="quiz-item">As crianças estão <span class="blank"></span> parque. <span class="pron">(em + o)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">no</span> : As crianças estão no parque.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">no</span> : As crianças estão no parque.</div>
     </li>
     <li class="quiz-item">Vou <span class="blank"></span> farmácia comprar um xarope. <span class="pron">(a + a)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">à</span> : Vou à farmácia. The accent is required.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">à</span> : Vou à farmácia. The accent is required.</div>
     </li>
     <li class="quiz-item">O comboio passa <span class="blank"></span> ponte velha. <span class="pron">(por + a)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">pela</span> : O comboio passa pela ponte velha.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">pela</span> : O comboio passa pela ponte velha.</div>
     </li>
     <li class="quiz-item">O telemóvel está <span class="blank"></span> mochila. <span class="pron">(em + uma, PT form)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">numa</span> : O telemóvel está numa mochila, not em uma.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">numa</span> : O telemóvel está numa mochila, not em uma.</div>
     </li>
     <li class="quiz-item">Caminhámos <span class="blank"></span> praça central. <span class="pron">(até + a, PT form)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">até à</span> : Caminhámos até à praça central. Portugal keeps the à.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">até à</span> : Caminhámos até à praça central. Portugal keeps the à.</div>
     </li>
     <li class="quiz-item">A reunião começa <span class="blank"></span> dez horas. <span class="pron">(a + as)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">às</span> : A reunião começa às dez horas.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">às</span> : A reunião começa às dez horas.</div>
     </li>
     <li class="quiz-item">Este ano mudámo-nos <span class="blank"></span> Lisboa para ficar. <span class="pron">(a or para? say why)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">para</span> : Mudámo-nos para Lisboa. The move is lasting, so it takes para, not a.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">para</span> : Mudámo-nos para Lisboa. The move is lasting, so it takes para, not a.</div>
     </li>
     <li class="quiz-item">Depois do trabalho, vou <span class="blank"></span> casa descansar. <span class="pron">(careful: does casa take an article?)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">a</span>, with no contraction : vou a casa. The word casa takes no article here, so there is nothing to merge. Vou para casa is equally correct. The form à casa would be wrong.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">a</span>, with no contraction : vou a casa. The word casa takes no article here, so there is nothing to merge. Vou para casa is equally correct. The form à casa would be wrong.</div>
     </li>
   </ol>
 
@@ -605,10 +630,10 @@
   <p style="font-size:0.9rem;margin-bottom:0.4rem">These keys are models, not the only correct answers. If your sentence uses the contractions correctly and follows the Portugal rules, it is right even if it differs from these.</p>
   <ol class="self-check" start="10">
     <li class="quiz-item">Write one sentence saying where you live, using at least one contraction. <span class="pron">(for example, with no, na, or do)</span>
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">Moro num apartamento no centro do Porto.</span> em + um = num, em + o = no, de + o = do, three contractions in one sentence.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">Moro num apartamento no centro do Porto.</span> em + um = num, em + o = no, de + o = do, three contractions in one sentence.</div>
     </li>
     <li class="quiz-item">Write one sentence saying where you are going this week and how you travel there, using <span class="pt">a</span> or <span class="pt">para</span> and a <span class="pt">de</span> + transport phrase.
-      <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">Esta semana vou a Lisboa de comboio.</span> a for the short visit, de comboio for the means, no article on either.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">Esta semana vou a Lisboa de comboio.</span> a for the short visit, de comboio for the means, no article on either.</div>
     </li>
   </ol>
 
@@ -628,33 +653,6 @@
 
 <div class="print-footer">European Portuguese &middot; Session 7 / 24 &middot; Prepositions and the Contractions</div>
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details.answer");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

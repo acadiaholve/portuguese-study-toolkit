@@ -5,6 +5,24 @@ newest at the top.
 
 ## 2026-08-31
 
+### Session 7 — prepositions and the contractions
+
+- The answer keys now sit outside their reveals, as siblings. The print
+  stylesheet shows them directly, so nothing is added to the document after the
+  browser has counted its sheets. Verified by printing: eleven answers visible
+  on paper, the tools note and the document footer.
+- The print block now hides the reveal outright rather than hiding its summary.
+  The question sits outside the reveal, so the reveal would otherwise have
+  printed as an empty bordered strip above every answer. The answer now carries
+  the border, the full radius and the teal left edge.
+- The key's former top margin became its own top padding, which renders the same
+  inside a transparent bordered box and keeps the gap under the label unchanged.
+- The print script is retired and the noscript notice is removed, since the keys
+  no longer depend on scripting to print.
+- Screen appearance is unchanged.
+
+## 2026-08-31
+
 ### Session 4 — numbers, days, months, dates, telling time
 
 - The answer keys now sit outside their reveals, as siblings. The print
