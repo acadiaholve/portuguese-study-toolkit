@@ -251,8 +251,21 @@
   details.answer summary::-webkit-details-marker { display: none; }
   details.answer summary::before { content: "\25B8  "; color: var(--teal); }
   details.answer[open] summary::before { content: "\25BE  "; }
-  details.answer ol { padding-left: 22px; margin: 4px 0 14px; }
-  details.answer li { margin: 5px 0; }
+  /* The answer key sits outside the reveal, as its next sibling, so the print
+     stylesheet can show it directly without anything being opened first. On screen
+     the reveal supplies the top of the box and the key the bottom, and the two read
+     as one card. */
+  details.answer + .key {
+    display: none;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 0 18px 2px;
+  }
+  details.answer[open] + .key { display: block; }
+  details.answer[open] { border-bottom: none; border-radius: 8px 8px 0 0; padding-bottom: 0; }
+  details.answer + .key ol { padding-left: 22px; margin: 4px 0 14px; }
+  details.answer + .key li { margin: 5px 0; }
 
   /* tools note: transparent, deep-teal left edge + heading */
   .tools-note {
@@ -313,10 +326,22 @@
     .card, .quiz-item, .tools-note, .legend, .ex { page-break-inside: avoid; }
     tr { page-break-inside: avoid; }
     thead { display: table-header-group; }
-    details.answer { page-break-inside: avoid; }
-    details.answer[open] summary, details.answer summary { display: none; }
-    details.answer { border: none; padding: 0; }
-    details.answer ol { margin-top: 0; }
+    /* Checklist A item 13, converted 31 August under the 30 August ruling. The key is
+       a sibling of the reveal, not its child, so it prints directly and the reveal is
+       hidden outright. The question sits in the quiz item above, so hiding the reveal
+       loses nothing on paper, and nothing is added to the document after the browser
+       has counted its sheets.
+       The key selector names div, because the screen rule that hides the key is
+       details.answer + .key. A selector no more specific than that one wins only on
+       source order, which is fragile. Do not shorten it. */
+    details.answer { display: none; }
+    details.answer + div.key {
+      display: block;
+      border: none;
+      padding: 0;
+      page-break-inside: avoid;
+    }
+    details.answer + div.key ol { margin-top: 0; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .ref-hint { display: none; }
     footer.bottom { border-top: 1px solid #999; }
@@ -627,7 +652,8 @@
           <li>____ cidade</li>
           <li>____ dia</li>
         </ol>
-        <details class="answer"><summary>Show Part A answers</summary>
+        <details class="answer"><summary>Show Part A answers</summary></details>
+        <div class="key">
           <ol>
           <li>a mesa</li>
           <li>os livros</li>
@@ -635,7 +661,7 @@
           <li>a cidade</li>
           <li>o dia <span class="hint">(masculine despite -a)</span></li>
         </ol>
-        </details>
+        </div>
       
       </div>
       <div class="quiz-item">
@@ -647,7 +673,8 @@
           <li>a li&ccedil;&atilde;o</li>
           <li>o p&atilde;o</li>
         </ol>
-        <details class="answer"><summary>Show Part B answers</summary>
+        <details class="answer"><summary>Show Part B answers</summary></details>
+        <div class="key">
           <ol start="6">
           <li>os hot&eacute;is <span class="hint">(Case 4: drop -l, add -is)</span></li>
           <li>as flores <span class="hint">(Case 2: add -es)</span></li>
@@ -655,7 +682,7 @@
           <li>as li&ccedil;&otilde;es <span class="hint">(Case 5: -&atilde;o becomes -&otilde;es)</span></li>
           <li>os p&atilde;es <span class="hint">(Case 5 exception: -&atilde;o becomes -&atilde;es)</span></li>
         </ol>
-        </details>
+        </div>
       
       </div>
       <div class="quiz-item">
@@ -665,26 +692,28 @@
           <li>Vejo ____ animais. <span class="hint">(I see some animals.)</span></li>
           <li>&Eacute; ____ problema. <span class="hint">(It is a problem.)</span></li>
         </ol>
-        <details class="answer"><summary>Show Part C answers</summary>
+        <details class="answer"><summary>Show Part C answers</summary></details>
+        <div class="key">
           <ol start="11">
           <li>uma pergunta</li>
           <li>uns animais</li>
           <li>um problema</li>
         </ol>
-        </details>
+        </div>
       
       </div>
       <div class="quiz-item">
         <p><strong>Part D, applied.</strong> Read this short notice aloud, then write the plural of each underlined noun. <span class="hint">Say each plural before you write it, so you train the sound as well as the spelling.</span></p>
         <p style="padding-left:15px;border-left:3px solid var(--teal);"><em>Na cidade h&aacute; um <u>hotel</u>, um <u>jardim</u> e uma <u>esta&ccedil;&atilde;o</u> de <u>comboio</u>.</em><br><span class="hint">In the city there is a hotel, a garden, and a train station.</span></p>
-        <details class="answer"><summary>Show Part D answers</summary>
+        <details class="answer"><summary>Show Part D answers</summary></details>
+        <div class="key">
           <ol start="14">
           <li>hotel &rarr; <span class="pt">hot&eacute;is</span> (Case 4)</li>
           <li>jardim &rarr; <span class="pt">jardins</span> (Case 3)</li>
           <li>esta&ccedil;&atilde;o &rarr; <span class="pt">esta&ccedil;&otilde;es</span> (Case 5)</li>
           <li>comboio &rarr; <span class="pt">comboios</span> (Case 1)</li>
         </ol>
-        </details>
+        </div>
       </div>
       <div class="quiz-item">
         <p><strong>Part E.</strong> Add the correct article (<span class="pt">o</span> or <span class="pt">a</span>) for the gender shown, and give the feminine form only where the word changes.</p>
@@ -694,14 +723,15 @@
           <li>____ turista (male) &rarr; does the word change?</li>
           <li>____ professora (female) &rarr; masculine form?</li>
         </ol>
-        <details class="answer"><summary>Show Part E answers</summary>
+        <details class="answer"><summary>Show Part E answers</summary></details>
+        <div class="key">
           <ol start="18">
           <li>o aluno &rarr; feminine <span class="pt">a aluna</span> (word changes, -o to -a)</li>
           <li>a estudante &rarr; no change; only the article marks gender</li>
           <li>o turista &rarr; no change; only the article marks gender</li>
           <li>a professora &rarr; masculine <span class="pt">o professor</span> (word changes)</li>
         </ol>
-        </details>
+        </div>
       
       </div>
 
@@ -751,33 +781,6 @@
 <div class="print-footer">European Portuguese &middot; Session 3 / 24 &middot; Articles, Gender, Noun Plurals</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

@@ -3,6 +3,21 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-31 — Session 3
+
+Answer keys become siblings of their reveals, print script retired.
+
+The five answer lists for Parts A through E moved out of their reveals and now sit as
+the next sibling of each one. Print hides the reveal and shows the key directly, so
+every answer reaches paper whether or not the reader opened it, and no script runs
+during printing.
+
+On screen the reveal supplies the top of the card and the key the bottom, so the
+bordered box reads exactly as it did before.
+
+The beforeprint script added under checklist A item 13 is removed, since the
+mechanism it worked around is gone.
+
 ## 2026-08-31 — Session 6
 
 Answer keys become siblings of their reveals, print script retired.
