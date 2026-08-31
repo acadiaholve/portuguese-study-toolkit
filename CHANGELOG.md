@@ -5,6 +5,26 @@ newest at the top.
 
 ## 2026-08-31
 
+### Session 4 — numbers, days, months, dates, telling time
+
+- The answer keys now sit outside their reveals, as siblings. The print
+  stylesheet shows them directly, so nothing is added to the document after the
+  browser has counted its sheets. Verified by printing: ten answers visible on
+  paper, the tools section and the document footer.
+- The print block now hides the reveal outright rather than styling it. The
+  question sits in the list item above, so the reveal carries nothing on paper.
+- The print selectors carry the .check li prefix and name div.key, because the
+  screen rule that hides the key is more specific than a bare
+  details.answer + .key and would otherwise win, printing every unopened answer
+  blank.
+- A print rule giving the reveal a solid top border is removed. It never
+  rendered, having been outranked by .check li details.answer, which sets
+  border-top to none.
+- The print script is retired.
+- Screen appearance is unchanged.
+
+## 2026-08-31
+
 ### Session 2 — subject pronouns, ser and estar, countries and nationalities
 
 - The answer keys now sit outside their reveals, as siblings. The print

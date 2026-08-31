@@ -265,11 +265,12 @@
   details.answer summary::-webkit-details-marker { display: none; }
   details.answer summary::before { content: "\25B8  "; color: var(--amber); }
   details.answer[open] summary::before { content: "\25BE  "; }
-  details.answer ol { margin-top: 11px; }
+  details.answer + .key ol { margin-top: 11px; }
   /* per-item reveals inside the self-check sit tight under their question */
   .check li details.answer { margin-top: 5px; border-top: none; padding-top: 0; }
   .check li details.answer summary { font-size: .88rem; font-weight: 500; }
-  .check li details.answer .key { margin-top: 5px; font-size: .95rem; }
+  .check li details.answer + .key { display: none; margin-top: 5px; font-size: .95rem; }
+  .check li details.answer[open] + .key { display: block; }
 
   /* ---- Tools note: transparent, teal left edge, teal heading ---- */
   .tools-note {
@@ -329,11 +330,16 @@
     td, th { padding: 4px 8px; }
     .numgrid { gap: 4px; }
     .numcell { padding: 5px 8px; }
-    /* force answer keys open and hide their toggles so the key prints complete */
-    details.answer { border-top: 1px solid #999; }
-    details.answer > summary { display: none; }
-    details.answer[open] > summary, details.answer > summary { display: none; }
-    details.answer { display: block; }
+    /* The answer key is a sibling of the reveal, not its child, so the key prints
+       directly and the reveal is hidden outright. Nothing is added to the document
+       after the browser has counted its sheets. The question sits in the list item
+       above, so hiding the reveal loses nothing on paper.
+       Both selectors carry the .check li prefix, and the key selector names div,
+       because the screen rule that hides the key is .check li details.answer + .key.
+       A bare details.answer + .key here is LESS specific and loses to it, which prints
+       every unopened answer blank. Do not shorten these selectors. */
+    .check li details.answer { display: none; }
+    .check li details.answer + div.key { display: block; }
     h2, h3 { page-break-after: avoid; }
     .card, .ex, .check, .tools-note, .legend, tr, .line, .quiz-item { page-break-inside: avoid; }
     thead { display: table-header-group; }
@@ -354,7 +360,6 @@
        paper. */
     footer.foot { border-top: .5pt solid #999; }
   }
-  /* Make all answer keys print fully open regardless of screen state */
 </style>
 </head>
 <body>
@@ -857,34 +862,34 @@
     <div class="check">
       <ol>
         <li>Write the number <span class="en">16</span> in words (Portugal form).
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">dezasseis</span> (not dezesseis)</div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">dezasseis</span> (not dezesseis)</div>
         </li>
         <li>Write <span class="en">55</span> in words.
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">cinquenta e cinco</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">cinquenta e cinco</span></div>
         </li>
         <li>Give the ordinal for <span class="en">5th</span>, then say "the fifth floor".
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">quinto</span>; <span class="pt">o quinto andar</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">quinto</span>; <span class="pt">o quinto andar</span></div>
         </li>
         <li>Say <span class="en">"Today is Tuesday."</span>
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">Hoje &eacute; ter&ccedil;a-feira.</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">Hoje &eacute; ter&ccedil;a-feira.</span></div>
         </li>
         <li>Say <span class="en">"On Mondays I work"</span> (habitual).
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">&Agrave; segunda trabalho.</span> (note the accent on &agrave;)</div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">&Agrave; segunda trabalho.</span> (note the accent on &agrave;)</div>
         </li>
         <li>Say the date <span class="en">15/03/2026</span> in full, including the year.
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">quinze de mar&ccedil;o de dois mil e vinte e seis</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">quinze de mar&ccedil;o de dois mil e vinte e seis</span></div>
         </li>
         <li>Say <span class="en">"It is half past four in the afternoon."</span>
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">S&atilde;o quatro e meia da tarde.</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">S&atilde;o quatro e meia da tarde.</span></div>
         </li>
         <li>Ask <span class="en">"What time does the shop open?"</span>
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">A que horas abre a loja?</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">A que horas abre a loja?</span></div>
         </li>
         <li><strong>Applied:</strong> say your own phone number aloud, grouping the digits the Portugal way (and remember six is seis).
-          <details class="answer"><summary>Show answer</summary><div class="key">Example: <span class="pt">nove um dois, tr&ecirc;s quatro cinco, seis sete oito</span> (your own digits, six said as seis)</div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key">Example: <span class="pt">nove um dois, tr&ecirc;s quatro cinco, seis sete oito</span> (your own digits, six said as seis)</div>
         </li>
         <li><strong>Applied:</strong> a caf&eacute; receipt reads <span class="en">3,80 &euro;</span>. Say the price aloud in full.
-          <details class="answer"><summary>Show answer</summary><div class="key"><span class="pt">tr&ecirc;s euros e oitenta c&ecirc;ntimos</span></div></details>
+          <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">tr&ecirc;s euros e oitenta c&ecirc;ntimos</span></div>
         </li>
       </ol>
     </div>
@@ -906,33 +911,6 @@
 <div class="print-footer">European Portuguese &middot; Session 4 / 24 &middot; Numbers, Days, Months, Dates, Telling Time</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
