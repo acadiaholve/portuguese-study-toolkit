@@ -268,9 +268,22 @@
   details.answer summary::-webkit-details-marker{display:none;}
   details.answer summary::before{content:"+ ";font-weight:700;}
   details.answer[open] summary::before{content:"\2013 ";}
-  details.answer ol{margin:0 0 16px;padding-left:22px;}
-  details.answer li{margin-bottom:7px;}
-  details.answer .ans{color:var(--teal);font-weight:600;}
+  /* The answer key is a SIBLING of the reveal, not a child of it. On screen it
+     shows only while the reveal above it is open, which is what the reader sees
+     today. In print it is always visible, with no script involved. */
+  details.answer + .ans-body{
+    display:none;
+    padding:0 22px 2px;
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-top:none;
+    border-radius:0 0 10px 10px;
+  }
+  details.answer[open] + .ans-body{display:block;}
+  details.answer[open]{padding-bottom:0;border-bottom:none;border-radius:10px 10px 0 0;}
+  details.answer + .ans-body ol{margin:0 0 16px;padding-left:22px;}
+  details.answer + .ans-body li{margin-bottom:7px;}
+  details.answer + .ans-body .ans{color:var(--teal);font-weight:600;}
 
   /* ---- Tools note ---- */
   .tools-note{
@@ -329,9 +342,11 @@
     h2,h3{page-break-after:avoid;}
     table{page-break-inside:auto;}
     thead{display:table-header-group;}
-    details.answer{page-break-inside:avoid;}
-    details.answer summary{display:none;}
-    details.answer[open] summary{display:none;}
+    /* The reveal was already summary-hidden in print, so the stub goes entirely
+       and the key carries the border itself. The key prints whether or not the
+       reader opened it, because it is a sibling rather than a child. */
+    details.answer{display:none;}
+    details.answer + .ans-body{display:block;page-break-inside:avoid;border-radius:10px;border-top:1px solid var(--line);}
     .ref-table{page-break-before:always;page-break-inside:avoid;}
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
@@ -626,31 +641,31 @@
     <p class="hint">Answer on paper, then open the key. No peeking first; the struggle is where the learning happens.</p>
 
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">1</span>Fill in: Eu ____ de Portugal. (ser or estar?)</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">sou</span>. Origin is a defining trait, so ser. (Eu sou de Portugal.)</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">sou</span>. Origin is a defining trait, so ser. (Eu sou de Portugal.)</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">2</span>Fill in: Nós ____ cansados hoje. (ser or estar?)</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">estamos</span>. Tiredness is a passing state, so estar. (Nós estamos cansados hoje.)</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">estamos</span>. Tiredness is a passing state, so estar. (Nós estamos cansados hoje.)</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">3</span>Give the female form: Ele é alemão. Ela é ____.</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">alemã</span>. The -ão ending becomes -ã for the female form.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">alemã</span>. The -ão ending becomes -ã for the female form.</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">4</span>Choose the Portugal form: "I am learning." (a) Estou aprendendo (b) Estou a aprender</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">(b) Estou a aprender</span>. The European progressive is estar a plus the plain verb. The -ndo form is Brazilian.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">(b) Estou a aprender</span>. The European progressive is estar a plus the plain verb. The -ndo form is Brazilian.</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">5</span>Applied. Write a real two-line introduction for yourself: your nationality with ser, and where you are right now with estar.</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body">Sample: <span class="ans">Sou americana. Estou em Portugal.</span> Your nationality takes ser, your current location takes estar. Adjust the nationality and place to your own.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body">Sample: <span class="ans">Sou americana. Estou em Portugal.</span> Your nationality takes ser, your current location takes estar. Adjust the nationality and place to your own.</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">6</span>Fill in the contraction: Sou ____ Estados Unidos. (from the USA)</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">dos</span>. De plus os merges into dos. (Sou dos Estados Unidos.)</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">dos</span>. De plus os merges into dos. (Sou dos Estados Unidos.)</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">7</span>Conjugate ser for tu, and estar for eles.</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">tu és</span> (ser); <span class="ans">eles estão</span> (estar).</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">tu és</span> (ser); <span class="ans">eles estão</span> (estar).</div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">8</span>An examiner asks <span class="pt">De onde é?</span> What is being asked, and how do you answer?</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body">It asks <span class="ans">"Where are you from?"</span> Answer with Sou de plus your place: <span class="ans">Sou dos Estados Unidos.</span> or <span class="ans">Sou de Lisboa.</span></div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body">It asks <span class="ans">"Where are you from?"</span> Answer with Sou de plus your place: <span class="ans">Sou dos Estados Unidos.</span> or <span class="ans">Sou de Lisboa.</span></div>
     </div>
     <div class="quiz-item"><div class="quiz-q"><span class="qnum">9</span>Make it plural: a mother and father from Portugal are "____" (fill in the nationality).</div>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="ans">portugueses</span>. A mixed group takes the masculine plural, so a mother and father together are os meus pais são portugueses.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="ans-body"><span class="ans">portugueses</span>. A mixed group takes the masculine plural, so a mother and father together are os meus pais são portugueses.</div>
     </div>
   </section>
 
@@ -677,33 +692,6 @@
 <div class="print-footer">European Portuguese · Session 2 / 24 · Subject Pronouns, Ser and Estar, Countries and Nationalities</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

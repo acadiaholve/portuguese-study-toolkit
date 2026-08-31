@@ -3,6 +3,22 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-08-31
+
+### Session 2 — subject pronouns, ser and estar, countries and nationalities
+
+- The answer keys now sit outside their reveals, as siblings. The print
+  stylesheet shows them directly, so nothing is added to the document after the
+  browser has counted its sheets. Verified by printing: nine answers visible on
+  paper, the tools section and the document footer.
+- The print block now hides the reveal outright rather than styling it. The
+  question sits outside the reveal, so the reveal would otherwise have printed
+  as an empty bordered strip above every answer. The answer now carries the
+  border and the teal left edge.
+- The horizontal padding moved onto the answer, which the reveal used to supply.
+- The print script is retired.
+- Screen appearance is unchanged.
+
 ## 2026-08-30
 
 ### Session 1 — sounds, alphabet, greetings
