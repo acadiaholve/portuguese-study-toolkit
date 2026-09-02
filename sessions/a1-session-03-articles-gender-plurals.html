@@ -337,8 +337,16 @@
     details.answer { display: none; }
     details.answer + div.key {
       display: block;
+      /* The key needs its own visual break on paper. The reveal that separated it
+         from the question on screen is hidden in print, so without this rule the
+         answer list runs straight on from the question list with nothing between
+         them. A rule and a little space, nothing more: the question text is not
+         repeated, because in this guide it lives in the quiz item above rather
+         than in a data attribute. */
       border: none;
-      padding: 0;
+      border-top: 1px solid #999;
+      margin-top: 6px;
+      padding: 5px 0 0;
       page-break-inside: avoid;
     }
     details.answer + div.key ol { margin-top: 0; }
@@ -630,7 +638,7 @@
     <div class="card">
       <p class="pt" style="margin:0 0 10px;">Em Portugal, o nome tem artigo. Falamos da Maria e do Jo&atilde;o. O artigo n&atilde;o &eacute; formal; &eacute; familiar. Uma pessoa sem artigo &eacute; uma pessoa distante.</p>
       <p class="hint" style="margin:0 0 10px;">In Portugal, a name takes an article. We speak of &ldquo;the Maria&rdquo; and &ldquo;the Jo&atilde;o&rdquo;. The article is not formal; it is familiar. A person without the article is a person at a distance.</p>
-      <p style="margin:0;">English speakers often hear this as clumsy and drop it, which is the one habit that marks a foreigner fastest in ordinary conversation. Saying <span class="pt">a Maria</span> is what a neighbour says. Saying <span class="pt">Maria</span> alone sounds like a teacher reading a register, or like someone who does not know her. Brazilians use the article less, and in some regions barely at all, so a learner who picked it up from Brazilian media will sound distant in Lisbon without meaning to. Drop the article only where the name is doing work rather than naming a person you know: in formal address with <span class="pt">a senhora Maria</span>, and in fixed expressions.</p>
+      <p style="margin:0;">English speakers often hear this as clumsy and drop it, which is the one habit that marks a foreigner fastest in ordinary conversation. Saying <span class="pt">a Maria</span> is what a neighbor says. Saying <span class="pt">Maria</span> alone sounds like a teacher reading a register, or like someone who does not know her. Brazilians use the article less, and in some regions barely at all, so a learner who picked it up from Brazilian media will sound distant in Lisbon without meaning to. Drop the article only where the name is doing work rather than naming a person you know: in formal address with <span class="pt">a senhora Maria</span>, and in fixed expressions.</p>
     </div>
   </section>
 
