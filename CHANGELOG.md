@@ -3,6 +3,9 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## Session 5
+- Answer keys become siblings of their reveals; the beforeprint script is retired. The data-q "question then answer" print rebuild is unchanged and now renders, because no closed reveal can hide the key.
+
 ## 2026-08-31 — Session 3
 
 Answer keys become siblings of their reveals, print script retired.

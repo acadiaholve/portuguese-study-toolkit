@@ -209,10 +209,26 @@
     list-style-position: inside;
   }
   details summary::marker { color: var(--teal); }
-  details.answer .ans {
+  /* The answer key is the reveal's next SIBLING, not its child, so a closed
+     reveal can never hide it from print. On screen the behaviour is unchanged:
+     the key shows only while its own reveal is open. The border rules below
+     exist so the open item still reads as one bordered box, as it did when the
+     answer lived inside the reveal. */
+  details.answer + .key { display: none; }
+  details.answer[open] + .key { display: block; }
+  div.key {
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    margin: 0 0 0.5rem;
     padding: 0 0.95rem 0.8rem;
     color: var(--teal);
     font-weight: 500;
+  }
+  details.answer[open] {
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    margin-bottom: 0;
   }
 
   /* Tools note: transparent, deep-teal left edge, deep-teal heading */
@@ -270,10 +286,22 @@
     .card, .quiz-item, .tools-note, .legend { page-break-inside: avoid; padding: 0.5rem 0.7rem; }
     tr, .ex { page-break-inside: avoid; }
     td, th { padding: 0.3rem 0.5rem; }
-    details.answer[open] .ans, details.answer .ans { padding: 0 0.5rem 0.4rem; }
-    details.answer summary { display: none; }
-    /* answer keys print in full whether or not the reader opened them */
-    details.answer .ans::before { content: attr(data-q) "  \2192  "; color: #000; font-weight: 400; }
+    /* The reveal is hidden outright and the key prints on its own, so nothing
+       has to be opened first and no script runs. The one-line "question then
+       answer" rebuild is kept exactly as it was: the data-q attribute simply
+       travels with the key. Both selectors name div.key so they outrank the
+       screen rule that hides the key; a shorter selector loses and every
+       unopened answer prints blank. */
+    details.answer { display: none; }
+    details.answer + div.key {
+      display: block;
+      border: 0;
+      border-radius: 0;
+      margin: 0;
+      padding: 0.15rem 0.5rem;
+      page-break-inside: avoid;
+    }
+    details.answer + div.key::before { content: attr(data-q) "  \2192  "; color: #000; font-weight: 400; }
     .ref-table { page-break-before: always; page-break-inside: avoid; }
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -523,21 +551,36 @@
   <h2>10. Self-check</h2>
   <p>Conjugate each verb for the subject given, then check. Aim to do these out loud. The last two are applied: write a real sentence, the kind the CIPLE asks for.</p>
 
-  <details class="quiz-item answer"><summary>1. falar — nós</summary><div class="ans" data-q="1. falar — nós">falamos</div></details>
-  <details class="quiz-item answer"><summary>2. comer — eu</summary><div class="ans" data-q="2. comer — eu">como</div></details>
-  <details class="quiz-item answer"><summary>3. partir — eles</summary><div class="ans" data-q="3. partir — eles">partem</div></details>
-  <details class="quiz-item answer"><summary>4. trabalhar — tu</summary><div class="ans" data-q="4. trabalhar — tu">trabalhas</div></details>
-  <details class="quiz-item answer"><summary>5. beber — ela</summary><div class="ans" data-q="5. beber — ela">bebe</div></details>
-  <details class="quiz-item answer"><summary>6. abrir — nós</summary><div class="ans" data-q="6. abrir — nós">abrimos</div></details>
-  <details class="quiz-item answer"><summary>7. estudar — vocês</summary><div class="ans" data-q="7. estudar — vocês">estudam</div></details>
-  <details class="quiz-item answer"><summary>8. escrever — tu</summary><div class="ans" data-q="8. escrever — tu">escreves</div></details>
-  <details class="quiz-item answer"><summary>9. falar — você</summary><div class="ans" data-q="9. falar — você">fala (the ele/ela form, not "falas")</div></details>
-  <details class="quiz-item answer"><summary>10. chegar — eles</summary><div class="ans" data-q="10. chegar — eles">chegam</div></details>
-  <details class="quiz-item answer"><summary>11. Translate: We learn Portuguese. (aprender)</summary><div class="ans" data-q="11. We learn Portuguese.">Aprendemos português. (Nós aprendemos português is also correct; the pronoun is optional.)</div></details>
-  <details class="quiz-item answer"><summary>12. Translate: I like coffee. (gostar)</summary><div class="ans" data-q="12. I like coffee.">Gosto de café. (the de is required)</div></details>
-  <details class="quiz-item answer"><summary>13. Translate: I do not speak French. (falar)</summary><div class="ans" data-q="13. I do not speak French.">Não falo francês. (não goes before the verb)</div></details>
-  <details class="quiz-item answer"><summary>14. Turn this statement into a yes/no question: Tu moras no Porto.</summary><div class="ans" data-q="14. Make it a question.">Moras no Porto? (same words, rising intonation, a question mark; the pronoun is usually dropped)</div></details>
-  <details class="quiz-item answer"><summary>15. Applied: write one sentence saying where you live and what you do, using morar and trabalhar or estudar.</summary><div class="ans" data-q="15. Applied: where you live and what you do.">Example: Moro no Porto e trabalho num hospital. (I live in Porto and work in a hospital.) Any true sentence using the eu form of both verbs is correct.</div></details>
+  <details class="quiz-item answer"><summary>1. falar — nós</summary></details>
+  <div class="key" data-q="1. falar — nós">falamos</div>
+  <details class="quiz-item answer"><summary>2. comer — eu</summary></details>
+  <div class="key" data-q="2. comer — eu">como</div>
+  <details class="quiz-item answer"><summary>3. partir — eles</summary></details>
+  <div class="key" data-q="3. partir — eles">partem</div>
+  <details class="quiz-item answer"><summary>4. trabalhar — tu</summary></details>
+  <div class="key" data-q="4. trabalhar — tu">trabalhas</div>
+  <details class="quiz-item answer"><summary>5. beber — ela</summary></details>
+  <div class="key" data-q="5. beber — ela">bebe</div>
+  <details class="quiz-item answer"><summary>6. abrir — nós</summary></details>
+  <div class="key" data-q="6. abrir — nós">abrimos</div>
+  <details class="quiz-item answer"><summary>7. estudar — vocês</summary></details>
+  <div class="key" data-q="7. estudar — vocês">estudam</div>
+  <details class="quiz-item answer"><summary>8. escrever — tu</summary></details>
+  <div class="key" data-q="8. escrever — tu">escreves</div>
+  <details class="quiz-item answer"><summary>9. falar — você</summary></details>
+  <div class="key" data-q="9. falar — você">fala (the ele/ela form, not "falas")</div>
+  <details class="quiz-item answer"><summary>10. chegar — eles</summary></details>
+  <div class="key" data-q="10. chegar — eles">chegam</div>
+  <details class="quiz-item answer"><summary>11. Translate: We learn Portuguese. (aprender)</summary></details>
+  <div class="key" data-q="11. We learn Portuguese.">Aprendemos português. (Nós aprendemos português is also correct; the pronoun is optional.)</div>
+  <details class="quiz-item answer"><summary>12. Translate: I like coffee. (gostar)</summary></details>
+  <div class="key" data-q="12. I like coffee.">Gosto de café. (the de is required)</div>
+  <details class="quiz-item answer"><summary>13. Translate: I do not speak French. (falar)</summary></details>
+  <div class="key" data-q="13. I do not speak French.">Não falo francês. (não goes before the verb)</div>
+  <details class="quiz-item answer"><summary>14. Turn this statement into a yes/no question: Tu moras no Porto.</summary></details>
+  <div class="key" data-q="14. Make it a question.">Moras no Porto? (same words, rising intonation, a question mark; the pronoun is usually dropped)</div>
+  <details class="quiz-item answer"><summary>15. Applied: write one sentence saying where you live and what you do, using morar and trabalhar or estudar.</summary></details>
+  <div class="key" data-q="15. Applied: where you live and what you do.">Example: Moro no Porto e trabalho num hospital. (I live in Porto and work in a hospital.) Any true sentence using the eu form of both verbs is correct.</div>
 
   <div class="tools-note">
     <span class="label">Practice tools for this session</span>
@@ -552,35 +595,6 @@
 </main>
 
 <div class="print-footer">European Portuguese · Session 5 / 24 · Present Tense: Regular Verbs</div>
-
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
