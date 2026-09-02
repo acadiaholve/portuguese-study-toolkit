@@ -3,6 +3,11 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## Spelling and print separation
+- Session 3: neighbour becomes neighbor. The word is already on ruling 2's first table and survived the conform pass.
+- Session 5: behaviour becomes behavior, in a CSS comment added by the sibling-answer conversion. The word is on neither ruling 2 table and revision 19 owes it an entry.
+- Session 3: the printed answer keys gain a top rule and a little space. The reveal that separated key from question on screen is hidden in print, so the answer list previously ran straight on from the question list. No markup changed and no question text is repeated.
+
 ## Session 5
 - Answer keys become siblings of their reveals; the beforeprint script is retired. The data-q "question then answer" print rebuild is unchanged and now renders, because no closed reveal can hide the key.
 
