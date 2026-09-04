@@ -206,7 +206,7 @@
     }
     details.answer{border-bottom:none;border-radius:10px 10px 0 0;}
     .ref-hint{display:none;}
-    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -327,6 +327,8 @@
   </tbody>
 </table>
 
+<!-- CAFÉ CULTURE (ref-section: forced page break in print; wrapper inserted, kept as a section because this guide has no bare section CSS) -->
+<section class="ref-section">
 <h2>3. Café culture, the Portugal way</h2>
 <p>This is where Portugal differs most from anywhere else, so it deserves its own section. In a traditional pastelaria a learner will not usually find lattes or cappuccinos. Portugal has its own coffee words, and ordering one correctly is the most Portuguese thing in this whole session.</p>
 
@@ -349,6 +351,7 @@
     <tr><td class="pt">uma sandes</td><td>a sandwich</td><td class="say">SAHN-dush</td></tr>
   </tbody>
 </table>
+</section>
 
 <div class="card">
   <h4>The Porto note</h4>

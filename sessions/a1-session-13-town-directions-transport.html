@@ -284,7 +284,7 @@
     details.answer[open] summary, details.answer summary { display: none; }
     details.answer { border: none; }
     details.answer .answer-body { padding: 0; }
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
@@ -405,8 +405,8 @@
     </div>
   </section>
 
-  <!-- GRAMMAR 3: DIRECTION COMMANDS -->
-  <section>
+  <!-- GRAMMAR 3: DIRECTION COMMANDS (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <p class="section-label">Grammar and use · Point 3</p>
     <h2>Understanding the answer: direction commands</h2>
     <div class="card">
@@ -546,8 +546,8 @@
     </div>
   </section>
 
-  <!-- VOCAB: TRANSPORT (reference) -->
-  <section>
+  <!-- VOCAB: TRANSPORT (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <p class="section-label">Vocabulary · Set 2</p>
     <h2>Transport and tickets</h2>
     <p>This is where European and Brazilian Portuguese split hardest. The exam scores the Portugal word, so learn the left column and treat the BR pill only as a "do not say this" flag.</p>
@@ -636,6 +636,8 @@
       <strong>Porto note.</strong> In Porto the contactless travel card is the <span class="pt">Andante</span>, and you <span class="pt">recarregar o cartão</span> (top up the card) at a machine. In Lisbon the equivalent is the <span class="pt">Viva Viagem</span>. Either way you <span class="pt">validar</span> (validate) the ticket before boarding.</p>
     </div>
 
+    <!-- STATION AND STREET SIGNS (ref-section: forced page break in print; inserted wrapper is a div, not a section, because this guide styles the bare section element) -->
+    <div class="ref-section">
     <h3>Reading the answer: what the signs say</h3>
     <div class="card">
       <p>The CIPLE reading paper tests station and street signs, and a learner who can hear directions but cannot read a signboard is only half-equipped. These are the words on the real boards at Portuguese stations such as Porto São Bento and Campanhã. You only need to recognise them, not produce them.</p>
@@ -660,6 +662,7 @@
           <tr><td><span class="pt">Horário</span></td><td>timetable</td><td class="hint">oo-RAH-ree-oo</td></tr>
         </tbody>
       </table>
+    </div>
     </div>
   </section>
 
