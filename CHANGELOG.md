@@ -3,6 +3,37 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-09-04 — Reference tables start their own printed page
+
+Carried in six blocks across 23 guides. Session 3 is the source of the pattern and
+is unchanged.
+
+- The forced page break moved off the reference table and onto a section wrapping
+  the whole reference unit: the heading, its introduction, the hint and the table.
+  The old rule broke the page after the heading and introduction, stranding them at
+  the foot of the previous page, leaving most of that page blank, and still spilling
+  a row of the table overleaf.
+- `page-break-inside: avoid` was dropped rather than carried over. The table is now
+  allowed to split across pages, and the header row repeats after the break.
+- Where a guide had no element to wrap, one was inserted around the reference unit:
+  a `section`, or a `div` where the guide styles the bare `section` element.
+- In Sessions 01, 02, 09, 14 and 18 an inserted wrapper nests inside an existing
+  styled section and picks up that guide's own section spacing, which shifts screen
+  margins a little. Session 09 also picks up padding and a border below. Print is
+  unaffected in every case. Whether to override that spacing is still open.
+- The old `.ref-table` print rule was replaced in every guide, never left standing
+  beside the new one, and no `.ref-table` CSS rule survives anywhere in the
+  repository. The `ref-table` classes on the wrappers and the tables were left alone.
+- The `.ref-hint` print rule is unchanged in every guide.
+- Verified per guide: section, div and table tags balance as they did before, the
+  `ref-section` class count equals the number of reference units, the residual
+  `ref-table` class count is unchanged, and a full diff shows no line moved that was
+  not meant to move.
+- Six standing rulings were made over the campaign and are recorded in its closing
+  record. They cover the choice of wrapper element, where a wrapper starts when the
+  unit has no heading, the one guide that places its hint below the table, and the
+  one guide that carries no hint element at all.
+
 ## 2026-09-01
 
 ## Spelling and print separation
