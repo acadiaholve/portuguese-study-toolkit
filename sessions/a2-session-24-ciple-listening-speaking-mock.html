@@ -351,7 +351,7 @@
     details.answer { border: 1px solid var(--line); }
     details.answer .answer-body { border-top: none; padding-top: 10px; }
     .ref-hint { display: none; }
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     a { color: var(--ink); text-decoration: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
@@ -406,7 +406,8 @@
     </div>
   </section>
 
-  <section>
+  <!-- THE EXAM MAP (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <h2>The exam map</h2>
     <p>The CIPLE (<span class="hint">SEE-pluh</span>) is the A2 exam administered by CAPLE at the University of Lisbon. It is the language certificate accepted for Portuguese nationality. It has three components, and the whole exam runs in a single morning with one short break. Confirm the current timings and task counts against the official CAPLE model exam before exam day, since CAPLE adjusts the format from time to time, but the shape below has been stable and is what you should prepare for.</p>
 
@@ -588,6 +589,8 @@
       <li>Write the two writing tasks by hand inside the word ranges (25 to 35, then 60 to 80) and inside the clock.</li>
     </ul>
 
+    <!-- SELF-SCORING SHEET (ref-section: forced page break in print) -->
+    <section class="ref-section">
     <h3>Score yourself against the line</h3>
     <p>Mark each component as a percentage, then apply both rules: is the overall at or above 55%, and is every single component at or above 25%? If any component is under 25%, that is your exam right now, whatever the average says. The table below is your self-scoring sheet.</p>
 
@@ -603,6 +606,7 @@
         <tr><td><strong>Overall</strong></td><td>_____ %</td><td>Must be 55% or higher</td><td>n/a</td></tr>
       </tbody>
     </table>
+    </section>
 
     <h3>A speaking self-score rubric</h3>
     <p>Score your recording out of 5 on each line. A total at or below 12 of 25 is your warning that Speaking is your weakest component and needs daily out-loud practice.</p>
