@@ -286,7 +286,7 @@ footer .credit{font-weight:500;color:var(--navy);}
   details.answer{page-break-inside:avoid;}
   details.answer[open] .answer-body{display:block;}
   details.answer summary{display:none;}
-  .ref-table{page-break-before:always;page-break-inside:avoid;}
+  .ref-section { page-break-before: always; }
   .ref-hint{display:none;}
   tbody td{padding:5px 10px;}
   /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -432,6 +432,8 @@ shifts.</p>
 <p>Only the <span class="pt">eu</span> form changes. Every other form is regular:
 <span class="pt">ficaste, ficou, ficámos, ficaram</span>.</p>
 
+<!-- IRREGULAR VERBS REFERENCE (ref-section: forced page break in print) -->
+<section class="ref-section">
 <h2>The irregular verbs you cannot avoid</h2>
 <p>These verbs are the most common ones in the language, which is exactly why they refuse to follow the
 pattern. You will not read a single past-tense paragraph without several of them. Learn these as whole
@@ -479,6 +481,7 @@ session.</p>
   </tbody>
 </table>
 </div>
+</section>
 <p><span class="pt">Houve</span> is the past of <span class="pt">há</span> and means "there was" or
 "there were." It does not change for number: <span class="pt">houve um problema</span> (there was a
 problem), <span class="pt">houve muitos carros</span> (there were many cars).</p>

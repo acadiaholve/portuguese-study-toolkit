@@ -211,7 +211,7 @@
     /* force all answers open in print via attribute set on load is fragile; rely on CSS to reveal */
     details.answer .ans{display:block !important;}
     .ref-hint{display:none;}
-    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -320,7 +320,8 @@
   </div>
 </section>
 
-<section>
+<!-- PROCLISIS TRIGGERS (ref-section: forced page break in print) -->
+<section class="ref-section">
   <h2>3. When the pronoun jumps in front: the proclisis triggers</h2>
   <p>Certain words pull the pronoun <strong class="en">before</strong> the verb, with no hyphen. This is called proclisis. You do not have to memorise grammatical categories. You have to recognise the trigger words, because they are the same short list every time. Think of them as magnets that drag the pronoun forward.</p>
 
@@ -391,7 +392,8 @@
   </div>
 </section>
 
-<section>
+<!-- COMBINED PRONOUN FORMS (ref-section: forced page break in print) -->
+<section class="ref-section">
   <h2>5. Combining two pronouns into one</h2>
   <p>When a verb takes both an indirect and a direct pronoun together, European Portuguese fuses them into a single word. The indirect pronoun comes first and acts as the backbone. This fusion is alive in everyday Portugal speech, and it is one of the clearest signals that you are writing European rather than Brazilian Portuguese, where these forms are mostly avoided.</p>
 

@@ -168,7 +168,7 @@
     tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
     thead{display:table-header-group;}
-    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -347,6 +347,8 @@
     the simple future holds no more surprises.</p>
   </div>
 
+  <!-- IRREGULAR SIMPLE-FUTURE STEMS (ref-section: forced page break in print; wrapper opens at the table and closes after the ref-hint, because this guide places the hint below the table) -->
+  <section class="ref-section">
   <table class="ref-table">
     <caption style="text-align:left;color:var(--grey);font-size:.9rem;padding:0 0 .4rem;">
       The three irregular simple-future stems</caption>
@@ -360,6 +362,7 @@
     </tbody>
   </table>
   <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
+  </section>
 
   <h3>Worked examples</h3>
   <div class="ex">
@@ -408,7 +411,8 @@
   form: <span class="pt">não te direi nada</span>, <span class="en">I will not tell you anything</span>.</p>
 </section>
 
-<section id="plans">
+<!-- PLAN AND INTENTION VOCABULARY (ref-section: forced page break in print) -->
+<section id="plans" class="ref-section">
   <h2>6. The language of plans and intentions</h2>
   <p>To talk about plans you pair the future forms above with a small set of verbs and time markers.
   These are tested directly in the CIPLE writing task, where you are often asked what you are going to

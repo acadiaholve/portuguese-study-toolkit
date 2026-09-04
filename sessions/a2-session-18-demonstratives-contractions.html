@@ -281,7 +281,7 @@
     details.answer[open] summary { display: none; }
     details.answer .answer-body { padding-top: 8px; }
     thead { display: table-header-group; }
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
@@ -371,7 +371,8 @@
     </div>
   </section>
 
-  <section>
+  <!-- AGREEMENT FORMS (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <h2>2. The agreement forms</h2>
     <p>Every demonstrative has a masculine singular, feminine singular, masculine plural, and feminine plural form. Learn the shape once and it repeats across all three distances.</p>
 
@@ -451,6 +452,8 @@
     <h2>4. Contractions with de and em (the exam core)</h2>
     <p>This is the part the CIPLE rewards. When <span class="pt">de</span> (of, from) or <span class="pt">em</span> (in, on) lands in front of any demonstrative, the two words fuse into one. This is obligatory, the same way <span class="pt">de + o</span> always becomes <span class="pt">do</span> from Session 7. You may not write the words apart.</p>
 
+    <!-- CONTRACTIONS WITH DE AND EM (ref-section: forced page break in print; div wrapper, not section, because this guide styles the bare section element) -->
+    <div class="ref-section">
     <h3>How the fusion works</h3>
     <p>The pattern is simple once you see it. <span class="pt">De</span> drops its <span class="eng">e</span> and joins on: <span class="pt">de + este = deste</span>. <span class="pt">Em</span> turns its <span class="eng">em</span> into <span class="eng">n</span> and joins on: <span class="pt">em + este = neste</span>. Every agreement form and every neuter form contracts.</p>
 
@@ -479,6 +482,7 @@
         <tr><td class="pt-cell">aquilo</td><td class="pt-cell">daquilo</td><td class="pt-cell">naquilo</td></tr>
       </tbody>
     </table>
+    </div>
     </div>
 
     <h3>Worked examples</h3>

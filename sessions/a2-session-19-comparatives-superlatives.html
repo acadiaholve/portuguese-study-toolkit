@@ -166,7 +166,7 @@ a{color:var(--teal);}
   details.answer{display:block;}
   details.answer summary{display:none;}
   .ref-hint{display:none;}
-  .ref-table{page-break-before:always; page-break-inside:avoid;}
+  .ref-section { page-break-before: always; }
   /* Checklist A item 14. The running footer is deliberately OFF in print, and the
      .print-footer div is kept in the markup so this is a decision rather than an
      oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -282,6 +282,8 @@ a{color:var(--teal);}
   <p>English says "the most beautiful city <strong class="en">in</strong> Portugal." Portuguese uses <span class="pt">de</span>, not <span class="pt">em</span>, for the group you are comparing within. Say <span class="pt">de Portugal</span>, not <span class="pt">em Portugal</span>. And remember <span class="pt">de</span> contracts with the article: <span class="pt">de + o = do</span>, <span class="pt">de + a = da</span>.</p>
 </div>
 
+<!-- IRREGULAR COMPARATIVES (ref-section: forced page break in print; wrapper inserted, this guide has no section elements of its own) -->
+<section class="ref-section">
 <h2>3. The four irregular comparatives</h2>
 <p>This is the single highest-value point in the session. Four very common adjectives do not use <span class="pt">mais</span>. Saying <span class="pt">mais bom</span> or <span class="pt">mais grande</span> is the error that marks a learner out. Learn these four as fixed words.</p>
 
@@ -313,6 +315,7 @@ a{color:var(--teal);}
     </tr>
   </tbody>
 </table>
+</section>
 
 <div class="card">
   <h3>One honest exception worth knowing</h3>
