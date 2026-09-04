@@ -389,7 +389,7 @@
     thead { display: table-header-group; }
     tr, .ex { page-break-inside: avoid; }
     /* Reference tables print whole on their own page so a learner can pull a single sheet */
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
     /* Never strand a heading at the foot of a page */
     h2, h3 { page-break-after: avoid; }
@@ -457,7 +457,8 @@
   </section>
 
   <!-- PART 1: ALPHABET -->
-  <section id="alphabet">
+  <!-- ALPHABET (ref-section: forced page break in print) -->
+  <section id="alphabet" class="ref-section">
     <div class="sec-num">Part 1 · The alphabet</div>
     <h2>Naming the letters</h2>
     <p>The Portuguese alphabet uses the same 26 Latin letters as English. The letters <span class="pt">K</span>, <span class="pt">W</span>, and <span class="pt">Y</span> appear almost only in foreign names and loanwords, so you will rarely write them.</p>
@@ -572,6 +573,8 @@
     <h2>Saying hello, asking how someone is, saying goodbye</h2>
     <p>Portuguese greetings are tied to the time of day far more than English ones. Match the greeting to the clock, then add a "how are you" question.</p>
 
+    <!-- TIME-OF-DAY GREETINGS (ref-section: forced page break in print) -->
+    <section class="ref-section">
     <h3>Time-of-day greetings</h3>
     <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
     <div class="table-scroll ref-table">
@@ -587,6 +590,7 @@
         </tbody>
       </table>
     </div>
+    </section>
     <div class="card">
       <div class="card-label">Note</div>
       <p>Portuguese does not split "evening" from "night". <span class="pt">Boa noite</span> covers both, as a greeting after dark and as a goodbye when you leave for the night. <span class="pt">Olá</span> works at any hour and pairs naturally with a time greeting: <span class="pt">Olá, bom dia</span>.</p>
@@ -663,7 +667,8 @@
   </section>
 
   <!-- PART 4: CLASSROOM -->
-  <section id="classroom">
+  <!-- CLASSROOM LANGUAGE (ref-section: forced page break in print) -->
+  <section id="classroom" class="ref-section">
     <div class="sec-num">Part 4 · Classroom language</div>
     <h2>Phrases that keep a lesson running</h2>
     <p>When you study, you need to ask for repetition, admit you did not catch something, and ask how to say or spell a word. Learn these now and use them in every later session.</p>

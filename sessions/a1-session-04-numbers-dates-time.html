@@ -306,7 +306,8 @@
 
   .print-footer { display: none; }
 
-  /* ---- Reference tables: start a fresh page in print, stay whole ---- */
+  /* ---- Reference tables: avoid breaking inside. The forced page break lives
+     on .ref-section in the print block below, not here. ---- */
   .ref-table { page-break-inside: avoid; }
 
   @media (max-width: 520px) {
@@ -344,7 +345,7 @@
     .card, .ex, .check, .tools-note, .legend, tr, .line, .quiz-item { page-break-inside: avoid; }
     thead { display: table-header-group; }
     /* reference tables each begin a fresh page */
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
@@ -404,7 +405,8 @@
   </section>
 
   <!-- ============ PART 1: CARDINAL NUMBERS ============ -->
-  <section>
+  <!-- CARDINAL NUMBERS (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <div class="kicker">Part 1</div>
     <h2>Cardinal numbers 0 to 100</h2>
     <p>Cardinal numbers are the counting numbers: one, two, three. You use them for prices, ages, phone numbers, quantities, dates, and the hour. Learn zero to fifteen as fixed words, then everything else follows a pattern.</p>
@@ -479,7 +481,8 @@
   </section>
 
   <!-- ============ PART 2: ORDINAL NUMBERS ============ -->
-  <section>
+  <!-- ORDINAL NUMBERS (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <div class="kicker">Part 2</div>
     <h2>Ordinal numbers, first to tenth</h2>
     <p>Ordinal numbers show position in a series: first, second, third. You need them for floors of a building, the order of things, and rankings. Unlike the counting numbers, ordinals always agree in gender and number with the noun, so they have four endings: <span class="pt">-o, -a, -os, -as</span>.</p>
@@ -528,7 +531,8 @@
   </section>
 
   <!-- ============ PART 3: DAYS ============ -->
-  <section>
+  <!-- DAYS OF THE WEEK (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <div class="kicker">Part 3</div>
     <h2>The days of the week</h2>
     <p>Portuguese counts most of its weekdays. Sunday is treated as day one, so Monday becomes the "second" day, and so on up to Friday. Saturday and Sunday keep their own names. The weekday word is built from a number plus <span class="pt">-feira</span>.</p>
@@ -584,7 +588,8 @@
   </section>
 
   <!-- ============ PART 4: MONTHS ============ -->
-  <section>
+  <!-- MONTHS OF THE YEAR (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <div class="kicker">Part 4</div>
     <h2>The months of the year</h2>
     <p>The months are close to their English cousins, which makes them quick to learn. Like the days, they are written lowercase under the current spelling rules.</p>
