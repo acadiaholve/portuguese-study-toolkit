@@ -350,7 +350,15 @@
       page-break-inside: avoid;
     }
     details.answer + div.key ol { margin-top: 0; }
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    /* The forced break belongs to the SECTION, not the table inside it. On the
+       table it broke after the heading and intro, which stranded them at the
+       foot of the previous page and left most of that page blank, and the table
+       still spilled a row overleaf. The section is a deliberate tear-off wall
+       sheet, which the screen hint states, so the break stays and starts the
+       whole section on a fresh page. No page-break-inside here: the table is
+       allowed to split, and thead/tr above repeat the header at row
+       boundaries if it does. */
+    .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
     footer.bottom { border-top: 1px solid #999; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -593,8 +601,8 @@
     </div>
   </section>
 
-  <!-- VOCABULARY (ref-table) -->
-  <section>
+  <!-- VOCABULARY (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <p class="kicker"><span class="num">5</span> Vocabulary</p>
     <h2>Session words</h2>
     <p>Each noun is given with its article so you store the gender from the start. The pronunciation hint targets an American English ear and is approximate. The plural column shows which case from Section 3 applies.</p>
