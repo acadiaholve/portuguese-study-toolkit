@@ -359,7 +359,7 @@
       page-break-inside: avoid;
     }
     .ref-hint { display: none; }
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -509,7 +509,8 @@
     </div>
   </section>
 
-  <section id="core-verbs">
+  <!-- CORE IRREGULAR VERBS (ref-section: forced page break in print) -->
+  <section id="core-verbs" class="ref-section">
     <h2>3. The core irregular verbs</h2>
     <p>Alongside <span class="pt">ter</span> and <span class="pt">ir</span>, six more irregular verbs carry an enormous share of daily speech: <span class="pt">fazer</span>, <span class="pt">poder</span>, <span class="pt">querer</span>, <span class="pt">ver</span>, <span class="pt">vir</span>, and <span class="pt">dar</span>. They do not follow the regular patterns from Session 5, so the safest path is to learn the present tense of each as its own small set. The reference table below collects all eight verbs of this session in one place.</p>
 
@@ -607,6 +608,8 @@
       <p><span class="pt">seu</span> and <span class="pt">sua</span> are ambiguous: they can mean his, her, your, or their. In Portugal, speech increasingly reserves <span class="pt">seu</span> for the formal "your" and uses <span class="pt">dele</span> (his), <span class="pt">dela</span> (her), <span class="pt">deles</span> and <span class="pt">delas</span> (their) to be clear. So "his car" is most naturally <span class="pt">o carro dele</span>, placed after the noun.</p>
     </div>
 
+    <!-- POSSESSIVES REFERENCE (ref-section: forced page break in print) -->
+    <section class="ref-section">
     <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
     <div class="table-scroll ref-table">
     <table>
@@ -628,6 +631,7 @@
       </tbody>
     </table>
     </div>
+    </section>
     <p class="hint" style="font-style: italic;">Note: <span class="pt">vosso</span> is alive and standard in Portugal for "your" when speaking to more than one person. Brazil has dropped it.</p>
   </section>
 

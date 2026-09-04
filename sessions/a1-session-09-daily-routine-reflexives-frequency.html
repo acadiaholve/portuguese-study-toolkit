@@ -335,7 +335,7 @@
     details.answer + .ans{display:block;padding:6px 18px 10px;}
     details.answer{border-bottom:none;border-radius:10px 10px 0 0;}
     .ref-hint{display:none;}
-    .ref-table{page-break-before:always;page-break-inside:avoid;}
+    .ref-section{page-break-before:always;}
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -412,6 +412,8 @@
 
     <h3>Full example: levantar-se (to get up)</h3>
     <p>In a plain affirmative statement, European Portuguese attaches the pronoun <strong>after</strong> the verb with a hyphen. This is the enclitic position and it is your default.</p>
+    <!-- LEVANTAR-SE CONJUGATION (ref-section: forced page break in print; div not section, because a nested section inherits the section border-bottom and padding on screen) -->
+    <div class="ref-section">
     <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
     <div class="conj ref-table">
       <div class="row"><span class="pron">eu</span><span class="form">levanto-me</span></div>
@@ -420,6 +422,7 @@
       <div class="row"><span class="pron">nós</span><span class="form">levantamo-nos</span></div>
       <div class="row"><span class="pron">eles / elas / vocês</span><span class="form">levantam-se</span></div>
     </div>
+    </div><!-- /ref-section -->
     <div class="card">
       <span class="tag">Spelling point worth memorizing</span>
       In the <span class="pt">nós</span> form, the verb drops its final <span class="pt">-s</span> before <span class="pt">-nos</span>. You write <span class="pt">levantamo-nos</span>, never <span class="wrong">levantamos-nos</span>. The same happens with every reflexive verb: <span class="pt">deitamo-nos</span>, <span class="pt">lavamo-nos</span>, <span class="pt">vestimo-nos</span>.
@@ -489,7 +492,8 @@
     <p>After a trigger word, the pronoun moves in front of the helper verb: <span class="pt">Já me vou deitar.</span> Either form is fine to use. Recognizing both is what matters, since you will hear and read each one.</p>
   </section>
 
-  <section>
+  <!-- DAILY ROUTINE VERBS (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <div class="sec-no">VOCABULARY · 1</div>
     <h2>Daily routine verbs</h2>
     <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
@@ -541,7 +545,8 @@
     </div>
   </section>
 
-  <section>
+  <!-- FREQUENCY ADVERBS (ref-section: forced page break in print) -->
+  <section class="ref-section">
     <div class="sec-no">GRAMMAR · 4</div>
     <h2>Frequency adverbs</h2>
     <p>These words say how often you do something. They are short, high-value, and the examiner listens for them in the speaking task. Learn the order from most to least often.</p>

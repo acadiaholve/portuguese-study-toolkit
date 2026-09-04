@@ -211,7 +211,7 @@
     details.answer + .ans { display: block; padding: 6px 12px 10px; }
     details.answer { border-bottom: none; border-radius: 9px 9px 0 0; }
     .ref-hint { display: none; }
-    .ref-table { page-break-before: always; page-break-inside: avoid; }
+    .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an
@@ -397,7 +397,8 @@
 </section>
 
 <!-- ========== VOCAB: FAMILY (reference table) ========== -->
-<section>
+<!-- VOCABULARY: THE FAMILY (ref-section: forced page break in print) -->
+<section class="ref-section">
   <div class="kicker">Vocabulary &middot; the family</div>
   <h2>The family</h2>
 
