@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-04 — Reference tables start their own printed page
 
+### Shopping tool: British spellings to American
+
+- `tools/shopping-clothing-colors/index.html`: 18 edits on 17 lines. Fifteen colour-family tokens, one `recognise`, and two `grey` glosses beside *cinzento*.
+- Seven of the eighteen are identifiers: `data-panel`, `id`, `renderColour` and `chooseColour`. The `#colour` anchor was measured unreferenced repository-wide before the rename.
+- Left unchanged: the localStorage key `pt_s11_shopping_clothing_colours_v2`, which a rename would wipe; twelve `--grey` CSS variable uses, which belong to the shared stylesheet job; and twelve `dialogue` tokens, all of which mean a conversation and are already correct American spelling.
+- Verified: 33435 bytes against 33450, a drop of exactly 15, one per colour-family token; 566 lines unchanged; at-risk word count 9 before and 9 after. Color agreement tab confirmed rendering after the rename. Committed as `8ab4e37`; this entry follows in a separate commit.
+
 ### Session 11 spelling
 
 British spellings replaced with American across Session 11: 21 colour tokens
