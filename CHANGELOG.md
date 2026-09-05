@@ -5,6 +5,14 @@ newest at the top.
 
 ## 2026-09-04 — Reference tables start their own printed page
 
+### Session 11 spelling
+
+British spellings replaced with American across Session 11: 21 colour tokens
+(including the .colorgrid class and the section anchor), 5 -ise forms, and 5
+uses of grey in teaching text. The --grey CSS variable was deliberately left
+in place for the shared stylesheet job. The tool link label on the practice
+line now matches the shopping-clothing-colors folder it points at.
+
 Carried in six blocks across 23 guides. Session 3 is the source of the pattern and
 is unchanged.
 
