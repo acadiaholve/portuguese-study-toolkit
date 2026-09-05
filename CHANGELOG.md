@@ -3,7 +3,15 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
-## 2026-09-04 — Reference tables start their own printed page
+## 2026-09-04
+
+### Practice tools: British spellings to American
+
+- Seventeen tokens across seven tools: `prepositions`, `ser-estar`, `conjugation-guide`, `gender-agreement`, `speaking-practice-pack`, `listening-exam`, and `verb-trainer/instructions.html`.
+- Six `practise`, three `memoris-` forms, three colour-family, one `favourite`, one `centre`, two `apologise`, one `labelled`. All prose or visible button labels; no identifiers, anchors or storage keys.
+- Word-boundary matching only. Six `aria-labelledby` attributes in other tools were left untouched, as were 66 `--grey` CSS variable uses and the `pt_s11_shopping_clothing_colours_v2` storage key.
+- Verified: the at-risk word count was unchanged before and after apart from `entre`, which fell by one because `centre` contains it and `center` does not.
+- This entry closes the British spelling pass across `tools/`.
 
 ### Shopping tool: British spellings to American
 
@@ -19,6 +27,8 @@ British spellings replaced with American across Session 11: 21 colour tokens
 uses of grey in teaching text. The --grey CSS variable was deliberately left
 in place for the shared stylesheet job. The tool link label on the practice
 line now matches the shopping-clothing-colors folder it points at.
+
+### Reference tables start their own printed page
 
 Carried in six blocks across 23 guides. Session 3 is the source of the pattern and
 is unchanged.

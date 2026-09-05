@@ -93,7 +93,7 @@
   <header>
     <p class="eyebrow">Português de Portugal</p>
     <h1>Conjugation Study Guide</h1>
-    <p class="sub">Learn the patterns first, study the irregulars, then practise in the trainer.</p>
+    <p class="sub">Learn the patterns first, study the irregulars, then practice in the trainer.</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -108,7 +108,7 @@
   <section class="panel active" id="how">
     <div class="card">
       <h2>The one rule behind regular verbs</h2>
-      <p class="lead">Most Portuguese verbs are regular, which means they follow a fixed pattern. Learn the pattern once and you can conjugate hundreds of verbs without memorising each.</p>
+      <p class="lead">Most Portuguese verbs are regular, which means they follow a fixed pattern. Learn the pattern once and you can conjugate hundreds of verbs without memorizing each.</p>
       <div class="rulebox">Take the infinitive (for example <b>falar</b>), drop the last two letters to find the <b>stem</b> (<b>fal-</b>), then add the ending for the person and tense.</div>
       <p>The infinitive always ends in one of three ways, and that ending decides which set of endings the verb takes:</p>
       <table>
@@ -143,7 +143,7 @@
       <h2>Irregular verbs</h2>
       <p class="lead">A smaller set of common verbs do not follow the pattern. These you study one at a time, because they are used constantly (to be, to have, to go, to do).</p>
       <p>Open the <b>Irregular</b> tab to study each one's full table before you are tested. They are grouped so the shared quirks are easier to see.</p>
-      <a class="cta" href="../verb-trainer/index.html">Practise in the trainer →</a>
+      <a class="cta" href="../verb-trainer/index.html">Practice in the trainer →</a>
     </div>
   </section>
 
@@ -158,7 +158,7 @@
       <h2>Irregular verbs <span class="tag">study before testing</span></h2>
       <p class="lead">Tap a verb to reveal its full table. Study it, then close it and try to recall it. When ready, head to the trainer.</p>
       <div id="irregList"></div>
-      <a class="cta" href="../verb-trainer/index.html">Practise these in the trainer →</a>
+      <a class="cta" href="../verb-trainer/index.html">Practice these in the trainer →</a>
     </div>
   </section>
 
@@ -199,7 +199,7 @@ function regCard(key){
   <div class="card">
     <h2>Regular -${key} verbs <span class="tag">model: ${r.model}</span></h2>
     <p class="lead">Stem <b>${r.stem}-</b> stays the same. Only the <span class="end">ending</span> changes by person. Learn these endings and every regular -${key} verb follows.</p>
-    <div class="rulebox">Stem <b>${r.stem}-</b> + ending. The endings are the part to memorise.</div>
+    <div class="rulebox">Stem <b>${r.stem}-</b> + ending. The endings are the part to memorize.</div>
     <table>
       <caption>Present tense</caption>
       <thead><tr><th>Person</th><th>Form</th><th class="pron-col">Say it</th></tr></thead>
@@ -213,7 +213,7 @@ function regCard(key){
     ${key==="ar"
       ? `<div class="tipbox"><b>Spelling note.</b> The <i>nós</i> past form takes an accent: <b>fal\u00e1mos</b>. In Portugal this accent also marks a sound difference from the present <i>falamos</i>.</div>`
       : `<div class="tipbox"><b>Notice.</b> The -${key} endings here are nearly identical to the other of the -er / -ir pair. Learn one and the other is almost free.</div>`}
-    <a class="cta" href="../verb-trainer/index.html">Practise -${key} verbs →</a>
+    <a class="cta" href="../verb-trainer/index.html">Practice -${key} verbs →</a>
   </div>`;
 }
 
@@ -229,7 +229,7 @@ const IRREG = [
     { inf:"estar", gloss:"to be (state / location: how/where)", why:"core",
       present:["estou","estás","está","estamos","estão"], past:["estive","estiveste","esteve","estivemos","estiveram"] },
   ]},
-  { group:"The everyday workhorses", note:"Used constantly, so worth memorising early.", verbs:[
+  { group:"The everyday workhorses", note:"Used constantly, so worth memorizing early.", verbs:[
     { inf:"ter", gloss:"to have", why:"core",
       present:["tenho","tens","tem","temos","têm"], past:["tive","tiveste","teve","tivemos","tiveram"] },
     { inf:"ir", gloss:"to go", why:"core",
