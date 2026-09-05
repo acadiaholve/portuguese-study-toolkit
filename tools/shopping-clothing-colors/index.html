@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shopping, Clothing &amp; Colours — Practice</title>
+<title>Shopping, Clothing &amp; Colors — Practice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -123,15 +123,15 @@
       <span class="divider" aria-hidden="true"></span>
       <span>European Portuguese · A1 · Practice</span>
     </div>
-    <h1>Shopping, Clothing &amp; Colours</h1>
-    <p>Drills for vocabulary, colour agreement, sizes, prices, returns, and a full shop dialogue with the card machine.</p>
+    <h1>Shopping, Clothing &amp; Colors</h1>
+    <p>Drills for vocabulary, color agreement, sizes, prices, returns, and a full shop dialogue with the card machine.</p>
   </div>
 </header>
 
 <div class="wrap">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-panel="vocab">Vocabulary</button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="colour">Colour agreement</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="color">Color agreement</button>
     <button class="tab" role="tab" aria-selected="false" data-panel="size">Sizes</button>
     <button class="tab" role="tab" aria-selected="false" data-panel="price">Prices</button>
     <button class="tab" role="tab" aria-selected="false" data-panel="returns">Returns</button>
@@ -153,19 +153,19 @@
         <button class="act b-ghost" id="v-shuffle">Shuffle</button>
       </div>
     </div>
-    <p class="note">Portuguese shows first. The BR tag marks a Brazilian form to recognise but not use.</p>
+    <p class="note">Portuguese shows first. The BR tag marks a Brazilian form to recognize but not use.</p>
   </section>
 
-  <!-- COLOUR -->
-  <section class="panel" id="colour" role="tabpanel">
-    <div class="score"><span>Colour agreement</span><span><span class="v" id="c-score">0</span> correct</span><button id="c-reset">Reset</button></div>
+  <!-- COLOR -->
+  <section class="panel" id="color" role="tabpanel">
+    <div class="score"><span>Color agreement</span><span><span class="v" id="c-score">0</span> correct</span><button id="c-reset">Reset</button></div>
     <div class="card">
       <div class="prompt" id="c-prompt">—</div>
       <div class="opts" id="c-opts"></div>
       <div class="feedback" id="c-fb"></div>
       <div class="btnrow" id="c-nextrow" style="display:none"><button class="act b-primary" id="c-next">Next →</button></div>
     </div>
-    <p class="note">Pick the colour form that agrees in gender and number.</p>
+    <p class="note">Pick the color form that agrees in gender and number.</p>
   </section>
 
   <!-- SIZE -->
@@ -256,7 +256,7 @@ const VOCAB=[
   {pt:"os sapatos",en:"shoes",say:"sah-PAH-toosh",br:""},
   {pt:"as botas",en:"boots",say:"BOH-tahsh",br:""},
   {pt:"castanho",en:"brown",say:"kash-TAH-nyoo",br:"marrom"},
-  {pt:"cinzento",en:"grey",say:"seen-ZEN-too",br:"cinza"},
+  {pt:"cinzento",en:"gray",say:"seen-ZEN-too",br:"cinza"},
   {pt:"os saldos",en:"the sales",say:"SAHL-doosh",br:"liquidação"},
   {pt:"a montra",en:"shop window",say:"MON-trah",br:"vitrine"},
   {pt:"o talão",en:"till receipt",say:"tah-LOWNG",br:""},
@@ -292,7 +292,7 @@ document.getElementById("v-next").addEventListener("click",()=>{vPos=(vPos+1)%VO
 document.getElementById("v-shuffle").addEventListener("click",()=>{vOrder=shuffle(vOrder);vPos=0;renderVocab();});
 renderVocab();
 
-/* ===== COLOUR AGREEMENT ===== */
+/* ===== COLOR AGREEMENT ===== */
 const CITEMS=[
   {noun:"o casaco",forms:["preto","preta","pretos","pretas"],correct:"preto",en:"black coat"},
   {noun:"a saia",forms:["preto","preta","pretos","pretas"],correct:"preta",en:"black skirt"},
@@ -305,22 +305,22 @@ const CITEMS=[
   {noun:"as meias",forms:["verde","verdes"],correct:"verdes",en:"green socks"},
   {noun:"o casaco",forms:["azul","azuis"],correct:"azul",en:"blue coat"},
   {noun:"os ténis",forms:["azul","azuis"],correct:"azuis",en:"blue trainers"},
-  {noun:"a saia",forms:["cinzento","cinzenta","cinzentos","cinzentas"],correct:"cinzenta",en:"grey skirt"}
+  {noun:"a saia",forms:["cinzento","cinzenta","cinzentos","cinzentas"],correct:"cinzenta",en:"gray skirt"}
 ];
 let cOrder=shuffle(CITEMS.map((_,i)=>i)), cPos=0;
 const cPrompt=document.getElementById("c-prompt"),cOpts=document.getElementById("c-opts"),cFb=document.getElementById("c-fb"),
   cNextRow=document.getElementById("c-nextrow"),cScoreEl=document.getElementById("c-score");
 cScoreEl.textContent=state.cScore;
-function renderColour(){
+function renderColor(){
   const it=CITEMS[cOrder[cPos]];
   cPrompt.innerHTML='<span class="hl">'+it.noun+' ____</span> &nbsp;<span style="color:var(--grey);font-size:.85rem">('+it.en+')</span>';
   cOpts.innerHTML=""; cFb.textContent=""; cFb.className="feedback"; cNextRow.style.display="none";
   shuffle(it.forms).forEach(f=>{
     const b=document.createElement("button"); b.className="opt pt"; b.textContent=f;
-    b.addEventListener("click",()=>chooseColour(b,f,it)); cOpts.appendChild(b);
+    b.addEventListener("click",()=>chooseColor(b,f,it)); cOpts.appendChild(b);
   });
 }
-function chooseColour(btn,val,it){
+function chooseColor(btn,val,it){
   Array.from(cOpts.children).forEach(b=>b.disabled=true);
   if(val===it.correct){
     btn.classList.add("correct"); cFb.textContent="Correct: "+it.noun+" "+it.correct+"."; cFb.className="feedback ok";
@@ -332,9 +332,9 @@ function chooseColour(btn,val,it){
   }
   cNextRow.style.display="flex";
 }
-document.getElementById("c-next").addEventListener("click",()=>{cPos=(cPos+1)%CITEMS.length;if(cPos===0)cOrder=shuffle(cOrder);renderColour();});
+document.getElementById("c-next").addEventListener("click",()=>{cPos=(cPos+1)%CITEMS.length;if(cPos===0)cOrder=shuffle(cOrder);renderColor();});
 document.getElementById("c-reset").addEventListener("click",()=>{state.cScore=0;cScoreEl.textContent=0;saveState(state);});
-renderColour();
+renderColor();
 
 /* ===== SIZES ===== */
 const SITEMS=[
