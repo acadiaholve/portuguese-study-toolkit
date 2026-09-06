@@ -122,7 +122,10 @@
   .brz {
     display: inline-block;
     border: 1px solid var(--amber);
-    color: var(--amber);
+    /* Checklist A item 11, ruling 3a legend exception. The pill marks a form NOT
+       to use, so its text goes navy and the amber border is what carries the
+       meaning. Teal would say the opposite of what the pill means. */
+    color: var(--navy);
     border-radius: 999px;
     padding: 1px 9px;
     font-size: 0.84rem;
@@ -174,7 +177,7 @@
     padding: 13px 18px;
     margin: 0 0 18px;
   }
-  .callout strong { color: var(--amber); font-weight: 600; }
+  .callout strong { color: var(--teal-deep); font-weight: 600; }
   .callout.teal { border-left-color: var(--teal-deep); }
   .callout.teal strong { color: var(--teal-deep); }
 
@@ -209,6 +212,15 @@
     border-radius: 10px;
     padding: 2px 0;
   }
+  /* Checklist A item 13. The answer is the reveal's next SIBLING, not its child, so
+     print can show it without a script opening anything. When the reveal is open it
+     drops its bottom edge and the key carries the matching sides, so the pair still
+     reads as one box on screen. */
+  details.answer[open] {
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
   details.answer summary {
     cursor: pointer;
     font-family: "Space Grotesk", sans-serif;
@@ -220,9 +232,22 @@
   details.answer summary::-webkit-details-marker { display: none; }
   details.answer summary::before { content: "\25B8  "; color: var(--teal-deep); }
   details.answer[open] summary::before { content: "\25BE  "; }
-  details.answer .answer-body { padding: 4px 18px 14px; }
-  details.answer ol { padding-left: 22px; margin: 6px 0 0; }
-  details.answer li { margin: 0 0 6px; }
+  details.answer + div.key { display: none; }
+  details.answer[open] + div.key {
+    display: block;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 6px 18px 13px;
+  }
+
+  /* Checklist A item 12. Visible keyboard focus on every link and every reveal. */
+  a:focus-visible,
+  details.answer > summary:focus-visible {
+    outline: 2px solid var(--teal-deep);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
   /* ---------- Tools note (transparent, teal left edge) ---------- */
   .tools-note {
@@ -280,10 +305,20 @@
     .card, .quiz-item, .tools-note, .legend { page-break-inside: avoid; }
     tr, .ex { page-break-inside: avoid; }
     thead { display: table-header-group; }
-    details.answer { page-break-inside: avoid; }
-    details.answer[open] summary, details.answer summary { display: none; }
-    details.answer { border: none; }
-    details.answer .answer-body { padding: 0; }
+    /* Checklist A item 13. Both selectors name div.key and are led by section, so
+       they outrank the screen rule that hides the key. A shorter selector loses and
+       prints every unopened answer blank. */
+    section details.answer { display: none; }
+    section details.answer[open] + div.key,
+    section details.answer + div.key {
+      display: block;
+      border: none;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      padding: 4px 0 0;
+      margin-top: 5px;
+      page-break-inside: avoid;
+    }
     .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -330,14 +365,14 @@
       <h3>What the colors mean</h3>
       <ul>
         <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="pt">Teal text</span> is the Portuguese form to learn and use.</span></li>
-        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>An amber pill with a BR tag, like <span class="brz">o ónibus</span>, is a Brazilian form to recognize but not use.</span></li>
+        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>An amber pill with a BR tag, like <span class="brz">o ônibus</span>, is a Brazilian form to recognize but not use.</span></li>
         <li><span class="swatch sw-navy" aria-hidden="true"></span><span><span class="emph">Bold navy</span> marks an emphasized English term.</span></li>
-        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">Grey italic</span> is a pronunciation hint for an American English ear.</span></li>
+        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">Gray italic</span> is a pronunciation hint for an American English ear.</span></li>
       </ul>
     </div>
 
     <div class="callout teal">
-      <strong>How to hear any word.</strong> The grey hints give the shape of a word. To hear a real Portugal voice, search the word together with "European Portuguese pronunciation." Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, the <span class="pt">Wiktionary Portuguese pronunciation appendix</span> is a reliable single source.</p>
+      <strong>How to hear any word.</strong> The gray hints give the shape of a word. To hear a real Portugal voice, search the word together with "European Portuguese pronunciation." Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, the <span class="pt">Wiktionary Portuguese pronunciation appendix</span> is a reliable single source.</p>
     </div>
   </section>
 
@@ -391,11 +426,11 @@
       <p><span class="pt">o senhor</span> (to a man) and <span class="pt">a senhora</span> (to a woman) is the respectful step, and it is the safe choice for stopping an older stranger or anyone in a formal setting. The verb stays in the third person, the same form that goes with <span class="pt">ele</span> or <span class="pt">ela</span>.</p>
 
       <div class="ex">
-        <div class="ex-pt">Desculpe, o senhor sabe onde fica o correio?</div>
+        <div class="ex-pt">Desculpe, o senhor sabe onde ficam os correios?</div>
         <div class="ex-en">Excuse me, do you (respectful, to a man) know where the post office is?</div>
       </div>
       <div class="ex">
-        <div class="ex-pt">Desculpe, sabe onde fica o correio?</div>
+        <div class="ex-pt">Desculpe, sabe onde ficam os correios?</div>
         <div class="ex-en">Excuse me, do you know where the post office is? (no pronoun, polite and safe)</div>
       </div>
 
@@ -425,7 +460,7 @@
           <tr><td><span class="pt">em frente / sempre em frente</span></td><td>straight ahead / keep straight</td><td class="hint">ayng FREN-tuh</td></tr>
           <tr><td><span class="pt">Vire à direita</span></td><td>turn right</td><td class="hint">VEE-ruh ah dee-RAY-tah</td></tr>
           <tr><td><span class="pt">Siga em frente</span></td><td>carry straight on</td><td class="hint">SEE-gah ayng FREN-tuh</td></tr>
-          <tr><td><span class="pt">Atravesse a rua</span></td><td>cross the street</td><td class="hint">ah-trah-VESS air-OO-ah</td></tr>
+          <tr><td><span class="pt">Atravesse a rua</span></td><td>cross the street</td><td class="hint">ah-trah-VESS ah ROO-ah</td></tr>
           <tr><td><span class="pt">a primeira / a segunda</span></td><td>the first / the second (street)</td><td class="hint">ah pree-MAY-rah</td></tr>
           <tr><td><span class="pt">o semáforo</span></td><td>the traffic light</td><td class="hint">oo seh-MAH-foo-roo</td></tr>
           <tr><td><span class="pt">a rotunda</span></td><td>the roundabout</td><td class="hint">ah roh-TOON-dah</td></tr>
@@ -537,7 +572,7 @@
           <tr><td><span class="pt">o hospital</span></td><td>hospital</td><td class="hint">oo osh-pee-TAL</td><td></td></tr>
           <tr><td><span class="pt">a escola</span></td><td>school</td><td class="hint">ah shk-OH-lah</td><td></td></tr>
           <tr><td><span class="pt">o jardim</span></td><td>garden, park</td><td class="hint">oo zhar-DEENG</td><td></td></tr>
-          <tr><td><span class="pt">o correio</span></td><td>post office</td><td class="hint">oo koo-RAY-oo</td><td></td></tr>
+          <tr><td><span class="pt">os correios</span></td><td>post office (the singular <span class="pt">o correio</span> is the mail itself)</td><td class="hint">oosh koo-RAY-oosh</td><td></td></tr>
           <tr><td><span class="pt">a esquadra</span></td><td>police station</td><td class="hint">ah shk-AH-drah</td><td><span class="brz">a delegacia</span></td></tr>
           <tr><td><span class="pt">a paragem</span></td><td>bus stop</td><td class="hint">ah pah-RAH-zhayng</td><td><span class="brz">o ponto de ônibus</span></td></tr>
           <tr><td><span class="pt">a estação</span></td><td>station (train or metro)</td><td class="hint">ah shtah-SOWNG</td><td></td></tr>
@@ -559,12 +594,12 @@
           <tr><th>Portuguese</th><th>English</th><th>Sounds like</th><th>Brazil contrast</th></tr>
         </thead>
         <tbody>
-          <tr><td><span class="pt">o autocarro</span></td><td>bus</td><td class="hint">oo ow-toh-KAH-rroo</td><td><span class="brz">o ónibus</span></td></tr>
+          <tr><td><span class="pt">o autocarro</span></td><td>bus</td><td class="hint">oo ow-toh-KAH-rroo</td><td><span class="brz">o ônibus</span></td></tr>
           <tr><td><span class="pt">o comboio</span></td><td>train</td><td class="hint">oo kom-BOY-oo</td><td><span class="brz">o trem</span></td></tr>
           <tr><td><span class="pt">o elétrico</span></td><td>tram</td><td class="hint">oo eh-LEH-tree-koo</td><td><span class="brz">o bonde</span></td></tr>
           <tr><td><span class="pt">o metro</span></td><td>metro, underground</td><td class="hint">oo MEH-troo</td><td><span class="brz">o metrô</span></td></tr>
           <tr><td><span class="pt">o táxi</span></td><td>taxi</td><td class="hint">oo TAK-see</td><td></td></tr>
-          <tr><td><span class="pt">o bilhete</span></td><td>ticket</td><td class="hint">oo bee-LYET-uh</td><td><span class="brz">a passagem</span></td></tr>
+          <tr><td><span class="pt">o bilhete</span></td><td>ticket</td><td class="hint">oo bee-LYET</td><td><span class="brz">a passagem</span></td></tr>
           <tr><td><span class="pt">ida e volta</span></td><td>return, round trip</td><td class="hint">EE-dah ee VOL-tah</td><td></td></tr>
           <tr><td><span class="pt">o horário</span></td><td>timetable, schedule</td><td class="hint">oo oo-RAH-ree-oo</td><td></td></tr>
           <tr><td><span class="pt">apanhar</span></td><td>to catch (a bus or train)</td><td class="hint">ah-pah-NYAR</td><td><span class="brz">pegar</span></td></tr>
@@ -666,6 +701,17 @@
     </div>
   </section>
 
+  <!-- CULTURE -->
+  <section>
+    <p class="section-label">Culture</p>
+    <h2>Reading a Portuguese town: metros, trains, and tile street names</h2>
+    <div class="card">
+      <p>Two Portuguese cities have a metro, and they name their lines in different ways. <span class="pt">O Metropolitano de Lisboa</span> runs four lines known by color rather than by number: <span class="pt">a linha azul</span>, <span class="pt">a linha amarela</span>, <span class="pt">a linha verde</span> and <span class="pt">a linha vermelha</span>. Each one also carries a small symbol on the signs, so a rider who is not reading Portuguese can still follow the seagull or the sunflower. <span class="pt">O Metro do Porto</span> names its lines by a letter and a color instead, so a Porto local says the letter where a Lisbon local says the color. Asking for the green line in Porto will earn you a friendly correction.</p>
+      <p><span class="pt">A CP</span>, short for <span class="pt">Comboios de Portugal</span>, is the national railway, and those two letters are on every timetable and platform board. What matters at the ticket window is the class of service, because it sets the price and whether a seat is reserved. <span class="pt">Urbano</span> is the local commuter service, <span class="pt">Regional</span> stops nearly everywhere, <span class="pt">Intercidades</span> is the intercity train, and <span class="pt">Alfa Pendular</span> is the fast one on the Lisboa to Porto spine. Ask only for a ticket to Lisbon and the person behind the glass will ask you which of these you mean.</p>
+      <p>Street names are the part that catches a visitor out. In older Portuguese towns the name is not on a pole at the corner. It is set into the wall of the corner building itself, on <span class="pt">azulejos</span>, the blue and white glazed tiles, usually a little above head height. When you are lost, look up at the building rather than around for a signpost. The tile carries the full name, and the first word tells you what kind of street it is: <span class="pt">Rua</span> for an ordinary street, <span class="pt">Avenida</span> for a wide one, <span class="pt">Travessa</span> for a short cross street, <span class="pt">Largo</span> for a small open space, <span class="pt">Praça</span> for a proper square. Hearing <span class="pt">Travessa</span> in an answer tells you to expect something narrow and short, which is the kind of detail that stops you walking past it twice.</p>
+    </div>
+  </section>
+
   <!-- FULL EXCHANGE -->
   <section>
     <p class="section-label">Put it together</p>
@@ -673,13 +719,13 @@
     <div class="card">
       <p><span class="emph">You:</span> <span class="pt">Desculpe, onde fica a estação de comboios?</span><br>
       <span class="hint">Excuse me, where is the train station?</span></p>
-      <p><span class="emph">Local:</span> <span class="pt">Siga sempre em frente até à rotunda, depois vire à direita. A estação fica ao fundo da rua, ao lado do correio.</span><br>
+      <p><span class="emph">Local:</span> <span class="pt">Siga sempre em frente até à rotunda, depois vire à direita. A estação fica ao fundo da rua, ao lado dos correios.</span><br>
       <span class="hint">Keep straight on until the roundabout, then turn right. The station is at the end of the street, next to the post office.</span></p>
       <p><span class="emph">You:</span> <span class="pt">É longe daqui?</span><br>
       <span class="hint">Is it far from here?</span></p>
       <p><span class="emph">Local:</span> <span class="pt">Não, fica perto. Uns cinco minutos a pé.</span><br>
       <span class="hint">No, it is close. About five minutes on foot.</span></p>
-      <p><span class="emph">You:</span> <span class="pt">Muito obrigado pela ajuda. Bom dia.</span><br>
+      <p><span class="emph">You:</span> <span class="pt">Muito obrigado / obrigada pela ajuda. Bom dia.</span><br>
       <span class="hint">Thank you very much for the help. Good day.</span></p>
     </div>
   </section>
@@ -691,41 +737,59 @@
     <div class="card">
       <p>Cover the answer key and work through these. The first item is an applied roleplay; the rest mix translation and recognition.</p>
       <ol class="quiz">
-        <li class="quiz-item"><span class="emph">Applied.</span> You stop an older man on the street to ask for the pharmacy. Say the whole thing aloud, respectful register, then check the model answer.</li>
-        <li class="quiz-item">Translate: "Excuse me, where is the post office?"</li>
-        <li class="quiz-item">Translate: "I catch the bus to the center." (use the Portugal verb)</li>
-        <li class="quiz-item">Translate: "A return ticket to Lisbon, please."</li>
-        <li class="quiz-item">What does <span class="pt">Siga sempre em frente até à rotunda</span> tell you to do?</li>
-        <li class="quiz-item">Translate: "It is the third street on the right." (watch the gender agreement)</li>
-        <li class="quiz-item">Translate: "I am going to Lisbon by train." (use the Portugal travel pattern)</li>
-        <li class="quiz-item">The local answers too fast. Say "Sorry, I did not understand. Can you repeat that more slowly?" in Portugal Portuguese.</li>
-        <li class="quiz-item">Translate: "Is there a pharmacy near here?" (use the Session 12 verb for "there is")</li>
-        <li class="quiz-item">You see <span class="pt">Saída</span> and <span class="pt">Partidas</span> on station signs. What does each tell you?</li>
-        <li class="quiz-item">Choose the Portugal word for "train": <span class="pt">comboio</span> or <span class="brz">trem</span>?</li>
-        <li class="quiz-item">What is wrong with <span class="brz">Eu pego o ónibus</span>, and how would you say it in Portugal?</li>
-        <li class="quiz-item">Where is the place in <span class="pt">Fica em frente à igreja, ao lado do banco</span>?</li>
+        <li class="quiz-item"><span class="emph">Applied.</span> You stop an older man on the street to ask for the pharmacy. Say the whole thing aloud, respectful register, then check the model answer.
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Desculpe, o senhor sabe onde fica a farmácia?</span> Respectful register uses <span class="pt">o senhor</span> with the third-person verb. Dropping the pronoun (<span class="pt">Desculpe, sabe onde fica a farmácia?</span>) is also correct and polite.</div>
+        </li>
+        <li class="quiz-item">Translate: "Excuse me, where is the post office?"
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Desculpe, onde ficam os correios?</span></div>
+        </li>
+        <li class="quiz-item">Translate: "I catch the bus to the center." (use the Portugal verb)
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Apanho o autocarro para o centro.</span> The Portugal verb is <span class="pt">apanhar</span>, not <span class="brz">pegar</span>.</div>
+        </li>
+        <li class="quiz-item">Translate: "A return ticket to Lisbon, please."
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Um bilhete de ida e volta para Lisboa, por favor.</span></div>
+        </li>
+        <li class="quiz-item">What does <span class="pt">Siga sempre em frente até à rotunda</span> tell you to do?
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key">Carry straight on until the roundabout. It is a direction command using the imperative <span class="pt">siga</span>.</div>
+        </li>
+        <li class="quiz-item">Translate: "It is the third street on the right." (watch the gender agreement)
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">É a terceira rua à direita.</span> <span class="pt">terceira</span> agrees with the feminine <span class="pt">rua</span>.</div>
+        </li>
+        <li class="quiz-item">Translate: "I am going to Lisbon by train." (use the Portugal travel pattern)
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Vou de comboio para Lisboa.</span> Portugal uses <span class="pt">ir de</span> with no article for the means of travel.</div>
+        </li>
+        <li class="quiz-item">The local answers too fast. Say "Sorry, I did not understand. Can you repeat that more slowly?" in Portugal Portuguese.
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Desculpe, não percebi. Pode repetir, mais devagar, por favor?</span> Portugal uses <span class="pt">perceber</span>, not <span class="brz">entender</span>.</div>
+        </li>
+        <li class="quiz-item">Translate: "Is there a pharmacy near here?" (use the Session 12 verb for "there is")
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Há uma farmácia aqui perto?</span> <span class="pt">há</span> means "there is / there are."</div>
+        </li>
+        <li class="quiz-item">You see <span class="pt">Saída</span> and <span class="pt">Partidas</span> on station signs. What does each tell you?
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">Saída</span> is the exit or way out; <span class="pt">Partidas</span> is the departures board.</div>
+        </li>
+        <li class="quiz-item">Choose the Portugal word for "train": <span class="pt">comboio</span> or <span class="brz">trem</span>?
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key"><span class="pt">comboio</span>. <span class="brz">trem</span> is Brazilian and loses marks.</div>
+        </li>
+        <li class="quiz-item">What is wrong with <span class="brz">Eu pego o ônibus</span>, and how would you say it in Portugal?
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key">Both words are Brazilian: <span class="brz">pego</span> (from pegar) and <span class="brz">ônibus</span>. In Portugal: <span class="pt">Apanho o autocarro.</span></div>
+        </li>
+        <li class="quiz-item">Where is the place in <span class="pt">Fica em frente à igreja, ao lado do banco</span>?
+          <details class="answer"><summary>Show answer</summary></details>
+          <div class="key">Opposite the church and next to the bank.</div>
+        </li>
       </ol>
-
-      <details class="answer">
-        <summary>Answer key</summary>
-        <div class="answer-body">
-          <ol>
-            <li><span class="pt">Desculpe, o senhor sabe onde fica a farmácia?</span> Respectful register uses <span class="pt">o senhor</span> with the third-person verb. Dropping the pronoun (<span class="pt">Desculpe, sabe onde fica a farmácia?</span>) is also correct and polite.</li>
-            <li><span class="pt">Desculpe, onde fica o correio?</span></li>
-            <li><span class="pt">Apanho o autocarro para o centro.</span> The Portugal verb is <span class="pt">apanhar</span>, not <span class="brz">pegar</span>.</li>
-            <li><span class="pt">Um bilhete de ida e volta para Lisboa, por favor.</span></li>
-            <li>Carry straight on until the roundabout. It is a direction command using the imperative <span class="pt">siga</span>.</li>
-            <li><span class="pt">É a terceira rua à direita.</span> <span class="pt">terceira</span> agrees with the feminine <span class="pt">rua</span>.</li>
-            <li><span class="pt">Vou de comboio para Lisboa.</span> Portugal uses <span class="pt">ir de</span> with no article for the means of travel.</li>
-            <li><span class="pt">Desculpe, não percebi. Pode repetir, mais devagar, por favor?</span> Portugal uses <span class="pt">perceber</span>, not <span class="brz">entender</span>.</li>
-            <li><span class="pt">Há uma farmácia aqui perto?</span> <span class="pt">há</span> means "there is / there are."</li>
-            <li><span class="pt">Saída</span> is the exit or way out; <span class="pt">Partidas</span> is the departures board.</li>
-            <li><span class="pt">comboio</span>. <span class="brz">trem</span> is Brazilian and loses marks.</li>
-            <li>Both words are Brazilian: <span class="brz">pego</span> (from pegar) and <span class="brz">ónibus</span>. In Portugal: <span class="pt">Apanho o autocarro.</span></li>
-            <li>Opposite the church and next to the bank.</li>
-          </ol>
-        </div>
-      </details>
     </div>
   </section>
 
@@ -735,8 +799,8 @@
     <h2>Which tools drill this session</h2>
     <div class="tools-note">
       <h3>Use these now</h3>
-      <p><code>situational-phrases</code>: drills the asking-the-way openers, the ticket-counter exchanges, and the polite closers. This is the main tool for this session.</p>
-      <p style="margin:0"><code>sentence-builder</code>: assemble direction answers and location sentences (Fica ao lado do banco, Siga em frente até à rotunda) so the contractions land correctly.</p>
+      <p><a href="../tools/situational-phrases/"><code>situational-phrases</code></a>: drills the asking-the-way openers, the ticket-counter exchanges, and the polite closers. This is the main tool for this session.</p>
+      <p style="margin:0"><a href="../tools/sentence-builder/"><code>sentence-builder</code></a>: assemble direction answers and location sentences (Fica ao lado do banco, Siga em frente até à rotunda) so the contractions land correctly.</p>
     </div>
   </section>
 
@@ -749,34 +813,6 @@
 
 <div class="print-footer">European Portuguese · Session 13 / 24 · Town, Directions, Transport, Asking the Way</div>
 
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

@@ -5,6 +5,17 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 13: conform and accuracy pass, print script retired
+
+- The single collapsed answer key became 13 per-item reveals. Each answer moved out of its reveal to become the next sibling in a `div.key`, so every answer prints with all reveals closed. The retired `beforeprint` script came out inside this same change and never before it, because it was the only thing making answers print.
+- Both print selectors are led by `section` and name `div.key`, so they outrank the screen rule that hides the key.
+- Focus states added at a 2px outline and 2px offset on links and reveal summaries, where the guide carried none.
+- Amber removed from text under ruling 3a: the `.brz` pill takes navy text and keeps its amber border, which is the legend exception, and the callout label takes teal.
+- New cultural note covering the Lisboa and Porto metro line naming, Comboios de Portugal and its classes of service, and azulejo street name tiles.
+- The two practice tools named in the guide are now links rather than bare code spans, in the same `../tools/<name>/` form Session 12 uses.
+- Accuracy: `o ónibus` takes the circumflex in all four places, matching `o metrô` in the same table and the flashcards tool. The post office becomes `os correios` in five places, with the singular kept in the vocabulary row as the word for the mail. The pronunciation hint for `Atravesse a rua` had no basis and is corrected. `o bilhete` drops its final vowel to match the flashcards tool. The closing thanks now gives both `obrigado` and `obrigada`.
+- Prose `grey` became `gray`. The `.sw-grey` class name and the guide's `ah` convention for the article `a` are repository vocabulary and travel to the shared stylesheet job rather than being changed in one guide.
+
 ### Sessions 13 to 24: CSS variable --grey renamed to --muted
 
 - Ruling 4 option A applied ahead of the per-session conform passes: eleven guides renamed the CSS variable `--grey` to `--muted`, 91 lines, value `#4A5A66` unchanged throughout.
