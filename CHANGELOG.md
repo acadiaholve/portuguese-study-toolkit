@@ -28,6 +28,20 @@ uses of grey in teaching text. The --grey CSS variable was deliberately left
 in place for the shared stylesheet job. The tool link label on the practice
 line now matches the shopping-clothing-colors folder it points at.
 
+### Sessions 12 to 24: British spellings to American
+
+- Eighty-four British-spelling tokens across thirteen guides, replaced by word-boundary matching on an explicit word list.
+- Two words the 24 August audit had missed were caught here: `travelling` in Session 20 and `recognisable` in Session 22.
+- Verified: the diff covered thirteen files at 80 insertions and 80 deletions, four lines carrying two tokens each; the count of at-risk words that contain a target string was 54 before and 54 after; a census afterwards returned Session 11 alone.
+- Sessions 1 to 10 were measured clean at zero before the run and were not touched.
+- Committed as `4cfee73`; this entry is recorded after the fact.
+
+### Sessions 20 and 22: emphasized in the CSS comments
+
+- One token in each guide: `emphasised` becomes `emphasized`. Both sit inside CSS comments, not in text that renders.
+- Nothing changed on screen or on paper.
+- Committed as `429eb50`; this entry is recorded after the fact.
+
 ### Reference tables start their own printed page
 
 Carried in six blocks across 23 guides. Session 3 is the source of the pattern and
