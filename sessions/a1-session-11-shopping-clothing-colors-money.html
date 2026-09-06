@@ -15,7 +15,7 @@
     --cream:#F6F2E9;
     --paper:#FBF9F4;
     --ink:#14202E;
-    --grey:#4A5A66;
+    --muted:#4A5A66;
     --line:#DCD6C7;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -32,7 +32,7 @@
   .eyebrow{
     display:flex;gap:14px;flex-wrap:wrap;align-items:center;
     font-family:'Space Grotesk',sans-serif;font-weight:500;
-    letter-spacing:.04em;font-size:.82rem;color:var(--grey);margin-bottom:14px;
+    letter-spacing:.04em;font-size:.82rem;color:var(--muted);margin-bottom:14px;
   }
   .eyebrow .count{color:var(--navy);font-weight:600}
   .eyebrow .count .tot{color:var(--teal)}
@@ -41,7 +41,7 @@
     font-family:'Space Grotesk',sans-serif;font-weight:700;
     font-size:clamp(1.6rem,4.6vw,2.35rem);line-height:1.12;color:var(--navy);margin-bottom:12px;
   }
-  header p.lead{font-weight:300;font-size:1.02rem;max-width:62ch;color:var(--grey)}
+  header p.lead{font-weight:300;font-size:1.02rem;max-width:62ch;color:var(--muted)}
 
   /* HOW TO USE + LEGEND */
   .howto{margin-top:34px}
@@ -59,14 +59,14 @@
   .sw.s1{border:2px solid var(--teal)}
   .sw.s2{border:2px dashed var(--amber)}
   .sw.s3{border:2px dotted var(--navy)}
-  .sw.s4{border:2px solid var(--grey)}
+  .sw.s4{border:2px solid var(--muted)}
   .demo-teal{color:var(--teal);font-weight:600}
   .demo-emph{color:var(--navy);font-weight:600}
-  .demo-say{color:var(--grey);font-style:italic}
+  .demo-say{color:var(--muted);font-style:italic}
 
   /* BR pill: outlined, carries "BR " prefix for colorblind safety */
   .brz{
-    display:inline-block;border:1px dashed var(--amber);color:var(--amber);
+    display:inline-block;border:1px dashed var(--amber);color:var(--navy);
     border-radius:20px;padding:1px 9px;font-size:.82rem;font-weight:500;white-space:nowrap;
   }
   .brz::before{content:"BR ";font-weight:700;letter-spacing:.02em}
@@ -75,7 +75,7 @@
   section{margin-top:50px}
   .section-num{
     font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.78rem;
-    letter-spacing:.14em;color:var(--amber);text-transform:uppercase;
+    letter-spacing:.14em;color:var(--teal);text-transform:uppercase;
   }
   h2{
     font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.5rem;
@@ -88,11 +88,11 @@
   p{margin-bottom:14px}
   .pt{font-weight:600;color:var(--teal)}
   strong{color:var(--navy);font-weight:600}
-  .say{color:var(--grey);font-style:italic}
+  .say{color:var(--muted);font-style:italic}
 
   /* TABLES — transparent, teal underline header, no fill, no zebra */
   .ref-hint{
-    font-size:.84rem;color:var(--grey);margin:18px 0 4px;font-style:italic;
+    font-size:.84rem;color:var(--muted);margin:18px 0 4px;font-style:italic;
   }
   .ref-hint::before{content:"\1F5A8\FE0F  ";font-style:normal}
   .table-scroll{overflow-x:auto;margin:10px 0 8px}
@@ -104,7 +104,7 @@
   }
   td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:.94rem;vertical-align:top;color:var(--ink)}
   td.ptword{font-weight:600;color:var(--teal);white-space:nowrap}
-  td.sayc{color:var(--grey);font-style:italic}
+  td.sayc{color:var(--muted);font-style:italic}
 
   /* CALLOUTS — transparent, 1px border, 4px left edge */
   .card{
@@ -116,26 +116,25 @@
     font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.78rem;
     letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px;
   }
-  .card.amber .label{color:var(--amber)}
 
   /* WORKED EXAMPLES */
   .ex{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:11px 0;background:transparent}
   .ex .ptline{font-weight:600;color:var(--teal);font-size:1.0rem}
-  .ex .en{color:var(--grey);font-size:.92rem;margin-top:2px}
-  .ex .gloss{font-size:.85rem;color:var(--grey);margin-top:4px}
+  .ex .en{color:var(--muted);font-size:.92rem;margin-top:2px}
+  .ex .gloss{font-size:.85rem;color:var(--muted);margin-top:4px}
 
   /* COLOR SWATCH GRID (small accents only, outlined cells) */
   .colorgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
   .cg{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:10px}
   .cg .dot{width:18px;height:18px;border-radius:50%;flex:0 0 auto;border:1px solid var(--line)}
   .cg .w{font-weight:600;color:var(--teal);font-size:.92rem;line-height:1.2}
-  .cg .e{font-size:.76rem;color:var(--grey)}
+  .cg .e{font-size:.76rem;color:var(--muted)}
 
   /* SELF CHECK */
   .quiz-item{margin:14px 0}
-  .quiz-item .qn{color:var(--amber);font-family:'Space Grotesk',sans-serif;font-weight:700;margin-right:8px}
+  .quiz-item .qn{color:var(--teal);font-family:'Space Grotesk',sans-serif;font-weight:700;margin-right:8px}
   details.answer{
-    border:1px solid var(--line);border-radius:10px;padding:2px 18px;margin-top:24px;background:transparent;
+    border:1px solid var(--line);border-radius:10px;padding:2px 18px;margin-top:10px;background:transparent;
   }
   details.answer summary{
     cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);
@@ -144,8 +143,12 @@
   details.answer summary::-webkit-details-marker{display:none}
   details.answer summary::before{content:"\25B8  "}
   details.answer[open] summary::before{content:"\25BE  "}
-  details.answer ol{margin:0 0 16px 20px}
-  details.answer li{margin:7px 0;font-size:.94rem}
+  div.key{
+    border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:8px 0 0;font-size:.94rem;
+  }
+  details.answer + div.key{display:none}
+  details.answer[open] + div.key{display:block}
 
   /* TOOLS NOTE — transparent, teal left edge */
   .tools-note{
@@ -156,12 +159,12 @@
     font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--teal);
     display:block;margin-bottom:8px;
   }
-  .tools-note a{color:var(--amber);font-weight:600;text-decoration:none}
+  .tools-note a{color:var(--teal);font-weight:600;text-decoration:none}
   .tools-note a:hover{text-decoration:underline}
 
   footer{
     margin-top:54px;padding-top:20px;border-top:1px solid var(--line);
-    font-size:.84rem;color:var(--grey);text-align:center;
+    font-size:.84rem;color:var(--muted);text-align:center;
   }
   footer .credit{color:var(--navy);font-weight:600}
 
@@ -179,12 +182,11 @@
     section{margin-top:20px}
     h2{page-break-after:avoid}
     h3{page-break-after:avoid}
-    .card,.quiz-item,.tools-note,.legend,.ex{page-break-inside:avoid}
+    .card,.quiz-item,.tools-note,.legend,.ex,div.key{page-break-inside:avoid}
     tr{page-break-inside:avoid}
     thead{display:table-header-group}
-    details.answer{page-break-inside:avoid}
-    details.answer[open] summary,details.answer summary{display:none}
-    details.answer{border:none;padding:0}
+    details.answer{display:none}
+    details.answer + div.key{display:block}
     .ref-section { page-break-before: always; }
     .ref-hint{display:none}
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -233,7 +235,7 @@
         <li><span class="sw s4" aria-hidden="true"></span><span><span class="demo-say">kah-mee-ZOH-lah</span> &nbsp;gray italic is a pronunciation hint for an American ear.</span></li>
       </ul>
     </div>
-    <p style="font-size:.88rem;color:var(--grey)">To hear any word, search it together with "European Portuguese pronunciation." Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--amber);font-weight:600">Wiktionary Portuguese pronunciation appendix</a> is a useful reading reference.</p>
+    <p style="font-size:.88rem;color:var(--muted)">To hear any word, search it together with "European Portuguese pronunciation." Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols, the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--teal);font-weight:600">Wiktionary Portuguese pronunciation appendix</a> is a useful reading reference.</p>
   </div>
 
   <!-- PREREQUISITE NOTE -->
@@ -323,7 +325,7 @@
       <div class="cg"><span class="dot" style="background:#1e8449"></span><span><span class="w">verde</span><br><span class="e">green</span></span></div>
       <div class="cg"><span class="dot" style="background:#f1c40f"></span><span><span class="w">amarelo / amarela</span><br><span class="e">yellow</span></span></div>
       <div class="cg"><span class="dot" style="background:#111"></span><span><span class="w">preto / preta</span><br><span class="e">black</span></span></div>
-      <div class="cg"><span class="dot" style="background:#fff;border:1px solid var(--grey)"></span><span><span class="w">branco / branca</span><br><span class="e">white</span></span></div>
+      <div class="cg"><span class="dot" style="background:#fff;border:1px solid var(--muted)"></span><span><span class="w">branco / branca</span><br><span class="e">white</span></span></div>
       <div class="cg"><span class="dot" style="background:#7d3c98"></span><span><span class="w">roxo / roxa</span><br><span class="e">purple</span></span></div>
       <div class="cg"><span class="dot" style="background:#e67e22"></span><span><span class="w">cor de laranja</span><br><span class="e">orange</span></span></div>
       <div class="cg"><span class="dot" style="background:#ec7faf"></span><span><span class="w">cor de rosa</span><br><span class="e">pink</span></span></div>
@@ -359,12 +361,17 @@
     <div class="section-num">Part 3</div>
     <h2>Sizes — tamanhos e números</h2>
     <p>Portugal uses the European sizing system, which is the French-based standard shared across Spain, France, and most of the continent. Two different words carry the idea of "size," and mixing them marks you as a learner.</p>
-    <p>For clothing, the word is <span class="pt">o tamanho</span>. Shops use letters (<span class="pt">P, M, G</span> for small, medium, large) or European numbers (36, 38, 40 and up). For shoes, Portuguese does not use "tamanho." It uses <span class="pt">o número</span> with the verb <span class="pt">calçar</span>, the same verb that means "to put on footwear."</p>
+    <p>For clothing, the word is <span class="pt">o tamanho</span>. Shops use the international letters <strong>XS, S, M, L, XL</strong> or European numbers (36, 38, 40 and up). For shoes, Portuguese does not use "tamanho." It uses <span class="pt">o número</span> with the verb <span class="pt">calçar</span>, the same verb that means "to put on footwear."</p>
 
     <div class="card">
       <span class="label">The two size questions</span>
       <p style="margin:0 0 6px"><span class="pt">Que tamanho veste?</span> &nbsp;What size do you wear? (clothing)</p>
       <p style="margin:0"><span class="pt">Que número calça?</span> &nbsp;What shoe size do you take? (footwear)</p>
+    </div>
+
+    <div class="card amber">
+      <span class="label">Size letters, Portugal against Brazil</span>
+      <p style="margin:0">Portuguese labels and racks use the international letters, <strong>XS, S, M, L, XL</strong>, alongside the European numbers. The letters <span class="brz">P, M, G</span> stand for pequeno, médio and grande and are the Brazilian system. Asking for a <em>G</em> in a Lisbon shop is the same kind of giveaway as saying <span class="brz">marrom</span> for brown.</p>
     </div>
 
     <div class="ex">
@@ -456,7 +463,7 @@
     <div class="ex">
       <div class="ptline">Pode ajudar-me, se faz favor?</div>
       <div class="en">Could you help me, please?</div>
-      <div class="gloss">Third-person "pode" with no pronoun is polite and natural. "se faz favor" is the Portugal phrasing of "please," more common than "por favor" in service.</div>
+      <div class="gloss">Third-person "pode" with no pronoun is polite and natural. "se faz favor" is the characteristically Portuguese phrasing of "please," and "por favor" is equally ordinary.</div>
     </div>
     <div class="ex">
       <div class="ptline">A senhora tem isto em azul?</div>
@@ -563,50 +570,70 @@
     </div>
   </section>
 
+  <!-- CULTURAL NOTE -->
+  <div class="card">
+    <span class="label">Cultural note</span>
+    <p style="margin:0 0 8px"><span class="pt">Em Portugal, quase todas as cidades têm um mercado municipal. As pessoas compram fruta, legumes e peixe fresco e pagam ao quilo. Os saldos chegam depois do Natal e outra vez no verão, e as montras enchem-se de cartazes. Nas lojas, quase toda a gente paga com Multibanco, o sistema nacional de cartões e caixas automáticas.</span></p>
+    <p style="margin:0;font-size:.92rem;color:var(--muted)">In Portugal, almost every town has a municipal market. People buy fruit, vegetables and fresh fish there and pay by the kilo. The sales arrive after Christmas and again in summer, and shop windows fill with signs. In shops, almost everyone pays with Multibanco, the national card and cash machine system.</p>
+  </div>
+
   <!-- WRITING TIE-IN -->
   <section id="writing">
     <div class="section-num">Exam link</div>
     <h2>Using this on the CIPLE writing task</h2>
-    <p>The short writing task asks for 25 to 35 words. Shopping is a common prompt. The skill is to hit the range, not to write more. Here is a 31-word answer describing a purchase, inside the band.</p>
+    <p>The short writing task asks for 25 to 35 words. Shopping is a common prompt. The skill is to hit the range, not to write more. Here is a 30-word answer describing a purchase, inside the band.</p>
     <div class="ex">
-      <div class="ptline">No sábado, comprei uma camisola azul nos saldos. Custou vinte euros. Também precisava de sapatos, mas não calço o número certo. Paguei com MB WAY e pedi fatura com contribuinte.</div>
+      <div class="ptline">No sábado, comprei uma camisola azul nos saldos. Custou vinte euros. Também precisava de sapatos, mas não tinham o meu número. Paguei com MB WAY e pedi fatura com contribuinte.</div>
       <div class="en">On Saturday I bought a blue sweater on sale. It cost twenty euros. I also needed shoes, but they did not have my size. I paid with MB WAY and asked for a receipt under my tax number.</div>
-      <div class="gloss">31 words. Notice the past tense (comprei, custou, paguei) lands in Session 15; for now, read it as a target to grow into.</div>
+      <div class="gloss">30 words. Notice the past tense (comprei, custou, paguei) lands in Session 15; for now, read it as a target to grow into.</div>
     </div>
   </section>
 
   <!-- SELF CHECK -->
   <section id="selfcheck">
-    <div class="section-num">Check yourself</div>
-    <h2>Self-check</h2>
+    <div class="section-num">Self-check</div>
+    <h2>Test yourself</h2>
     <p>Answer on paper, then open the key. Item 9 is applied: say it out loud as if you were at the till.</p>
 
     <div class="quiz-item"><span class="qn">1.</span> Give the Portugal word for "sweater," and what the same word means in Brazil.</div>
-    <div class="quiz-item"><span class="qn">2.</span> Make "the black skirt" agree: a saia ____.</div>
-    <div class="quiz-item"><span class="qn">3.</span> Make "brown trousers" agree: as calças ____.</div>
-    <div class="quiz-item"><span class="qn">4.</span> Translate, using the Portugal word for gray: "I want a gray coat."</div>
-    <div class="quiz-item"><span class="qn">5.</span> Which word and verb name a shoe size, and which name a clothing size?</div>
-    <div class="quiz-item"><span class="qn">6.</span> Read this price aloud in European Portuguese: 19,50 €.</div>
-    <div class="quiz-item"><span class="qn">7.</span> Give the Portugal words for "shop window" and "the sales."</div>
-    <div class="quiz-item"><span class="qn">8.</span> Which form do you use to address an older shop assistant respectfully?</div>
-    <div class="quiz-item"><span class="qn">9.</span> Out loud: ask to pay by MB WAY and say no to the tax-number receipt.</div>
-    <div class="quiz-item"><span class="qn">10.</span> Say you want to exchange something for a bigger size, then ask the time limit for exchanges.</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">a camisola</span>. In Brazil the same word means a nightgown.</div>
 
-    <details class="answer">
-      <summary>Show answer key</summary>
-      <ol>
-        <li><span class="pt">a camisola</span>. In Brazil the same word means a nightgown.</li>
-        <li><span class="pt">a saia preta</span> (feminine singular).</li>
-        <li><span class="pt">as calças castanhas</span> (feminine plural; castanho, not marrom).</li>
-        <li><span class="pt">Quero um casaco cinzento.</span></li>
-        <li>Shoes: <span class="pt">o número</span> with <span class="pt">calçar</span> (Que número calça?). Clothing: <span class="pt">o tamanho</span> with <span class="pt">vestir</span> (Que tamanho veste?).</li>
-        <li><span class="pt">dezanove euros e cinquenta</span> (dezanove, not dezenove).</li>
-        <li><span class="pt">a montra</span> (shop window); <span class="pt">os saldos</span> (the sales).</li>
-        <li><span class="pt">o senhor / a senhora</span>, with the third-person verb.</li>
-        <li><span class="pt">Posso pagar com MB WAY? ... Não, obrigado/a.</span> (to "Quer fatura com contribuinte?")</li>
-        <li><span class="pt">Queria trocar isto por um tamanho maior. Qual é o prazo para trocas?</span></li>
-      </ol>
-    </details>
+    <div class="quiz-item"><span class="qn">2.</span> Make "the black skirt" agree: a saia ____.</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">a saia preta</span> (feminine singular).</div>
+
+    <div class="quiz-item"><span class="qn">3.</span> Make "brown trousers" agree: as calças ____.</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">as calças castanhas</span> (feminine plural; castanho, not marrom).</div>
+
+    <div class="quiz-item"><span class="qn">4.</span> Translate, using the Portugal word for gray: "I want a gray coat."</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">Quero um casaco cinzento.</span></div>
+
+    <div class="quiz-item"><span class="qn">5.</span> Which word and verb name a shoe size, and which name a clothing size?</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key">Shoes: <span class="pt">o número</span> with <span class="pt">calçar</span> (Que número calça?). Clothing: <span class="pt">o tamanho</span> with <span class="pt">vestir</span> (Que tamanho veste?).</div>
+
+    <div class="quiz-item"><span class="qn">6.</span> Read this price aloud in European Portuguese: 19,50 €.</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">dezanove euros e cinquenta</span> (dezanove, not dezenove).</div>
+
+    <div class="quiz-item"><span class="qn">7.</span> Give the Portugal words for "shop window" and "the sales."</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">a montra</span> (shop window); <span class="pt">os saldos</span> (the sales).</div>
+
+    <div class="quiz-item"><span class="qn">8.</span> Which form do you use to address an older shop assistant respectfully?</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">o senhor / a senhora</span>, with the third-person verb.</div>
+
+    <div class="quiz-item"><span class="qn">9.</span> Out loud: ask to pay by MB WAY and say no to the tax-number receipt.</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">Posso pagar com MB WAY? ... Não, obrigado/a.</span> (to "Quer fatura com contribuinte?")</div>
+
+    <div class="quiz-item"><span class="qn">10.</span> Say you want to exchange something for a bigger size, then ask the time limit for exchanges.</div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="pt">Queria trocar isto por um tamanho maior. Qual é o prazo para trocas?</span></div>
   </section>
 
   <!-- TOOLS -->
@@ -626,33 +653,6 @@
 
 <div class="print-footer">European Portuguese · Session 11 / 24 · Shopping, Clothing, Colors, Money, Prices</div>
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

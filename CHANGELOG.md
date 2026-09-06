@@ -5,6 +5,20 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 11: conform and accuracy pass
+
+- Checklist A item 4 and item 13: the single collapsed self-check becomes ten per-item reveals, each answer moved out of its reveal to become a `div.key` sibling. The retired `beforeprint` script is removed and the guide now runs no script at all.
+- Checklist A item 10: fourteen `--grey` tokens become `--muted`, value `#4A5A66` unchanged, leaving exactly one `--muted:` declaration. Ruling 4 option A.
+- Checklist A item 11: five declarations putting amber on text become teal `#006060`. The `.brz` pill takes navy `#0F1C2E` under the ruling 3a legend exception, keeping its amber dashed border and its BR prefix. The `.card.amber .label` rule was deleted rather than recolored, since teal is already the inherited value.
+- Checklist A item 5: the section label and heading take the settled Sessions 1 and 3 pair, `Self-check` over `Test yourself`.
+- Checklist A item 6: a cultural note added on the mercado municipal, the sales seasons and Multibanco, in simple European Portuguese with an English gloss.
+- Checklist A item 2: the shared stylesheet does not exist yet, so the link is deferred.
+- Checklist C item 1: the clothing size letters `P, M, G` were the Brazilian system presented as Portuguese. Portugal labels `XS` through `XL` alongside the European numbers. The Brazilian letters move to a contrast card. The claim that `se faz favor` is more common than `por favor` in service was softened to what a source supports.
+- Checklist C item 3: the CIPLE writing sample said `não calço o número certo` under an English gloss reading "they did not have my size." It now reads `não tinham o meu número`, which fixes the meaning and the tense together. The sample is 30 words, not the 31 claimed.
+- Checklist C item 5: all four tool links resolve, and the three forward promises to Sessions 14, 15 and 18 match those sessions.
+- Recorded, not acted on: `tools/flashcards/index.html` carries none of this session's vocabulary, so checklist C item 4 passed with nothing to compare. That belongs to a Tool chat.
+- Verified: 44134 bytes against 43048, 659 lines unchanged, ten reveals and ten sibling keys, zero scripts, zero `--grey` tokens, three amber uses remaining and all three structural.
+
 ### Sessions 1 and 2: nested reference wrappers become div
 
 - `sessions/a1-session-01-sounds-alphabet-greetings.html` and `sessions/a1-session-02-pronouns-ser-estar-nationalities.html`: the nested `.ref-section` wrapper in each guide changes from `section` to `div`, two lines per file.
