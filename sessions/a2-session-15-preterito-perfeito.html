@@ -115,7 +115,11 @@ strong{color:var(--ink);}
 }
 .pill.brz{
   border:1px dashed var(--amber);
-  color:var(--amber);
+  /* Checklist A item 11. Amber never colors text. The legend names this device
+     "amber with a BR tag", so teal would contradict the legend and the text takes
+     navy instead, which is item 11's own exception. The dashed amber BORDER stays:
+     a border needs 3:1, which amber passes. */
+  color:var(--navy);
 }
 .brz::before{content:"BR ";font-weight:600;}
 
@@ -140,7 +144,7 @@ strong{color:var(--ink);}
   display:block;
   margin-bottom:4px;
 }
-.card.amber .label{color:var(--amber);}
+.card.amber .label{color:var(--teal);}  /* Checklist A item 11: amber text -> teal */
 
 /* Tables */
 .table-scroll{overflow-x:auto;margin:18px 0;}
@@ -238,10 +242,26 @@ details.answer summary{
 details.answer summary::-webkit-details-marker{display:none;}
 details.answer summary::before{content:"\25B8  ";}
 details.answer[open] summary::before{content:"\25BE  ";}
-details.answer .answer-body{
+/* Checklist A item 13. The answer is NOT inside the reveal. It is the reveal's
+   next sibling, so print can show it without anything being opened and no script
+   runs. On screen the open reveal drops its bottom edge and the key carries the
+   matching sides, so the pair still reads as one box. */
+details.answer[open]{
+  border-bottom:none;
+  border-bottom-left-radius:0;
+  border-bottom-right-radius:0;
+}
+details.answer + div.key{
+  display:none;
+  border:1px solid var(--line);
+  border-left:3px solid var(--teal);
+  border-top:none;
+  border-bottom-left-radius:3px;
+  border-bottom-right-radius:3px;
   padding:0 12px 12px;
   font-size:0.95rem;
 }
+details.answer[open] + div.key{display:block;}
 
 /* Tools note */
 .tools-note{
@@ -255,6 +275,13 @@ details.answer .answer-body{
 .tools-note p{margin-bottom:0;font-size:0.95rem;}
 
 a{color:var(--teal);}
+
+/* Checklist A item 12. Focus states, 2px outline at 2px offset. */
+a:focus-visible,
+details.answer summary:focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:2px;
+}
 
 /* Footer */
 footer{
@@ -283,9 +310,12 @@ footer .credit{font-weight:500;color:var(--navy);}
   .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid;padding:10px 14px;}
   tr,.ex{page-break-inside:avoid;}
   thead{display:table-header-group;}
-  details.answer{page-break-inside:avoid;}
-  details.answer[open] .answer-body{display:block;}
-  details.answer summary{display:none;}
+  /* Checklist A item 13. The reveal is hidden outright and the key prints
+     directly. Both selectors carry .quiz-item so they BEAT the screen rule that
+     hides the key, which names div.key. A shorter selector loses and every
+     unopened answer prints blank. */
+  .quiz-item details.answer{display:none;}
+  .quiz-item details.answer + div.key{display:block;border:none;padding:0;}
   .ref-section { page-break-before: always; }
   .ref-hint{display:none;}
   tbody td{padding:5px 10px;}
@@ -333,7 +363,7 @@ own as a desk or wall sheet.</p>
     <li><span class="swatch sw-teal"></span><span><span class="pt">teal</span> = the Portuguese form to learn (example: <span class="pt">fui</span>).</span></li>
     <li><span class="swatch sw-amber"></span><span>amber with a BR tag = a Brazilian form to recognize but not use (example: <span class="pill brz">trem</span>).</span></li>
     <li><span class="swatch sw-navy"></span><span>bold navy = an emphasized English term (example: <span class="eng">completed action</span>).</span></li>
-    <li><span class="swatch sw-grey"></span><span><span class="hint">grey italic</span> = a pronunciation hint for an American ear (example: <span class="hint">FOO-ee</span>).</span></li>
+    <li><span class="swatch sw-grey"></span><span><span class="hint">gray italic</span> = a pronunciation hint for an American ear (example: <span class="hint">FOO-ee</span>).</span></li>
   </ul>
 </div>
 
@@ -358,9 +388,13 @@ moment.</p>
 </div>
 
 <h2>Regular verbs: the three patterns</h2>
-<p>Drop the infinitive ending (-ar, -er, -ir) and add the endings below to the stem. The
-<span class="pt">nós</span> form of -ar verbs is the same as the present tense, so context tells you the
-tense. The -er and -ir endings are identical to each other.</p>
+<p>Drop the infinitive ending (-ar, -er, -ir) and add the endings below to the stem. In Portugal the
+<span class="pt">nós</span> form of -ar verbs takes an accent that separates past from present in
+writing, so <span class="pt">falámos</span> and <span class="pt">falamos</span> are two different
+tenses. The -er and -ir forms share the <span class="pt">eu</span> ending, and their
+<span class="pt">nós</span> forms are the ones that look the same in both tenses:
+<span class="pt">comemos</span> and <span class="pt">partimos</span> are present and past alike, so
+there context decides.</p>
 
 <div class="table-scroll">
 <table>
@@ -484,10 +518,16 @@ session.</p>
 </section>
 <p><span class="pt">Houve</span> is the past of <span class="pt">há</span> and means "there was" or
 "there were." It does not change for number: <span class="pt">houve um problema</span> (there was a
-problem), <span class="pt">houve muitos carros</span> (there were many cars).</p>
+problem), <span class="pt">houve dois acidentes na estrada</span> (there were two accidents on the
+road). Use it for events. To describe a past scene rather than name an event, you want the imperfeito
+<span class="pt">havia</span>, which is Session 16.</p>
 <p><span class="pt">Saber</span> shifts meaning in this tense. In the present it means "to know." In the
 pretérito perfeito it means "found out" or "learned": <span class="pt">Soube ontem que ela chegou</span>
 means "I found out yesterday that she arrived," not "I knew."</p>
+<p>One more overlap, smaller than ser and ir but sitting in the same table:
+<span class="pt">vimos</span> is the past of <span class="pt">ver</span> and also the present of
+<span class="pt">vir</span> (we come). The past of <span class="pt">vir</span> is
+<span class="pt">viemos</span>. Context decides again.</p>
 
 <h3>Worked examples, irregular</h3>
 <div class="ex">
@@ -551,10 +591,26 @@ from earlier sessions: <span class="pt">comboio</span> <span class="pill brz">tr
 <span class="pt">pequeno-almoço</span> <span class="pill brz">café da manhã</span>. Keep using the
 Portugal words when you narrate the past.</p>
 
+<h2>Cultural note: os Santos Populares</h2>
+<div class="card">
+  <span class="label">Nota cultural</span>
+  <p><span class="pt">Em junho, Portugal celebra os Santos Populares. No Porto, a noite de São João é no
+  dia 23 de junho. No ano passado, as pessoas saíram à rua, comeram sardinhas e dançaram até de manhã.
+  Muita gente comprou um martelo de plástico e bateu na cabeça dos amigos. À meia-noite, houve fogo de
+  artifício sobre o rio Douro.</span></p>
+  <p style="margin-bottom:0"><span class="hint">In June, Portugal celebrates the Santos Populares. In
+  Porto, the night of São João falls on 23 June. Last year people came out into the street, ate
+  sardines and danced until morning. Many people bought a plastic hammer and tapped their friends on
+  the head. At midnight there were fireworks over the river Douro.</span></p>
+</div>
+<p>That note is the whole session in six sentences: finished actions, one after another, every verb in
+the pretérito perfeito. It is also the story a Portuguese person is most likely to ask you to tell in
+this tense.</p>
+
 <h2>Building a short past narrative for the exam</h2>
 <p>The CIPLE writing tasks ask for a short text of 25 to 35 words and a longer one of 60 to 80 words. A
 common prompt asks what you did yesterday or on a recent trip. Chain finished actions with simple
-connectors and stay inside the word count. Here is a 28-word model:</p>
+connectors and stay inside the word count. Here is a 30-word model:</p>
 <div class="card">
   <p style="margin-bottom:0"><span class="pt">Ontem acordei às sete, tomei o pequeno-almoço e fui trabalhar de autocarro. À tarde, encontrei uma amiga e bebemos um café. À noite, fiquei em casa e li um livro.</span><br>
   <span class="hint">Yesterday I woke at seven, had breakfast, and went to work by bus. In the afternoon I met a friend and we drank a coffee. At night I stayed home and read a book.</span></p>
@@ -571,8 +627,8 @@ pronunciation appendix</a>.</p>
 <div class="tools-note">
   <h3>Practice tools for this session</h3>
   <p>This session needs a dedicated pretérito perfeito drill that does not exist yet. See the build note
-  in the delivery summary. The existing <strong>verb-trainer</strong> and
-  <strong>conjugation-guide</strong> tools can carry partial practice in the meantime if they are set to
+  in the delivery summary. The existing <strong><a href="../tools/verb-trainer/">verb-trainer</a></strong> and
+  <strong><a href="../tools/conjugation-guide/">conjugation-guide</a></strong> tools can carry partial practice in the meantime if they are set to
   past-tense items, but they were not built for the full irregular set this session teaches.</p>
 </div>
 
@@ -581,37 +637,44 @@ pronunciation appendix</a>.</p>
 
 <div class="quiz-item">
   <div class="q">1. Put into the pretérito perfeito: <span class="pt">Eu (falar)</span> com o médico.</div>
-  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Eu falei com o médico.</span> (Regular -ar, eu ending -ei.)</div></details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Eu falei com o médico.</span> (Regular -ar, eu ending -ei.)</div>
 </div>
 
 <div class="quiz-item">
   <div class="q">2. Put into the pretérito perfeito: <span class="pt">Nós (chegar)</span> tarde. Watch the spelling.</div>
-  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Nós chegámos tarde.</span> The nós form takes the regular ending plus the Portugal accent. The gu spelling change happens only in the eu form (<span class="pt">cheguei</span>), not here.</div></details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Nós chegámos tarde.</span> The nós form takes the regular ending plus the Portugal accent. The gu spelling change happens only in the eu form (<span class="pt">cheguei</span>), not here.</div>
 </div>
 
 <div class="quiz-item">
   <div class="q">3. Translate, then say which verb it is: <span class="pt">Fui ao supermercado.</span></div>
-  <details class="answer"><summary>Show answer</summary><div class="answer-body">"I went to the supermarket." The verb is <span class="pt">ir</span> (to go), shown by the direction <span class="pt">ao supermercado</span> after it. The form is identical to ser, so the context decides.</div></details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key">"I went to the supermarket." The verb is <span class="pt">ir</span> (to go), shown by the direction <span class="pt">ao supermercado</span> after it. The form is identical to ser, so the context decides.</div>
 </div>
 
 <div class="quiz-item">
   <div class="q">4. Fill the gap with the past of <span class="pt">fazer</span>: <span class="pt">O que é que tu ____ ontem?</span></div>
-  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">O que é que tu fizeste ontem?</span> (What did you do yesterday?)</div></details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">O que é que tu fizeste ontem?</span> (What did you do yesterday?)</div>
 </div>
 
 <div class="quiz-item">
   <div class="q">5. Put into the pretérito perfeito, watching the reflexive pronoun: <span class="pt">Eu (deitar-se)</span> tarde ontem.</div>
-  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Eu deitei-me tarde ontem.</span> (I went to bed late yesterday.) The pronoun <span class="pt">-me</span> attaches to the end with a hyphen. If you add <span class="pt">não</span>, it moves to the front: <span class="pt">Não me deitei tarde.</span></div></details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Eu deitei-me tarde ontem.</span> (I went to bed late yesterday.) The pronoun <span class="pt">-me</span> attaches to the end with a hyphen. If you add <span class="pt">não</span>, it moves to the front: <span class="pt">Não me deitei tarde.</span></div>
 </div>
 
 <div class="quiz-item">
   <div class="q">6. Answer in the negative using "not yet": <span class="pt">Já foste à farmácia?</span></div>
-  <details class="answer"><summary>Show answer</summary><div class="answer-body"><span class="pt">Ainda não fui.</span> (Not yet. / I have not been yet.) <span class="pt">Ainda não</span> is the standard partner to <span class="pt">já</span>.</div></details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Ainda não fui.</span> (Not yet. / I have not been yet.) <span class="pt">Ainda não</span> is the standard partner to <span class="pt">já</span>.</div>
 </div>
 
 <div class="quiz-item">
   <div class="q">7. Applied. In 25 to 35 words, write three things you did yesterday, in order, using the pretérito perfeito and at least one irregular verb. Use Portugal vocabulary.</div>
-  <details class="answer"><summary>Show a model answer</summary><div class="answer-body"><span class="pt">Ontem levantei-me cedo, fui ao trabalho de comboio e tive uma reunião longa. Depois almocei com colegas e, à noite, fiz o jantar em casa.</span> (25 words. Irregulars used: <span class="pt">fui, tive, fiz</span>. Portugal words: <span class="pt">comboio</span>. Reflexive past: <span class="pt">levantei-me</span>.)</div></details>
+  <details class="answer"><summary>Show a model answer</summary></details>
+  <div class="key"><span class="pt">Ontem levantei-me cedo, fui ao trabalho de comboio e tive uma reunião longa. Depois almocei com colegas e, à noite, fiz o jantar em casa.</span> (25 words. Irregulars used: <span class="pt">fui, tive, fiz</span>. Portugal words: <span class="pt">comboio</span>. Reflexive past: <span class="pt">levantei-me</span>.)</div>
 </div>
 
 <footer>
@@ -624,33 +687,6 @@ pronunciation appendix</a>.</p>
 <div class="print-footer">European Portuguese · Session 15 / 24 · Pretérito Perfeito — the simple past</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

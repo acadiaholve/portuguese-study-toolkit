@@ -5,6 +5,9 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 15 — conform and accuracy pass
+Answer keys became siblings of their reveals and the retired print script was removed. Corrected two false claims about the regular endings: the accented nós form belongs to -ar verbs in Portugal, and the -er and -ir nós forms are the ones identical in both tenses. Replaced a descriptive houve example with an eventive one and signposted the imperfeito. Added a cultural note on the Santos Populares and São João no Porto, a note on the vimos and viemos overlap, focus states, links to verb-trainer and conjugation-guide, and amber text moved off text per ruling 3a. Verified by printing.
+
 ### Session 14: conform and accuracy pass, print script retired
 
 - Answer key moved out of its reveal to become a sibling `div.key`, so all
