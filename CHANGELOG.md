@@ -3,6 +3,27 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-09-06
+
+### Sessions 1 and 2: nested reference wrappers become div
+
+- `sessions/a1-session-01-sounds-alphabet-greetings.html` and `sessions/a1-session-02-pronouns-ser-estar-nationalities.html`: the nested `.ref-section` wrapper in each guide changes from `section` to `div`, two lines per file.
+- A nested `section` inherits the bare `section` selector, which carries `margin-top` and nothing else: 52px on screen and 24px in print in Session 1, 42px and 20px in Session 2. The reference block therefore sat lower than its neighbors on screen. The border and padding live on `h2` and `.sec-head`, and neither wrapper contains either element.
+- Print is unaffected. `.ref-section` occurs 25 times in the repository, 24 rules and one comment, and every rule is `page-break-before: always;` and nothing else, so the class has no screen rule anywhere and changing the element name disturbs nothing.
+- Sessions 9 and 18 already used `div` deliberately and were not touched. Session 14 carries the opposite defect, four top-level `div` wrappers missing the section styling their neighbors have, and those become `section` inside Session 14's own conform commit.
+- Verified: two changed lines per file, line counts unchanged, 8 bytes off each file at 4 bytes per tag. Session 1 is 41394 bytes against 41402, Session 2 is 40676 against 40684. A screen check confirmed the Session 1 reference heading now sits at ordinary spacing.
+- Committed as `6c28e66`; this entry follows in a separate commit.
+
+### Reference blocks — nested wrappers
+
+Sessions 1 and 2 each carried a `.ref-section` wrapper nested inside a parent
+section, which picked up the bare section rule's top margin and pushed the
+reference heading below its normal position on screen. Both wrappers become
+`div`, matching Sessions 9 and 18, which were authored that way deliberately.
+The `.ref-section` pattern is print-only in all 24 guides, so print is
+unchanged. Session 14's four top-level wrappers carry the opposite defect and
+are handled inside that guide's own conform commit.
+
 ## 2026-09-04
 
 ### Practice tools: British spellings to American
@@ -15,7 +36,7 @@ newest at the top.
 
 ### Shopping tool: British spellings to American
 
-- `tools/shopping-clothing-colors/index.html`: 18 edits on 17 lines. Fifteen colour-family tokens, one `recognise`, and two `grey` glosses beside *cinzento*.
+- `tools/shopping-clothing-colors/index.html`: 18 edits on 17 lines. Fifteen colour-family tokens, one `recognise`, and two `grey` losses beside *cinzento*.
 - Seven of the eighteen are identifiers: `data-panel`, `id`, `renderColour` and `chooseColour`. The `#colour` anchor was measured unreferenced repository-wide before the rename.
 - Left unchanged: the localStorage key `pt_s11_shopping_clothing_colours_v2`, which a rename would wipe; twelve `--grey` CSS variable uses, which belong to the shared stylesheet job; and twelve `dialogue` tokens, all of which mean a conversation and are already correct American spelling.
 - Verified: 33435 bytes against 33450, a drop of exactly 15, one per colour-family token; 566 lines unchanged; at-risk word count 9 before and 9 after. Color agreement tab confirmed rendering after the rename. Committed as `8ab4e37`; this entry follows in a separate commit.
@@ -27,20 +48,6 @@ British spellings replaced with American across Session 11: 21 colour tokens
 uses of grey in teaching text. The --grey CSS variable was deliberately left
 in place for the shared stylesheet job. The tool link label on the practice
 line now matches the shopping-clothing-colors folder it points at.
-
-### Sessions 12 to 24: British spellings to American
-
-- Eighty-four British-spelling tokens across thirteen guides, replaced by word-boundary matching on an explicit word list.
-- Two words the 24 August audit had missed were caught here: `travelling` in Session 20 and `recognisable` in Session 22.
-- Verified: the diff covered thirteen files at 80 insertions and 80 deletions, four lines carrying two tokens each; the count of at-risk words that contain a target string was 54 before and 54 after; a census afterwards returned Session 11 alone.
-- Sessions 1 to 10 were measured clean at zero before the run and were not touched.
-- Committed as `4cfee73`; this entry is recorded after the fact.
-
-### Sessions 20 and 22: emphasized in the CSS comments
-
-- One token in each guide: `emphasised` becomes `emphasized`. Both sit inside CSS comments, not in text that renders.
-- Nothing changed on screen or on paper.
-- Committed as `429eb50`; this entry is recorded after the fact.
 
 ### Reference tables start their own printed page
 
