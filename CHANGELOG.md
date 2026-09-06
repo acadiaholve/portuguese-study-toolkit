@@ -5,6 +5,16 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 12: conform and accuracy pass
+
+- Answer key converted to nine per-item reveals, each answer a sibling of its reveal so it prints with every reveal closed. The retired beforeprint script removed.
+- Cultural note added on Portuguese floor numbering (rés-do-chão, r/c), with a CIPLE line on describing where you live.
+- Amber removed from text under ruling 3a: section and question numbers are now teal, and the BR pill text is navy with its amber border kept.
+- Focus states added to links and reveals, a 2px outline at 2px offset.
+- Tool names linked to prepositions, sentence-builder and gender-agreement.
+- Accuracy: em frente a described as less usual in Portugal rather than Brazilian; ha versus tem taught as a stated subject rather than a named owner; the nasal pronunciation hints made consistent.
+- Verified by printing with every reveal closed.
+
 ### Session 11: conform and accuracy pass
 
 - Checklist A item 4 and item 13: the single collapsed self-check becomes ten per-item reveals, each answer moved out of its reveal to become a `div.key` sibling. The retired `beforeprint` script is removed and the guide now runs no script at all.

@@ -20,6 +20,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+/* Checklist A item 12. Visible keyboard focus on every link and every reveal. */
+a:focus-visible,summary:focus-visible{
+  outline:2px solid var(--teal-deep);outline-offset:2px;border-radius:4px;
+}
 body{
   font-family:"Lexend Deca",sans-serif;
   font-weight:400;
@@ -87,7 +91,7 @@ section{margin-top:46px}
   gap:10px;
   margin-bottom:6px;
 }
-.kicker .num{color:var(--amber)}
+.kicker .num{color:var(--teal-deep)}
 h2{
   font-family:"Space Grotesk",sans-serif;
   font-weight:700;
@@ -193,7 +197,7 @@ tr{page-break-inside:avoid}
 /* BR pill: outlined, with BR prefix via ::before */
 .brz{
   display:inline-block;
-  font-size:.78rem;color:var(--amber);
+  font-size:.78rem;color:var(--navy);
   border:1px solid var(--amber);border-radius:6px;
   padding:0 7px;margin-top:3px;
 }
@@ -217,24 +221,39 @@ tr{page-break-inside:avoid}
 .quiz-item .q{font-weight:500}
 .quiz-item .qn{
   font-family:"Space Grotesk",sans-serif;
-  color:var(--amber);font-weight:600;margin-right:8px;
+  color:var(--teal-deep);font-weight:600;margin-right:8px;
 }
 details.answer{
-  margin-top:16px;
+  margin-top:6px;
   border:1px solid var(--line);border-left:4px solid var(--teal-deep);
   border-radius:10px;padding:2px 18px;
   page-break-inside:avoid;
 }
+/* Checklist A item 13. The answer is a SIBLING of the reveal, never inside it, so
+   no closed reveal can hide it from the printer and no script has to run. An open
+   reveal drops its bottom edge and the key carries it, so the pair reads as one box. */
+details.answer[open]{
+  border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;
+}
+div.key{
+  border:1px solid var(--line);border-left:4px solid var(--teal-deep);
+  border-top:none;border-radius:0 0 10px 10px;
+  padding:0 18px 14px;margin:0 0 9px;font-size:.93rem;
+  page-break-inside:avoid;
+}
+details.answer + div.key{display:none}
+details.answer[open] + div.key{display:block}
 details.answer summary{
   cursor:pointer;
   font-family:"Space Grotesk",sans-serif;font-weight:600;
   color:var(--teal-deep);padding:12px 0;list-style:none;
 }
 details.answer summary::-webkit-details-marker{display:none}
-details.answer summary::before{content:"\25B8  ";color:var(--amber)}
+details.answer summary::before{content:"\25B8  ";color:var(--teal-deep)}
 details.answer[open] summary::before{content:"\25BE  "}
-details.answer ol{margin:4px 0 16px 20px}
-details.answer li{margin:6px 0;font-size:.93rem}
+.pt-block{margin-bottom:8px}
+.pt-block .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep)}
+.en-block{font-size:.93rem;color:var(--muted)}
 .ak-pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep)}
 
 /* Tools note: transparent, teal left edge, teal heading */
@@ -250,7 +269,7 @@ details.answer li{margin:6px 0;font-size:.93rem}
 .tools-note .gap{
   margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem;
 }
-.tools-note .gap strong{color:var(--amber)}
+.tools-note .gap strong{color:var(--teal-deep)}
 
 footer.foot{
   margin-top:42px;padding-top:20px;
@@ -281,11 +300,14 @@ footer.foot .credit{color:var(--navy);font-weight:600}
   .card,.quiz-item,.tools-note,.legend,.note{padding:8px 12px;margin:8px 0}
   td,th{padding:5px 8px}
   thead{display:table-header-group}
-  .card,.quiz-item,.tools-note,.legend,.note,tr,.ex{page-break-inside:avoid}
+  .card,.quiz-item,.tools-note,.legend,.note,.key,tr,.ex{page-break-inside:avoid}
   h2,h3{page-break-after:avoid}
-  details.answer{border-left:3px solid var(--teal-deep)}
-  details.answer[open]>summary,details.answer>summary{display:none}
-  details.answer ol{margin:6px 0 10px 18px}
+  details.answer{display:none}
+  section details.answer + div.key{
+    display:block;
+    border:1px solid var(--line);border-left:3px solid var(--teal-deep);
+    border-radius:10px;margin:6px 0 10px;padding:8px 12px;
+  }
   .ref-hint{display:none}
   .ref-section { page-break-before: always; }
   /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -329,7 +351,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
         <li><span class="swatch sw-teal"></span><span><span class="lg-teal">a casa de banho</span> teal is the Portuguese form to learn.</span></li>
         <li><span class="swatch sw-amber"></span><span><span class="brz">banheiro</span> amber with a BR tag is a Brazilian form to recognize but not use.</span></li>
         <li><span class="swatch sw-navy"></span><span>bold navy marks an <span class="lg-navy">emphasized</span> English term.</span></li>
-        <li><span class="swatch sw-grey"></span><span><span class="lg-grey">KAH-zuh duh BAHN-yoo</span> grey italic is a pronunciation hint for an American ear.</span></li>
+        <li><span class="swatch sw-grey"></span><span><span class="lg-grey">KAH-zuh duh BAHN-yoo</span> gray italic is a pronunciation hint for an American ear.</span></li>
       </ul>
     </div>
 
@@ -365,7 +387,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
     </div>
 
     <h3>Há versus tem</h3>
-    <p>Há states that something exists in a place. Tem (from ter) states that a specific owner has something. Use há to describe a room. Use tem when a named subject possesses the item.</p>
+    <p>Há states that something exists in a place, with no subject named. Tem (from ter) attaches what exists to a stated subject. Use há to describe a room. Use tem once a subject is named, whether that subject is a person or the house itself.</p>
     <div class="card amber">
       <div class="ex">
         <span class="pt">Há um frigorífico na cozinha.</span>
@@ -375,7 +397,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
       <div class="ex">
         <span class="pt">A casa tem dois andares.</span>
         <span class="en">The house has two floors.</span>
-        <span class="why">A subject (a casa) possesses something. Use tem.</span>
+        <span class="why">A casa is the stated subject, so tem.</span>
       </div>
       <div class="note" style="margin-top:10px;border:none;padding:0"><strong>Brazil contrast:</strong> spoken Brazilian Portuguese often uses tem where Portugal uses há, for example <span class="brz">tem um mercado aqui perto</span>. In Portugal, há is the standard form for existence. Use há, and recognize tem when you hear it.</div>
     </div>
@@ -432,7 +454,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
       </div>
     </div>
 
-    <div class="note"><strong>European choice:</strong> Portugal prefers em frente de and debaixo de. The forms <span class="brz">em frente a</span> and <span class="brz">embaixo de</span> are Brazilian. Also very European: ao pé de for close to, and à volta de for around (Brazil uses <span class="brz">ao redor de</span>). The single words sobre (on) and sob (under) exist but are formal and literary. In speech and on the exam, use em cima de and debaixo de, or plain em for a flat surface (o livro está na mesa).</div>
+    <div class="note"><strong>European choice:</strong> Portugal prefers em frente de and debaixo de. The form <span class="brz">embaixo de</span> is Brazilian. Em frente a is heard in Portugal as well, but em frente de is the usual Portugal choice and the safer one to learn. Also very European: ao pé de for close to, and à volta de for around (Brazil uses <span class="brz">ao redor de</span>). The single words sobre (on) and sob (under) exist but are formal and literary. In speech and on the exam, use em cima de and debaixo de, or plain em for a flat surface (o livro está na mesa).</div>
   </section>
 
   <!-- VOCAB: ROOMS (ref-section: forced page break in print) -->
@@ -449,7 +471,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
         <tbody>
           <tr><td class="pt">a casa</td><td>house, home</td><td class="hint">KAH-zuh</td><td></td></tr>
           <tr><td class="pt">o apartamento</td><td>apartment, flat</td><td class="hint">uh-par-tuh-MEN-too</td><td></td></tr>
-          <tr><td class="pt">a divisão</td><td>room (of a home)</td><td class="hint">dee-vee-ZOW</td><td>plural: as divisões</td></tr>
+          <tr><td class="pt">a divisão</td><td>room (of a home)</td><td class="hint">dee-vee-ZOWNG</td><td>plural: as divisões</td></tr>
           <tr><td class="pt">a cozinha</td><td>kitchen</td><td class="hint">koo-ZEEN-yuh</td><td></td></tr>
           <tr><td class="pt">a sala de estar</td><td>living room</td><td class="hint">SAH-luh duh esh-TAR</td><td>often just a sala</td></tr>
           <tr><td class="pt">a sala de jantar</td><td>dining room</td><td class="hint">SAH-luh duh zhan-TAR</td><td></td></tr>
@@ -457,7 +479,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
           <tr><td class="pt">a casa de banho</td><td>bathroom</td><td class="hint">KAH-zuh duh BAHN-yoo</td><td><span class="brz">banheiro</span></td></tr>
           <tr><td class="pt">o corredor</td><td>hallway, corridor</td><td class="hint">koo-rruh-DOR</td><td></td></tr>
           <tr><td class="pt">a varanda</td><td>balcony</td><td class="hint">vuh-RAN-duh</td><td></td></tr>
-          <tr><td class="pt">o sótão</td><td>attic</td><td class="hint">SOH-tow</td><td></td></tr>
+          <tr><td class="pt">o sótão</td><td>attic</td><td class="hint">SOH-towng</td><td></td></tr>
           <tr><td class="pt">a cave</td><td>basement, cellar</td><td class="hint">KAH-vuh</td><td><span class="brz">porão</span></td></tr>
           <tr><td class="pt">o jardim</td><td>garden</td><td class="hint">zhar-DEENG</td><td></td></tr>
           <tr><td class="pt">a garagem</td><td>garage</td><td class="hint">guh-RAH-zhayng</td><td></td></tr>
@@ -490,7 +512,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
           <tr><td class="pt">a janela</td><td>window</td><td class="hint">zhuh-NEL-uh</td><td></td></tr>
           <tr><td class="pt">a porta</td><td>door</td><td class="hint">POR-tuh</td><td></td></tr>
           <tr><td class="pt">o frigorífico</td><td>refrigerator</td><td class="hint">free-goo-REE-fee-koo</td><td><span class="brz">geladeira</span></td></tr>
-          <tr><td class="pt">o fogão</td><td>stove, cooker</td><td class="hint">foo-GOW</td><td></td></tr>
+          <tr><td class="pt">o fogão</td><td>stove, cooker</td><td class="hint">foo-GOWNG</td><td></td></tr>
           <tr><td class="pt">o lava-loiça</td><td>kitchen sink</td><td class="hint">LAH-vuh LOY-suh</td><td>the basin, not the machine</td></tr>
           <tr><td class="pt">a máquina de lavar loiça</td><td>dishwasher</td><td class="hint">MAH-kee-nuh duh luh-VAR LOY-suh</td><td></td></tr>
           <tr><td class="pt">a sanita</td><td>toilet</td><td class="hint">suh-NEE-tuh</td><td><span class="brz">vaso / privada</span></td></tr>
@@ -531,47 +553,71 @@ footer.foot .credit{color:var(--navy);font-weight:600}
     </div>
   </section>
 
+  <!-- CULTURAL NOTE -->
+  <section id="cultura">
+    <div class="kicker"><span class="num">06</span> Cultural note</div>
+    <h2>Os andares de um prédio</h2>
+
+    <div class="card">
+      <p class="pt-block"><span class="pt">Em Portugal, o andar ao nível da rua é o rés-do-chão. Nas campainhas e no elevador escreve-se r/c. O andar acima é o primeiro andar. Para um americano, o primeiro andar português é o segundo. Muitos prédios antigos no Porto e em Lisboa não têm elevador, por isso o rés-do-chão e o primeiro andar são mais caros do que o quarto andar.</span></p>
+      <p class="en-block">In Portugal the floor at street level is the rés-do-chão, written r/c on doorbells and in elevators. The floor above it is the primeiro andar. What an American calls the second floor is the Portuguese first floor. Many older buildings in Porto and Lisbon have no elevator, so the ground floor and the first floor cost more than the fourth.</p>
+    </div>
+
+    <div class="note"><strong>On the CIPLE:</strong> the speaking and writing sections regularly ask you to describe where you live, with prompts such as Descreva a sua casa or Como é a sua cozinha. A safe answer names two or three divisões, says what each one contains using há, and places one object with a contracted location phrase. Giving the andar as well (Moro no segundo andar) reads as natural rather than rehearsed.</div>
+  </section>
+
   <!-- SELF CHECK -->
   <section id="check">
-    <div class="kicker"><span class="num">06</span> Self-check</div>
+    <div class="kicker"><span class="num">07</span> Self-check</div>
     <h2>Test yourself</h2>
     <p>Answer each on paper, then open the key. For the contraction items, write the full contracted form, not the two separate words. The last item is an applied task: build a real description from scratch.</p>
 
     <div class="quiz-item"><div class="q"><span class="qn">1</span>Fill the gap: ___ uma mesa e quatro cadeiras na cozinha. (there is / there are)</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">2</span>Contract: O candeeiro está em cima de + a secretária.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">3</span>Contract: O cão está debaixo de + a mesa.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">4</span>Choose há or tem: A casa ___ três quartos.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">5</span>Give the European Portuguese word: bathroom.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">6</span>Give the European Portuguese word: refrigerator.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">7</span>Translate: There is a rug between the two chairs.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">8</span>Make it negative: Há um sofá na sala.</div></div>
-    <div class="quiz-item"><div class="q"><span class="qn">9</span>Applied: write three sentences describing your own kitchen. Use há at least once, one location preposition with a correct contraction, and one piece of furniture vocabulary.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="ak-pt">Há</span> uma mesa e quatro cadeiras na cozinha. (Há covers singular and plural.)</div>
 
-    <details class="answer">
-      <summary>Show answer key</summary>
-      <ol>
-        <li><span class="ak-pt">Há</span> uma mesa e quatro cadeiras na cozinha. (Há covers singular and plural.)</li>
-        <li>O candeeiro está <span class="ak-pt">em cima da secretária</span>. (de + a = da)</li>
-        <li>O cão está <span class="ak-pt">debaixo da mesa</span>. (de + a = da)</li>
-        <li>A casa <span class="ak-pt">tem</span> três quartos. (A named owner possesses, so tem.)</li>
-        <li><span class="ak-pt">a casa de banho</span></li>
-        <li><span class="ak-pt">o frigorífico</span></li>
-        <li><span class="ak-pt">Há um tapete entre as duas cadeiras.</span> (entre takes no contraction.)</li>
-        <li><span class="ak-pt">Não há um sofá na sala.</span> Many speakers drop the article: Não há sofá na sala.</li>
-        <li>Sample: <span class="ak-pt">Na minha cozinha há uma mesa grande. O frigorífico está ao lado da janela. Há quatro cadeiras à volta da mesa.</span> Check that há appears, one contraction is correct (ao lado da janela), and at least one furniture word is used.</li>
-      </ol>
-    </details>
+    <div class="quiz-item"><div class="q"><span class="qn">2</span>Contract: O candeeiro está em cima de + a secretária.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key">O candeeiro está <span class="ak-pt">em cima da secretária</span>. (de + a = da)</div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">3</span>Contract: O cão está debaixo de + a mesa.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key">O cão está <span class="ak-pt">debaixo da mesa</span>. (de + a = da)</div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">4</span>Choose há or tem: A casa ___ três quartos.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key">A casa <span class="ak-pt">tem</span> três quartos. (A casa is the stated subject, so tem.)</div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">5</span>Give the European Portuguese word: bathroom.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="ak-pt">a casa de banho</span></div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">6</span>Give the European Portuguese word: refrigerator.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="ak-pt">o frigorífico</span></div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">7</span>Translate: There is a rug between the two chairs.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="ak-pt">Há um tapete entre as duas cadeiras.</span> (entre takes no contraction.)</div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">8</span>Make it negative: Há um sofá na sala.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key"><span class="ak-pt">Não há um sofá na sala.</span> Many speakers drop the article: Não há sofá na sala.</div>
+
+    <div class="quiz-item"><div class="q"><span class="qn">9</span>Applied: write three sentences describing your own kitchen. Use há at least once, one location preposition with a correct contraction, and one piece of furniture vocabulary.</div></div>
+    <details class="answer"><summary>Show answer</summary></details>
+    <div class="key">Sample: <span class="ak-pt">Na minha cozinha há uma mesa grande. O frigorífico está ao lado da janela. Há quatro cadeiras à volta da mesa.</span> Check that há appears, one contraction is correct (ao lado da janela), and at least one furniture word is used.</div>
   </section>
 
   <!-- TOOLS -->
   <section id="tools">
-    <div class="kicker"><span class="num">07</span> Practice tools</div>
+    <div class="kicker"><span class="num">08</span> Practice tools</div>
     <h2>What drills this session</h2>
     <div class="tools-note">
       <h3>Tools that already cover part of this session</h3>
-      <p><span class="tool-name">prepositions</span> drills the de and em contractions that every location phrase depends on. Run it first to lock the contraction reflex.</p>
-      <p><span class="tool-name">sentence-builder</span> assembles há plus location phrases into full sentences, which is the exact skill in Section 05.</p>
-      <p><span class="tool-name">gender-agreement</span> reinforces matching the article to each room and furniture noun (o quarto, a cozinha, o frigorífico).</p>
+      <p><a class="tool-name" href="../tools/prepositions/">prepositions</a> drills the de and em contractions that every location phrase depends on. Run it first to lock the contraction reflex.</p>
+      <p><a class="tool-name" href="../tools/sentence-builder/">sentence-builder</a> assembles há plus location phrases into full sentences, which is the exact skill in Section 05.</p>
+      <p><a class="tool-name" href="../tools/gender-agreement/">gender-agreement</a> reinforces matching the article to each room and furniture noun (o quarto, a cozinha, o frigorífico).</p>
 
       <div class="gap">
         <strong>Gap to flag, not yet built:</strong> no tool drills the house and furniture vocabulary itself, and none trains the há-versus-tem choice or location-preposition placement in a room scene. A dedicated house-rooms tool should: (1) flash room and furniture vocabulary with European forms and Brazilian contrasts, (2) drill há versus tem in context, and (3) show a simple room scene and ask the learner to place an object using the correct contracted location phrase. This is a from-scratch build for its own chat, not to be referenced as live until it exists.
@@ -588,34 +634,6 @@ footer.foot .credit{color:var(--navy);font-weight:600}
 
 <div class="print-footer">European Portuguese · Session 12 / 24 · House, rooms, furniture, location prepositions, há</div>
 
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
