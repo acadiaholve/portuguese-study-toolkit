@@ -5,6 +5,10 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 17 — object pronouns and enclitic placement
+
+Conform and accuracy pass. The ten answer keys moved out of their reveals to become sibling `div.key` elements, and the retired `beforeprint` script was removed. Five BR pills that marked forms which are not Brazilian (`vejo-te`, `faz-o`, `não dar-lhe-ei` twice, `levantamos-nos`) lost the pill, since the legend reserves that tag for Brazilian forms. Section 5's claim that the fused forms are alive in everyday speech was narrowed to the `me`, `te` and `lhe` forms, which is what its own note defends. New section 11, a cultural note on counter language, with every clitic in the Portuguese paragraph enclitic. The `.brz` text color moved from amber to navy and kept its amber border. Focus states added at 2px offset. Two tool names became links. One prose `grey` became `gray`. Verified by printing with every reveal closed.
+
 ### Session 16 — conform and accuracy pass, print script retired
 
 - Answer key split into four per-item reveals, each with a sibling `div.key`. Print selectors carry `.quiz-item` so every key prints with the reveals closed. Verified by printing.

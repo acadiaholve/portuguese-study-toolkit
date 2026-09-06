@@ -86,7 +86,7 @@
     color:var(--ink);background:transparent;
   }
   .brz{
-    border-color:var(--amber);color:var(--amber);
+    border-color:var(--amber);color:var(--navy);
   }
   .brz::before{content:"BR ";font-weight:600;}
 
@@ -172,7 +172,15 @@
   details.answer summary::-webkit-details-marker{display:none;}
   details.answer summary::before{content:"\25B8\00A0";}
   details.answer[open] summary::before{content:"\25BE\00A0";}
-  details.answer .ans{padding:2px 0 10px;color:var(--ink);}
+  details.answer[open]{border-bottom:none;border-radius:3px 3px 0 0;}
+  details.answer + div.key{display:none;}
+  details.answer[open] + div.key{
+    display:block;border:1px solid var(--line);border-top:none;
+    border-radius:0 0 3px 3px;padding:0 12px;
+  }
+  .ans{padding:2px 0 10px;color:var(--ink);}
+
+  .gl-note{color:var(--muted);font-size:0.92rem;}
 
   ul.plain{margin:10px 0;padding-left:20px;}
   ul.plain li{margin:5px 0;}
@@ -185,6 +193,9 @@
   footer.foot .credit{color:var(--navy);font-weight:500;}
 
   a{color:var(--teal);}
+  a:focus-visible,details.answer summary:focus-visible{
+    outline:2px solid var(--teal);outline-offset:2px;
+  }
 
   .print-footer{display:none;}
 
@@ -204,12 +215,15 @@
     tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
     thead{display:table-header-group;}
-    details.answer{border:none;padding:0;}
-    details.answer summary{display:none;}
-    details.answer[open] .ans,details.answer .ans{padding:2px 0;}
-    details.answer{margin-top:3px;}
-    /* force all answers open in print via attribute set on load is fragile; rely on CSS to reveal */
-    details.answer .ans{display:block !important;}
+    /* Checklist A item 13. The reveal is hidden outright and its sibling key prints
+       directly, so nothing has to be opened and no script runs. Both selectors name
+       div.key, so they match the specificity of the screen rule that hides the key and
+       win on order. A shorter selector loses and every unopened answer prints blank. */
+    details.answer{display:none;}
+    details.answer + div.key,details.answer[open] + div.key{
+      display:block;border:none;border-radius:0;padding:0;margin-top:3px;
+    }
+    .ans{padding:2px 0;}
     .ref-hint{display:none;}
     .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -252,7 +266,7 @@
       <li><span class="swatch sw-teal" aria-hidden="true"></span> <span class="pt">Teal</span> = the Portuguese form to learn and use.</li>
       <li><span class="swatch sw-amber" aria-hidden="true"></span> <span class="pill brz">celular</span> Amber with a BR tag = a Brazilian form to recognize but not use.</li>
       <li><span class="swatch sw-navy" aria-hidden="true"></span> Bold <strong class="en">navy</strong> = an emphasized English term.</li>
-      <li><span class="swatch sw-grey" aria-hidden="true"></span> <span class="hint">grey italic</span> = a pronunciation hint for an American ear.</li>
+      <li><span class="swatch sw-grey" aria-hidden="true"></span> <span class="hint">gray italic</span> = a pronunciation hint for an American ear.</li>
     </ul>
   </div>
 </section>
@@ -332,7 +346,7 @@
       <tr>
         <td>Negation</td>
         <td><span class="pt">não, nunca, nada, ninguém, nem</span></td>
-        <td><span class="pt">Não te vejo.</span> (I do not see you.) Not <span class="pill brz">vejo-te</span> here.</td>
+        <td><span class="pt">Não te vejo.</span> (I do not see you.) Not vejo-te here.</td>
       </tr>
       <tr>
         <td>Question words</td>
@@ -388,14 +402,14 @@
 
   <div class="card">
     <h3>Why this matters for the exam</h3>
-    <p>These are not optional polish. In standard European Portuguese, <span class="pt">fá-lo</span> is correct and <span class="pill brz">faz-o</span> is not. The writing section can ask you to produce exactly these forms, and the reading section will show them to you without warning. Recognizing <span class="pt">comprá-lo</span> as <strong class="en">comprar + it</strong> is the skill being tested.</p>
+    <p>These are not optional polish. In standard European Portuguese, <span class="pt">fá-lo</span> is correct and faz-o is not. The writing section can ask you to produce exactly these forms, and the reading section will show them to you without warning. Recognizing <span class="pt">comprá-lo</span> as <strong class="en">comprar + it</strong> is the skill being tested.</p>
   </div>
 </section>
 
 <!-- COMBINED PRONOUN FORMS (ref-section: forced page break in print) -->
 <section class="ref-section">
   <h2>5. Combining two pronouns into one</h2>
-  <p>When a verb takes both an indirect and a direct pronoun together, European Portuguese fuses them into a single word. The indirect pronoun comes first and acts as the backbone. This fusion is alive in everyday Portugal speech, and it is one of the clearest signals that you are writing European rather than Brazilian Portuguese, where these forms are mostly avoided.</p>
+  <p>When a verb takes both an indirect and a direct pronoun together, European Portuguese fuses them into a single word. The indirect pronoun comes first and acts as the backbone. The forms built on <span class="pt">me</span>, <span class="pt">te</span> and <span class="pt">lhe</span> are alive in everyday Portugal speech, and this fusion is one of the clearest signals that you are writing European rather than Brazilian Portuguese, where these forms are mostly avoided.</p>
 
   <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
   <table class="ref-table">
@@ -428,7 +442,7 @@
 
   <div class="card">
     <h3>What you really need at A2</h3>
-    <p>Mesoclisis is becoming rare even in Portugal, because speakers prefer the near future <span class="pt">vou dar-lhe</span> over the simple future. Two practical points carry you through the exam. First, recognize the shape so a written <span class="pt">dar-lhe-ei</span> does not stop you cold. Second, remember that any proclisis trigger cancels it: <span class="pt">Não lhe darei</span>, never <span class="pill brz">não dar-lhe-ei</span>. For producing your own sentences, use the near future and place the pronoun after the infinitive: <span class="pt">Vou contar-te tudo.</span></p>
+    <p>Mesoclisis is becoming rare even in Portugal, because speakers prefer the near future <span class="pt">vou dar-lhe</span> over the simple future. Two practical points carry you through the exam. First, recognize the shape so a written <span class="pt">dar-lhe-ei</span> does not stop you cold. Second, remember that any proclisis trigger cancels it: <span class="pt">Não lhe darei</span>, never não dar-lhe-ei. For producing your own sentences, use the near future and place the pronoun after the infinitive: <span class="pt">Vou contar-te tudo.</span></p>
   </div>
 </section>
 
@@ -488,9 +502,22 @@
   <p>One practical note for real life in Portugal. A bare command can sound blunt. Speakers soften requests with a question or the imperfect, for example <span class="pt">Passas-me o sal?</span> (Can you pass me the salt?) or <span class="pt">Queria um café, se faz favor.</span> (I would like a coffee, please.) The placement rule is the same, but the tone is gentler.</p>
 </section>
 
+<section>
+  <h2>11. At the counter: where you hear enclisis every day</h2>
+  <p>The café and the shop are the places this rule lives. Read the paragraph below and watch where every pronoun sits.</p>
+
+  <div class="card">
+    <h3>Ao balcão</h3>
+    <p><span class="pt">Entra num café em Portugal. O empregado vê-o e diz: «Faça favor, diga-me.» Pede-lhe um café: «Dê-me um café, se faz favor.» Ele traz-lho e pergunta-lhe se quer mais alguma coisa. No fim, chama-o outra vez: «Traga-me a conta, se faz favor.» Na loja é igual. A empregada pergunta-lhe: «Posso ajudá-lo?» e responde-lhe: «Pode mostrar-me aquele casaco?»</span></p>
+    <p class="gl-note">You walk into a café in Portugal. The waiter sees you and says, go ahead, tell me. You ask him for a coffee: give me a coffee, please. He brings it to you and asks whether you want anything else. At the end you call him over again: bring me the bill, please. The shop is the same. The assistant asks you, can I help you, and you answer, can you show me that jacket?</p>
+  </div>
+
+  <p>Twelve pronouns appear in that paragraph and not one of them sits before its verb, because not one trigger word appears. Put <span class="pt">não</span> in front of any of those sentences and every pronoun jumps forward: <span class="pt">não me traga a conta</span>, <span class="pt">não lhe peço um café</span>. Notice also <span class="pt">traz-lho</span>, the fused form from section 5, doing ordinary work in an ordinary sentence.</p>
+</section>
+
 <div class="tools-note">
   <h3>Which tools drill this session</h3>
-  <p>This session needs a dedicated object-pronoun trainer that does not exist yet. No current tool drills enclitic placement, the proclisis triggers, the -lo / -no spelling change, the reflexive nós drop, the command flip, or the combined forms. Until that tool is built, the closest existing support is <strong class="en">sentence-builder</strong> for general word-order practice and <strong class="en">verb-trainer</strong> for the verb forms these pronouns attach to. See the flag below the self-check for what the missing tool should do.</p>
+  <p>This session needs a dedicated object-pronoun trainer that does not exist yet. No current tool drills enclitic placement, the proclisis triggers, the -lo / -no spelling change, the reflexive nós drop, the command flip, or the combined forms. Until that tool is built, the closest existing support is <a href="../tools/sentence-builder/"><strong class="en">sentence-builder</strong></a> for general word-order practice and <a href="../tools/verb-trainer/"><strong class="en">verb-trainer</strong></a> for the verb forms these pronouns attach to. See the flag below the self-check for what the missing tool should do.</p>
 </div>
 
 <section>
@@ -499,52 +526,52 @@
 
   <div class="quiz-item">
     <p class="q">1. Rewrite as a plain Portugal sentence: "I love you" (using tu).</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Amo-te.</span> Enclisis is the default. <span class="pill brz">Eu te amo</span> is Brazilian.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">Amo-te.</span> Enclisis is the default. <span class="pill brz">Eu te amo</span> is Brazilian.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">2. Add "não" to <span class="pt">Vejo-te</span>. What happens to the pronoun?</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Não te vejo.</span> The negation triggers proclisis, so the pronoun moves before the verb and the hyphen disappears.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">Não te vejo.</span> The negation triggers proclisis, so the pronoun moves before the verb and the hyphen disappears.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">3. Attach <span class="pt">o</span> to the infinitive <span class="pt">comprar</span>.</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">comprá-lo</span>. The -r drops, the pronoun becomes -lo, and the exposed -a takes an acute accent.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">comprá-lo</span>. The -r drops, the pronoun becomes -lo, and the exposed -a takes an acute accent.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">4. Attach <span class="pt">o</span> to <span class="pt">compram</span> (they buy).</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">compram-no</span>. After a nasal ending, the pronoun gains an n and becomes -no.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">compram-no</span>. After a nasal ending, the pronoun gains an n and becomes -no.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">5. Combine: <span class="pt">Deu-me o livro</span> into one fused pronoun.</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Deu-mo.</span> me + o fuses to mo.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">Deu-mo.</span> me + o fuses to mo.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">6. Choose the right third-person pronoun: "I told him the truth." Disse-___ a verdade.</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Disse-lhe a verdade.</span> "To him" is an indirect object, so it takes <span class="pt">lhe</span>, not <span class="pt">o</span>.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">Disse-lhe a verdade.</span> "To him" is an indirect object, so it takes <span class="pt">lhe</span>, not <span class="pt">o</span>.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">7. Is <span class="pt">dar-lhe-ei</span> correct, and what does it mean? When would it be wrong?</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans">It is correct mesoclisis: "I will give to him." It would be wrong if a proclisis trigger were present. With <span class="pt">não</span> you must write <span class="pt">Não lhe darei</span>, not <span class="pill brz">não dar-lhe-ei</span>.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans">It is correct mesoclisis: "I will give to him." It would be wrong if a proclisis trigger were present. With <span class="pt">não</span> you must write <span class="pt">Não lhe darei</span>, not não dar-lhe-ei.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">8. Applied task. You are writing a short polite message to a stranger (use the formal register). Say, in Portugal Portuguese: "I will call you tomorrow." Then rewrite it for a close friend.</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans">Formal: <span class="pt">Telefono-lhe amanhã.</span> The formal "you" takes the third-person indirect <span class="pt">lhe</span>. To a friend: <span class="pt">Telefono-te amanhã.</span> The informal tu takes <span class="pt">te</span>. Both keep enclisis because there is no trigger word.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans">Formal: <span class="pt">Telefono-lhe amanhã.</span> The formal "you" takes the third-person indirect <span class="pt">lhe</span>. To a friend: <span class="pt">Telefono-te amanhã.</span> The informal tu takes <span class="pt">te</span>. Both keep enclisis because there is no trigger word.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">9. Attach the reflexive pronoun to the nós form: <span class="pt">levantamos</span> + <span class="pt">nos</span>.</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">levantamo-nos</span>. The final -s of the verb drops before enclitic -nos. Writing <span class="pill brz">levantamos-nos</span> is wrong in European Portuguese.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">levantamo-nos</span>. The final -s of the verb drops before enclitic -nos. Writing levantamos-nos is wrong in European Portuguese.</div></div>
   </div>
 
   <div class="quiz-item">
     <p class="q">10. Make this command negative: <span class="pt">Diz-me a verdade.</span> What two things change?</p>
-    <details class="answer"><summary>Show answer</summary><div class="ans"><span class="pt">Não me digas a verdade.</span> Two changes: the pronoun moves before the verb because <span class="pt">não</span> triggers proclisis, and the verb form itself changes from <span class="pt">diz</span> to the negative-command form <span class="pt">digas</span>.</div></details>
+    <details class="answer"><summary>Show answer</summary></details><div class="key"><div class="ans"><span class="pt">Não me digas a verdade.</span> Two changes: the pronoun moves before the verb because <span class="pt">não</span> triggers proclisis, and the verb form itself changes from <span class="pt">diz</span> to the negative-command form <span class="pt">digas</span>.</div></div>
   </div>
 </section>
 
@@ -564,35 +591,6 @@
 </div>
 
 <div class="print-footer">European Portuguese &middot; Session 17 / 24 &middot; Object Pronouns and European Enclitic Placement</div>
-
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
