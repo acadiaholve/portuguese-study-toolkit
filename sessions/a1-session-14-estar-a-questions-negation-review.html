@@ -67,7 +67,8 @@
     display:inline-block;
     margin-top:18px;
     border:1.5px solid var(--amber);
-    color:var(--amber);
+    /* Ruling 3a. Amber never colors text on either surface. The border stays amber. */
+    color:var(--teal);
     font-family:"Space Grotesk",sans-serif;
     font-weight:600;
     font-size:.74rem;
@@ -98,7 +99,8 @@
   .brz{
     display:inline-block;
     border:1.5px solid var(--amber);
-    color:var(--amber);
+    /* Ruling 3a, item 11 exception. The BR pill keeps its amber border and takes navy text. */
+    color:var(--navy);
     border-radius:999px;
     padding:0 9px;
     font-size:.82em;
@@ -206,7 +208,8 @@
     margin-bottom:7px;
     color:var(--teal);
   }
-  .card.amber .lab{color:var(--amber);}
+  /* Ruling 3a. The card keeps its amber left edge; the label text goes teal. */
+  .card.amber .lab{color:var(--teal);}
 
   /* Worked examples */
   .ex{
@@ -250,9 +253,35 @@
   details.answer summary::-webkit-details-marker{display:none;}
   details.answer summary::before{content:"\25B8  ";color:var(--teal);}
   details.answer[open] summary::before{content:"\25BE  ";}
-  details.answer ol{margin:4px 0 14px;padding-left:22px;}
-  details.answer li{margin-bottom:8px;}
+  /* Checklist A item 13. The answer key is the NEXT SIBLING of the reveal, never inside
+     it, so print can show the key without any reveal being opened and without a script.
+     The open reveal drops its bottom edge and the key carries the matching sides, so on
+     screen the pair still reads as one box. */
+  details.answer[open]{
+    border-bottom:none;
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+  }
+  details.answer + div.key{
+    display:none;
+    border:1px solid var(--line);
+    border-top:none;
+    border-left:4px solid var(--teal);
+    border-radius:0 0 6px 6px;
+    padding:0 18px;
+    background:transparent;
+  }
+  details.answer[open] + div.key{display:block;}
+  div.key ol{margin:4px 0 14px;padding-left:22px;}
+  div.key li{margin-bottom:8px;}
   .ans{color:var(--teal);font-weight:500;}
+
+  /* Checklist A item 12. Visible keyboard focus on every interactive element. */
+  a:focus-visible, summary:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+    border-radius:3px;
+  }
 
   /* Tools note: transparent, teal left edge, teal heading */
   .tools-note{
@@ -298,9 +327,15 @@
     .card,.quiz-item,.tools-note,.legend,.mini,tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
     thead{display:table-header-group;}
-    details.answer{page-break-inside:auto;}
-    details.answer summary{display:none;}
-    details.answer[open] ol, details.answer ol{display:block;}
+    /* Both selectors name div.key so they match or beat the screen rule that hides it.
+       A shorter selector loses and every key prints blank. */
+    details.answer{display:none;}
+    details.answer + div.key, details.answer[open] + div.key{
+      display:block;
+      border:none;
+      padding:0;
+      page-break-inside:auto;
+    }
     .ref-section { page-break-before: always; }
     .ref-hint{display:none;}
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -342,12 +377,12 @@
       <li><span class="swatch sw-teal"></span><span><span class="pt">Teal</span> is the Portuguese form to learn.</span></li>
       <li><span class="swatch sw-amber"></span><span>An amber <span class="brz">form</span> pill is a Brazilian form to recognize but not use.</span></li>
       <li><span class="swatch sw-navy"></span><span><strong>Bold navy</strong> is an emphasized English term.</span></li>
-      <li><span class="swatch sw-grey"></span><span><span class="say">Grey italic</span> is a pronunciation hint for an American ear.</span></li>
+      <li><span class="swatch sw-grey"></span><span><span class="say">Gray italic</span> is a pronunciation hint for an American ear.</span></li>
     </ul>
   </div>
   <div class="card">
     <span class="lab">How to hear any word</span>
-    <p>The grey hints after each word are your core reading aid. To hear a word spoken, search it together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
+    <p>The gray hints after each word are your core reading aid. To hear a word spoken, search it together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
   </div>
 </div>
 
@@ -368,8 +403,8 @@
 
   <p>Only <strong>estar</strong> changes. The second verb stays in its dictionary form. You already conjugated estar back in Session 2, so this is one new idea resting on something you know.</p>
 
-  <!-- ESTAR CONJUGATION TABLE (ref-section: forced page break in print; div wrapper, not section, because this guide styles the bare section element) -->
-  <div class="ref-section">
+  <!-- ESTAR CONJUGATION TABLE (ref-section: forced page break in print; ruling 7 makes this top-level wrapper a section so it carries the same margin as its sibling sections) -->
+  <section class="ref-section">
   <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
   <div class="tbl-scroll">
   <table class="ref-table">
@@ -384,7 +419,7 @@
     </tbody>
   </table>
   </div>
-  </div>
+  </section>
 
   <div class="card amber">
     <span class="lab">Europe versus Brazil: the headline difference</span>
@@ -478,8 +513,8 @@
     <p>Do not drop the <span class="pt">o</span> from <span class="pt">o que</span> when it stands alone. "Que fazes?" sounds non-native; say <span class="pt">O que fazes?</span> And when you are choosing between named options, Portugal reaches for <span class="pt">qual</span> far more than English reaches for "which". For "What is your name?" the idiom is <span class="pt">Qual é o teu nome?</span>, not "O que...".</p>
   </div>
 
-  <!-- QUESTION WORDS TABLE (ref-section: forced page break in print; div wrapper, not section, because this guide styles the bare section element) -->
-  <div class="ref-section">
+  <!-- QUESTION WORDS TABLE (ref-section: forced page break in print; ruling 7 makes this top-level wrapper a section so it carries the same margin as its sibling sections) -->
+  <section class="ref-section">
   <h3>Question words</h3>
   <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
   <div class="tbl-scroll">
@@ -494,20 +529,20 @@
       <tr><td class="ptword">Porquê?</td><td>Why?</td><td class="say">poor-KEH</td><td class="ptword">Porque é que não?</td></tr>
       <tr><td class="ptword">Como?</td><td>How?</td><td class="say">KOH-moo</td><td class="ptword">Como é que estás?</td></tr>
       <tr><td class="ptword">Quanto? / Quanta?</td><td>How much?</td><td class="say">KWAN-too</td><td class="ptword">Quanto é que custa?</td></tr>
-      <tr><td class="ptword">Quantos? / Quantas?</td><td>How many?</td><td class="say">KWAN-toosh</td><td class="ptword">Quantos anos tens?</td></tr>
+      <tr><td class="ptword">Quantos? / Quantas?</td><td>How many?</td><td class="say">KWAN-toosh</td><td class="ptword">Quantos anos é que tens?</td></tr>
       <tr><td class="ptword">Qual? / Quais?</td><td>Which?</td><td class="say">kwahl / kwaish</td><td class="ptword">Qual é que é o teu?</td></tr>
     </tbody>
   </table>
   </div>
-  </div>
+  </section>
 
   <div class="card">
     <span class="lab">A note on the nasal sounds</span>
     <p>Several question words end in a nasal vowel, not a hard English consonant. In <span class="pt">quem</span>, <span class="pt">quando</span>, and the -m of <span class="pt">bem</span> or <span class="pt">também</span>, the final m is not pressed shut with your lips. It is a hum through the nose that colors the vowel before it, closer to the "ng" feel in "sing" than to an English "m". The respellings above mark these with "(nasal)". To train your ear, listen to <span class="pt">quem</span> on Forvo with a Portugal voice.</p>
   </div>
 
-  <!-- THE FOUR PORQUE FORMS (ref-section: forced page break in print; div wrapper, not section, because this guide styles the bare section element) -->
-  <div class="ref-section">
+  <!-- THE FOUR PORQUE FORMS (ref-section: forced page break in print; ruling 7 makes this top-level wrapper a section so it carries the same margin as its sibling sections) -->
+  <section class="ref-section">
   <h3>Why: the four porque forms</h3>
   <p>Portugal writes "why" and "because" in four different ways. A learner needs all four, and the exam tests them. Here is the whole set.</p>
 
@@ -524,11 +559,11 @@
     </tbody>
   </table>
   </div>
-  </div>
+  </section>
 
   <div class="card amber">
     <span class="lab">The one you will use most</span>
-    <p>For the writing task, the form you reach for constantly is <span class="pt">porque</span> (one word, no accent) meaning "because". <span class="pt">Gosto de Lisboa porque tem sol.</span> Get this one solid first. In careful or formal writing, the leading question why can also be written as two words, <span class="pt">por que</span>, but the one-word <span class="pt">Porque...?</span> is common and accepted in Portugal.</p>
+    <p>For the writing task, the form you reach for constantly is <span class="pt">porque</span> (one word, no accent) meaning "because". <span class="pt">Gosto de Lisboa porque tem sol.</span> Get this one solid first. Portugal writes the leading question why as one word in every register, formal included: <span class="pt">Porque...?</span> Two words appear only before a noun, as in <span class="pt">por que razão</span> or <span class="pt">por que motivo</span>, where <span class="pt">que</span> is doing a different job. A bare <span class="brz">por que</span> as "why" marks a text as Brazilian.</p>
   </div>
 
   <h3>Word order, and a trap with prepositions</h3>
@@ -556,8 +591,8 @@
     <p>Many apps and courses teach <span class="pt">você</span> as the polite word for "you". In Portugal it is not. Used with a stranger or a shopkeeper, <span class="pt">você</span> can sound cold or even presumptuous, the opposite of what you intend. If you learned "você equals polite", set that instinct aside for Portugal.</p>
   </div>
 
-  <!-- FORMS OF ADDRESS TABLE (ref-section: forced page break in print; div wrapper, not section, because this guide styles the bare section element) -->
-  <div class="ref-section">
+  <!-- FORMS OF ADDRESS TABLE (ref-section: forced page break in print; ruling 7 makes this top-level wrapper a section so it carries the same margin as its sibling sections) -->
+  <section class="ref-section">
   <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
   <div class="tbl-scroll">
   <table class="ref-table">
@@ -570,7 +605,7 @@
     </tbody>
   </table>
   </div>
-  </div>
+  </section>
 
   <div class="card">
     <span class="lab">The safe move when you are unsure</span>
@@ -670,7 +705,7 @@
 
   <div class="card">
     <span class="lab">Answering a yes/no question with "no"</span>
-    <p>To say "No", you often say <span class="pt">não</span> twice: once as the answer, once before the verb. <span class="pt">Falas espanhol? Não, não falo.</span> The first não means "No", the second makes the verb negative. This ties straight back to the echo answers in Part 3.</p>
+    <p>To say "No", you often say <span class="pt">não</span> twice: once as the answer, once before the verb. <span class="pt">Falas espanhol? Não, não falo.</span> The first não means "No", the second makes the verb negative. This ties straight back to the echo answers in Part 4.</p>
   </div>
 
   <h3>The double negative</h3>
@@ -678,7 +713,7 @@
 
   <div class="card amber">
     <span class="lab">Two negatives, one meaning</span>
-    <p><span class="pt">Não vejo nada.</span> Literally "I do not see nothing", but it means "I see nothing". Dropping the não would be wrong. The same holds for <span class="pt">Não conheço ninguém</span> (I know nobody) and <span class="pt">Não como nunca carne</span> (I never eat meat).</p>
+    <p><span class="pt">Não vejo nada.</span> Literally "I do not see nothing", but it means "I see nothing". Dropping the não would be wrong. The same holds for <span class="pt">Não conheço ninguém</span> (I know nobody) and <span class="pt">Não como carne nunca</span> (I never eat meat).</p>
   </div>
 
   <div class="tbl-scroll">
@@ -785,6 +820,8 @@
 
   <details class="answer">
     <summary>Show the answer key</summary>
+  </details>
+  <div class="key">
     <ol>
       <li><span class="ans">estou a comer</span>. Only estar changes; comer stays as the infinitive.</li>
       <li><span class="ans">estão a trabalhar</span></li>
@@ -805,7 +842,7 @@
       <li><span class="ans">ao</span>. Vou ao supermercado. a + o contracts to ao.</li>
       <li>Part F, a model answer: <span class="ans">Estou a fazer o jantar.</span> The here-and-now is real, so the progressive fits. <span class="pt">Estou a cozinhar o jantar</span> also works.</li>
     </ol>
-  </details>
+  </div>
 </section>
 
 <!-- TOOLS NOTE -->
@@ -830,33 +867,6 @@
 
 <div class="print-footer">European Portuguese · Session 14 / 24 · Estar a + infinitive, question and negation review</div>
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

@@ -5,6 +5,27 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 14: conform and accuracy pass, print script retired
+
+- Answer key moved out of its reveal to become a sibling `div.key`, so all
+  eighteen answers print with the reveal closed and no script runs. Verified by
+  printing.
+- Retired `beforeprint` script removed. The guide now carries no scripts.
+- Ruling 7: the four top-level `.ref-section` wrappers became `section`, so they
+  carry the same margin as their sibling sections. Their comments, which asserted
+  the opposite, were rewritten.
+- Ruling 3a: two amber text colors moved to teal; the BR pill takes navy text and
+  keeps its amber border. All four amber border uses are unchanged.
+- Focus states added at 2px outline and 2px offset. There were none.
+- Accuracy: the double-negative card corrected from *Não como nunca carne* to
+  *Não como carne nunca*, agreeing with the guide's own note on nunca. The porque
+  section rewritten so that *por que* is shown as Brazilian rather than as a formal
+  European variant; Portugal writes the leading question why as one word in every
+  register. The Quantos row of the question-word table given the é que form its
+  own column header promises. A cross-reference to Part 3 corrected to Part 4.
+- Spelling: two prose grey tokens became gray. The `.sw-grey` class stays as
+  repository vocabulary.
+
 ### Session 13: conform and accuracy pass, print script retired
 
 - The single collapsed answer key became 13 per-item reveals. Each answer moved out of its reveal to become the next sibling in a `div.key`, so every answer prints with all reveals closed. The retired `beforeprint` script came out inside this same change and never before it, because it was the only thing making answers print.
