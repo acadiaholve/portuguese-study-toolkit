@@ -15,7 +15,7 @@
     --cream:#F6F2E9;
     --paper:#FBF9F4;
     --ink:#14202E;
-    --grey:#4A5A66;
+    --muted:#4A5A66;
     --line:#DCD6C7;
   }
   *{box-sizing:border-box;}
@@ -43,7 +43,7 @@
     display:flex;flex-wrap:wrap;align-items:center;gap:14px;
     font-family:"Space Grotesk",sans-serif;
     font-weight:600;font-size:.86rem;letter-spacing:.04em;
-    text-transform:uppercase;color:var(--grey);margin-bottom:10px;
+    text-transform:uppercase;color:var(--muted);margin-bottom:10px;
   }
   .eyebrow .count{color:var(--navy);}
   .eyebrow .count .slash{color:var(--teal);}
@@ -53,7 +53,7 @@
     font-weight:700;font-size:2rem;line-height:1.15;
     color:var(--navy);margin:.1em 0 .12em;
   }
-  .subtitle{color:var(--grey);font-size:1.02rem;margin:0;}
+  .subtitle{color:var(--muted);font-size:1.02rem;margin:0;}
 
   h2{
     font-family:"Space Grotesk",sans-serif;
@@ -72,7 +72,7 @@
   /* Inline cue classes */
   .pt{color:var(--teal);font-weight:600;}
   .en{color:var(--navy);font-weight:700;}
-  .hint{color:var(--grey);font-style:italic;}
+  .hint{color:var(--muted);font-style:italic;}
   .brz{
     display:inline-block;
     border:1px solid var(--amber);color:var(--amber);
@@ -106,7 +106,7 @@
   .sw-teal{border:2px solid var(--teal);}
   .sw-amber{border:2px dashed var(--amber);}
   .sw-navy{border:2px dotted var(--navy);}
-  .sw-grey{border:2px solid var(--grey);}
+  .sw-grey{border:2px solid var(--muted);}
 
   /* Tables: transparent, navy headers, 2px teal bottom border, no fill, no stripe */
   .tbl-scroll{overflow-x:auto;margin:1.1em 0;}
@@ -123,7 +123,7 @@
   tbody tr:last-child td{border-bottom:none;}
 
   .ref-hint{
-    color:var(--grey);font-size:.9rem;font-style:italic;margin:.4em 0 .2em;
+    color:var(--muted);font-size:.9rem;font-style:italic;margin:.4em 0 .2em;
   }
   .ref-hint::before{content:"\1F5A8  ";font-style:normal;}
 
@@ -132,7 +132,7 @@
     border-left:3px solid var(--line);padding:.15em 0 .15em 14px;
     margin:.5em 0;
   }
-  .ex .gloss{color:var(--grey);font-size:.94rem;}
+  .ex .gloss{color:var(--muted);font-size:.94rem;}
 
   /* Pills (outlined) */
   .pill{
@@ -168,7 +168,7 @@
 
   footer.site{
     border-top:2px solid var(--line);margin-top:3em;padding-top:16px;
-    color:var(--grey);font-size:.9rem;
+    color:var(--muted);font-size:.9rem;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
   }
   footer.site .credit{font-weight:600;color:var(--navy);}
@@ -413,7 +413,7 @@
   <h3>Short task, worked. Prompt: write a message to a friend cancelling a coffee.</h3>
   <div class="card">
     <p class="pt" style="margin-top:.2em;">Olá, Rita! Desculpa, mas hoje não posso ir tomar café. Tenho de ficar em casa porque o meu filho está doente. Podemos combinar para quinta-feira? Diz-me se tens tempo. Um beijinho.</p>
-    <p class="gloss" style="color:var(--grey);font-size:.94rem;">Hi, Rita. Sorry, but today I cannot go for coffee. I have to stay home because my son is ill. Can we arrange for Thursday? Tell me if you have time. A kiss.</p>
+    <p class="gloss" style="color:var(--muted);font-size:.94rem;">Hi, Rita. Sorry, but today I cannot go for coffee. I have to stay home because my son is ill. Can we arrange for Thursday? Tell me if you have time. A kiss.</p>
     <p style="margin-bottom:.2em;"><strong>31 words.</strong> Inside the range. Informal throughout (<span class="pt">desculpa</span>, <span class="pt">diz-me</span>, <span class="pt">tens</span>). It does the three things the prompt needs: cancels, gives a reason, proposes a new time.</p>
   </div>
 
@@ -421,7 +421,7 @@
   <div class="card amber">
     <p class="pt" style="margin-top:.2em;">Exmo. Senhor Costa,<br>
     Escrevo para informar que o aquecedor do apartamento não funciona desde sexta-feira. A casa está muito fria e à noite é difícil dormir, sobretudo para as crianças. Já tentei ligá-lo várias vezes, mas não acende. Agradecia que enviasse alguém para o reparar ainda esta semana, se possível. Fico a aguardar a sua resposta. Com os melhores cumprimentos, Ana Marques.</p>
-    <p class="gloss" style="color:var(--grey);font-size:.94rem;">Dear Mr Costa, I am writing to inform you that the apartment heater has not worked since Friday. The house is very cold and at night it is hard to sleep, especially for the children. I have already tried to turn it on several times, but it does not light. I would be grateful if you would send someone to repair it this week, if possible. I look forward to your reply. With best regards, Ana Marques.</p>
+    <p class="gloss" style="color:var(--muted);font-size:.94rem;">Dear Mr Costa, I am writing to inform you that the apartment heater has not worked since Friday. The house is very cold and at night it is hard to sleep, especially for the children. I have already tried to turn it on several times, but it does not light. I would be grateful if you would send someone to repair it this week, if possible. I look forward to your reply. With best regards, Ana Marques.</p>
     <p style="margin-bottom:.2em;"><strong>62 words.</strong> Inside the range. Formal throughout: <span class="pt">Exmo. Senhor</span>, third-person verbs, <span class="pt">Com os melhores cumprimentos</span>. It opens with purpose, gives detail, makes a request, and closes formally.</p>
   </div>
 

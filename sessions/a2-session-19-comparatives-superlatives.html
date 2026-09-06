@@ -10,7 +10,7 @@
 <style>
 :root{
   --navy:#0F1C2E; --teal:#006060; --amber:#C85200; --cream:#F6F2E9;
-  --paper:#FBF9F4; --ink:#14202E; --grey:#4A5A66; --line:#DCD6C7;
+  --paper:#FBF9F4; --ink:#14202E; --muted:#4A5A66; --line:#DCD6C7;
 }
 *{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;}
@@ -31,7 +31,7 @@ header.hero{
   display:flex; gap:14px; flex-wrap:wrap; align-items:center;
   font-family:"Space Grotesk",sans-serif; font-weight:600;
   font-size:.82rem; letter-spacing:.04em; text-transform:uppercase;
-  color:var(--grey); margin:0 0 12px;
+  color:var(--muted); margin:0 0 12px;
 }
 .eyebrow .count{color:var(--navy);}
 .eyebrow .count .slash{color:var(--teal);}
@@ -40,7 +40,7 @@ h1{
   font-family:"Space Grotesk",sans-serif; font-weight:700;
   color:var(--navy); font-size:2.05rem; line-height:1.16; margin:0 0 8px;
 }
-.hero-sub{color:var(--grey); margin:0; font-size:1.02rem;}
+.hero-sub{color:var(--muted); margin:0; font-size:1.02rem;}
 
 h2{
   font-family:"Space Grotesk",sans-serif; font-weight:700; color:var(--navy);
@@ -53,7 +53,7 @@ h3{
 }
 p{margin:0 0 14px;}
 strong.en{color:var(--navy); font-weight:600;}
-.hint{color:var(--grey); font-style:italic;}
+.hint{color:var(--muted); font-style:italic;}
 .pt{color:var(--teal); font-weight:600;}
 
 /* outlined pills */
@@ -71,7 +71,7 @@ strong.en{color:var(--navy); font-weight:600;}
 
 /* wrong-form marker: not Brazilian, just incorrect. Dotted underline + label survives grayscale. */
 .wrong{
-  color:var(--grey); text-decoration:line-through;
+  color:var(--muted); text-decoration:line-through;
   text-decoration-color:var(--amber); text-decoration-thickness:1.5px;
 }
 .wrong::after{content:" \2717"; color:var(--amber); text-decoration:none; font-weight:600;}
@@ -97,7 +97,7 @@ strong.en{color:var(--navy); font-weight:600;}
 .sw-teal{border:2px solid var(--teal);}
 .sw-amber{border:2px dashed var(--amber);}
 .sw-navy{border:2px dotted var(--navy);}
-.sw-grey{border:2px solid var(--grey); border-style:double;}
+.sw-grey{border:2px solid var(--muted); border-style:double;}
 
 /* tables */
 table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.98rem;}
@@ -109,7 +109,7 @@ th{
 }
 td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
 .ref-hint{
-  color:var(--grey); font-size:.9rem; font-style:italic; margin:18px 0 2px;
+  color:var(--muted); font-size:.9rem; font-style:italic; margin:18px 0 2px;
 }
 .ref-hint::before{content:"\1F5A8  "; font-style:normal;}
 
@@ -118,7 +118,7 @@ td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
   border-left:3px solid var(--line); padding:4px 0 4px 14px; margin:10px 0;
 }
 .ex .pt{display:block;}
-.ex .gloss{color:var(--grey); font-size:.95rem;}
+.ex .gloss{color:var(--muted); font-size:.95rem;}
 
 /* self-check */
 .quiz-item{
@@ -140,7 +140,7 @@ details.answer[open] summary{margin-bottom:6px;}
 
 footer.foot{
   margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
-  color:var(--grey); font-size:.92rem;
+  color:var(--muted); font-size:.92rem;
   display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
 }
 .print-footer{display:none;}

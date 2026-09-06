@@ -5,6 +5,14 @@ newest at the top.
 
 ## 2026-09-06
 
+### Sessions 13 to 24: CSS variable --grey renamed to --muted
+
+- Ruling 4 option A applied ahead of the per-session conform passes: eleven guides renamed the CSS variable `--grey` to `--muted`, 91 lines, value `#4A5A66` unchanged throughout.
+- Sessions 13, 15, 16, 17, 18, 19, 20, 21, 22, 23 and 24. Sessions 1 to 12 and 14 already used `--muted` and were not touched.
+- Measured before the run: all eleven carried `--muted` zero times, so no guide defined both names and no declaration could be merged. Measured after: zero `--grey` remains anywhere in `sessions/`, and every one of the 24 guides carries exactly one `--muted:` declaration.
+- Names only. The `--muted` value collision across surfaces is not resolved here and belongs to the shared stylesheet job.
+- This does not touch prose `grey`, the `.sw-grey` identifier, or any `grey` gloss, none of which the pattern can reach. Those are handled inside each guide's own conform commit.
+
 ### Session 12: conform and accuracy pass
 
 - Answer key converted to nine per-item reveals, each answer a sibling of its reveal so it prints with every reveal closed. The retired beforeprint script removed.
