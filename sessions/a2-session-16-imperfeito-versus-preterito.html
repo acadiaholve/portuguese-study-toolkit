@@ -85,7 +85,7 @@
 
   /* Color cues */
   .pt{color:var(--teal);font-weight:600;}
-  .brz{color:var(--amber);font-weight:500;border:1px solid var(--amber);border-radius:20px;padding:1px 10px;font-size:0.9em;white-space:nowrap;display:inline-block;}
+  .brz{color:var(--navy);font-weight:500;border:1px solid var(--amber);border-radius:20px;padding:1px 10px;font-size:0.9em;white-space:nowrap;display:inline-block;}
   .brz::before{content:"BR ";font-weight:700;}
   .en{color:var(--navy);font-weight:600;}
   .hint{color:var(--muted);font-style:italic;}
@@ -160,7 +160,9 @@
   .pill{
     display:inline-block;border:1px solid var(--teal);color:var(--teal);
     border-radius:20px;padding:2px 12px;font-size:14px;font-weight:600;margin:2px 4px 2px 0;
+    text-decoration:none;
   }
+  a.pill:hover{background:var(--cream);}
 
   /* Self-check + answer key */
   .quiz-item{
@@ -170,7 +172,7 @@
   ol.q{margin:6px 0 0;padding-left:22px;}
   ol.q li{margin:8px 0;}
   details.answer{
-    border:1px solid var(--line);border-radius:6px;padding:0 16px;margin:14px 0;background:transparent;
+    border:1px solid var(--line);border-radius:6px;padding:0 16px;margin:14px 0 0;background:transparent;
   }
   details.answer summary{
     cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--navy);
@@ -179,9 +181,30 @@
   details.answer summary::-webkit-details-marker{display:none;}
   details.answer summary::before{content:"\25B8  ";color:var(--teal);}
   details.answer[open] summary::before{content:"\25BE  ";color:var(--teal);}
-  details.answer[open]{padding-bottom:10px;}
-  details.answer ol{padding-left:22px;}
-  details.answer li{margin:6px 0;}
+  details.answer[open]{
+    padding-bottom:0;border-bottom:none;
+    border-bottom-left-radius:0;border-bottom-right-radius:0;
+  }
+
+  /* Checklist A item 13. The answer is a SIBLING of the reveal, never inside it, so
+     nothing has to be opened for it to print and no script runs. The open reveal drops
+     its bottom edge and the key carries the matching sides, so the pair still reads as
+     one box on screen. */
+  details.answer + div.key{display:none;}
+  details.answer[open] + div.key{display:block;}
+  div.key{
+    border:1px solid var(--line);border-top:none;
+    border-radius:0 0 6px 6px;padding:2px 16px 12px;margin:0;background:transparent;
+  }
+  div.key p{margin:10px 0 4px;}
+  div.key ol{padding-left:22px;margin:4px 0;}
+  div.key li{margin:6px 0;}
+
+  /* Checklist A item 12. Visible keyboard focus on every link and every reveal toggle. */
+  a:focus-visible,
+  details.answer summary:focus-visible{
+    outline:2px solid var(--teal);outline-offset:2px;border-radius:3px;
+  }
 
   /* Tools note */
   .tools-note{
@@ -215,9 +238,11 @@
     tr,.ex{page-break-inside:avoid;}
     td,thead th{padding:4px 6px;}
     thead{display:table-header-group;}
-    details.answer{padding:0 10px;}
-    details.answer[open]{padding-bottom:6px;}
-    details.answer .summary-hide{display:none;}
+    .quiz-item details.answer{display:none;}
+    .quiz-item details.answer + div.key{
+      display:block;border:1px solid var(--line);border-radius:6px;
+      padding:8px 12px;margin:8px 0 0;
+    }
     .ref-hint{display:none;}
     .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -261,13 +286,13 @@
         <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="pt">eu falava</span> &nbsp;teal is the Portuguese form to learn.</span></li>
         <li><span class="swatch sw-amber" aria-hidden="true"></span><span><span class="brz">estava comendo</span> &nbsp;amber with a BR tag is a Brazilian form to recognize but not use.</span></li>
         <li><span class="swatch sw-navy" aria-hidden="true"></span><span><span class="en">background</span> &nbsp;bold navy is an emphasized English term.</span></li>
-        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">fa-LAH-vuh</span> &nbsp;grey italic is a pronunciation hint for an American ear.</span></li>
+        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">fa-LAH-vuh</span> &nbsp;gray italic is a pronunciation hint for an American ear.</span></li>
       </ul>
     </div>
 
     <div class="card">
       <h3>How to hear any word in this guide</h3>
-      <p>The grey hints show roughly how a word sounds to an American ear, but the surest way to hear it is a recording. Search the word together with <span class="en">European Portuguese pronunciation</span>. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
+      <p>The gray hints show roughly how a word sounds to an American ear, but the surest way to hear it is a recording. Search the word together with <span class="en">European Portuguese pronunciation</span>. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
     </div>
   </section>
 
@@ -280,7 +305,7 @@
       <tbody>
         <tr><td><strong>Habits</strong>, what you used to do</td><td class="form">Eu corria todas as manh&atilde;s.</td><td>I used to run every morning.</td></tr>
         <tr><td><strong>Background</strong>: scene, weather, age, feelings</td><td class="form">Estava sol e eu tinha dez anos.</td><td>It was sunny and I was ten.</td></tr>
-        <tr><td><strong>Two things at once</strong> in the past</td><td class="form">Ela lia enquanto eu cozinhava.</td><td>She was reading while I cooked.</td></tr>
+        <tr><td><strong>Two things at once</strong> in the past</td><td class="form">Ela lia enquanto eu cozinhava.</td><td>She was reading while I was cooking.</td></tr>
         <tr><td><strong>An action in progress</strong> that something interrupts</td><td class="form">Eu dormia quando o telefone tocou.</td><td>I was sleeping when the phone rang.</td></tr>
       </tbody>
     </table>
@@ -416,7 +441,7 @@
       <tbody>
         <tr><td>saber</td><td class="form">sabia = I knew (already)</td><td class="form">soube = I found out</td></tr>
         <tr><td>conhecer</td><td class="form">conhecia = I knew (a person/place)</td><td class="form">conheci = I met / visited for the first time</td></tr>
-        <tr><td>querer</td><td class="form">queria = I wanted / I would like</td><td class="form">quis = I decided to / tried</td></tr>
+        <tr><td>querer</td><td class="form">queria = I wanted / I would like</td><td class="form">quis = I decided to / tried<br>n&atilde;o quis = I refused</td></tr>
       </tbody>
     </table>
 
@@ -430,9 +455,9 @@
       <p>To order or ask politely, use the imperfeito <span class="pt">queria</span>, not the present <span class="pt">quero</span> and never the perfeito <span class="pt">quis</span>.</p>
       <div class="ex">
         <div class="pt-line">Queria um caf&eacute;, se faz favor.</div>
-        <div class="en-line">I would like a coffee, please. (<span class="hint">kreh-EE-uh oong kuh-FEH</span>)</div>
+        <div class="en-line">I would like a coffee, please. (<span class="hint">kuh-REE-uh oong kuh-FEH</span>)</div>
       </div>
-      <p><span class="pt">Quis um caf&eacute;</span> would mean you tried to get a coffee and failed, so it sounds wrong at the counter.</p>
+      <p><span class="pt">Quis um caf&eacute;</span> reads as a one-off decision or attempt at some moment in the past, so it sounds wrong at the counter. The flat refusal sense belongs to the negative: <span class="pt">n&atilde;o quis</span> means <span class="en">refused</span>, not <span class="en">did not want</span>.</p>
     </div>
 
     <div class="card">
@@ -449,14 +474,28 @@
     </div>
   </section>
 
+  <section>
+    <h2>8. Era uma vez: the tense that tells stories</h2>
+    <p>The imperfeito is the tense Portugal tells its past in. A story does not report events one after another, it sets a scene and keeps it going, which is exactly the job this tense does. Every fairy tale opens on it and closes on the perfeito, once the story finally finishes.</p>
+
+    <div class="card">
+      <h3>Uma noite antigamente</h3>
+      <div class="ex">
+        <div class="pt-line">Antigamente, as pessoas contavam hist&oacute;rias &agrave; noite. N&atilde;o havia televis&atilde;o em muitas casas e as fam&iacute;lias juntavam-se na cozinha. Os av&oacute;s sabiam as hist&oacute;rias de cor e as crian&ccedil;as ouviam sempre as mesmas. Come&ccedil;avam todas da mesma maneira: <span class="pt">Era uma vez...</span></div>
+        <div class="en-line">Back then, people used to tell stories at night. There was no television in many homes and families would gather in the kitchen. The grandparents knew the stories by heart and the children always listened to the same ones. They all began the same way: once upon a time...</div>
+      </div>
+      <p>Every verb in that paragraph is imperfeito, which is what makes it read as a scene rather than a list of events. The closing line of a Portuguese tale switches to the perfeito, because the story is over: <span class="pt">e viveram felizes para sempre</span> (<span class="hint">ee vee-VEH-rowng</span>), <span class="en">and they lived happily ever after</span>.</p>
+    </div>
+  </section>
+
   <div class="tools-note">
     <h3>Which tools drill this session</h3>
-    <p>Practice this session with <span class="pill">verb-trainer</span> for building the imperfeito forms, and <span class="pill">imperfect-past</span> for the perfeito-versus-imperfeito choice. See the build summary for one open question about coverage of the contrast drill.</p>
+    <p>Practice this session with <a class="pill" href="../tools/verb-trainer/">verb-trainer</a> for building the imperfeito forms, and <a class="pill" href="../tools/imperfect-past/">imperfect-past</a> for the perfeito-versus-imperfeito choice.</p>
   </div>
 
   <section>
     <h2>Self-check</h2>
-    <p>Cover the answer key first. Work through all four, then check.</p>
+    <p>Work through all four, then open the answer under each one.</p>
 
     <div class="quiz-item">
       <p><strong>A. Conjugate in the imperfeito.</strong></p>
@@ -466,6 +505,15 @@
         <li>eles (vir) &rarr; ______</li>
         <li>ela (ser) &rarr; ______</li>
       </ol>
+      <details class="answer"><summary><span class="summary-hide">Show </span>Answer</summary></details>
+      <div class="key">
+        <ol>
+          <li><span class="pt">cant&aacute;vamos</span> (accent on the n&oacute;s form)</li>
+          <li><span class="pt">tinha</span></li>
+          <li><span class="pt">vinham</span></li>
+          <li><span class="pt">era</span></li>
+        </ol>
+      </div>
     </div>
 
     <div class="quiz-item">
@@ -476,6 +524,15 @@
         <li>No ano passado n&oacute;s ______ (ir) a Espanha uma vez.</li>
         <li>______ (haver) muita gente na festa, e eu ______ (conhecer) o Jo&atilde;o l&aacute; pela primeira vez.</li>
       </ol>
+      <details class="answer"><summary><span class="summary-hide">Show </span>Answer</summary></details>
+      <div class="key">
+        <ol>
+          <li><span class="pt">era</span> (state, imperfeito) ... <span class="pt">jogava</span> (habit, imperfeito). The whole sentence is background, so both are imperfeito.</li>
+          <li><span class="pt">lia</span> (in progress, imperfeito) ... <span class="pt">bateu</span> (single event, perfeito).</li>
+          <li><span class="pt">fomos</span> (one finished trip, perfeito). <span class="pt">uma vez</span> and <span class="pt">no ano passado</span> mark a finished point.</li>
+          <li><span class="pt">Havia</span> (background scene, the existential past, always singular) ... <span class="pt">conheci</span> (the single moment of meeting, perfeito). <span class="pt">pela primeira vez</span> confirms it is the first meeting.</li>
+        </ol>
+      </div>
     </div>
 
     <div class="quiz-item">
@@ -483,31 +540,20 @@
       <ol class="q">
         <li>Eu estava comendo quando ela chegou.</li>
       </ol>
+      <details class="answer"><summary><span class="summary-hide">Show </span>Answer</summary></details>
+      <div class="key">
+        <p><span class="brz">estava comendo</span> is Brazilian. The Portugal form is <span class="pt">Eu estava a comer quando ela chegou.</span></p>
+      </div>
     </div>
 
     <div class="quiz-item">
       <p><strong>D. Applied. You are at a caf&eacute; counter in Lisbon. Write the one-line sentence you would say to order a coffee politely, using the right form of <span class="pt">querer</span>.</strong></p>
+      <details class="answer"><summary><span class="summary-hide">Show </span>Answer</summary></details>
+      <div class="key">
+        <p>A natural answer: <span class="pt">Queria um caf&eacute;, se faz favor.</span> The imperfeito <span class="pt">queria</span> is the standard polite order. <span class="pt">Quero um caf&eacute;</span> is understood but blunt, and <span class="pt">quis</span> is wrong here.</p>
+      </div>
     </div>
 
-    <details class="answer">
-      <summary><span class="summary-hide">Show </span>Answer key</summary>
-      <p><strong>A.</strong></p>
-      <ol>
-        <li><span class="pt">cant&aacute;vamos</span> (accent on the n&oacute;s form)</li>
-        <li><span class="pt">tinha</span></li>
-        <li><span class="pt">vinham</span></li>
-        <li><span class="pt">era</span></li>
-      </ol>
-      <p><strong>B.</strong></p>
-      <ol>
-        <li><span class="pt">era</span> (state, imperfeito) ... <span class="pt">jogava</span> (habit, imperfeito). The whole sentence is background, so both are imperfeito.</li>
-        <li><span class="pt">lia</span> (in progress, imperfeito) ... <span class="pt">bateu</span> (single event, perfeito).</li>
-        <li><span class="pt">fomos</span> (one finished trip, perfeito). <span class="pt">uma vez</span> and <span class="pt">no ano passado</span> mark a finished point.</li>
-        <li><span class="pt">Havia</span> (background scene, the existential past, always singular) ... <span class="pt">conheci</span> (the single moment of meeting, perfeito). <span class="pt">pela primeira vez</span> confirms it is the first meeting.</li>
-      </ol>
-      <p><strong>C.</strong> <span class="brz">estava comendo</span> is Brazilian. The Portugal form is <span class="pt">Eu estava a comer quando ela chegou.</span></p>
-      <p><strong>D.</strong> A natural answer: <span class="pt">Queria um caf&eacute;, se faz favor.</span> The imperfeito <span class="pt">queria</span> is the standard polite order. <span class="pt">Quero um caf&eacute;</span> is understood but blunt; <span class="pt">quis</span> is wrong here.</p>
-    </details>
   </section>
 
   <footer>
@@ -518,35 +564,5 @@
 </div>
 
 <div class="print-footer">European Portuguese &middot; Session 16 / 24 &middot; Imperfeito and imperfect-versus-preterite</div>
-
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
-
 </body>
 </html>

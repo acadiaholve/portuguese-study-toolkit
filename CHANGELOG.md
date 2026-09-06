@@ -5,6 +5,17 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 16 — conform and accuracy pass, print script retired
+
+- Answer key split into four per-item reveals, each with a sibling `div.key`. Print selectors carry `.quiz-item` so every key prints with the reveals closed. Verified by printing.
+- Retired `beforeprint` script removed. No script remains in the guide.
+- Focus states added, 2px outline at 2px offset, on links and reveal toggles.
+- `.brz` text moved from amber to navy under ruling 3a. The amber border is kept.
+- Two prose `grey` to `gray`. The `.sw-grey` class is unchanged.
+- `verb-trainer` and `imperfect-past` linked in the bare directory form.
+- New section 8, a cultural note on `Era uma vez` and the storytelling register, written entirely in the imperfeito.
+- Accuracy: the `enquanto` gloss corrected to a progressive, the `queria` pronunciation hint corrected, the `quis` gloss softened, and `não quis` added to the `querer` row.
+
 ### Session 15 — conform and accuracy pass
 Answer keys became siblings of their reveals and the retired print script was removed. Corrected two false claims about the regular endings: the accented nós form belongs to -ar verbs in Portugal, and the -er and -ir nós forms are the ones identical in both tenses. Replaced a descriptive houve example with an eventive one and signposted the imperfeito. Added a cultural note on the Santos Populares and São João no Porto, a note on the vimos and viemos overlap, focus states, links to verb-trainer and conjugation-guide, and amber text moved off text per ruling 3a. Verified by printing.
 
