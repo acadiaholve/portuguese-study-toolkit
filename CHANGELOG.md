@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-06
 
+### Tools: ruling 3a carried to the tools
+- Amber never colors text. 52 declarations across 16 files became teal #006060 (28) or navy #0F1C2E (24).
+- Navy where teal already carries a meaning in that file: wrong-answer states whose correct twin is teal or green, ser against estar, imperfeito against preterito, speaker A against speaker B, the low timer against the normal one, and the Brazilian markers .brz and .br-note.
+- Eight of the 52 shared a line with a structural amber use and kept their borders and backgrounds. 24 uses of var(--amber) survive untouched.
+- The figure was 43 in the brief. Nine more colored text through --estar, --warn and --bad, which resolve to the same failing value.
+- No value changed. Both #B4640A and #C85200 fail the 4.5:1 text threshold on the light surface every tool has.
+
 ### Convention: ah for the article a in pronunciation hints
 Settled as ah on the measured majority: Session 13 alone writes it sixteen times and no guide writes uh for the article.
 Thirteen strings swept: seven in tools/flashcards, five in tools/situational-phrases, one in Session 07, which wrote ah FREN-tuh duh and uh PEH on consecutive rows.
