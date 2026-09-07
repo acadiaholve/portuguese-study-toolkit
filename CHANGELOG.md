@@ -5,6 +5,16 @@ newest at the top.
 
 ## 2026-09-06
 
+### Guides: print spacing repair and Session 11 consistency
+Session 04: .check wrapped all ten self-check items and carried page-break-inside:avoid, so a block taller than a page made Chrome abandon the rest of the current page. The avoid stays on .check li.
+Session 09: the same shape, with each .quiz-item a Part holding up to three question-and-answer pairs.
+Session 08: no wrapper bound a question to its answer at all. The pair is now bound on details.answer and .ans themselves.
+Sessions 04 and 08 also carried .quiz-item in a print rule and contain none. The inert selector is removed.
+Print containers no longer carry page-break-inside:avoid. The avoid stays on rows, legends, single-question wrappers and the question-and-answer pair, with orphans and widows guarding the containers that now break. Sessions 08, 09 and 13.
+Reference tables no longer force a fresh page. page-break-before:always cost a part-blank page before each one, three or four per guide. Sessions 04, 08, 09 and 13.
+Session 11: four tool links to the bare directory form, focus states from 3px to 2px.
+Verified by printing.
+
 ### Tools: settle --muted at #4A5A66
 Six tool files moved to a single value: five from #6C7782 and verb-trainer/index.html from #7A8794.
 Accessibility repair rather than a consistency tidy. Every tool body is light, and both retired values fell under the 4.5:1 body-text threshold across 68 of 69 uses, which are color declarations.
