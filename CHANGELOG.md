@@ -5,6 +5,20 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 18 — conform and accuracy pass, print script retired
+
+- The eight answer keys move out of their reveals to become sibling `div.key` elements, so every key prints with the reveals closed. The retired `beforeprint` script is removed.
+- Focus states added to links and reveal toggles, a 2px outline at 2px offset.
+- The BR pill on `isto aqui` is dropped. Reinforcing a demonstrative with its anchor adverb is ordinary European Portuguese, as section 1 already teaches.
+- The over-correction note now records `antes do filme começar` as widely used in Portugal while keeping the separated form as what the CIPLE expects.
+- The pronunciation hint for `àquelas` corrected to `ah-KEH-lash`, which had duplicated the masculine plural.
+- The pronoun example changed to `gosto de ti`, since `a seguir a si` used neither of the prepositions the rule is about.
+- New section 7, a cultural note on how directions are given in Portugal.
+- `listening-trainer` and `sentence-builder` linked in the bare directory form. The missing demonstratives drill is recorded for a tool chat.
+- `.brz` moves from amber to navy under ruling 3a. The BR label carries the meaning, so no color does it alone.
+- Two prose `grey` to `gray`.
+- Verified by printing with every reveal closed.
+
 ### Session 17 — object pronouns and enclitic placement
 
 Conform and accuracy pass. The ten answer keys moved out of their reveals to become sibling `div.key` elements, and the retired `beforeprint` script was removed. Five BR pills that marked forms which are not Brazilian (`vejo-te`, `faz-o`, `não dar-lhe-ei` twice, `levantamos-nos`) lost the pill, since the legend reserves that tag for Brazilian forms. Section 5's claim that the fused forms are alive in everyday speech was narrowed to the `me`, `te` and `lhe` forms, which is what its own note defends. New section 11, a cultural note on counter language, with every clitic in the Portuguese paragraph enclitic. The `.brz` text color moved from amber to navy and kept its amber border. Focus states added at 2px offset. Two tool names became links. One prose `grey` became `gray`. Verified by printing with every reveal closed.

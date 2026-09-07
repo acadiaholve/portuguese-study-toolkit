@@ -99,7 +99,7 @@
 
   /* Inline cues */
   .pt { color: var(--teal); font-weight: 600; }
-  .brz { color: var(--amber); font-weight: 600; }
+  .brz { color: var(--navy); font-weight: 600; }
   .brz::before { content: "BR "; font-weight: 700; }
   .eng { color: var(--navy); font-weight: 600; }
   .hint { color: var(--muted); font-style: italic; }
@@ -220,7 +220,25 @@
   details.answer summary::-webkit-details-marker { display: none; }
   details.answer summary::before { content: "\25B8  "; }
   details.answer[open] summary::before { content: "\25BE  "; }
-  details.answer .answer-body {
+  details.answer[open] {
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  /* Checklist A item 13. The answer is a SIBLING of the reveal, not a child, so no
+     closed <details> can hide it in print and no script is needed. On screen the key
+     stays hidden until the reveal is opened; the open reveal drops its bottom border
+     and radius while the key carries the matching sides and bottom, so the pair still
+     reads as one box. The screen rule below names div.key, so the print selectors
+     must match or beat that specificity or every unopened answer prints blank. */
+  details.answer + div.key { display: none; }
+  details.answer[open] + div.key {
+    display: block;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
     padding: 0 14px 12px;
     font-size: 0.94rem;
   }
@@ -263,6 +281,13 @@
 
   a { color: var(--teal); }
 
+  /* Checklist A item 12. Focus states, 2px outline at 2px offset. */
+  a:focus-visible,
+  details.answer summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
   /* Print */
   .print-footer { display: none; }
 
@@ -277,9 +302,14 @@
     tr, .ex { page-break-inside: avoid; }
     td, th { padding: 5px 8px; }
     h2, h3 { page-break-after: avoid; }
-    details.answer { page-break-inside: avoid; }
-    details.answer[open] summary { display: none; }
-    details.answer .answer-body { padding-top: 8px; }
+    details.answer { display: none; }
+    details.answer + div.key {
+      display: block;
+      border: none;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      padding: 6px 0 0;
+    }
     thead { display: table-header-group; }
     .ref-section { page-break-before: always; }
     .ref-hint { display: none; }
@@ -337,7 +367,7 @@
         </div>
         <div class="legend-item">
           <span class="swatch sw-grey" aria-hidden="true"></span>
-          <span><span class="hint">grey italic</span> = a pronunciation hint for an American ear</span>
+          <span><span class="hint">gray italic</span> = a pronunciation hint for an American ear</span>
         </div>
       </div>
     </div>
@@ -443,8 +473,8 @@
     </div>
 
     <div class="card amber">
-      <h3>European spelling to keep straight</h3>
-      <p>The neuter is <span class="pt">isto</span>, not <span class="brz">isto aqui</span> tacked together, and the far form is <span class="pt">aquilo</span>. A common slip is writing <span class="hint">aqu<strong>e</strong>lo</span>; the neuter ends in <span class="pt">-ilo</span>, the masculine adjective form ends in <span class="pt">-ele</span> (<span class="pt">aquele</span>). Keep the two apart.</p>
+      <h3>Two neuter forms to keep straight</h3>
+      <p>The near neuter is <span class="pt">isto</span> and the far neuter is <span class="pt">aquilo</span>. A common slip is writing <span class="hint">aqu<strong>e</strong>lo</span>; the neuter ends in <span class="pt">-ilo</span>, while the masculine adjective form ends in <span class="pt">-ele</span> (<span class="pt">aquele</span>). Keep the two apart. Adding the anchor adverb is not a fault here: <span class="pt">isto aqui</span> is ordinary European Portuguese, in exactly the way <span class="pt">este livro aqui</span> is in section 1.</p>
     </div>
   </section>
 
@@ -504,7 +534,7 @@
 
     <div class="card amber">
       <h3>The over-correction trap: when NOT to contract</h3>
-      <p>Once the obligatory rule is learned, the common next mistake is contracting in a spot where the words must stay apart. The contraction is blocked when the word that follows <span class="pt">de</span> is the subject of an infinitive that comes next, not an object of <span class="pt">de</span> itself. Compare: <span class="pt">antes de o filme começar</span> ("before the film starts"), not <span class="hint">antes do filme começar</span>; <span class="pt">apesar de a chuva ter parado</span> ("despite the rain having stopped"), not <span class="hint">apesar da chuva...</span>. Here <span class="pt">o filme</span> and <span class="pt">a chuva</span> are the subjects doing the action, so they stay separate from <span class="pt">de</span>. Also remember from earlier work that <span class="pt">de</span> and <span class="pt">em</span> never contract with the pronouns <span class="pt">mim</span>, <span class="pt">ti</span>, <span class="pt">nós</span>, <span class="pt">vós</span>, or <span class="pt">você</span>: write <span class="pt">perto de mim</span> and <span class="pt">a seguir a si</span>, never a fused form.</p>
+      <p>Once the obligatory rule is learned, the common next mistake is contracting in a spot where the words must stay apart. The contraction is blocked when the word that follows <span class="pt">de</span> is the subject of an infinitive that comes next, not an object of <span class="pt">de</span> itself. Compare: <span class="pt">antes de o filme começar</span> ("before the film starts") against <span class="hint">antes do filme começar</span>, and <span class="pt">apesar de a chuva ter parado</span> ("despite the rain having stopped") against <span class="hint">apesar da chuva ter parado</span>. The contracted versions are widely used in Portugal and you will meet them in print, so treat them as heard rather than as errors; the separated form is the one the CIPLE expects and the one to produce. Here <span class="pt">o filme</span> and <span class="pt">a chuva</span> are the subjects doing the action, so they stay separate from <span class="pt">de</span>. Also remember from earlier work that <span class="pt">de</span> and <span class="pt">em</span> never contract with the pronouns <span class="pt">mim</span>, <span class="pt">ti</span>, <span class="pt">nós</span>, <span class="pt">vós</span>, or <span class="pt">você</span>: write <span class="pt">perto de mim</span> and <span class="pt">gosto de ti</span>, never a fused form.</p>
     </div>
   </section>
 
@@ -520,7 +550,7 @@
         <tr><td class="pt-cell">aquele</td><td class="pt-cell">àquele</td><td class="hint">ah-KEH-luh</td></tr>
         <tr><td class="pt-cell">aquela</td><td class="pt-cell">àquela</td><td class="hint">ah-KEH-lah</td></tr>
         <tr><td class="pt-cell">aqueles</td><td class="pt-cell">àqueles</td><td class="hint">ah-KEH-lush</td></tr>
-        <tr><td class="pt-cell">aquelas</td><td class="pt-cell">àquelas</td><td class="hint">ah-KEH-lush</td></tr>
+        <tr><td class="pt-cell">aquelas</td><td class="pt-cell">àquelas</td><td class="hint">ah-KEH-lash</td></tr>
         <tr><td class="pt-cell">aquilo</td><td class="pt-cell">àquilo</td><td class="hint">ah-KEE-loo</td></tr>
       </tbody>
     </table>
@@ -566,82 +596,79 @@
   </section>
 
   <section>
+    <h2>7. Cultural note: how directions get given in Portugal</h2>
+    <p>Ask where something is in a Portuguese town and you will hear this session's words rather than street names or compass points. The three distances do the pointing, and a landmark usually does the work an English speaker would hand to a street name.</p>
+
+    <div class="ex">
+      <p class="por">— Desculpe, a estação fica longe daqui?<br>
+      — Não, é já ali. Vê aquele prédio amarelo? A estação é logo a seguir àquele prédio. Não é nesta rua, é na próxima. E não passe por aí, que o passeio está molhado.</p>
+      <p class="gloss">"Excuse me, is the station far from here?" "No, it is right there. Do you see that yellow building? The station is just past that building. It is not on this street, it is on the next one. And do not go that way, the sidewalk is wet."</p>
+    </div>
+
+    <p>Two habits are worth copying. <span class="pt">É já ali</span> is the standard reassurance that something is close, and it is used generously, sometimes for a walk of ten minutes. And every demonstrative in that exchange is doing real work: <span class="pt">aquele</span> for the building away from both speakers, <span class="pt">nesta</span> for the street they are standing on, <span class="pt">aí</span> for the wet sidewalk by the listener.</p>
+  </section>
+
+  <section>
     <h2>Self-check</h2>
     <p>Answer each, then open the key. The last item is applied: build a real sentence, not just a single word.</p>
 
     <div class="quiz-item">
       <p>1. Choose the right demonstrative: a book that is in your own hands right now. <span class="pt">____ livro</span> (este / esse / aquele)?</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body"><span class="pt">este livro</span>. The book is near the speaker, so the near-speaker form is correct.</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><span class="pt">este livro</span>. The book is near the speaker, so the near-speaker form is correct.</div>
     </div>
 
     <div class="quiz-item">
       <p>2. Contract: <span class="pt">de + aquela</span> = ?</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body"><span class="pt">daquela</span>. The far-family form keeps the <span class="pt">aqu-</span> opening and de drops its e.</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><span class="pt">daquela</span>. The far-family form keeps the <span class="pt">aqu-</span> opening and de drops its e.</div>
     </div>
 
     <div class="quiz-item">
       <p>3. Contract: <span class="pt">em + isto</span> = ?</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body"><span class="pt">nisto</span>. <span class="pt">Em</span> becomes <span class="pt">n</span> and joins the neuter form.</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><span class="pt">nisto</span>. <span class="pt">Em</span> becomes <span class="pt">n</span> and joins the neuter form.</div>
     </div>
 
     <div class="quiz-item">
       <p>4. True or false: <span class="pt">a + este</span> contracts to <span class="pt">àeste</span>.</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body">False. The <span class="pt">a</span> contraction happens only with the <span class="pt">aquele</span> family. With <span class="pt">este</span> you write two separate words: <span class="pt">a este</span>.</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key">False. The <span class="pt">a</span> contraction happens only with the <span class="pt">aquele</span> family. With <span class="pt">este</span> you write two separate words: <span class="pt">a este</span>.</div>
     </div>
 
     <div class="quiz-item">
       <p>5. Fill the blank with a neuter form: <span class="pt">O que é ____?</span> (You are pointing at an unidentified object on the table in front of you.)</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body"><span class="pt">isto</span>. The object is unnamed, so you use the neuter, and it is near you, so the near-speaker neuter <span class="pt">isto</span> fits. (<span class="pt">isso</span> would be right if the object were by the listener.)</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><span class="pt">isto</span>. The object is unnamed, so you use the neuter, and it is near you, so the near-speaker neuter <span class="pt">isto</span> fits. (<span class="pt">isso</span> would be right if the object were by the listener.)</div>
     </div>
 
     <div class="quiz-item">
       <p>6. Applied: write one full European Portuguese sentence that begins a photo description, using <span class="pt">em + esta</span> correctly.</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body">A model answer: <span class="pt">Nesta fotografia vejo uma praia com muitas pessoas.</span> ("In this photo I see a beach with many people.") Any correct sentence opening with the contracted <span class="pt">Nesta...</span> and a verb such as <span class="pt">vejo</span> or <span class="pt">há</span> earns the point.</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key">A model answer: <span class="pt">Nesta fotografia vejo uma praia com muitas pessoas.</span> ("In this photo I see a beach with many people.") Any correct sentence opening with the contracted <span class="pt">Nesta...</span> and a verb such as <span class="pt">vejo</span> or <span class="pt">há</span> earns the point.</div>
     </div>
 
     <div class="quiz-item">
       <p>7. Contract if required, or mark as separate: <span class="pt">de + aqui</span>, and then <span class="pt">de + lá</span>.</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body"><span class="pt">de + aqui = daqui</span> (obligatory). <span class="pt">de + lá</span> stays as two words: <span class="pt">de lá</span>. The place adverbs <span class="pt">aqui</span>, <span class="pt">aí</span>, and <span class="pt">ali</span> contract with <span class="pt">de</span>, but <span class="pt">lá</span> does not.</div>
-      </details>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><span class="pt">de + aqui = daqui</span> (obligatory). <span class="pt">de + lá</span> stays as two words: <span class="pt">de lá</span>. The place adverbs <span class="pt">aqui</span>, <span class="pt">aí</span>, and <span class="pt">ali</span> contract with <span class="pt">de</span>, but <span class="pt">lá</span> does not.</div>
     </div>
 
     <div class="quiz-item">
-      <p>8. Which is correct: <span class="pt">antes de o filme começar</span> or <span class="pt">antes do filme começar</span>?</p>
-      <details class="answer">
-        <summary>Show answer</summary>
-        <div class="answer-body"><span class="pt">antes de o filme começar</span>. The contraction is blocked because <span class="pt">o filme</span> is the subject of the infinitive <span class="pt">começar</span>, not an object of <span class="pt">de</span>. This is the over-correction trap: the obligatory rule does not apply here, so the words stay separate.</div>
-      </details>
+      <p>8. Which form does the exam expect: <span class="pt">antes de o filme começar</span> or <span class="pt">antes do filme começar</span>?</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><span class="pt">antes de o filme começar</span>. The contraction is blocked because <span class="pt">o filme</span> is the subject of the infinitive <span class="pt">começar</span>, not an object of <span class="pt">de</span>. This is the over-correction trap: the obligatory rule does not apply here, so the words stay separate. You will meet the contracted version in Portugal, but the separated form is the one to write on the exam.</div>
     </div>
   </section>
 
   <div class="tools-note">
     <h3>Which tools drill this session</h3>
-    <p>For listening discrimination of the closed-versus-open vowel pairs (<span class="pt">este / esta</span>, <span class="pt">esse / essa</span>), use <span class="pill">listening-trainer</span>. For building full sentences with the contracted forms, use <span class="pill">sentence-builder</span>. The dedicated drill for this grammar, a <span class="pill">demonstratives</span> trainer, does not exist yet and is flagged below for a separate build.</p>
+    <p>For listening discrimination of the closed-versus-open vowel pairs (<span class="pt">este / esta</span>, <span class="pt">esse / essa</span>), use <a class="pill" href="../tools/listening-trainer/">listening-trainer</a>. For building full sentences with the contracted forms, use <a class="pill" href="../tools/sentence-builder/">sentence-builder</a>. The dedicated drill for this grammar, a <span class="pill">demonstratives</span> trainer, does not exist yet and is recorded for a separate build.</p>
   </div>
 
   <div class="card amber">
     <h3>Pronunciation: how to hear any word</h3>
-    <p>The grey hints after each word are your core reading aid. To hear a word spoken, search it together with the phrase "European Portuguese pronunciation". Good places to listen are <a href="https://forvo.com/">Forvo</a> and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
+    <p>The gray hints after each word are your core reading aid. To hear a word spoken, search it together with the phrase "European Portuguese pronunciation". Good places to listen are <a href="https://forvo.com/">Forvo</a> and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
   </div>
 
   <footer>
@@ -652,35 +679,6 @@
 </div>
 
 <div class="print-footer">European Portuguese · Session 18 / 24 · Demonstratives and their contractions</div>
-
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
