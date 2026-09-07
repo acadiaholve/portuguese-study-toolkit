@@ -5,6 +5,12 @@ newest at the top.
 
 ## 2026-09-06
 
+### Convention: ah for the article a in pronunciation hints
+Settled as ah on the measured majority: Session 13 alone writes it sixteen times and no guide writes uh for the article.
+Thirteen strings swept: seven in tools/flashcards, five in tools/situational-phrases, one in Session 07, which wrote ah FREN-tuh duh and uh PEH on consecutive rows.
+Covers the preposition and the estar a construction as well as the article, which is what Session 13 already does with à direita.
+Anchored on whole pronunciation strings. The unstressed final -a inside a word stays uh, as in ROH-puh and KON-tuh.
+Step 5, item 5. This closes step 5.
 ### Guides: print spacing repair and Session 11 consistency
 Session 04: .check wrapped all ten self-check items and carried page-break-inside:avoid, so a block taller than a page made Chrome abandon the rest of the current page. The avoid stays on .check li.
 Session 09: the same shape, with each .quiz-item a Part holding up to three question-and-answer pairs.
