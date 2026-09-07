@@ -6,7 +6,7 @@
 <title>Listening Exam — CIPLE A2 Format</title>
 <style>
   :root{
-    --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;--cream:#F7F3EA;
+    --navy:#0F1C2E;--teal:#006060;--teal-bright:#00B4B4;--amber:#B4640A;--cream:#F7F3EA;
     --ink:#0F1C2E;--line:rgba(15,28,46,.14);--good:#006060;--warn:#B4640A;
   }
   *{box-sizing:border-box}
@@ -16,7 +16,7 @@
   .wrap{max-width:760px;margin:0 auto;padding:0 20px}
   header{background:var(--navy);color:var(--cream);padding:28px 20px 30px}
   header .wrap{padding:0}
-  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bright);
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-bright);
            margin:0 0 8px;font-weight:600}
   h1{font-family:"Space Grotesk",Georgia,serif;font-weight:700;
      font-size:clamp(1.6rem,4vw,2.3rem);margin:0;line-height:1.1}
@@ -38,7 +38,7 @@
               color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.82rem}
   .nav button:hover{border-color:var(--teal)}
   .nav button:disabled{opacity:.4;cursor:default}
-  .nav button:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .nav button:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 18px}
   .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 12px}
@@ -47,12 +47,12 @@
   .play{font:inherit;font-weight:700;cursor:pointer;border:none;background:var(--teal);color:#fff;
         border-radius:12px;padding:14px 22px;font-size:1rem;display:inline-flex;align-items:center;gap:10px}
   .play:hover{background:#00787a}
-  .play:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .play:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
   .play[disabled]{opacity:.5;cursor:default}
   .play .ico{font-size:1rem}
   .slow{font:inherit;font-weight:600;cursor:pointer;background:#fff;border:1px solid var(--line);
         color:var(--ink);border-radius:12px;padding:13px 16px;font-size:.9rem}
-  .slow:hover{border-color:var(--teal)}.slow:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .slow:hover{border-color:var(--teal)}.slow:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
   .slow[disabled]{opacity:.5;cursor:default}
   .plays-left{font-size:.82rem;color:rgba(15,28,46,.55)}
 
@@ -65,7 +65,7 @@
   .opts{display:grid;gap:8px}
   .opt{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);
        color:var(--ink);border-radius:10px;padding:11px 14px;font-size:.98rem}
-  .opt:hover{border-color:var(--teal)}.opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .opt:hover{border-color:var(--teal)}.opt:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
   .opt.sel{border-color:var(--teal)}
   .opt.correct{border-color:var(--good);background:rgba(0,96,96,.08);font-weight:600}
   .opt.wrong{border-color:var(--warn);background:rgba(180,100,10,.08)}
@@ -76,7 +76,7 @@
   .btn.primary{background:var(--teal);color:#fff}.btn.primary:hover{background:#00787a}
   .btn.amber{background:var(--amber);color:#fff}.btn.amber:hover{background:#9a560a}
   .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--teal)}
-  .btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+  .btn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 
   .result{font-family:"Space Grotesk",Georgia,serif;font-weight:600;font-size:1.05rem;margin:16px 0 0;display:none}
   .result.on{display:block}

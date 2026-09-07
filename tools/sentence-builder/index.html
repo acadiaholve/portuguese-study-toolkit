@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;
+  --navy:#0F1C2E;--teal:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
   --cream:#F5F1E6;--cream-deep:#ECE5D2;--ink:#0F1C2E;
   --line:rgba(15,28,46,.14);--shadow:0 10px 40px rgba(15,28,46,.10);
 }
@@ -40,7 +40,7 @@ h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.9rem
 }
 .topic-btn:hover{border-color:var(--teal)}
 .topic-btn[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
-.topic-btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.topic-btn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 .topic-btn .n{font-size:.7rem;opacity:.7}
 
 /* Teach panel */
@@ -55,12 +55,12 @@ details.teach summary{
 details.teach summary::-webkit-details-marker{display:none}
 details.teach summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
 details.teach[open] summary::before{transform:rotate(90deg)}
-details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+details.teach summary:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
 .teach-body{padding:0 20px 18px;font-size:.94rem;color:rgba(15,28,46,.8);font-weight:300}
 .teach-body p{margin-bottom:9px}
 .teach-body strong{color:var(--navy);font-weight:600}
 .teach-body .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
-.teach-body .rule{margin-top:12px;padding:11px 14px;background:rgba(255,255,255,.55);border-left:3px solid var(--bright);border-radius:9px;font-size:.9rem}
+.teach-body .rule{margin-top:12px;padding:11px 14px;background:rgba(255,255,255,.55);border-left:3px solid var(--teal-bright);border-radius:9px;font-size:.9rem}
 .teach-body .br{margin-top:10px;padding:9px 13px;background:rgba(180,100,10,.07);border-left:3px solid var(--amber);border-radius:9px;font-size:.86rem}
 
 /* Build card */
@@ -69,7 +69,7 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
   border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,4vw,32px);
   position:relative;overflow:hidden;
 }
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--bright))}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
 .task-tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .progress{margin-left:auto;font-size:.74rem;color:rgba(15,28,46,.5);letter-spacing:.04em;text-transform:none}
 
@@ -84,7 +84,7 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
   margin-bottom:14px;transition:border-color .15s ease;
 }
 .assembly.empty::before{content:"Tap words below to build the sentence";color:rgba(15,28,46,.4);font-size:.9rem;font-weight:300}
-.assembly.over{border-color:var(--bright)}
+.assembly.over{border-color:var(--teal-bright)}
 
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .chip{
@@ -92,8 +92,8 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
   padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);
   background:#fff;color:var(--navy);cursor:pointer;transition:all .13s ease;user-select:none;
 }
-.chip:hover{border-color:var(--bright);transform:translateY(-1px)}
-.chip:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.chip:hover{border-color:var(--teal-bright);transform:translateY(-1px)}
+.chip:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 .chip.in-sentence{background:var(--teal);color:#fff;border-color:var(--teal)}
 .chip.used{opacity:.32;pointer-events:none}
 
@@ -105,8 +105,8 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
   font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1rem;padding:9px 16px;
   border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:all .13s ease;
 }
-.conn:hover:not(:disabled){border-color:var(--bright);transform:translateY(-1px)}
-.conn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.conn:hover:not(:disabled){border-color:var(--teal-bright);transform:translateY(-1px)}
+.conn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 .conn:disabled{cursor:default}
 .conn.correct{background:rgba(0,96,96,.1);border-color:var(--teal);color:var(--teal)}
 .conn.wrong{background:rgba(180,100,10,.1);border-color:var(--amber)}
@@ -125,7 +125,7 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
 .btn-primary:hover:not(:disabled){background:#1a2d44}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--navy)}
 .btn-ghost:hover{border-color:var(--teal)}
-.btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.btn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 .btn:disabled{opacity:.4;cursor:default}
 .tip{font-size:.82rem;color:rgba(15,28,46,.55);margin-left:auto}
 
@@ -134,7 +134,7 @@ details.guide summary{cursor:pointer;padding:16px 20px;font-family:"Space Grotes
 details.guide summary::-webkit-details-marker{display:none}
 details.guide summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
 details.guide[open] summary::before{transform:rotate(90deg)}
-details.guide summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+details.guide summary:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
 .guide-body{padding:0 20px 20px;font-size:.94rem;color:rgba(15,28,46,.78);font-weight:300}
 .guide-body p{margin-bottom:10px}
 .guide-body strong{color:var(--navy);font-weight:600}

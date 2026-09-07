@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0F1C2E;--teal:#006060;--bright:#00B4B4;--amber:#B4640A;
+  --navy:#0F1C2E;--teal:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
   --cream:#F5F1E6;--cream-deep:#ECE5D2;--ink:#0F1C2E;
   --line:rgba(15,28,46,.14);--shadow:0 10px 40px rgba(15,28,46,.10);
   --good:#1E7F5C;
@@ -35,14 +35,14 @@ h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.9rem
 .topic-btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.84rem;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.5);color:var(--navy);cursor:pointer;transition:all .16s ease}
 .topic-btn:hover{border-color:var(--teal)}
 .topic-btn[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
-.topic-btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.topic-btn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 
 details.teach{margin-bottom:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(0,180,180,.05),rgba(0,96,96,.03));overflow:hidden}
 details.teach summary{cursor:pointer;padding:14px 20px;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}
 details.teach summary::-webkit-details-marker{display:none}
 details.teach summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
 details.teach[open] summary::before{transform:rotate(90deg)}
-details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+details.teach summary:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
 .teach-body{padding:0 20px 18px;font-size:.92rem;color:rgba(15,28,46,.8);font-weight:300}
 .teach-body p{margin-bottom:8px}
 .teach-body strong{color:var(--navy);font-weight:600}
@@ -61,7 +61,7 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
 .stat.timer.low .v{color:var(--amber)}
 
 .card{background:linear-gradient(180deg,#fff,#fffdf7);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(24px,5vw,38px);position:relative;overflow:hidden;text-align:center}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--bright))}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
 
 .start-screen{text-align:center;padding:14px 0}
 .start-screen p{color:rgba(15,28,46,.7);font-weight:300;margin-bottom:18px;max-width:42ch;margin-left:auto;margin-right:auto}
@@ -75,7 +75,7 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
   text-align:center;padding:14px 16px;border-radius:12px;border:2px solid var(--line);
   background:#fff;color:var(--navy);transition:border-color .15s ease;
 }
-.answer-input:focus{outline:none;border-color:var(--bright)}
+.answer-input:focus{outline:none;border-color:var(--teal-bright)}
 .answer-input.ok{border-color:var(--good);background:rgba(30,127,92,.06)}
 .answer-input.no{border-color:var(--amber);background:rgba(180,100,10,.06)}
 
@@ -87,8 +87,8 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
 /* multiple choice for time/date reading */
 .mc{display:flex;flex-direction:column;gap:10px;max-width:460px;margin:0 auto}
 .mc .opt{text-align:center;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.05rem;color:var(--navy);transition:all .14s ease}
-.mc .opt:hover:not(:disabled){border-color:var(--bright);transform:translateY(-1px)}
-.mc .opt:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.mc .opt:hover:not(:disabled){border-color:var(--teal-bright);transform:translateY(-1px)}
+.mc .opt:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 .mc .opt:disabled{cursor:default}
 .mc .opt.correct{border-color:var(--teal);background:rgba(0,96,96,.08);color:var(--teal)}
 .mc .opt.wrong{border-color:var(--amber);background:rgba(180,100,10,.08);color:var(--amber)}
@@ -99,7 +99,7 @@ details.teach summary:focus-visible{outline:3px solid var(--bright);outline-offs
 .btn-primary:hover:not(:disabled){background:#1a2d44}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--navy)}
 .btn-ghost:hover{border-color:var(--teal)}
-.btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.btn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 
 /* end screen */
 .end h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:2rem;color:var(--navy);margin-bottom:6px}
@@ -112,7 +112,7 @@ details.guide summary{cursor:pointer;padding:16px 20px;font-family:"Space Grotes
 details.guide summary::-webkit-details-marker{display:none}
 details.guide summary::before{content:"›";font-size:1.3rem;transition:transform .2s ease;color:var(--teal)}
 details.guide[open] summary::before{transform:rotate(90deg)}
-details.guide summary:focus-visible{outline:3px solid var(--bright);outline-offset:-3px}
+details.guide summary:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
 .guide-body{padding:0 20px 20px;font-size:.94rem;color:rgba(15,28,46,.78);font-weight:300}
 .guide-body p{margin-bottom:10px}
 .guide-body strong{color:var(--navy);font-weight:600}

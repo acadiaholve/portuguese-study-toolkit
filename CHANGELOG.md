@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-06
 
+### Tools: teal variable rename
+
+- Retired `--bright` and `--bright-teal` in favor of `--teal-bright`, per ruling 4 option A.
+- 80 tokens across 9 tool files. Value-neutral: all 16 definitions carried `#00B4B4` before and after.
+- No guide and no landing page token was touched; both measured at zero before the run.
+- Corrected the brief's count of 18 definitions in 18 files to the measured 16 in 16.
+
 ## 2026-09-07 — Session 24: conform and accuracy pass, print script retired
 
 - Converted the single collapsed answer key into eight per-item reveals with sibling
