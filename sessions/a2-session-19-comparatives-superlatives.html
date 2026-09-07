@@ -63,18 +63,20 @@ strong.en{color:var(--navy); font-weight:600;}
   line-height:1.5;
 }
 .brz{
-  border:1.5px dashed var(--amber); color:var(--amber);
+  border:1.5px dashed var(--amber); color:var(--navy);
   display:inline-block; border-radius:20px; padding:1px 10px;
   font-size:.86rem; font-weight:500; line-height:1.5;
 }
 .brz::before{content:"BR ";}
 
-/* wrong-form marker: not Brazilian, just incorrect. Dotted underline + label survives grayscale. */
+/* wrong-form marker: not Brazilian, just incorrect. The line-through and the cross both
+   survive grayscale, so the marker never depends on color alone. Ruling 3a keeps amber on
+   the rule and takes it off the glyph. */
 .wrong{
   color:var(--muted); text-decoration:line-through;
   text-decoration-color:var(--amber); text-decoration-thickness:1.5px;
 }
-.wrong::after{content:" \2717"; color:var(--amber); text-decoration:none; font-weight:600;}
+.wrong::after{content:" \2717"; color:var(--muted); text-decoration:none; font-weight:600;}
 
 /* cards: transparent, 1px border, 4px left edge */
 .card{
@@ -129,7 +131,12 @@ details.answer summary{
   cursor:pointer; color:var(--teal); font-weight:600; font-size:.94rem;
 }
 details.answer[open] summary{margin-bottom:6px;}
-.answer-body{color:var(--ink); font-size:.96rem;}
+/* Checklist A item 13. The answer is the NEXT SIBLING of the reveal, not its child, so
+   no closed details can hide it on paper and no script is needed. The screen rule names
+   div.key, so every print selector below must match or beat that specificity. */
+details.answer + div.key{display:none;}
+details.answer[open] + div.key{display:block;}
+div.key{color:var(--ink); font-size:.96rem; margin-top:6px;}
 
 /* tools note */
 .tools-note{
@@ -145,6 +152,9 @@ footer.foot{
 }
 .print-footer{display:none;}
 a{color:var(--teal);}
+/* Checklist A item 12. */
+a:focus-visible,
+details.answer summary:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
 
 @media (max-width:560px){
   body{font-size:16px;}
@@ -163,8 +173,8 @@ a{color:var(--teal);}
   td,th{padding:5px 8px;}
   h2,h3{page-break-after:avoid;}
   thead{display:table-header-group;}
-  details.answer{display:block;}
-  details.answer summary{display:none;}
+  details.answer{display:none;}
+  .quiz-item details.answer + div.key{display:block; margin-top:0;}
   .ref-hint{display:none;}
   .ref-section { page-break-before: always; }
   /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -388,7 +398,26 @@ a{color:var(--teal);}
 
 <div class="card amber">
   <h3>The equality word: Portugal versus Brazil</h3>
-  <p>For equality, the Portugal default is <span class="pt">como</span>: <span class="pt">tão... como</span>, <span class="pt">tanto... como</span>. The form <span class="brz">tão... quanto</span> and <span class="brz">tanto... quanto</span> are heard more in Brazil. Both <span class="pt">quanto</span> and <span class="pt">como</span> are grammatical, but write <span class="pt">como</span> on the CIPLE.</p>
+  <p>For equality, the Portugal default is <span class="pt">como</span>: <span class="pt">tão... como</span>, <span class="pt">tanto... como</span>. The forms <span class="brz">tão... quanto</span> and <span class="brz">tanto... quanto</span> are heard more in Brazil. Both <span class="pt">quanto</span> and <span class="pt">como</span> are grammatical, but write <span class="pt">como</span> on the CIPLE.</p>
+</div>
+
+<div class="card">
+  <h3>One verb that refuses <span class="pt">do que</span>: <span class="pt">preferir</span></h3>
+  <p><span class="pt">Preferir</span> takes <span class="pt">a</span>, never <span class="pt">do que</span>. The frame is <span class="pt">preferir</span> + what you like + <span class="pt">a</span> + what you like less. Remember that <span class="pt">a</span> contracts with a following article: <span class="pt">a + o = ao</span>, <span class="pt">a + a = à</span>.</p>
+</div>
+
+<h3>Worked examples</h3>
+<div class="ex">
+  <span class="pt">Prefiro o comboio ao autocarro.</span>
+  <span class="gloss">I prefer the train to the bus. Not <span class="wrong">prefiro o comboio do que o autocarro</span>.</span>
+</div>
+<div class="ex">
+  <span class="pt">Ela prefere café a chá.</span>
+  <span class="gloss">She prefers coffee to tea. No article, so no contraction.</span>
+</div>
+<div class="ex">
+  <span class="pt">Preferimos a praia à serra no verão.</span>
+  <span class="gloss">We prefer the beach to the mountains in summer. Note <span class="pt">à</span> = a + a.</span>
 </div>
 
 <h2>5. Comparing numbers: a separate rule</h2>
@@ -420,9 +449,9 @@ a{color:var(--teal);}
     <tr><th>Base</th><th>Plain way</th><th>-íssimo form</th></tr>
   </thead>
   <tbody>
-    <tr><td><span class="pt">bonito</span></td><td><span class="pt">muito bonito</span></td><td><span class="pt">bonitíssimo</span> <span class="hint">boo-nee-TEE-soo</span></td></tr>
-    <tr><td><span class="pt">caro</span></td><td><span class="pt">muito caro</span></td><td><span class="pt">caríssimo</span> <span class="hint">kuh-REE-soo</span></td></tr>
-    <tr><td><span class="pt">lindo</span></td><td><span class="pt">muito lindo</span></td><td><span class="pt">lindíssimo</span> <span class="hint">leen-DEE-soo</span></td></tr>
+    <tr><td><span class="pt">bonito</span></td><td><span class="pt">muito bonito</span></td><td><span class="pt">bonitíssimo</span> <span class="hint">boo-nee-TEE-see-moo</span></td></tr>
+    <tr><td><span class="pt">caro</span></td><td><span class="pt">muito caro</span></td><td><span class="pt">caríssimo</span> <span class="hint">kuh-REE-see-moo</span></td></tr>
+    <tr><td><span class="pt">lindo</span></td><td><span class="pt">muito lindo</span></td><td><span class="pt">lindíssimo</span> <span class="hint">leen-DEE-see-moo</span></td></tr>
   </tbody>
 </table>
 
@@ -454,77 +483,82 @@ a{color:var(--teal);}
 
 <div class="ex">
   <span class="pt">O apartamento novo é mais pequeno do que o antigo, mas é muito mais luminoso. Para mim, é a melhor casa onde já vivi.</span>
-  <span class="gloss">The new flat is smaller than the old one, but it is much brighter. For me, it is the best home I have ever lived in. (28 words, inside the short-task range.)</span>
+  <span class="gloss">The new flat is smaller than the old one, but it is much brighter. For me, it is the best home I have ever lived in. (24 words, inside the short-task range.)</span>
+</div>
+
+<h2>8. Cultural note: o Porto contra Lisboa</h2>
+<p>Portugal argues about its two big cities the way it argues about football, and the argument runs almost entirely in comparatives. Read this aloud and find every comparison in it. Each one is a structure from this session.</p>
+
+<div class="ex">
+  <span class="pt">O Porto é mais pequeno do que Lisboa, mas os portuenses dizem que é a cidade mais autêntica do país. Em Lisboa há mais museus e mais trabalho; no Porto a vida é mais barata e o rio está sempre ali. A francesinha do Porto é famosíssima, e a bifana de Lisboa é tão popular como ela. Em cada montra de pastelaria há um cartaz: o melhor pastel de nata da cidade. Todas as pastelarias dizem o mesmo.</span>
+  <span class="gloss">Porto is smaller than Lisbon, but people from Porto say it is the most authentic city in the country. In Lisbon there are more museums and more work; in Porto life is cheaper and the river is always right there. Porto's francesinha is extremely famous, and Lisbon's bifana is as popular as it is. In every pastry shop window there is a sign: the best pastel de nata in the city. Every pastry shop says the same thing.</span>
 </div>
 
 <h2>Self-check</h2>
 
 <div class="quiz-item">
   <p>1. Fill the gap: <span class="pt">A Maria é ____ alta ____ a Joana.</span> (Maria is taller than Joana.)</p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">mais ... do que</span>. <span class="pt">A Maria é mais alta do que a Joana.</span></div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">mais ... do que</span>. <span class="pt">A Maria é mais alta do que a Joana.</span></div>
 </div>
 
 <div class="quiz-item">
   <p>2. Correct the error: <span class="pt">Este livro é mais bom do que o outro.</span></p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">Este livro é melhor do que o outro.</span> <span class="pt">Bom</span> never takes <span class="pt">mais</span>.</div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Este livro é melhor do que o outro.</span> <span class="pt">Bom</span> never takes <span class="pt">mais</span>.</div>
 </div>
 
 <div class="quiz-item">
   <p>3. Correct the error: <span class="pt">O Brasil é mais grande que Portugal.</span></p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">O Brasil é maior do que Portugal.</span> <span class="pt">Grande</span> takes <span class="pt">maior</span>, and write <span class="pt">do que</span>.</div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">O Brasil é maior do que Portugal.</span> <span class="pt">Grande</span> takes <span class="pt">maior</span>, and write <span class="pt">do que</span>.</div>
 </div>
 
 <div class="quiz-item">
   <p>4. Say "the most interesting museum in the city" in European Portuguese.</p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">o museu mais interessante da cidade.</span> Note <span class="pt">da</span> = de + a, not <span class="pt">em</span>.</div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">o museu mais interessante da cidade.</span> Note <span class="pt">da</span> = de + a, not <span class="pt">em</span>.</div>
 </div>
 
 <div class="quiz-item">
   <p>5. Equality, Portugal form: "This coffee is as good as the other." (Careful: "good" is irregular only in the comparative, not the equality frame.)</p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">Este café é tão bom como o outro.</span> Equality uses <span class="pt">tão... como</span> with the plain adjective <span class="pt">bom</span>. The irregular <span class="pt">melhor</span> is only for "better", not "as good as". Avoid the Brazilian <span class="brz">tão... quanto</span>.</div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Este café é tão bom como o outro.</span> Equality uses <span class="pt">tão... como</span> with the plain adjective <span class="pt">bom</span>. The irregular <span class="pt">melhor</span> is only for "better", not "as good as". Avoid the Brazilian <span class="brz">tão... quanto</span>.</div>
 </div>
 
 <div class="quiz-item">
   <p>6. Fill the gap: <span class="pt">Tenho ____ paciência ____ a minha mãe.</span> (I have as much patience as my mother. <span class="pt">Paciência</span> is feminine singular.)</p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">tanta ... como</span>. <span class="pt">Tenho tanta paciência como a minha mãe.</span> The word after the equality marker is a noun, so use <span class="pt">tanta</span>, agreeing feminine singular, not <span class="pt">tão</span>.</div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">tanta ... como</span>. <span class="pt">Tenho tanta paciência como a minha mãe.</span> The word after the equality marker is a noun, so use <span class="pt">tanta</span>, agreeing feminine singular, not <span class="pt">tão</span>.</div>
 </div>
 
 <div class="quiz-item">
   <p>7. Correct the error: <span class="pt">A festa teve mais do que duzentos convidados.</span></p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">A festa teve mais de duzentos convidados.</span> Before a number, use <span class="pt">mais de</span>, not <span class="pt">mais do que</span>.</div>
-  </details>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">A festa teve mais de duzentos convidados.</span> Before a number, use <span class="pt">mais de</span>, not <span class="pt">mais do que</span>.</div>
 </div>
 
 <div class="quiz-item">
-  <p>8. Applied. Write one sentence of 12 to 18 words comparing two cities you know, using one comparative and one superlative.</p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body">Sample: <span class="pt">O Porto é mais pequeno do que Lisboa, mas para mim é a cidade mais bonita do país.</span> (17 words.) Your own answer is right if the comparative frame is complete, the superlative carries an agreeing article, and the irregulars are correct.</div>
-  </details>
+  <p>8. Correct the error: <span class="pt">Prefiro o chá do que o café.</span></p>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">Prefiro o chá ao café.</span> <span class="pt">Preferir</span> takes <span class="pt">a</span>, and <span class="pt">a + o</span> contracts to <span class="pt">ao</span>.</div>
 </div>
 
 <div class="quiz-item">
-  <p>9. Turn <span class="pt">caro</span> into the -íssimo absolute superlative for a feminine noun: <span class="pt">uma viagem ____</span>.</p>
-  <details class="answer"><summary>Show answer</summary>
-    <div class="answer-body"><span class="pt">uma viagem caríssima.</span> Drop the -o, add -íssima to agree with the feminine noun.</div>
-  </details>
+  <p>9. Applied. Write one sentence of 12 to 18 words comparing two cities you know, using one comparative and one superlative.</p>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key">Sample: <span class="pt">O Porto é mais pequeno do que Lisboa, mas para mim é a cidade mais bonita do país.</span> (18 words.) Your own answer is right if the comparative frame is complete, the superlative carries an agreeing article, and the irregulars are correct.</div>
+</div>
+
+<div class="quiz-item">
+  <p>10. Turn <span class="pt">caro</span> into the -íssimo absolute superlative for a feminine noun: <span class="pt">uma viagem ____</span>.</p>
+  <details class="answer"><summary>Show answer</summary></details>
+  <div class="key"><span class="pt">uma viagem caríssima.</span> Drop the -o, add -íssima to agree with the feminine noun.</div>
 </div>
 
 <div class="tools-note">
   <h3>Practice tools for this session</h3>
-  <p>For agreement of the article and adjective in superlatives, and for the agreement of <span class="pt">tanto</span> with nouns, use <strong class="en">gender-agreement</strong>. To assemble full comparative sentences, use <strong class="en">sentence-builder</strong>. There is no dedicated <strong class="en">comparatives</strong> tool yet. See the build note below for what it should drill.</p>
+  <p>For agreement of the article and adjective in superlatives, and for the agreement of <span class="pt">tanto</span> with nouns, use <a href="../tools/gender-agreement/"><strong class="en">gender-agreement</strong></a>. To assemble full comparative sentences, use <a href="../tools/sentence-builder/"><strong class="en">sentence-builder</strong></a>. There is no dedicated <strong class="en">comparatives</strong> tool yet, so the four irregulars and the <span class="pt">tão</span> against <span class="pt">tanto</span> decision have to be drilled from this guide for now.</p>
 </div>
 
 <footer class="foot">
@@ -536,34 +570,6 @@ a{color:var(--teal);}
 
 <div class="print-footer">European Portuguese &middot; Session 19 / 24 &middot; Comparatives and superlatives</div>
 
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

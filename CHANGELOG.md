@@ -5,6 +5,17 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 19: conform and accuracy pass, print script retired
+
+- Answer keys moved out of their reveals to become siblings, so all ten print with every reveal closed. Verified by printing.
+- The retired beforeprint script removed. The guide now runs no script.
+- Amber taken off text. The BR pill is navy and keeps its amber dashed border, and the wrong-form cross is muted. Amber stays on borders, rules and swatches.
+- Focus states added, a 2px outline at 2px offset on links and reveal toggles.
+- gender-agreement and sentence-builder linked from the tools note. A sentence pointing at a build note that does not exist was rewritten.
+- preferir X a Y folded in as a card, three worked examples and a new self-check question, closing the content gap the conform brief assigns to this session.
+- Cultural note added as section 8, o Porto contra Lisboa. Every comparison in it is a structure this session teaches.
+- Accuracy: three -issimo pronunciation hints were each missing a syllable, two sample word counts were wrong, and one subject-verb disagreement was corrected.
+
 ### Session 18 — conform and accuracy pass, print script retired
 
 - The eight answer keys move out of their reveals to become sibling `div.key` elements, so every key prints with the reveals closed. The retired `beforeprint` script is removed.
