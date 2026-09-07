@@ -95,7 +95,7 @@
   .brz{
     display:inline-block;
     border:1px solid var(--amber);
-    color:var(--amber);
+    color:var(--navy);
     border-radius:20px;
     padding:1px 10px;
     font-size:13px;
@@ -154,7 +154,8 @@
     padding:4px 0 4px 14px;
     margin:10px 0;
   }
-  .ex .gloss{color:var(--muted);font-size:15px;display:block;}
+  .gloss{color:var(--muted);font-size:15px;}
+  .ex .gloss{display:block;}
 
   /* Pills row for the address ladder */
   .ladder{margin:14px 0;}
@@ -219,7 +220,32 @@
     font-weight:600;
     color:var(--teal);
   }
-  details.answer[open]{padding-bottom:14px;}
+  details.answer[open]{
+    padding-bottom:8px;
+    border-bottom:none;
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+  }
+
+  /* Checklist A item 13. The answer is a SIBLING of the reveal, not its content, so a
+     closed reveal cannot hide it in print. On screen the key is hidden until the reveal
+     is open, and the two then read as one box. */
+  details.answer + div.key{display:none;}
+  details.answer[open] + div.key{
+    display:block;
+    border:1px solid var(--line);
+    border-top:none;
+    border-radius:0 0 4px 4px;
+    padding:0 14px 10px;
+    margin:-12px 0 12px;
+  }
+
+  /* Checklist A item 12. Visible focus for keyboard users, 2px outline at 2px offset. */
+  a:focus-visible,
+  details.answer summary:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+  }
   .quiz-item{margin:14px 0;}
   .quiz-item p{margin:6px 0;}
   ol.q{padding-left:22px;}
@@ -259,14 +285,26 @@
     .ex{margin:6px 0;}
     .ref-hint{display:none;}
 
-    .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid;}
+    .card,.tools-note,.legend{page-break-inside:avoid;}
+    /* The eight questions share one .quiz-item wrapper, which is taller than a page.
+       Keeping THAT together makes the browser skip the rest of the current page. The
+       avoid belongs on each question instead, so a question stays with its own key and
+       the list flows across the break. */
+    ol.q li{page-break-inside:avoid;}
     tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
     thead{display:table-header-group;}
 
-    details.answer{page-break-inside:avoid;}
-    details.answer summary{display:none;}
-    details.answer{border:none;padding:0;}
+    .quiz-item details.answer{display:none;}
+    .quiz-item details.answer + div.key,
+    .quiz-item details.answer[open] + div.key{
+      display:block;
+      border:none;
+      border-radius:0;
+      padding:0;
+      margin:4px 0 10px;
+      page-break-inside:avoid;
+    }
 
     .ref-section { page-break-before: always; }
 
@@ -282,7 +320,9 @@
        mechanism, which is a structural change and belongs to the shared stylesheet
        job. The document footer at the end of the guide still identifies the file on
        paper. */
-    footer.foot{margin-top:24px;}
+    /* Keep the document footer off a page of its own. The break before it is the
+       browser's own choice, so it is refused directly rather than by adjusting margins. */
+    footer.foot{margin-top:24px;page-break-before:avoid;break-before:avoid;}
   }
 </style>
 </head>
@@ -310,7 +350,7 @@
     <li><span class="swatch sw-teal"></span><span><span class="pt">levantar dinheiro</span> teal is the Portuguese form to learn.</span></li>
     <li><span class="swatch sw-amber"></span><span><span class="brz">trem</span> amber with a BR tag is a Brazilian form to recognize but not use.</span></li>
     <li><span class="swatch sw-navy"></span><span><span class="en">register</span> bold navy marks an emphasized English term.</span></li>
-    <li><span class="swatch sw-grey"></span><span><span class="hint">lvan-TAR dee-NYEY-roo</span> grey italic is a pronunciation hint for an American ear.</span></li>
+    <li><span class="swatch sw-grey"></span><span><span class="hint">luh-van-TAR dee-NYAY-roo</span> gray italic is a pronunciation hint for an American ear.</span></li>
   </ul>
 </div>
 
@@ -336,7 +376,7 @@
 
 <div class="card">
   <h3>The Portuguese escape hatch: drop the pronoun</h3>
-  <p>Because you often do not want <span class="pt">você</span> and <span class="pt">o senhor</span> can feel heavy, Portugal leans on a neat trick. Drop the subject pronoun entirely and let the third person verb carry the polite meaning. <span class="pt">Fala mais devagar, por favor.</span> <span class="gloss">Speak more slowly, please.</span> No pronoun, fully polite, no awkward choice. Learn this habit early. It solves most real situations.</p>
+  <p>Because <span class="pt">você</span> is often not what you want, and <span class="pt">o senhor</span> can feel heavy, Portugal leans on a neat trick. Drop the subject pronoun entirely and let the third person verb carry the polite meaning. <span class="pt">Fala mais devagar, por favor.</span> <span class="gloss">Speak more slowly, please.</span> No pronoun, fully polite, no awkward choice. Learn this habit early. It solves most real situations.</p>
 </div>
 
 <h3>The switch to tu</h3>
@@ -411,7 +451,7 @@
 <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
 <table class="ref-table">
   <thead>
-    <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Brazilian contrast</th></tr>
+    <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Brazilian contrast or note</th></tr>
   </thead>
   <tbody>
     <tr><td><span class="pt">o emprego</span></td><td>the job, employment</td><td><span class="hint">oo em-PREH-goo</span></td><td></td></tr>
@@ -419,9 +459,9 @@
     <tr><td><span class="pt">a empresa</span></td><td>the company</td><td><span class="hint">a em-PREH-zuh</span></td><td></td></tr>
     <tr><td><span class="pt">o chefe / a chefe</span></td><td>the boss</td><td><span class="hint">oo SHEH-fuh</span></td><td></td></tr>
     <tr><td><span class="pt">o colega / a colega</span></td><td>the colleague</td><td><span class="hint">oo koo-LEH-guh</span></td><td></td></tr>
-    <tr><td><span class="pt">a reunião</span></td><td>the meeting</td><td><span class="hint">a ray-oo-nee-OW</span></td><td></td></tr>
+    <tr><td><span class="pt">a reunião</span></td><td>the meeting</td><td><span class="hint">a ray-oo-nee-OWNG</span></td><td></td></tr>
     <tr><td><span class="pt">o horário</span></td><td>the schedule, working hours</td><td><span class="hint">oo oo-RAH-ryoo</span></td><td></td></tr>
-    <tr><td><span class="pt">o ordenado</span></td><td>the salary, monthly pay</td><td><span class="hint">oo or-duh-NAH-doo</span></td><td><span class="brz">o salário</span> also used in PT</td></tr>
+    <tr><td><span class="pt">o ordenado</span></td><td>the salary, monthly pay</td><td><span class="hint">oo or-duh-NAH-doo</span></td><td><em>o salário</em> also used in PT</td></tr>
     <tr><td><span class="pt">o vencimento</span></td><td>pay, salary (formal)</td><td><span class="hint">oo ven-see-MEN-too</span></td><td></td></tr>
     <tr><td><span class="pt">o recibo de vencimento</span></td><td>the payslip</td><td><span class="hint">oo ruh-SEE-boo</span></td><td><span class="brz">contracheque</span></td></tr>
     <tr><td><span class="pt">a entrevista</span></td><td>the interview</td><td><span class="hint">a en-truh-VEESH-tuh</span></td><td></td></tr>
@@ -429,7 +469,7 @@
     <tr><td><span class="pt">o funcionário / a funcionária</span></td><td>the clerk, staff member</td><td><span class="hint">oo foon-syoo-NAH-ryoo</span></td><td></td></tr>
     <tr><td><span class="pt">o atendimento</span></td><td>customer service, being served</td><td><span class="hint">oo a-ten-dee-MEN-too</span></td><td></td></tr>
     <tr><td><span class="pt">a senha</span></td><td>the queue ticket (number)</td><td><span class="hint">a SEH-nyuh</span></td><td></td></tr>
-    <tr><td><span class="pt">o balcão</span></td><td>the counter</td><td><span class="hint">oo bal-KOW</span></td><td></td></tr>
+    <tr><td><span class="pt">o balcão</span></td><td>the counter</td><td><span class="hint">oo bal-KOWNG</span></td><td></td></tr>
     <tr><td><span class="pt">o formulário</span></td><td>the form</td><td><span class="hint">oo for-moo-LAH-ryoo</span></td><td></td></tr>
     <tr><td><span class="pt">preencher</span></td><td>to fill in (a form)</td><td><span class="hint">pree-en-SHAIR</span></td><td></td></tr>
     <tr><td><span class="pt">assinar</span></td><td>to sign</td><td><span class="hint">a-see-NAR</span></td><td></td></tr>
@@ -446,25 +486,25 @@
 <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
 <table class="ref-table">
   <thead>
-    <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Brazilian contrast</th></tr>
+    <tr><th>Portuguese</th><th>English</th><th>Pronunciation hint</th><th>Brazilian contrast or note</th></tr>
   </thead>
   <tbody>
     <tr><td><span class="pt">os correios</span></td><td>the post office</td><td><span class="hint">oosh koo-RAY-oosh</span></td><td></td></tr>
     <tr><td><span class="pt">o selo</span></td><td>the stamp (postage)</td><td><span class="hint">oo SEH-loo</span></td><td></td></tr>
     <tr><td><span class="pt">a carta</span></td><td>the letter</td><td><span class="hint">a KAR-tuh</span></td><td></td></tr>
-    <tr><td><span class="pt">a encomenda</span></td><td>the parcel</td><td><span class="hint">a en-koo-MEN-duh</span></td><td><span class="brz">o pacote</span> used more in BR</td></tr>
-    <tr><td><span class="pt">o correio registado</span></td><td>registered mail</td><td><span class="hint">koo-RAY-oo ruh-jeesh-TAH-doo</span></td><td><span class="brz">registrado</span></td></tr>
+    <tr><td><span class="pt">a encomenda</span></td><td>the parcel</td><td><span class="hint">a en-koo-MEN-duh</span></td><td><em>o pacote</em> used more in BR</td></tr>
+    <tr><td><span class="pt">o correio registado</span></td><td>registered mail</td><td><span class="hint">oo koo-RAY-oo ruh-jeesh-TAH-doo</span></td><td><span class="brz">registrado</span></td></tr>
     <tr><td><span class="pt">enviar</span></td><td>to send</td><td><span class="hint">en-vee-AR</span></td><td></td></tr>
-    <tr><td><span class="pt">levantar uma encomenda</span></td><td>to collect a parcel</td><td><span class="hint">luh-van-TAR</span></td><td><span class="brz">retirar</span></td></tr>
+    <tr><td><span class="pt">levantar uma encomenda</span></td><td>to collect a parcel</td><td><span class="hint">luh-van-TAR</span></td><td><em>retirar</em> exists in PT, not the CTT word</td></tr>
     <tr><td><span class="pt">o banco</span></td><td>the bank</td><td><span class="hint">oo BAN-koo</span></td><td></td></tr>
     <tr><td><span class="pt">a conta</span></td><td>the account; the bill</td><td><span class="hint">a KON-tuh</span></td><td></td></tr>
     <tr><td><span class="pt">a conta à ordem</span></td><td>the current account</td><td><span class="hint">a KON-tuh ah OR-dayng</span></td><td><span class="brz">conta corrente</span></td></tr>
     <tr><td><span class="pt">levantar dinheiro</span></td><td>to withdraw cash</td><td><span class="hint">luh-van-TAR dee-NYAY-roo</span></td><td><span class="brz">sacar</span></td></tr>
     <tr><td><span class="pt">depositar</span></td><td>to deposit</td><td><span class="hint">duh-poo-zee-TAR</span></td><td></td></tr>
     <tr><td><span class="pt">a transferência</span></td><td>the transfer</td><td><span class="hint">a transh-fuh-REN-syuh</span></td><td></td></tr>
-    <tr><td><span class="pt">o cartão multibanco</span></td><td>the debit card</td><td><span class="hint">oo kar-TOW mool-tee-BAN-koo</span></td><td><span class="brz">cartão de débito</span></td></tr>
-    <tr><td><span class="pt">o cartão de crédito</span></td><td>the credit card</td><td><span class="hint">oo kar-TOW duh KREH-dee-too</span></td><td></td></tr>
-    <tr><td><span class="pt">pagar uma fatura</span></td><td>to pay a bill / invoice</td><td><span class="hint">pa-GAR oo-muh fa-TOO-ruh</span></td><td><span class="brz">conta</span> for a household bill</td></tr>
+    <tr><td><span class="pt">o cartão multibanco</span></td><td>the debit card</td><td><span class="hint">oo kar-TOWNG mool-tee-BAN-koo</span></td><td><span class="brz">cartão de débito</span></td></tr>
+    <tr><td><span class="pt">o cartão de crédito</span></td><td>the credit card</td><td><span class="hint">oo kar-TOWNG duh KREH-dee-too</span></td><td></td></tr>
+    <tr><td><span class="pt">pagar uma fatura</span></td><td>to pay a bill / invoice</td><td><span class="hint">pa-GAR oo-muh fa-TOO-ruh</span></td><td><em>conta</em> for a household bill</td></tr>
     <tr><td><span class="pt">o NIF</span></td><td>the taxpayer number</td><td><span class="hint">oo NEEF</span></td><td><span class="brz">CPF</span></td></tr>
     <tr><td><span class="pt">o comprovativo</span></td><td>the proof, receipt document</td><td><span class="hint">oo kom-proo-va-TEE-voo</span></td><td><span class="brz">comprovante</span></td></tr>
     <tr><td><span class="pt">a morada</span></td><td>the home address</td><td><span class="hint">a moo-RAH-duh</span></td><td><span class="brz">o endereço</span></td></tr>
@@ -516,7 +556,7 @@
 
 <div class="card">
   <h3>Match the rungs: open and close at the same level</h3>
-  <p>The most common letter mistake is opening formally and closing casually, or the reverse. Keep the opening (the <span class="pt">vocativo</span>) and the closing (the <span class="pt">despedida</span>) on the same rung. <span class="pt">Exmo. / Exma. Senhor / Senhora</span> pairs with <span class="pt">Com os melhores cumprimentos</span>. <span class="pt">Caro / Cara</span> plus name pairs with <span class="pt">Cumprimentos</span>. Never end a formal letter with an informal sign-off such as <span class="brz">Abraço</span> or <span class="brz">Beijinhos</span>.</p>
+  <p>The most common letter mistake is opening formally and closing casually, or the reverse. Keep the opening (the <span class="pt">vocativo</span>) and the closing (the <span class="pt">despedida</span>) on the same rung. <span class="pt">Exmo. / Exma. Senhor / Senhora</span> pairs with <span class="pt">Com os melhores cumprimentos</span>. <span class="pt">Caro / Cara</span> plus name pairs with <span class="pt">Cumprimentos</span>. Never end a formal letter with an informal sign-off such as <em>Abraço</em> or <em>Beijinhos</em>. Both are Portuguese, and the fault is the register, not the country.</p>
 </div>
 
 <div class="card amber">
@@ -524,7 +564,7 @@
   <p>Do not open with a bare <span class="brz">Prezado</span> and no name, and do not close with <span class="brz">Atenciosamente</span> or its abbreviation <span class="brz">Att.</span>. These are recognizable but read as Brazilian in a Portugal letter. Use <span class="pt">Caro / Cara</span> plus name to open and <span class="pt">Com os melhores cumprimentos</span> or <span class="pt">Atentamente</span> to close. Titles matter: anyone with a degree is <span class="pt">Dr.</span> or <span class="pt">Dra.</span>, an engineer is <span class="pt">Eng.</span>, never default to the masculine for an unknown woman.</p>
 </div>
 
-<h3>A worked mini-letter, 64 words, in range</h3>
+<h3>A worked mini-letter, 62 words counting the opening and the close, in range</h3>
 <div class="ex">
   <p><span class="pt">Exma. Senhora Diretora,</span><br>
   <span class="pt">Venho por este meio apresentar uma reclamação relativa à fatura da água de fevereiro. O valor excede em quarenta por cento o consumo habitual da minha habitação, sem qualquer alteração no agregado familiar. Solicito a revisão da fatura e o respetivo esclarecimento. Em anexo, envio o comprovativo. Agradeço a atenção e aguardo resposta.</span><br>
@@ -558,10 +598,28 @@
   <p>Notice the clerk says <span class="pt">tem o NIF</span>, not <span class="pt">você tem</span> or <span class="pt">o senhor tem</span>. The third person verb alone carries the polite "you". This is the escape hatch from Grammar 1, working in the wild. Copy it.</p>
 </div>
 
+<h2>Where the paperwork happens: CTT, Loja do Cidadão, Junta de Freguesia</h2>
+<p>Three institutions handle most of what a resident needs, and each one runs on the counter language of this session. The <span class="pt">CTT</span> is the post office, and its counters also take utility payments, sell stamps and hold parcels for collection. The <span class="pt">Loja do Cidadão</span> is a one-stop government building where the tax office, social security, the health service and the identity card desk sit side by side, so a single visit can settle several errands. The <span class="pt">Junta de Freguesia</span> is the parish office, the smallest unit of local government, and it is where you ask for an <span class="pt">atestado de residência</span> <span class="gloss">a certificate proving where you live</span>. All three run on the <span class="pt">senha</span>: take a ticket from the machine by the door, watch the number board, and go to the counter it names.</p>
+
+<div class="ex">
+  <p><span class="pt">— Bom dia. Queria tirar um atestado de residência, se faz favor.</span><br>
+  <span class="pt">— Bom dia. Já tem a senha? Faça favor de se sentar e espere pela sua vez.</span><br>
+  <span class="pt">— Já tenho, obrigada. É o número quarenta e dois.</span><br>
+  <span class="pt">— Com certeza. Podia mostrar o cartão de cidadão e um comprovativo de morada?</span><br>
+  <span class="pt">— Aqui tem. Tenho de pagar alguma coisa?</span><br>
+  <span class="pt">— São cinco euros. Preencha este formulário e assine em baixo, por favor.</span></p>
+  <span class="gloss">Good morning. I would like to get a certificate of residence, please. Good morning. Do you have a ticket already? Please take a seat and wait your turn. I have one, thank you. It is number forty-two. Of course. Could you show your citizen card and proof of address? Here you are. Do I have to pay anything? That is five euros. Fill in this form and sign at the bottom, please.</span>
+</div>
+
+<div class="card">
+  <h3>Every request in that exchange came from this session</h3>
+  <p><span class="pt">Queria</span> states a wish instead of demanding. <span class="pt">Podia mostrar</span> is the conditional, the softest rung in the table above. <span class="pt">Faça favor</span>, <span class="pt">espere</span>, <span class="pt">preencha</span> and <span class="pt">assine</span> are formal commands in the third person. Not one speaker says <span class="pt">você</span> or <span class="pt">o senhor</span>, because the third person verb carries the polite meaning on its own.</p>
+</div>
+
 <div class="tools-note">
   <h3>Which tools drill this session</h3>
-  <p>Existing tools that support this session: <span class="pt">situational-phrases</span> for the counter dialogues at the post office and bank, and <span class="pt">verb-trainer</span> with <span class="pt">conjugation-guide</span> to keep the formal command forms sharp.</p>
-  <p>One tool is missing. This session needs a dedicated formal-register drill that does not yet exist. See the flag in the summary below. Do not expect a register tool in the toolkit until it is built in its own chat.</p>
+  <p>Existing tools that support this session: <a href="../tools/situational-phrases/">situational-phrases</a> for the counter dialogues at the post office and bank, and <a href="../tools/verb-trainer/">verb-trainer</a> with <a href="../tools/conjugation-guide/">conjugation-guide</a> to keep the formal command forms sharp.</p>
+  <p>One tool is missing. This session needs a dedicated formal-register drill that does not yet exist, so do not expect one in the toolkit until it is built in its own chat.</p>
 </div>
 
 <h2>Self-check</h2>
@@ -570,28 +628,28 @@
 <div class="quiz-item">
 <ol class="q">
   <li>You are at a counter speaking to a clerk you do not know. Fill the gap with the polite third person, no pronoun: "______ assinar aqui, por favor?" (poder)
-    <details class="answer"><summary>Answer</summary><p><span class="pt">Pode assinar aqui, por favor?</span> The third person verb carries the polite "you". <span class="pt">Podia</span> is also correct and a touch softer.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p><span class="pt">Pode assinar aqui, por favor?</span> The third person verb carries the polite "you". <span class="pt">Podia</span> is also correct and a touch softer.</p></div>
   </li>
   <li>True or false: in Portugal, <span class="pt">você</span> is the normal polite way to address a stranger you respect.
-    <details class="answer"><summary>Answer</summary><p>False. In Portugal <span class="pt">você</span> signals distance, not respect. Use <span class="pt">o senhor</span> or <span class="pt">a senhora</span>, or drop the pronoun and use the third person verb.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p>False. In Portugal <span class="pt">você</span> signals distance, not respect. Use <span class="pt">o senhor</span> or <span class="pt">a senhora</span>, or drop the pronoun and use the third person verb.</p></div>
   </li>
   <li>Choose the European Portuguese word: to withdraw cash is <span class="pt">levantar dinheiro</span> or <span class="brz">sacar</span>?
-    <details class="answer"><summary>Answer</summary><p><span class="pt">Levantar dinheiro.</span> <span class="brz">Sacar</span> is the Brazilian choice.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p><span class="pt">Levantar dinheiro.</span> <span class="brz">Sacar</span> is the Brazilian choice.</p></div>
   </li>
   <li>Fix the register error in this letter close for a Portugal letter: "<span class="brz">Atenciosamente, Att.</span>"
-    <details class="answer"><summary>Answer</summary><p>Use <span class="pt">Com os melhores cumprimentos,</span> or <span class="pt">Atentamente,</span>. <span class="brz">Atenciosamente</span> and <span class="brz">Att.</span> read as Brazilian.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p>Use <span class="pt">Com os melhores cumprimentos,</span> or <span class="pt">Atentamente,</span>. <span class="brz">Atenciosamente</span> and <span class="brz">Att.</span> read as Brazilian.</p></div>
   </li>
   <li>A senior colleague says <span class="pt">podemos tratar-nos por tu</span>. What do you do?
-    <details class="answer"><summary>Answer</summary><p>Accept and switch to <span class="pt">tu</span> in your next sentence. Staying on <span class="pt">o senhor</span> would refuse the warmer relationship they are offering.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p>Accept and switch to <span class="pt">tu</span> in your next sentence. Staying on <span class="pt">o senhor</span> would refuse the warmer relationship they are offering.</p></div>
   </li>
   <li>A clerk hands you a form and says <span class="pt">faça favor</span>. You thank them. Give the formal "do not mention it".
-    <details class="answer"><summary>Answer</summary><p><span class="pt">Não tem de quê.</span> The informal version, to a friend, would be <span class="pt">não tens de quê</span>. <span class="pt">De nada</span> also works in any register.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p><span class="pt">Não tem de quê.</span> The informal version, to a friend, would be <span class="pt">não tens de quê</span>. <span class="pt">De nada</span> also works in any register.</p></div>
   </li>
   <li>Applied. A form asks for your <span class="pt">morada</span> and <span class="pt">código postal</span>. What is each, and what shape does the postal code take in Portugal?
-    <details class="answer"><summary>Answer</summary><p><span class="pt">Morada</span> is your home address; <span class="pt">código postal</span> is the postal code, written as four digits, a hyphen, then three digits, for example <span class="pt">1250-142</span>. The Brazilian words would be <span class="brz">endereço</span> and <span class="brz">CEP</span>.</p></details>
+    <details class="answer"><summary>Answer</summary></details><div class="key"><p><span class="pt">Morada</span> is your home address; <span class="pt">código postal</span> is the postal code, written as four digits, a hyphen, then three digits, for example <span class="pt">1250-142</span>. The Brazilian words would be <span class="brz">endereço</span> and <span class="brz">CEP</span>.</p></div>
   </li>
   <li>Applied. Write a 25 to 35 word formal note to a company asking them to send you a copy of your contract. Use a correct opening and close.
-    <details class="answer"><summary>Answer (a model, yours can differ)</summary><p><span class="pt">Caro Senhor Costa, Venho por este meio solicitar uma cópia do meu contrato de trabalho. Agradeço o envio por correio registado para a minha morada. Com os melhores cumprimentos, [nome].</span> <span class="gloss">That is 31 words in the body, inside the range. Note the formal opening, the <span class="pt">venho por este meio</span> frame, and the standard close.</span></p></details>
+    <details class="answer"><summary>Answer (a model, yours can differ)</summary></details><div class="key"><p><span class="pt">Caro Senhor Costa, Venho por este meio solicitar uma cópia do meu contrato de trabalho. Agradeço o envio por correio registado para a minha morada. Com os melhores cumprimentos, [nome].</span> <span class="gloss">That is 30 words counting the opening and the close, inside the range. Note the formal opening, the <span class="pt">venho por este meio</span> frame, and the standard close.</span></p></div>
   </li>
 </ol>
 </div>
@@ -604,33 +662,6 @@
 </div>
 <div class="print-footer">European Portuguese &middot; Session 22 / 24 &middot; Work, services, post office and bank, formal register</div>
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

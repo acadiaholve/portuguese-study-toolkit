@@ -5,6 +5,17 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 22: conform and accuracy pass, print script retired
+- Eight answer keys moved out of their reveals to sibling `div.key` elements; the retired `beforeprint` script removed.
+- Self-check page break repaired: `page-break-inside: avoid` moved off the single `.quiz-item` wrapper, which is taller than a page, onto each question, so the list flows across the break instead of skipping the rest of the page.
+- Six BR pills dropped from forms that are not Brazilian: `o salário`, `o pacote`, `retirar`, `conta`, `Abraço`, `Beijinhos`. Both reference-table column headers widened to "Brazilian contrast or note".
+- Cultural note added: the CTT, the Loja do Cidadão and the Junta de Freguesia, with a counter dialogue built entirely from this session's softeners and formal commands.
+- Two wrong word counts corrected, both now counting the whole letter: the worked mini-letter is 62 words, the model answer is 30.
+- Accuracy repairs: the broken sentence in the escape-hatch card, four `-ão` pronunciation hints given the nasal the guide uses elsewhere, the legend hint aligned with the table, the missing article on the `correio registado` hint.
+- Three practice tools linked; a dangling cross-reference to a summary that does not exist removed.
+- Checklist A: `.brz` text to navy keeping its amber border, focus states at 2px offset, one prose `grey` to `gray`, the `.gloss` rule reaching the seven glosses outside `.ex`.
+- Verified by printing with every reveal closed.
+
 ### Session 21: conform and accuracy pass, print script retired
 
 - Ten answer keys moved out of their reveals to become sibling elements, and the retired beforeprint script removed. Verified by printing with every reveal closed.
