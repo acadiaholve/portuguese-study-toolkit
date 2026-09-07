@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-06
 
+### Tools: grey variable rename
+
+- Retired `--grey` in favor of `--muted`, per ruling 4. Completes the rename begun in the guides at `b0ad3fb`.
+- 66 tokens across 7 tool files. Scoped to `tools/` so that `CHANGELOG.md`, which records the rename, is not itself rewritten.
+- No declaration merged: no file defined both names, verified before the run.
+- Four values now sit behind `--muted` by design. The single value decision is the next step 5 item.
+
 ### Tools: teal variable rename
 
 - Retired `--bright` and `--bright-teal` in favor of `--teal-bright`, per ruling 4 option A.

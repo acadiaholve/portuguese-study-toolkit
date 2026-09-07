@@ -7,7 +7,7 @@
 <style>
   :root{
     --navy:#0F1C2E;--teal-deep:#006060;--teal-bright:#00B4B4;--amber:#B4640A;
-    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--grey:#6C7782;--line:#DBD3C4;
+    --cream:#F6F2E9;--paper:#FBF9F4;--ink:#1B2733;--muted:#6C7782;--line:#DBD3C4;
     --good:#1E7A52;--good-bg:#E4F1EA;--radius:14px;
   }
   *{box-sizing:border-box}
@@ -22,7 +22,7 @@
   header{margin-bottom:20px}
   .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
   h1{font-family:"Space Grotesk","Lexend Deca",sans-serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--navy);margin:0;letter-spacing:-.01em}
-  .sub{color:var(--grey);font-size:15px;margin:6px 0 0}
+  .sub{color:var(--muted);font-size:15px;margin:6px 0 0}
 
   /* tabs */
   .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
@@ -41,7 +41,7 @@
   .card h2 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-left:8px;vertical-align:middle}
   .card p{margin:0 0 12px}
   .card p:last-child{margin-bottom:0}
-  .lead{color:var(--grey);font-size:15px;margin:0 0 16px}
+  .lead{color:var(--muted);font-size:15px;margin:0 0 16px}
 
   .rulebox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal-bright);border-radius:0 12px 12px 0;padding:13px 16px;margin:0 0 14px;font-size:16px}
   .rulebox b{color:var(--teal-deep)}
@@ -58,7 +58,7 @@
   .pron-col{font-style:italic;color:var(--teal-deep);font-size:14px}
   .stem{color:var(--ink)}
   .end{color:var(--amber);font-weight:700}
-  .pn{color:var(--grey);font-weight:600}
+  .pn{color:var(--muted);font-weight:600}
 
   /* irregular reveal */
   .irreg{margin-bottom:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
@@ -68,9 +68,9 @@
   }
   .irreg > button:hover{background:#F0EBDE}
   .irreg .inf{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:var(--navy)}
-  .irreg .gl{color:var(--grey);font-size:15px;font-style:italic}
+  .irreg .gl{color:var(--muted);font-size:15px;font-style:italic}
   .irreg .why{margin-left:auto;font-size:12.5px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-  .irreg .chev{margin-left:8px;color:var(--grey);transition:transform .18s ease;font-size:14px}
+  .irreg .chev{margin-left:8px;color:var(--muted);transition:transform .18s ease;font-size:14px}
   .irreg.open .chev{transform:rotate(90deg)}
   .irreg .body{display:none;padding:6px 18px 12px}
   .irreg.open .body{display:block}
@@ -82,7 +82,7 @@
   .cta{margin-top:8px;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:16px;padding:13px 18px;cursor:pointer;text-decoration:none;display:inline-block}
   .cta:hover{background:#16273c}
 
-  .footdoc{margin-top:18px;text-align:center;color:var(--grey);font-size:12px}
+  .footdoc{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
   .footdoc a{color:var(--teal-deep)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   @media (max-width:480px){ th,td{padding:7px 8px;font-size:14px} .pron-col{display:none} }
