@@ -10,7 +10,7 @@
 <style>
 :root{
   --navy:#0F1C2E;
-  --teal-deep:#006060;
+  --teal:#006060;
   --amber:#C85200;
   --cream:#F6F2E9;
   --paper:#FBF9F4;
@@ -22,7 +22,7 @@
 html{scroll-behavior:smooth}
 /* Checklist A item 12. Visible keyboard focus on every link and every reveal. */
 a:focus-visible,summary:focus-visible{
-  outline:2px solid var(--teal-deep);outline-offset:2px;border-radius:4px;
+  outline:2px solid var(--teal);outline-offset:2px;border-radius:4px;
 }
 body{
   font-family:"Lexend Deca",sans-serif;
@@ -38,7 +38,7 @@ body{
 header{
   background:#fff;
   padding:40px 22px 22px;
-  border-bottom:3px solid var(--teal-deep);
+  border-bottom:3px solid var(--teal);
 }
 .header-inner{max-width:860px;margin:0 auto}
 .eyebrow{
@@ -55,7 +55,7 @@ header{
   margin-bottom:14px;
 }
 .eyebrow .count{color:var(--ink)}
-.eyebrow .count .tot{color:var(--teal-deep)}
+.eyebrow .count .tot{color:var(--teal)}
 .eyebrow .divider{
   display:inline-block;
   width:1px;height:14px;
@@ -85,13 +85,13 @@ section{margin-top:46px}
   letter-spacing:.1em;
   text-transform:uppercase;
   font-size:.74rem;
-  color:var(--teal-deep);
+  color:var(--teal);
   display:flex;
   align-items:center;
   gap:10px;
   margin-bottom:6px;
 }
-.kicker .num{color:var(--teal-deep)}
+.kicker .num{color:var(--teal)}
 h2{
   font-family:"Space Grotesk",sans-serif;
   font-weight:700;
@@ -100,14 +100,14 @@ h2{
   letter-spacing:-.01em;
   margin-bottom:16px;
   padding-bottom:12px;
-  border-bottom:2px solid var(--teal-deep);
+  border-bottom:2px solid var(--teal);
   page-break-after:avoid;
 }
 h3{
   font-family:"Space Grotesk",sans-serif;
   font-weight:600;
   font-size:1.1rem;
-  color:var(--teal-deep);
+  color:var(--teal);
   margin:26px 0 8px;
   page-break-after:avoid;
 }
@@ -129,11 +129,11 @@ p{margin-bottom:13px}
   flex:0 0 auto;
   width:20px;height:20px;border-radius:5px;margin-top:2px;
 }
-.sw-teal{background:var(--teal-deep);border:2px solid var(--teal-deep)}
+.sw-teal{background:var(--teal);border:2px solid var(--teal)}
 .sw-amber{background:var(--amber);border:2px dashed var(--amber)}
 .sw-navy{background:var(--navy);border:2px dotted var(--navy)}
 .sw-grey{background:#fff;border:2px solid var(--muted)}
-.lg-teal{color:var(--teal-deep);font-weight:600}
+.lg-teal{color:var(--teal);font-weight:600}
 .lg-navy{color:var(--navy);font-weight:700}
 .lg-grey{color:var(--muted);font-style:italic}
 
@@ -141,7 +141,7 @@ p{margin-bottom:13px}
 .card{
   background:transparent;
   border:1px solid var(--line);
-  border-left:4px solid var(--teal-deep);
+  border-left:4px solid var(--teal);
   border-radius:10px;
   padding:18px 22px;
   margin:16px 0;
@@ -165,12 +165,12 @@ p{margin-bottom:13px}
 .ex .en{display:block;color:var(--muted);font-size:.92rem}
 .ex .why{
   display:block;margin-top:4px;
-  font-size:.84rem;color:var(--teal-deep);
+  font-size:.84rem;color:var(--teal);
 }
 
 /* Tables: transparent, navy text, 2px teal bottom border on header */
 .ref-hint{
-  font-size:.82rem;color:var(--teal-deep);font-style:italic;
+  font-size:.82rem;color:var(--teal);font-style:italic;
   margin:18px 0 4px;
 }
 .ref-hint::before{content:"\1F5A8  ";font-style:normal}
@@ -179,7 +179,7 @@ table{width:100%;border-collapse:collapse;background:transparent;font-size:.92re
 caption{
   caption-side:top;text-align:left;
   font-family:"Space Grotesk",sans-serif;font-weight:600;
-  font-size:.88rem;color:var(--teal-deep);
+  font-size:.88rem;color:var(--teal);
   padding:0 0 8px;
 }
 th{
@@ -187,7 +187,7 @@ th{
   font-family:"Space Grotesk",sans-serif;font-weight:600;
   text-align:left;padding:9px 12px 8px;
   font-size:.82rem;letter-spacing:.02em;
-  border-bottom:2px solid var(--teal-deep);
+  border-bottom:2px solid var(--teal);
 }
 td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
 td.pt{font-weight:600;color:var(--navy);white-space:nowrap}
@@ -210,7 +210,7 @@ tr{page-break-inside:avoid}
   padding:12px 16px;margin:14px 0;
   page-break-inside:avoid;
 }
-.note strong{color:var(--teal-deep)}
+.note strong{color:var(--teal)}
 
 /* Self-check */
 .quiz-item{
@@ -221,11 +221,11 @@ tr{page-break-inside:avoid}
 .quiz-item .q{font-weight:500}
 .quiz-item .qn{
   font-family:"Space Grotesk",sans-serif;
-  color:var(--teal-deep);font-weight:600;margin-right:8px;
+  color:var(--teal);font-weight:600;margin-right:8px;
 }
 details.answer{
   margin-top:6px;
-  border:1px solid var(--line);border-left:4px solid var(--teal-deep);
+  border:1px solid var(--line);border-left:4px solid var(--teal);
   border-radius:10px;padding:2px 18px;
   page-break-inside:avoid;
 }
@@ -236,7 +236,7 @@ details.answer[open]{
   border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;
 }
 div.key{
-  border:1px solid var(--line);border-left:4px solid var(--teal-deep);
+  border:1px solid var(--line);border-left:4px solid var(--teal);
   border-top:none;border-radius:0 0 10px 10px;
   padding:0 18px 14px;margin:0 0 9px;font-size:.93rem;
   page-break-inside:avoid;
@@ -246,30 +246,30 @@ details.answer[open] + div.key{display:block}
 details.answer summary{
   cursor:pointer;
   font-family:"Space Grotesk",sans-serif;font-weight:600;
-  color:var(--teal-deep);padding:12px 0;list-style:none;
+  color:var(--teal);padding:12px 0;list-style:none;
 }
 details.answer summary::-webkit-details-marker{display:none}
-details.answer summary::before{content:"\25B8  ";color:var(--teal-deep)}
+details.answer summary::before{content:"\25B8  ";color:var(--teal)}
 details.answer[open] summary::before{content:"\25BE  "}
 .pt-block{margin-bottom:8px}
-.pt-block .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep)}
+.pt-block .pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
 .en-block{font-size:.93rem;color:var(--muted)}
-.ak-pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep)}
+.ak-pt{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal)}
 
 /* Tools note: transparent, teal left edge, teal heading */
 .tools-note{
-  border:1px solid var(--line);border-left:4px solid var(--teal-deep);
+  border:1px solid var(--line);border-left:4px solid var(--teal);
   border-radius:10px;padding:18px 22px;margin-top:20px;
   page-break-inside:avoid;
 }
-.tools-note h3{margin-top:0;color:var(--teal-deep)}
+.tools-note h3{margin-top:0;color:var(--teal)}
 .tools-note .tool-name{
-  font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal-deep);
+  font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal);
 }
 .tools-note .gap{
   margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem;
 }
-.tools-note .gap strong{color:var(--teal-deep)}
+.tools-note .gap strong{color:var(--teal)}
 
 footer.foot{
   margin-top:42px;padding-top:20px;
@@ -291,7 +291,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
 @media print{
   body{font-size:10.5pt;line-height:1.5;color:#000}
   .wrap{padding:0 0 10mm}
-  header{padding:0 0 8px;border-bottom:2px solid var(--teal-deep)}
+  header{padding:0 0 8px;border-bottom:2px solid var(--teal)}
   header h1{font-size:15pt}
   header p.sub{font-size:9.5pt}
   section{margin-top:16px}
@@ -305,7 +305,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
   details.answer{display:none}
   section details.answer + div.key{
     display:block;
-    border:1px solid var(--line);border-left:3px solid var(--teal-deep);
+    border:1px solid var(--line);border-left:3px solid var(--teal);
     border-radius:10px;margin:6px 0 10px;padding:8px 12px;
   }
   .ref-hint{display:none}
@@ -357,7 +357,7 @@ footer.foot .credit{color:var(--navy);font-weight:600}
 
     <div class="note"><strong>Carry this from Session 7:</strong> de + o = do, de + a = da, em + o = no, em + a = na. You will use these in nearly every sentence below. If a phrase ends in de, the next article contracts with it.</div>
 
-    <div class="note"><strong>How to hear any word:</strong> search the word together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--teal-deep)">Wiktionary Portuguese pronunciation appendix</a>.</div>
+    <div class="note"><strong>How to hear any word:</strong> search the word together with "European Portuguese pronunciation". Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" style="color:var(--teal)">Wiktionary Portuguese pronunciation appendix</a>.</div>
   </section>
 
   <!-- GRAMMAR 1: HÁ -->

@@ -5,6 +5,12 @@ newest at the top.
 
 ## 2026-09-06
 
+### Guides: teal variable rename and gloss scope promotion
+- Renamed `--teal-deep` to `--teal` in Sessions 12 and 13. Both named `#006060`, which the other 22 guides already call `--teal`. Value-neutral, 50 tokens.
+- Promoted `.ex .gloss` to a bare `.gloss` rule in Sessions 11, 18, 19 and 20, so the gloss identity declarations apply to every gloss rather than only those inside an example block.
+- Removed one inline `style` workaround on a gloss element in Session 20, now redundant.
+- Session 22 left unchanged: its `.ex .gloss` declares `display: block` only, which is contextual layout rather than scoped identity.
+
 ### Landing page: checklist D
 - First pass on `index.html` since the initial build.
 - Focus: added the note-block link, which had no focus style, and set the outline to 2px to match the guides.

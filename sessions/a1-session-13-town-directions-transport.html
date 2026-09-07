@@ -10,7 +10,7 @@
 <style>
   :root {
     --navy: #0F1C2E;
-    --teal-deep: #006060;
+    --teal: #006060;
     --amber: #C85200;
     --cream: #F6F2E9;
     --paper: #FBF9F4;
@@ -37,7 +37,7 @@
   /* ---------- Header: white, navy text, teal bottom rule ---------- */
   header.top {
     background: var(--paper);
-    border-bottom: 3px solid var(--teal-deep);
+    border-bottom: 3px solid var(--teal);
     padding: 40px 0 30px;
   }
   .eyebrow {
@@ -52,7 +52,7 @@
     color: var(--navy);
     margin: 0 0 16px;
   }
-  .eyebrow .count-total { color: var(--teal-deep); }
+  .eyebrow .count-total { color: var(--teal); }
   .eyebrow .divider {
     display: inline-block;
     width: 0;
@@ -83,7 +83,7 @@
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--teal-deep);
+    color: var(--teal);
     margin: 0 0 6px;
   }
   h2 {
@@ -98,7 +98,7 @@
     font-family: "Space Grotesk", sans-serif;
     font-weight: 600;
     font-size: 1.08rem;
-    color: var(--teal-deep);
+    color: var(--teal);
     margin: 24px 0 9px;
   }
   p { margin: 0 0 13px; }
@@ -107,7 +107,7 @@
   .card {
     background: transparent;
     border: 1px solid var(--line);
-    border-left: 4px solid var(--teal-deep);
+    border-left: 4px solid var(--teal);
     border-radius: 0 10px 10px 0;
     padding: 20px 24px;
     margin: 0 0 18px;
@@ -115,7 +115,7 @@
   .card.amber { border-left-color: var(--amber); }
 
   /* ---------- Color words and pills ---------- */
-  .pt { color: var(--teal-deep); font-weight: 500; }
+  .pt { color: var(--teal); font-weight: 500; }
   .emph { color: var(--navy); font-weight: 600; }
   .hint { color: var(--muted); font-style: italic; }
 
@@ -152,7 +152,7 @@
     letter-spacing: 0.02em;
     text-align: left;
     padding: 9px 13px;
-    border-bottom: 2px solid var(--teal-deep);
+    border-bottom: 2px solid var(--teal);
   }
   tbody td {
     padding: 9px 13px;
@@ -162,11 +162,11 @@
 
   /* ---------- Example rows ---------- */
   .ex {
-    border-left: 3px solid var(--teal-deep);
+    border-left: 3px solid var(--teal);
     padding: 8px 0 8px 16px;
     margin: 0 0 11px;
   }
-  .ex .ex-pt { color: var(--teal-deep); font-weight: 500; }
+  .ex .ex-pt { color: var(--teal); font-weight: 500; }
   .ex .ex-en { color: var(--muted); font-size: 0.92rem; }
 
   /* ---------- Callout (amber left edge, transparent) ---------- */
@@ -177,9 +177,9 @@
     padding: 13px 18px;
     margin: 0 0 18px;
   }
-  .callout strong { color: var(--teal-deep); font-weight: 600; }
-  .callout.teal { border-left-color: var(--teal-deep); }
-  .callout.teal strong { color: var(--teal-deep); }
+  .callout strong { color: var(--teal); font-weight: 600; }
+  .callout.teal { border-left-color: var(--teal); }
+  .callout.teal strong { color: var(--teal); }
 
   /* ---------- Legend ---------- */
   .legend {
@@ -198,7 +198,7 @@
     margin-top: 1px;
     background: transparent;
   }
-  .sw-teal { border: 2px solid var(--teal-deep); }
+  .sw-teal { border: 2px solid var(--teal); }
   .sw-amber { border: 2px dashed var(--amber); }
   .sw-navy { border: 2px dotted var(--navy); }
   .sw-grey { border: 2px solid var(--muted); }
@@ -225,12 +225,12 @@
     cursor: pointer;
     font-family: "Space Grotesk", sans-serif;
     font-weight: 600;
-    color: var(--teal-deep);
+    color: var(--teal);
     padding: 9px 18px;
     list-style: none;
   }
   details.answer summary::-webkit-details-marker { display: none; }
-  details.answer summary::before { content: "\25B8  "; color: var(--teal-deep); }
+  details.answer summary::before { content: "\25B8  "; color: var(--teal); }
   details.answer[open] summary::before { content: "\25BE  "; }
   details.answer + div.key { display: none; }
   details.answer[open] + div.key {
@@ -244,7 +244,7 @@
   /* Checklist A item 12. Visible keyboard focus on every link and every reveal. */
   a:focus-visible,
   details.answer > summary:focus-visible {
-    outline: 2px solid var(--teal-deep);
+    outline: 2px solid var(--teal);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -252,12 +252,12 @@
   /* ---------- Tools note (transparent, teal left edge) ---------- */
   .tools-note {
     border: 1px solid var(--line);
-    border-left: 4px solid var(--teal-deep);
+    border-left: 4px solid var(--teal);
     border-radius: 0 10px 10px 0;
     padding: 18px 22px;
     margin: 8px 0 0;
   }
-  .tools-note h3 { color: var(--teal-deep); margin: 0 0 8px; }
+  .tools-note h3 { color: var(--teal); margin: 0 0 8px; }
   .tools-note code {
     font-family: "Space Grotesk", monospace;
     color: var(--navy);
