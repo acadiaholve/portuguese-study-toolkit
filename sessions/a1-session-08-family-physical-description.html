@@ -200,7 +200,18 @@
     header p.lede { font-size: 10.5pt; margin-top: 8px; }
     section { padding: 14px 0; }
     h2, h3 { page-break-after: avoid; }
-    .card, .quiz-item, .tools-note, .legend, .ex { page-break-inside: avoid; }
+    /* .quiz-item is gone: this guide contains none, so the selector was inert.
+       Nothing wraps a question and its answer here, so the pair is bound below
+       on the two halves themselves rather than on a box holding all nine, which
+       is the Session 22 failure. */
+    /* Containers do NOT carry page-break-inside: avoid. A box taller than the
+       space left on the page is moved down whole and the rest of the page goes
+       blank, which is the Session 22 mechanism on the teaching cards instead of
+       the self-check. Measured 6 September on Sessions 08, 09 and 13. The avoid
+       stays on the units that are reliably shorter than a page, and orphans and
+       widows stop a container that now breaks from stranding a line or two. */
+    body { orphans: 3; widows: 3; }
+    .legend { page-break-inside: avoid; }
     tr { page-break-inside: avoid; }
     thead { display: table-header-group; }
     table { min-width: 0; }
@@ -208,10 +219,13 @@
        toggle label is hidden. The script at the end of the body opens every reveal,
        which is the only way a closed reveal can be opened for print. */
     details.answer summary .reveal { display: none; }
-    details.answer + .ans { display: block; padding: 6px 12px 10px; }
-    details.answer { border-bottom: none; border-radius: 9px 9px 0 0; }
+    details.answer + .ans { display: block; padding: 6px 12px 10px; page-break-inside: avoid; }
+    details.answer { border-bottom: none; border-radius: 9px 9px 0 0; page-break-inside: avoid; page-break-after: avoid; }
     .ref-hint { display: none; }
-    .ref-section { page-break-before: always; }
+    /* The reference tables no longer force a fresh page. page-break-before:
+       always cost a part-blank page before each one, three or four per guide,
+       and the tables flow safely because tr already carries the avoid. A table
+       may now span a break. Measured 6 September. */
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
        oversight. A position:fixed footer anchors to the page AREA, which is what an

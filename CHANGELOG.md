@@ -5,6 +5,11 @@ newest at the top.
 
 ## 2026-09-06
 
+### Tools: settle --muted at #4A5A66
+Six tool files moved to a single value: five from #6C7782 and verb-trainer/index.html from #7A8794.
+Accessibility repair rather than a consistency tidy. Every tool body is light, and both retired values fell under the 4.5:1 body-text threshold across 68 of 69 uses, which are color declarations.
+Step 5, item 3.
+
 ### Tools: grey variable rename
 
 - Retired `--grey` in favor of `--muted`, per ruling 4. Completes the rename begun in the guides at `b0ad3fb`.

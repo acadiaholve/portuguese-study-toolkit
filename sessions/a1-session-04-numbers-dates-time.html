@@ -342,10 +342,18 @@
     .check li details.answer { display: none; }
     .check li details.answer + div.key { display: block; }
     h2, h3 { page-break-after: avoid; }
-    .card, .ex, .check, .tools-note, .legend, tr, .line, .quiz-item { page-break-inside: avoid; }
+    /* .check is NOT in this list. It wraps the whole self-check, and an avoid on a
+       box taller than a page makes Chrome abandon the rest of the current page.
+       Measured on Session 22, 6 September. .check li carries the avoid instead, in
+       the screen block above, which keeps each question with its own key and lets
+       the list flow. .quiz-item is also gone: this guide contains none. */
+    .card, .ex, .tools-note, .legend, tr, .line { page-break-inside: avoid; }
     thead { display: table-header-group; }
     /* reference tables each begin a fresh page */
-    .ref-section { page-break-before: always; }
+    /* The reference tables no longer force a fresh page. page-break-before:
+       always cost a part-blank page before each one, three or four per guide,
+       and the tables flow safely because tr already carries the avoid. A table
+       may now span a break. Measured 6 September. */
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an

@@ -302,7 +302,14 @@
     .card, .callout, .legend, .tools-note { padding: 10px 12px; }
     tbody td, thead th { padding: 5px 8px; }
     h2, h3 { page-break-after: avoid; }
-    .card, .quiz-item, .tools-note, .legend { page-break-inside: avoid; }
+    /* Containers do NOT carry page-break-inside: avoid. A box taller than the
+       space left on the page is moved down whole and the rest of the page goes
+       blank, which is the Session 22 mechanism on the teaching cards instead of
+       the self-check. Measured 6 September on Sessions 08, 09 and 13. The avoid
+       stays on the units that are reliably shorter than a page, and orphans and
+       widows stop a container that now breaks from stranding a line or two. */
+    body { orphans: 3; widows: 3; }
+    .quiz-item, .legend { page-break-inside: avoid; }
     tr, .ex { page-break-inside: avoid; }
     thead { display: table-header-group; }
     /* Checklist A item 13. Both selectors name div.key and are led by section, so
@@ -319,7 +326,10 @@
       margin-top: 5px;
       page-break-inside: avoid;
     }
-    .ref-section { page-break-before: always; }
+    /* The reference tables no longer force a fresh page. page-break-before:
+       always cost a part-blank page before each one, three or four per guide,
+       and the tables flow safely because tr already carries the avoid. A table
+       may now span a break. Measured 6 September. */
     .ref-hint { display: none; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
        .print-footer div is kept in the markup so this is a decision rather than an
