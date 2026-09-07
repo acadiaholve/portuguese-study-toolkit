@@ -5,6 +5,26 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 20: conform and accuracy pass, print script retired
+
+- The answer key moved out of its reveal to become a sibling `div.key`. The print
+  selectors name `div.key` and outrank the screen rule. The retired `beforeprint`
+  script was removed, the ninth guide to carry it. Verified by printing with the
+  reveal closed.
+- Five BR pills removed from forms that are not Brazilian: `vou a comer`,
+  `vou a comprar pão`, `talvez`, `na próxima semana` and `ter que`. The legend's own
+  example was one of them and now shows `planejar`. `ter que` is recorded as a
+  register point rather than an error.
+- Section 3 narrowed. The simple future is the written and formal register, kept
+  alive in careful speech in Portugal more than in Brazil.
+- The `amanhã` pronunciation hint was wrong in four places, stressing the middle
+  syllable and dropping the nasal the guide gives every other one. Now `ah-mah-NYANG`.
+- New section 8, `Fica combinado`, on how a plan is proposed, hedged and closed in
+  Portugal, with every plan carried by one of the session's three future forms.
+  `combinar` added to the plan and intention vocabulary.
+- BR pill text to navy keeping its amber border, focus states at 2px/2px, one prose
+  `grey` to `gray`, and six tool links added in the bare directory form.
+
 ### Session 19: conform and accuracy pass, print script retired
 
 - Answer keys moved out of their reveals to become siblings, so all ten print with every reveal closed. Verified by printing.

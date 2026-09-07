@@ -54,6 +54,7 @@
   .lede{color:var(--muted);font-size:1rem;margin:.4rem 0 0;max-width:64ch;}
 
   a{color:var(--teal);}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
 
   /* Cards: transparent, 1px line border, 4px teal left edge. */
   .card{
@@ -75,7 +76,7 @@
 
   /* BR pill: outlined amber, BR prefix via ::before for colorblind safety */
   .brz{
-    display:inline-block;border:1px solid var(--amber);color:var(--amber);
+    display:inline-block;border:1px solid var(--amber);color:var(--navy);
     border-radius:999px;padding:.02em .55em;font-size:.82rem;font-weight:600;
     white-space:nowrap;line-height:1.5;
   }
@@ -130,7 +131,21 @@
     cursor:pointer;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;
     color:var(--navy);padding:10px 0;
   }
-  details.answer[open]{padding-bottom:10px;}
+  details.answer[open]{
+    padding-bottom:0;border-bottom:none;
+    border-bottom-left-radius:0;border-bottom-right-radius:0;
+  }
+  /* Checklist A item 13. The key is a SIBLING of the reveal, never inside it, so a
+     closed reveal cannot hide it from the printer. Screen keeps the old look: the
+     open reveal drops its bottom edge and the key carries the matching sides and
+     bottom, so the two still read as one box. */
+  details.answer + div.key{
+    display:none;
+    border:1px solid var(--line);border-top:none;border-radius:0 0 2px 2px;
+    padding:0 14px 10px;margin:-.7rem 0 .7rem;
+  }
+  details.answer[open] + div.key{display:block;}
+  div.key > p:first-child{margin-top:0;}
   .quiz-item{margin:.55rem 0;}
   ol.quiz{margin:.4rem 0 0;padding-left:1.3rem;}
   ol.quiz li{margin:.5rem 0;}
@@ -160,10 +175,18 @@
     .card,.tools-note,.legend{padding:7px 9px;margin:7pt 0;}
     td,thead th{padding:4px 6px;}
     .ref-hint{display:none;}
-    details.answer{padding:0 9px;}
-    details.answer summary{display:none;}
-    details.answer[open]{padding:6px 9px;}
-    details.answer:not([open]){padding:6px 9px;}
+    details.answer{display:none;}
+    /* Both selectors must BEAT the screen rule that hides the key, not merely match
+       it, and the key selector must name div.key. A shorter selector loses and every
+       unopened answer prints blank. */
+    section details.answer + div.key{
+      display:block;border:1px solid var(--line);border-radius:2px;
+      padding:6px 9px;margin:.7rem 0;
+    }
+    section details.answer + div.key::before{
+      content:"Answer key";display:block;font-weight:700;
+      font-family:"Space Grotesk",system-ui,sans-serif;margin-bottom:4px;
+    }
     .card,.quiz-item,.tools-note,.legend{page-break-inside:avoid;}
     tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
@@ -183,7 +206,6 @@
        paper. */
     footer.pagefoot{display:none;}
   }
-  details.answer{}
 </style>
 </head>
 <body>
@@ -205,9 +227,9 @@
   <h2>How to use this guide</h2>
   <p>Read each grammar point, study the worked examples, then test yourself at the end. The single most
   important habit for this session: in European Portuguese the near future takes <span class="pt">no
-  preposition</span>. You say <span class="pt">vou comer</span>, not <span class="brz">vou a
-  comer</span>. If your first language is Spanish, this is the trap to watch, because Spanish forces the
-  <em>a</em>. Portuguese drops it.</p>
+  preposition</span>. You say <span class="pt">vou comer</span>, not <em>vou a comer</em>, which is
+  wrong in Portugal and in Brazil alike. If your first language is Spanish, this is the trap to watch,
+  because Spanish forces the <em>a</em>. Portuguese drops it.</p>
 
   <div class="legend" role="note" aria-label="What the colors mean">
     <h3>What the colors mean</h3>
@@ -215,12 +237,12 @@
       <li><span class="sw sw-teal" aria-hidden="true"></span>
         <span><span class="pt">Teal text</span> is the Portuguese form to learn and use.</span></li>
       <li><span class="sw sw-amber" aria-hidden="true"></span>
-        <span>An amber pill with a BR tag, like <span class="brz">vou a comer</span>, is a Brazilian or
+        <span>An amber pill with a BR tag, like <span class="brz">planejar</span>, is a Brazilian or
         non-Portugal form. Recognize it, do not use it.</span></li>
       <li><span class="sw sw-navy" aria-hidden="true"></span>
         <span><span class="en">Bold navy</span> marks an emphasized English term.</span></li>
       <li><span class="sw sw-grey" aria-hidden="true"></span>
-        <span><span class="hint">Grey italic</span> is a pronunciation hint for an American English
+        <span><span class="hint">Gray italic</span> is a pronunciation hint for an American English
         ear.</span></li>
     </ul>
   </div>
@@ -248,7 +270,7 @@
   <div class="card amber">
     <h3>Two errors to avoid</h3>
     <p><strong>No <em>a</em>.</strong> Write <span class="pt">vou comprar pão</span>, not
-    <span class="brz">vou a comprar pão</span>. The Portugal form has no preposition between
+    <em>vou a comprar pão</em>. The Portugal form has no preposition between
     <em>ir</em> and the infinitive.</p>
     <p><strong>No <span class="pt">vou ir</span>.</strong> You never use <em>ir</em> as the second verb.
     For <span class="en">I am going to go to Lisbon</span> say <span class="pt">vou a Lisboa</span> with
@@ -260,7 +282,7 @@
   <div class="ex">
     <div><span class="pt">Amanhã vou comprar os bilhetes para o comboio.</span></div>
     <div class="gloss">Tomorrow I am going to buy the tickets for the train.
-    <span class="hint">ah-MAH-nyah voh kohm-PRAR oosh bee-LYEH-tsh</span></div>
+    <span class="hint">ah-mah-NYANG voh kohm-PRAR oosh bee-LYEH-tsh</span></div>
   </div>
   <div class="ex">
     <div><span class="pt">No sábado vamos visitar os meus pais.</span></div>
@@ -320,10 +342,11 @@
 
 <section id="simple-future">
   <h2>3. The simple future: one word, formal and written</h2>
-  <p>This is the form English shows with <span class="en">will</span>. In Portugal it sounds formal, so
-  in speech the near future above is more common. You still must know it, because the CIPLE reading and
-  listening parts draw on notices, news, and official text where the simple future appears. Portugal
-  also uses it in speech more than Brazil does, so do not skip it.</p>
+  <p>This is the form English shows with <span class="en">will</span>. It belongs to writing and to
+  formal registers, so for an everyday plan the near future above is the ordinary choice. You still must
+  know it, because the CIPLE reading and listening parts draw on notices, news, and official text where
+  the simple future appears, and because Portugal keeps it alive in careful speech far more than Brazil
+  does.</p>
 
   <p>Building it is easy. For almost every verb you take the <span class="en">whole infinitive</span>
   and add one ending. The endings are the same for <em>-ar</em>, <em>-er</em>, and <em>-ir</em> verbs.</p>
@@ -373,7 +396,7 @@
   <div class="ex">
     <div><span class="pt">Amanhã farei os trabalhos de casa.</span></div>
     <div class="gloss">Tomorrow I will do the homework.
-    <span class="hint">ah-MAH-nyah fah-RAY oosh trah-BAH-lyoosh</span></div>
+    <span class="hint">ah-mah-NYANG fah-RAY oosh trah-BAH-lyoosh</span></div>
   </div>
   <div class="ex">
     <div><span class="pt">O médico chegará às nove horas.</span></div>
@@ -406,7 +429,7 @@
   <p>When an object pronoun joins a simple-future verb in formal Portugal writing, the pronoun lands in
   the middle of the word: <span class="pt">dir-te-ei a verdade</span> means <span class="en">I will tell
   you the truth</span>. This is called mesoclisis. You will meet it in careful written text, so know
-  what it is. In everyday speech and writing a learner reaches A2 without producing it. When a negative
+  what it is. In everyday speech and writing you will not need to produce it at A2. When a negative
   or another trigger is present the pronoun simply moves to the front and the verb returns to its whole
   form: <span class="pt">não te direi nada</span>, <span class="en">I will not tell you anything</span>.</p>
 </section>
@@ -429,12 +452,13 @@
       <tr><td><span class="pt">ter a intenção de</span></td><td>to have the intention of</td><td><span class="hint">ter ah een-ten-SOWNG duh</span></td><td>followed by infinitive</td></tr>
       <tr><td><span class="pt">pensar em</span></td><td>to be thinking of</td><td><span class="hint">pen-SAR eng</span></td><td>penso em viajar = I am thinking of traveling</td></tr>
       <tr><td><span class="pt">planear</span></td><td>to plan</td><td><span class="hint">plah-nee-AR</span></td><td><span class="brz">planejar</span> is the Brazilian spelling</td></tr>
+      <tr><td><span class="pt">combinar</span></td><td>to arrange, to agree on</td><td><span class="hint">kohm-bee-NAR</span></td><td>combinámos encontrar-nos = we arranged to meet</td></tr>
       <tr><td><span class="pt">gostava de</span></td><td>I would like to</td><td><span class="hint">goosh-TAH-vah duh</span></td><td>softer than quero; very common in Portugal</td></tr>
-      <tr><td><span class="pt">se calhar</span></td><td>maybe, perhaps</td><td><span class="hint">suh kah-LYAR</span></td><td>Portugal favorite; <span class="brz">talvez</span> is also used</td></tr>
+      <tr><td><span class="pt">se calhar</span></td><td>maybe, perhaps</td><td><span class="hint">suh kah-LYAR</span></td><td>Portugal favorite; <span class="pt">talvez</span> is also correct, but it pulls the verb into the subjunctive</td></tr>
       <tr><td><span class="pt">de certeza</span></td><td>definitely, for sure</td><td><span class="hint">duh ser-TEH-zah</span></td><td>marks confidence</td></tr>
-      <tr><td><span class="pt">amanhã</span></td><td>tomorrow</td><td><span class="hint">ah-MAH-nyah</span></td><td></td></tr>
-      <tr><td><span class="pt">depois de amanhã</span></td><td>the day after tomorrow</td><td><span class="hint">duh-POYSH dee ah-MAH-nyah</span></td><td></td></tr>
-      <tr><td><span class="pt">para a semana</span></td><td>next week</td><td><span class="hint">PAH-rah ah suh-MAH-nah</span></td><td>Portugal phrasing; <span class="brz">na próxima semana</span> also fine</td></tr>
+      <tr><td><span class="pt">amanhã</span></td><td>tomorrow</td><td><span class="hint">ah-mah-NYANG</span></td><td></td></tr>
+      <tr><td><span class="pt">depois de amanhã</span></td><td>the day after tomorrow</td><td><span class="hint">duh-POYSH duh ah-mah-NYANG</span></td><td></td></tr>
+      <tr><td><span class="pt">para a semana</span></td><td>next week</td><td><span class="hint">PAH-rah ah suh-MAH-nah</span></td><td>Portugal phrasing; <span class="pt">na próxima semana</span> is also correct, just less idiomatic</td></tr>
       <tr><td><span class="pt">para o ano</span></td><td>next year</td><td><span class="hint">PAH-rah oo AH-noo</span></td><td></td></tr>
       <tr><td><span class="pt">daqui a</span></td><td>in, from now</td><td><span class="hint">dah-KEE ah</span></td><td>daqui a uma hora = in an hour</td></tr>
       <tr><td><span class="pt">logo</span></td><td>later today, soon</td><td><span class="hint">LOH-goo</span></td><td>até logo = see you later</td></tr>
@@ -482,7 +506,8 @@
     </tbody>
   </table>
   <p>Use <span class="pt">ter de</span> freely; it is one of the most common verbs of daily planning.
-  Note the Portugal form is <span class="pt">ter de</span>, not <span class="brz">ter que</span>.
+  You will also hear <em>ter que</em> in Portugal, so it is not a Brazilian import, but
+  <span class="pt">ter de</span> is the standard written form and the one CIPLE expects, so write that.
   Recognize <span class="pt">haver de</span> and <span class="pt">estar para</span> when you read or
   hear them.</p>
 </section>
@@ -501,6 +526,47 @@
     <p class="gloss" style="color:var(--muted);">Next weekend I am going to Lisbon with my family. We are
     going to visit the castle and eat at a traditional restaurant. I would like to ride the tram. Next
     week I go back to work. <em>(33 words, inside the short-task range.)</em></p>
+  </div>
+</section>
+
+<section id="combinado">
+  <h2>8. <span class="pt">Fica combinado</span>: how a plan gets closed</h2>
+  <p>Knowing the three future forms is not the same as knowing how Portugal arranges a plan. A plan is
+  rarely settled in one sentence. Somebody proposes it, somebody leaves it deliberately loose, and one
+  short phrase closes it: <span class="pt">fica combinado</span>, roughly <span class="en">that is
+  settled then</span>. Watch this exchange, where every plan is carried by one of the three forms above.</p>
+
+  <div class="ex">
+    <div><span class="pt">— Vamos tomar um café logo?</span></div>
+    <div class="gloss">Shall we get a coffee later? (near future)</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">— Vou sair do trabalho às cinco, mas o comboio só chega às seis.</span></div>
+    <div class="gloss">I am going to leave work at five, but the train does not get in until six.
+    (near future for the plan, present tense for the timetable)</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">— Não faz mal. Vou esperar no café da esquina.</span></div>
+    <div class="gloss">No problem. I will wait in the cafe on the corner. (near future)</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">— Se calhar vou chegar um pouco atrasado, para ser sincero.</span></div>
+    <div class="gloss">I might turn up a bit late, to be honest. (near future, softened)</div>
+  </div>
+  <div class="ex">
+    <div><span class="pt">— Direi ao João que vamos estar lá por volta das seis e meia. Fica combinado.</span></div>
+    <div class="gloss">I will tell João we will be there around half past six. That is settled then.
+    (simple future, then near future)</div>
+  </div>
+
+  <div class="card">
+    <h3>Three things that exchange teaches</h3>
+    <p><strong><span class="pt">Logo</span> is elastic.</strong> It can mean in five minutes or this
+    evening, and only the rest of the sentence tells you which. If it matters, say the hour.</p>
+    <p><strong><span class="pt">Se calhar</span> is polite, not vague.</strong> Portugal often prefers a
+    hedged plan to a flat promise, so hearing it is not a sign the plan is off.</p>
+    <p><strong><span class="pt">Fica combinado</span> closes it.</strong> Until somebody says that, or
+    <span class="pt">está combinado</span>, the plan is still being proposed.</p>
   </div>
 </section>
 
@@ -540,6 +606,8 @@
 
   <details class="answer">
     <summary>Answer key</summary>
+  </details>
+  <div class="key">
     <p><strong>A.</strong></p>
     <ol class="quiz">
       <li><span class="pt">Amanhã vou estudar para o exame.</span> (Drop the <em>a</em>. The near future
@@ -564,16 +632,21 @@
     <p><strong>D.</strong> A model answer: <span class="pt">Para a semana penso em visitar um museu no
     sábado de manhã.</span> Next week I am thinking of visiting a museum on Saturday morning.
     (11 words.)</p>
-  </details>
+  </div>
 </section>
 
 <div class="tools-note">
   <h3>Which tools drill this session</h3>
-  <p>Use <strong>verb-trainer</strong> and <strong>conjugation-guide</strong> for the simple-future
-  forms and the three irregular stems, and <strong>situational-phrases</strong> for the plan,
-  intention, and obligation vocabulary in real exchanges. <strong>sentence-builder</strong> reinforces
-  the near future with time markers and pronoun placement, <strong>numbers-time-dates</strong> backs
-  the present-tense timetable patterns, and <strong>ciple-reading-writing</strong> covers the short
+  <p>Use <a href="../tools/verb-trainer/"><strong>verb-trainer</strong></a> and
+  <a href="../tools/conjugation-guide/"><strong>conjugation-guide</strong></a> for the simple-future
+  forms and the three irregular stems, and
+  <a href="../tools/situational-phrases/"><strong>situational-phrases</strong></a> for the plan,
+  intention, and obligation vocabulary in real exchanges.
+  <a href="../tools/sentence-builder/"><strong>sentence-builder</strong></a> reinforces
+  the near future with time markers and pronoun placement,
+  <a href="../tools/numbers-time-dates/"><strong>numbers-time-dates</strong></a> backs
+  the present-tense timetable patterns, and
+  <a href="../tools/reading-writing/"><strong>reading-writing</strong></a> covers the short
   writing task on plans. No new tool is required for this session.</p>
 </div>
 
@@ -587,33 +660,6 @@
 <div class="print-footer">European Portuguese &middot; Session 20 / 24 &middot; Near and Simple Future, Expressing Plans</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
