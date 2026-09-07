@@ -5,6 +5,15 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 23: conform and accuracy pass, print script retired
+- Seven answer keys moved out of their reveals to sibling `div.key` elements; the retired `beforeprint` script removed.
+- Two BR pills dropped from forms that are not Brazilian: `talvez` and `ter que`. The reference column header widened to "Avoid (Brazil) or note", and `ter que` narrowed from nationality to register.
+- Cultural note added as Part five, `O dia do exame`: an exam-centre exchange in which every verb addressed to the candidate is third person singular, using three of the guide's own instruction words.
+- `.gloss` unscoped from `.ex`, which had left seven of its uses relying on inline styles; the two workarounds removed.
+- One pronunciation hint corrected: `shkreh-vah oo-mah men-SAH-zhen` to `shKREH-vah oo-mah men-SAH-zheng`, restoring the stress mark and the final nasal.
+- Focus states added at 2px/2px; three practice tools linked, with `ciple-reading-writing` and `ciple-listening` corrected to `reading-writing` and `listening-trainer`.
+- Verified by printing.
+
 ### Session 22: conform and accuracy pass, print script retired
 - Eight answer keys moved out of their reveals to sibling `div.key` elements; the retired `beforeprint` script removed.
 - Self-check page break repaired: `page-break-inside: avoid` moved off the single `.quiz-item` wrapper, which is taller than a page, onto each question, so the list flows across the break instead of skipping the rest of the page.
