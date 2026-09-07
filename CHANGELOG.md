@@ -5,6 +5,24 @@ newest at the top.
 
 ## 2026-09-06
 
+## 2026-09-07 — Session 24: conform and accuracy pass, print script retired
+
+- Converted the single collapsed answer key into eight per-item reveals with sibling
+  keys, so the keys print with every reveal closed and no script runs. Verified by
+  printing.
+- Removed the retired beforeprint script. The guide now carries no script at all.
+- Narrowed the 25% per-component claim: reported as widely stated, noted that CAPLE
+  does not publish it, and directed the reader to confirm with their exam center.
+  Self-check question 1, its key, and the self-scoring sheet updated to match.
+- Corrected the official component name to "Compreensão da Leitura e Produção e
+  Interação Escritas" and the Reading and Writing time to ~75 min.
+- Linked the four practice tools, correcting two folder names that did not exist,
+  and replaced a pointer to a flag that was not in the guide with the gap stated
+  plainly: no tool runs a full timed mock across all three components.
+- Added the cultural note "Depois do exame" on collecting the certificate.
+- Brazilian-form pill text to navy, keeping its amber border; focus states on all
+  links and reveal toggles; one prose spelling token.
+
 ### Session 23: conform and accuracy pass, print script retired
 - Seven answer keys moved out of their reveals to sibling `div.key` elements; the retired `beforeprint` script removed.
 - Two BR pills dropped from forms that are not Brazilian: `talvez` and `ter que`. The reference column header widened to "Avoid (Brazil) or note", and `ter que` narrowed from nationality to register.

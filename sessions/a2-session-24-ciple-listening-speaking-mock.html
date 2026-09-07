@@ -109,6 +109,13 @@
 
   a { color: var(--teal); }
 
+  /* Checklist A item 12. Visible keyboard focus on every link and every reveal toggle. */
+  a:focus-visible,
+  details.answer > summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
   .lead {
     font-size: 1.06rem;
     color: var(--ink);
@@ -132,7 +139,7 @@
   .brz {
     display: inline-block;
     border: 1px solid var(--amber);
-    color: var(--amber);
+    color: var(--navy);
     border-radius: 999px;
     padding: 1px 10px 2px;
     font-size: 0.82rem;
@@ -265,13 +272,14 @@
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: 0;
-    margin: 16px 0;
+    margin: 10px 0 0;
   }
   details.answer > summary {
     cursor: pointer;
-    padding: 12px 16px;
+    padding: 9px 14px;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
+    font-size: 0.94rem;
     color: var(--navy);
     list-style: none;
   }
@@ -281,12 +289,22 @@
     color: var(--teal);
   }
   details.answer[open] > summary::before { content: "\25BE "; }
-  details.answer .answer-body {
-    padding: 0 16px 14px;
-    border-top: 1px solid var(--line);
+
+  /* Checklist A item 13. The answer is the reveal's next SIBLING, never inside it, so
+     nothing has to be opened for print and no script runs. On screen the key appears
+     only while its own reveal is open. In print the reveal is hidden outright and the
+     key prints directly; the print selector carries .quiz-item so it outranks the
+     div.key screen rule that hides it. */
+  div.key {
+    display: none;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 11px 14px 12px;
+    margin: -1px 0 0;
   }
-  details.answer .answer-body ol { margin: 12px 0; padding-left: 22px; }
-  details.answer .answer-body li { margin-bottom: 6px; }
+  details.answer[open] + div.key { display: block; }
+  div.key p { margin: 0; }
 
   /* Tools note */
   .tools-note {
@@ -345,11 +363,15 @@
     thead th, tbody td { padding: 5px 7px; }
     tr, .ex { page-break-inside: avoid; }
     thead { display: table-header-group; }
-    details.answer { page-break-inside: avoid; }
-    details.answer[open] > summary,
-    details.answer > summary { display: none; }
-    details.answer { border: 1px solid var(--line); }
-    details.answer .answer-body { border-top: none; padding-top: 10px; }
+    details.answer { display: none; }
+    .quiz-item div.key {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin: 8px 0 0;
+      padding: 8px 12px;
+    }
+    footer { page-break-before: avoid; break-before: avoid; }
     .ref-hint { display: none; }
     .ref-section { page-break-before: always; }
     a { color: var(--ink); text-decoration: none; }
@@ -401,7 +423,7 @@
         <li><span class="swatch sw-teal"></span><span><span class="pt">teal</span> = the Portuguese form to learn and use.</span></li>
         <li><span class="swatch sw-amber"></span><span><span class="brz">café da manhã</span> = a Brazilian form to recognize but never write on the exam.</span></li>
         <li><span class="swatch sw-navy"></span><span><span class="en-term">bold navy</span> = an emphasized English term.</span></li>
-        <li><span class="swatch sw-grey"></span><span><span class="hint">grey italic</span> = a pronunciation hint for an American English ear.</span></li>
+        <li><span class="swatch sw-grey"></span><span><span class="hint">gray italic</span> = a pronunciation hint for an American English ear.</span></li>
       </ul>
     </div>
   </section>
@@ -418,10 +440,10 @@
       </thead>
       <tbody>
         <tr>
-          <td>Reading and Writing<br><span class="hint">Compreensão da Leitura e Produção Escrita</span></td>
+          <td>Reading and Writing<br><span class="hint">Compreensão da Leitura e Produção e Interação Escritas</span></td>
           <td>Short everyday texts (notices, messages, e-mails, schedules) with comprehension questions, then two writing tasks: one short text of 25 to 35 words, one longer text of 60 to 80 words.</td>
           <td>45%</td>
-          <td>~75 to 90 min</td>
+          <td>~75 min</td>
         </tr>
         <tr>
           <td>Listening<br><span class="hint">Compreensão do Oral</span></td>
@@ -440,8 +462,9 @@
 
     <div class="card amber">
       <h4>The scoring trap that fails prepared people</h4>
-      <p>You pass at <span class="en-term">55% overall</span>, but there is a second rule that traps strong candidates: you must also score <span class="en-term">at least 25% in every single component</span>. There is no cross-component compensation. A high score in one part cannot rescue a low score in another.</p>
-      <p>Worked example: Reading and Writing 100%, Listening 100%, Speaking 24%. That is roughly 74% overall, comfortably above 55%, and it still fails, because Speaking fell below 25%. This is why the weakest skill, not the average, decides the exam. Most candidates find Listening and Speaking hardest, so those are where this session puts its weight.</p>
+      <p>You pass at <span class="en-term">55% overall</span>. Beyond that, exam-preparation sources widely report a second rule that traps strong candidates: that you must also reach <span class="en-term">at least 25% in every single component</span>, with no cross-component compensation, so a high score in one part cannot rescue a low score in another.</p>
+      <p><span class="en-term">Treat this as your working target, and confirm it with your exam center when you register.</span> CAPLE publishes the three component weights and the grade bands, but it does not publish a per-component minimum, and the preparation sources that describe one do not agree on the figure. Preparing as though the rule applies costs you nothing and protects you if it does.</p>
+      <p>Worked example: Reading and Writing 100%, Listening 100%, Speaking 24%. That is roughly 74% overall, comfortably above 55%, and under the reported rule it still fails. Either way the sound conclusion is the same one, which is that the weakest skill and not the average is what you lift. Most candidates find Listening and Speaking hardest, so those are where this session puts its weight.</p>
     </div>
   </section>
 
@@ -592,7 +615,7 @@
     <!-- SELF-SCORING SHEET (ref-section: forced page break in print) -->
     <section class="ref-section">
     <h3>Score yourself against the line</h3>
-    <p>Mark each component as a percentage, then apply both rules: is the overall at or above 55%, and is every single component at or above 25%? If any component is under 25%, that is your exam right now, whatever the average says. The table below is your self-scoring sheet.</p>
+    <p>Mark each component as a percentage, then apply both checks: is the overall at or above 55%, and is every single component at or above 25%? The second is the reported component minimum rather than a published CAPLE rule, so treat it as your working target. A component sitting under 25% is your exam right now, whatever the average says. The table below is your self-scoring sheet.</p>
 
     <p class="ref-hint">Reference table. Print this page on its own for a desk or wall sheet.</p>
     <table class="ref-table">
@@ -600,9 +623,9 @@
         <tr><th>Component</th><th>Your score</th><th>Pass line</th><th>Above 25%?</th></tr>
       </thead>
       <tbody>
-        <tr><td>Reading and Writing (45%)</td><td>_____ %</td><td>Must be 25% or higher on its own</td><td>Yes / No</td></tr>
-        <tr><td>Listening (30%)</td><td>_____ %</td><td>Must be 25% or higher on its own</td><td>Yes / No</td></tr>
-        <tr><td>Speaking (25%)</td><td>_____ %</td><td>Must be 25% or higher on its own</td><td>Yes / No</td></tr>
+        <tr><td>Reading and Writing (45%)</td><td>_____ %</td><td>Target: 25% or higher on its own</td><td>Yes / No</td></tr>
+        <tr><td>Listening (30%)</td><td>_____ %</td><td>Target: 25% or higher on its own</td><td>Yes / No</td></tr>
+        <tr><td>Speaking (25%)</td><td>_____ %</td><td>Target: 25% or higher on its own</td><td>Yes / No</td></tr>
         <tr><td><strong>Overall</strong></td><td>_____ %</td><td>Must be 55% or higher</td><td>n/a</td></tr>
       </tbody>
     </table>
@@ -627,45 +650,45 @@
     <p>Answer these before you look. The applied items matter most, since they rehearse the exact moves the exam asks for.</p>
 
     <div class="quiz-item">
-      <p><span class="quiz-num">1.</span> A candidate scores Reading and Writing 90%, Listening 80%, and Speaking 22%. The overall is well above 55%. Do they pass? Explain in one sentence.</p>
+      <p><span class="quiz-num">1.</span> A candidate scores Reading and Writing 90%, Listening 80%, and Speaking 22%. The overall is well above 55%. What is the risk, and what should they do about it before exam day?</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>Under the 25% component minimum that preparation sources report, Speaking at 22% sinks the whole exam whatever the average says. CAPLE does not publish that rule, so confirm it with your center. Either way the action is the same: lift Speaking before exam day rather than bank on the average.</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">2.</span> The audio plays twice and uses European Portuguese at natural speed. What is the single most important thing to do <em>before</em> the audio starts?</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>Read every question first and underline the target in each one (a time, price, place, number, day, or reason), so your ear knows the single fact to wait for.</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">3.</span> You are speaking with the examiner, a stranger in an official setting. Which form do you choose, and which verb person does it take: <span class="pt">tu</span>, <span class="pt">você</span>, or <span class="pt">o senhor</span> / <span class="pt">a senhora</span>?</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>Choose <span class="pt">você</span> or, more respectfully, <span class="pt">o senhor</span> / <span class="pt">a senhora</span>; never <span class="pt">tu</span>. All of these take the third-person verb, the same form as <span class="pt">ele</span> and <span class="pt">ela</span>.</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">4.</span> Applied. You are given a picture of a market. Say two complete European Portuguese sentences out loud: one locating something in the image, one saying what a person is doing. Use a frame from this guide.</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>Sample answers: <span class="pt">À direita há muita fruta.</span> (On the right there is a lot of fruit.) <span class="pt">Uma senhora está a comprar legumes.</span> (A lady is buying vegetables.) Any pair using the locating and <span class="pt">está a</span> + infinitive frames is correct.</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">5.</span> Applied. In the conversation task, your partner suggests the beach but you would rather go to the cinema. Say one sentence out loud that disagrees gently and offers your alternative.</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>Sample answer: <span class="pt">Não sei... prefiro o cinema. Que tal irmos ver um filme?</span> (I am not sure... I prefer the cinema. How about we go and see a film?)</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">6.</span> Fix the Brazilian forms in this sentence for the exam: <span class="brz">Vou de ônibus tomar café da manhã e depois uso o celular.</span></p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p><span class="pt">Vou de autocarro tomar o pequeno-almoço e depois uso o telemóvel.</span> Three swaps: <span class="brz">ônibus</span> to <span class="pt">autocarro</span>, <span class="brz">café da manhã</span> to <span class="pt">pequeno-almoço</span>, <span class="brz">celular</span> to <span class="pt">telemóvel</span>.</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">7.</span> Applied writing. A friend messages to ask if you can help them move on Saturday. Write a reply of 25 to 35 words that accepts, gives one detail, and signs off. Count your words.</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>Sample answer: <span class="pt">Olá, Pedro! Sim, posso ajudar-te no sábado de manhã. Chego a tua casa por volta das nove horas. Levo a minha carrinha para transportar as caixas. Até sábado! Um abraço, João.</span> (Hi, Pedro! Yes, I can help you on Saturday morning. I will arrive at your place around nine. I will bring my van to carry the boxes. See you Saturday! A hug, João.) That is 31 words, inside the range. Any reply that accepts, adds one detail, and signs off within 25 to 35 words works.</p></div>
     </div>
     <div class="quiz-item">
       <p><span class="quiz-num">8.</span> Reading, true or false. A notice reads: <span class="pt">"A biblioteca está aberta de segunda a sexta, das 9h às 18h. Encerra ao fim de semana."</span> Statement: the library is open on Saturday. True or false, and which words prove it?</p>
+      <details class="answer"><summary>Show answer</summary></details>
+      <div class="key"><p>False. The proof is <span class="pt">"Encerra ao fim de semana"</span> (It closes at the weekend), so the library is shut on Saturday. The opening line lists only <span class="pt">segunda a sexta</span> (Monday to Friday), which confirms it.</p></div>
     </div>
-
-    <details class="answer">
-      <summary>Answer key</summary>
-      <div class="answer-body">
-        <ol>
-          <li>No. They fail, because Speaking at 22% is below the 25% component minimum, and there is no cross-component compensation, so a high average cannot rescue it.</li>
-          <li>Read every question first and underline the target in each one (a time, price, place, number, day, or reason), so your ear knows the single fact to wait for.</li>
-          <li>Choose <span class="pt">você</span> or, more respectfully, <span class="pt">o senhor</span> / <span class="pt">a senhora</span>; never <span class="pt">tu</span>. All of these take the third-person verb, the same form as <span class="pt">ele</span> and <span class="pt">ela</span>.</li>
-          <li>Sample answers: <span class="pt">À direita há muita fruta.</span> (On the right there is a lot of fruit.) <span class="pt">Uma senhora está a comprar legumes.</span> (A lady is buying vegetables.) Any pair using the locating and "está a + infinitive" frames is correct.</li>
-          <li>Sample answer: <span class="pt">Não sei... prefiro ir ao cinema. Que tal o cinema?</span> (I am not sure... I prefer to go to the cinema. How about the cinema?)</li>
-          <li><span class="pt">Vou de autocarro tomar o pequeno-almoço e depois uso o telemóvel.</span> Three swaps: <span class="brz">ônibus</span> to <span class="pt">autocarro</span>, <span class="brz">café da manhã</span> to <span class="pt">pequeno-almoço</span>, <span class="brz">celular</span> to <span class="pt">telemóvel</span>.</li>
-          <li>Sample answer: <span class="pt">Olá, Pedro! Sim, posso ajudar-te no sábado de manhã. Chego a tua casa por volta das nove horas. Levo a minha carrinha para transportar as caixas. Até sábado! Um abraço, João.</span> (Hi, Pedro! Yes, I can help you on Saturday morning. I will arrive at your place around nine. I will bring my van to carry the boxes. See you Saturday! A hug, João.) That is 31 words, inside the range. Any reply that accepts, adds one detail, and signs off within 25 to 35 words works.</li>
-          <li>False. The proof is <span class="pt">"Encerra ao fim de semana"</span> (It closes at the weekend), so the library is shut on Saturday. The opening line lists only <span class="pt">segunda a sexta</span> (Monday to Friday), which confirms it.</li>
-        </ol>
-      </div>
-    </details>
   </section>
 
   <section>
@@ -688,13 +711,60 @@
   </section>
 
   <section>
+    <h2>Depois do exame</h2>
+    <p>The exam is not the last Portuguese the certificate asks of you. It has to be collected, and then handed in, and both counters speak to you in exactly the register this session drills: the third person, addressed to <span class="pt">o senhor</span> or <span class="pt">a senhora</span>. CAPLE publishes the results and sends the certificate to the exam center where you sat the paper, so you collect it in person there, roughly fifteen to twenty working days after the results appear. Take your identity document and your candidate number. The certificate does not expire, and it is the document that goes with the nationality application.</p>
+
+    <div class="card">
+      <h4>Ao balcão do centro de exames</h4>
+      <div class="ex">
+        <div class="pt-line"><span class="pt">— Boa tarde. Venho levantar o meu certificado do CIPLE.</span></div>
+        <div class="en-line">Good afternoon. I have come to collect my CIPLE certificate.</div>
+      </div>
+      <div class="ex">
+        <div class="pt-line"><span class="pt">— Com certeza. Pode dizer-me o seu nome completo, se faz favor?</span></div>
+        <div class="en-line">Certainly. Can you tell me your full name, please?</div>
+      </div>
+      <div class="ex">
+        <div class="pt-line"><span class="pt">— Chamo-me Ana Ferreira. Fiz o exame em novembro.</span></div>
+        <div class="en-line">My name is Ana Ferreira. I sat the exam in November.</div>
+      </div>
+      <div class="ex">
+        <div class="pt-line"><span class="pt">— Obrigada. Tem consigo o documento de identificação e o número de candidato?</span></div>
+        <div class="en-line">Thank you. Do you have your identity document and your candidate number with you?</div>
+      </div>
+      <div class="ex">
+        <div class="pt-line"><span class="pt">— Tenho, sim. Aqui está.</span></div>
+        <div class="en-line">Yes, I do. Here it is.</div>
+      </div>
+      <div class="ex">
+        <div class="pt-line"><span class="pt">— Está aqui o seu certificado. Assine neste papel, se faz favor. Parabéns!</span></div>
+        <div class="en-line">Here is your certificate. Please sign this form. Congratulations!</div>
+      </div>
+      <p class="hint">Every verb the clerk addresses to you is third person singular: <span class="pt">pode</span>, <span class="pt">tem</span>, <span class="pt">assine</span>. That is the same form you use with the examiner, and the same form you will meet at the nationality counter.</p>
+    </div>
+
+    <h3>Words you will meet at the counter</h3>
+    <table>
+      <thead><tr><th>Portuguese</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pt">levantar o certificado</span></td><td>to collect the certificate</td></tr>
+        <tr><td><span class="pt">o número de candidato</span></td><td>the candidate number</td></tr>
+        <tr><td><span class="pt">o documento de identificação</span></td><td>the identity document</td></tr>
+        <tr><td><span class="pt">o comprovativo</span></td><td>the proof of payment or receipt</td></tr>
+        <tr><td><span class="pt">assinar</span></td><td>to sign</td></tr>
+        <tr><td><span class="pt">o pedido de nacionalidade</span></td><td>the nationality application</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
     <h2>You have reached the end of the curriculum</h2>
     <p>That is all twenty-four sessions. You moved from sounds and greetings to a full A2 exam under timing. The exam does not ask you to be fluent. It asks you to be ready: to know the format, to listen at full speed, to hit the word counts, to keep European forms, and to keep every component above the line. Sit a full mock each week until exam day, lift your weakest component first, and walk in knowing exactly what is coming.</p>
   </section>
 
   <div class="tools-note">
     <h4>Practice tools for this session</h4>
-    <p>This session is drilled by <span class="pill">ciple-reading-writing</span> for the reading formats and the two writing tasks under their word counts, <span class="pill">ciple-listening</span> for exam-format listening at natural speed, and <span class="pill">speaking-practice-pack</span> for the interview, picture, and conversation tasks. The <span class="pill">listening-trainer</span> tool supports daily ear training. See the flagged gap below before relying on a single timed-mock tool.</p>
+    <p>This session is drilled by <a class="pill" href="../tools/reading-writing/">reading-writing</a> for the reading formats and the two writing tasks under their word counts, <a class="pill" href="../tools/listening-exam/">listening-exam</a> for exam-format listening at natural speed, and <a class="pill" href="../tools/speaking-practice-pack/">speaking-practice-pack</a> for the interview, picture, and conversation tasks. The <a class="pill" href="../tools/listening-trainer/">listening-trainer</a> tool supports daily ear training. No tool in this toolkit runs a full timed mock across all three components at once, so build your mock from those tools together with an official CAPLE model exam.</p>
   </div>
 
   <footer>
@@ -706,34 +776,6 @@
 
 <div class="print-footer">European Portuguese &middot; Session 24 / 24 &middot; CIPLE listening and speaking, full mock under timing</div>
 
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
