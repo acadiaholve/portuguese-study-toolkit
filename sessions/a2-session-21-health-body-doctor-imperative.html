@@ -110,7 +110,7 @@
     border-radius: 3px;
     padding: 1px 7px;
     font-size: 13px;
-    color: var(--amber);
+    color: var(--navy);
     font-weight: 500;
     line-height: 1.4;
     white-space: nowrap;
@@ -137,7 +137,7 @@
     color: var(--teal);
     margin: 0 0 6px;
   }
-  .card.amber .label { color: var(--amber); }
+  .card.amber .label { color: var(--teal); }
 
   /* Legend */
   .legend {
@@ -241,10 +241,18 @@
     font-family: "Space Grotesk", sans-serif;
     font-weight: 600;
   }
-  details.answer .ans-body {
+  details.answer + div.key {
+    display: none;
     margin-top: 6px;
     font-size: 14.5px;
     color: var(--ink);
+  }
+  details.answer[open] + div.key { display: block; }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
   }
 
   /* Tools note */
@@ -304,9 +312,16 @@
     tr, .ex { page-break-inside: avoid; }
     h2, h3 { page-break-after: avoid; }
     thead { display: table-header-group; }
-    details.answer { open: true; }
-    details.answer[open] summary, details.answer summary { display: none; }
-    details.answer { border-top: none; padding-top: 2px; }
+    /* Checklist A item 13. The reveal is hidden outright on paper and its sibling key
+       is shown directly, so nothing has to be opened and no script runs. Both print
+       selectors carry .quiz-item so they outrank the screen rule that hides the key. */
+    .quiz-item details.answer { display: none; }
+    .quiz-item details.answer + div.key {
+      display: block;
+      margin-top: 6px;
+      border-top: 1px dashed var(--line);
+      padding-top: 6px;
+    }
     .ref-hint { display: none; }
     .ref-section { page-break-before: always; }
     /* Checklist A item 14. The running footer is deliberately OFF in print, and the
@@ -349,7 +364,7 @@
 <div class="wrap">
 
   <!-- HOW TO USE -->
-  <section aria-labeledby="how-to-use">
+  <section aria-labelledby="how-to-use">
     <h2 id="how-to-use"><span class="num">00</span>How to use this session</h2>
     <p class="lead">This session does two jobs at once. It gives you the language to handle a real health situation in Portugal, the kind you may face on the road or on a trip, and it teaches the imperative, the verb form for commands, instructions, and requests. The two fit together because almost everything a pharmacist or doctor says to you is an imperative: <span class="pt">tome este comprimido</span>, <span class="pt">respire fundo</span>, <span class="pt">descanse</span>. Learn to recognize those, and learn to soften your own requests, and a pharmacy visit stops being frightening.</p>
     <p>Work top to bottom. Read each grammar point, study the worked examples, then meet the vocabulary, then test yourself at the end. The answer key is built in. Print the reference sheets if you want them on a desk or wall.</p>
@@ -358,15 +373,15 @@
       <h3>What the colors mean</h3>
       <ul>
         <li><span class="swatch sw-teal" aria-hidden="true"></span><span><span class="pt">Teal</span> is the Portuguese form to learn and use.</span></li>
-        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>An amber pill with a BR tag is a Brazilian form to recognize but not use, for example <span class="brz">a senha</span> for queue ticket.</span></li>
+        <li><span class="swatch sw-amber" aria-hidden="true"></span><span>An amber pill with a BR tag is a Brazilian form to recognize but not use, for example <span class="brz">o pronto-socorro</span> for the emergency room, where Portugal says <span class="pt">as urg&ecirc;ncias</span>.</span></li>
         <li><span class="swatch sw-navy" aria-hidden="true"></span><span><span class="en">Bold navy</span> is an emphasized English term.</span></li>
-        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">Grey italic</span> is a pronunciation hint for an American English ear.</span></li>
+        <li><span class="swatch sw-grey" aria-hidden="true"></span><span><span class="hint">Gray italic</span> is a pronunciation hint for an American English ear.</span></li>
       </ul>
     </div>
   </section>
 
   <!-- PART 1: THE IMPERATIVE -->
-  <section aria-labeledby="part1">
+  <section aria-labelledby="part1">
     <h2 id="part1"><span class="num">01</span>The imperative: commands, instructions, requests</h2>
     <p>The imperative is how Portuguese tells someone to do something. The catch for an English speaker is that the form changes depending on who you address. Portuguese has one shape for <span class="pt">tu</span> (someone you are close to) and a different shape for the polite address (<span class="pt">você</span>, <span class="pt">o senhor</span>, <span class="pt">a senhora</span>). For the exam and for any stranger, the polite form is the one that matters, so learn that one first and learn it well.</p>
 
@@ -400,8 +415,8 @@
         <tr><td class="pt-cell">abrir</td><td>abro</td><td class="pt-cell">abra</td><td>Abra a boca. (Open your mouth.)</td><td class="hint">AH-bruh</td></tr>
         <tr><td class="pt-cell">fazer</td><td>faço</td><td class="pt-cell">faça</td><td>Faça favor de esperar. (Please wait.)</td><td class="hint">FAH-suh</td></tr>
         <tr><td class="pt-cell">dizer</td><td>digo</td><td class="pt-cell">diga</td><td>Diga o que sente. (Say what you feel.)</td><td class="hint">DEE-guh</td></tr>
-        <tr><td class="pt-cell">ter</td><td>tenho</td><td class="pt-cell">tenha</td><td>Tenha paciência. (Be patient.)</td><td class="hint">TEN-yuh</td></tr>
-        <tr><td class="pt-cell">vir</td><td>venho</td><td class="pt-cell">venha</td><td>Venha cá. (Come here.)</td><td class="hint">VEN-yuh</td></tr>
+        <tr><td class="pt-cell">ter</td><td>tenho</td><td class="pt-cell">tenha</td><td>Tenha paciência. (Be patient.)</td><td class="hint">TAH-nyuh</td></tr>
+        <tr><td class="pt-cell">vir</td><td>venho</td><td class="pt-cell">venha</td><td>Venha cá. (Come here.)</td><td class="hint">VAH-nyuh</td></tr>
       </tbody>
     </table>
     </div>
@@ -452,12 +467,12 @@
     </div>
     <div class="card amber">
       <p class="label">Brazil contrast</p>
-      <p style="margin-top:2px">In Brazil the <span class="brz">você</span> command form is used freely and casually with almost everyone. In Portugal, leaning on <span class="brz">você</span> out loud sounds cold or presumptuous. The safe Portugal habit is to drop the pronoun entirely and let the polite verb carry the meaning: <span class="pt">Respire fundo</span>, not <span class="pt">Voc&ecirc; respire fundo</span>. The verb alone is already polite.</p>
+      <p style="margin-top:2px">In Brazil the <span class="pt">você</span> command form is used freely and casually with almost everyone. <span class="pt">Você</span> is ordinary European Portuguese too, so this is a difference of register rather than of country: said out loud to a stranger in Portugal it can sound cold or presumptuous. The safe Portugal habit is to drop the pronoun entirely and let the polite verb carry the meaning: <span class="pt">Respire fundo</span>, not <span class="pt">Voc&ecirc; respire fundo</span>. The verb alone is already polite.</p>
     </div>
   </section>
 
   <!-- PART 2: SAYING WHAT HURTS -->
-  <section aria-labeledby="part2">
+  <section aria-labelledby="part2">
     <h2 id="part2"><span class="num">02</span>The body and saying what hurts</h2>
     <p>To describe a problem you need two things: the body-part word, and a way to say it hurts. Portugal has a clean, very common structure for pain that differs from English word order.</p>
 
@@ -501,7 +516,7 @@
   </section>
 
   <!-- PART 3: SYMPTOMS, DOCTOR, PHARMACY -->
-  <section aria-labeledby="part3">
+  <section aria-labelledby="part3">
     <h2 id="part3"><span class="num">03</span>Symptoms, the doctor, and the pharmacy</h2>
     <p>In Portugal the <span class="pt">farm&aacute;cia</span> is the first stop for minor problems. The pharmacist gives real advice and sells many medicines that need a prescription elsewhere. Knowing how to describe a symptom and ask for something gets you a long way before you ever need a <span class="pt">m&eacute;dico</span>.</p>
 
@@ -529,7 +544,7 @@
         <tr><td class="pt-cell">enjoado(a)</td><td>nauseous</td><td class="hint">en-zhoo-AH-doo</td><td></td></tr>
         <tr><td class="pt-cell">cansado(a)</td><td>tired</td><td class="hint">kahn-SAH-doo</td><td></td></tr>
         <tr><td class="pt-cell">a receita</td><td>prescription</td><td class="hint">rre-SAY-tuh</td><td>also means a recipe</td></tr>
-        <tr><td class="pt-cell">o comprimido</td><td>tablet, pill</td><td class="hint">kom-pree-MEE-doo</td><td><span class="brz">o comprimido</span> same, but BR also says a pílula</td></tr>
+        <tr><td class="pt-cell">o comprimido</td><td>tablet, pill</td><td class="hint">kom-pree-MEE-doo</td><td>the same word in Portugal and in Brazil</td></tr>
         <tr><td class="pt-cell">o xarope</td><td>syrup (for cough)</td><td class="hint">shuh-ROH-puh</td><td></td></tr>
         <tr><td class="pt-cell">a farm&aacute;cia</td><td>pharmacy</td><td class="hint">far-MAH-see-uh</td><td></td></tr>
         <tr><td class="pt-cell">o m&eacute;dico</td><td>doctor</td><td class="hint">MEH-dee-koo</td><td></td></tr>
@@ -555,66 +570,92 @@
     </div>
   </section>
 
-  <!-- PART 4: SELF-CHECK -->
-  <section aria-labeledby="selfcheck">
-    <h2 id="selfcheck"><span class="num">04</span>Self-check</h2>
+  <!-- PART 4: CULTURE -->
+  <section aria-labelledby="culture">
+    <h2 id="culture"><span class="num">04</span>The SNS, the n&uacute;mero de utente, and the farm&aacute;cia de servi&ccedil;o</h2>
+    <p>Knowing the words is half of it. The other half is knowing how the system is shaped, because that is what decides which door you walk through and what you are asked for when you get there.</p>
+
+    <div class="card">
+      <p class="label">Three things to know before you need them</p>
+      <p style="margin-top:2px">The public health service is the <span class="pt">Servi&ccedil;o Nacional de Sa&uacute;de</span>, the <span class="pt">SNS</span>. Your <span class="pt">centro de sa&uacute;de</span> is the local clinic you go to first for anything that is not an emergency, and <span class="pt">as urg&ecirc;ncias</span> at a hospital are for real emergencies only. What you are asked for at the desk is your <span class="pt">n&uacute;mero de utente</span>, the health service user number. Carry it. For advice without leaving the house there is the <span class="pt">SNS 24</span> telephone line, and <span class="pt">112</span> is the emergency number.</p>
+    </div>
+
+    <div class="card">
+      <p class="label">Why the pharmacy is never closed</p>
+      <p style="margin-top:2px">Pharmacies take turns staying open at night and on Sundays. The one on duty is the <span class="pt">farm&aacute;cia de servi&ccedil;o</span>, and every pharmacy posts the rota on its door, so a dark shopfront still tells you where to walk. This is why a Portuguese person is relaxed about a fever at ten at night in a way a visitor is not.</p>
+    </div>
+
+    <h3>Ao balc&atilde;o da farm&aacute;cia de servi&ccedil;o, &agrave;s dez da noite</h3>
+    <p>Every command the pharmacist gives here is a polite imperative built by this session's rule.</p>
+    <ul class="ex-list">
+      <li class="ex"><span class="pt-line">&mdash; Boa noite. D&oacute;i-me muito a garganta e tenho febre.</span><br><span class="en-line">Good evening. My throat hurts a lot and I have a fever.</span></li>
+      <li class="ex"><span class="pt-line">&mdash; Tome este xarope de quatro em quatro horas e beba muita &aacute;gua.</span><br><span class="en-line">Take this syrup every four hours and drink plenty of water. (tomo &rarr; tome, bebo &rarr; beba)</span></li>
+      <li class="ex"><span class="pt-line">&mdash; Descanse amanh&atilde;. N&atilde;o se preocupe, isto passa.</span><br><span class="en-line">Rest tomorrow. Do not worry, this will pass. (negative command, so the pronoun jumps in front)</span></li>
+      <li class="ex"><span class="pt-line">&mdash; Preciso de receita?</span><br><span class="en-line">Do I need a prescription?</span></li>
+      <li class="ex"><span class="pt-line">&mdash; N&atilde;o. Mas se n&atilde;o melhorar, v&aacute; ao centro de sa&uacute;de e leve o n&uacute;mero de utente. Tenha paci&ecirc;ncia, h&aacute; sempre fila.</span><br><span class="en-line">No. But if it does not get better, go to the health center and take your user number with you. Be patient, there is always a queue. (v&aacute; is one of the three to memorize; levo &rarr; leve)</span></li>
+    </ul>
+  </section>
+
+  <!-- PART 5: SELF-CHECK -->
+  <section aria-labelledby="selfcheck">
+    <h2 id="selfcheck"><span class="num">05</span>Self-check</h2>
     <p>Cover the answers, work each item, then open the key. The last items are applied: build a real sentence, not a recognition pick.</p>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">1</span>Give the polite command for a pharmacist telling you to drink water: from <span class="pt">beber</span>, plus <span class="pt">muita &aacute;gua</span>.</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">Beba muita &aacute;gua.</span> The eu form is bebo, drop the -o, an -er verb takes -a, so beba.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">Beba muita &aacute;gua.</span> The eu form is bebo, drop the -o, an -er verb takes -a, so beba.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">2</span>Turn the polite command <span class="pt">Tome o comprimido</span> into a negative command (do not take the tablet).</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">N&atilde;o tome o comprimido.</span> The polite form already uses the right stem, so the negative just adds n&atilde;o in front.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">N&atilde;o tome o comprimido.</span> The polite form already uses the right stem, so the negative just adds n&atilde;o in front.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">3</span>What does <span class="pt">Estou constipado</span> mean in Portugal, and what is the trap?</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body">It means I have a cold. The trap is that it looks like the English constipated but does not mean that. Blocked digestion is <span class="pt">pris&atilde;o de ventre</span>.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key">It means I have a cold. The trap is that it looks like the English constipated but does not mean that. Blocked digestion is <span class="pt">pris&atilde;o de ventre</span>.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">4</span>Say my feet hurt using the d&oacute;i-me pattern. Mind the agreement.</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">D&oacute;em-me os p&eacute;s.</span> The part is plural, so the verb is doem, not d&oacute;i.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">D&oacute;em-me os p&eacute;s.</span> The part is plural, so the verb is doem, not d&oacute;i.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">5</span>Which is the safe Portugal way to ask for cough medicine: <span class="pt">Quero um xarope</span> or <span class="pt">Queria um xarope, se faz favor</span>? Why?</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">Queria um xarope, se faz favor.</span> The queria form softens the request; quero can sound demanding to a stranger.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">Queria um xarope, se faz favor.</span> The queria form softens the request; quero can sound demanding to a stranger.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">6</span>The doctor says <span class="pt">Abra a boca e respire fundo.</span> What two things are you being asked to do, and what are the two infinitives behind the commands?</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body">Open your mouth and breathe deeply. The infinitives are <span class="pt">abrir</span> (abro &rarr; abra) and <span class="pt">respirar</span> (respiro &rarr; respire).</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key">Open your mouth and breathe deeply. The infinitives are <span class="pt">abrir</span> (abro &rarr; abra) and <span class="pt">respirar</span> (respiro &rarr; respire).</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">7</span>Applied: you have a sore throat and a slight fever and you walk into a farm&aacute;cia. Write a two-sentence opener in European Portuguese, soft and polite.</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body">A natural version: <span class="pt">Bom dia. D&oacute;i-me a garganta e tenho um pouco de febre. Queria algo para isso, se faz favor.</span> Any soft, pronoun-free version that uses d&oacute;i-me and queria is correct.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key">A natural version: <span class="pt">Bom dia. D&oacute;i-me a garganta e tenho um pouco de febre. Queria algo para isso, se faz favor.</span> Any soft, pronoun-free version that uses d&oacute;i-me and queria is correct.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">8</span>Applied: give the polite command from <span class="pt">ir</span> meaning go to the doctor (use <span class="pt">ao m&eacute;dico</span>).</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">V&aacute; ao m&eacute;dico.</span> ir has the irregular polite command v&aacute;, one of the three to memorize outright.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">V&aacute; ao m&eacute;dico.</span> ir has the irregular polite command v&aacute;, one of the three to memorize outright.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">9</span>Move the pronoun: the polite invitation is <span class="pt">Sente-se</span> (sit down). Now make it negative, do not sit down.</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">N&atilde;o se sente.</span> In the affirmative the pronoun follows with a hyphen; once n&atilde;o appears it jumps in front, no hyphen.</div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">N&atilde;o se sente.</span> In the affirmative the pronoun follows with a hyphen; once n&atilde;o appears it jumps in front, no hyphen.</div>
     </div>
 
     <div class="quiz-item">
       <p class="q"><span class="qnum">10</span>A doctor addresses your whole family at once and wants them all to come in. From <span class="pt">entrar</span>, give the plural command.</p>
-      <details class="answer"><summary>Show answer</summary><div class="ans-body"><span class="pt">Entrem.</span> Take the polite command entre, add the plural -em for an -ar verb. <span class="pt">Entrem, por favor.</span></div></details>
+      <details class="answer"><summary>Show answer</summary></details><div class="key"><span class="pt">Entrem.</span> Take the polite command entre, add the plural -em for an -ar verb. <span class="pt">Entrem, por favor.</span></div>
     </div>
   </section>
 
   <!-- TOOLS NOTE -->
   <div class="tools-note">
     <h3>Practice tools for this session</h3>
-    <p>Drill the imperative forms with <span class="pill">verb-trainer</span> and <span class="pill">conjugation-guide</span>, the polite register and pharmacy exchange with <span class="pill">situational-phrases</span> and <span class="pill">speaking-practice-pack</span>, and the health vocabulary with <span class="pill">sentence-builder</span>. For listening to a pharmacist or doctor give instructions, use <span class="pill">ciple-listening</span>.</p>
+    <p>Drill the imperative forms with <a class="pill" href="../tools/verb-trainer/">verb-trainer</a> and <a class="pill" href="../tools/conjugation-guide/">conjugation-guide</a>, the polite register and pharmacy exchange with <a class="pill" href="../tools/situational-phrases/">situational-phrases</a> and <a class="pill" href="../tools/speaking-practice-pack/">speaking-practice-pack</a>, and the health vocabulary with <a class="pill" href="../tools/sentence-builder/">sentence-builder</a>. For listening to a pharmacist or doctor give instructions, use <a class="pill" href="../tools/listening-trainer/">listening-trainer</a>.</p>
     <p style="margin-top:8px"><strong>To hear any word:</strong> search the word together with the phrase European Portuguese pronunciation. Good places to listen are Forvo and the Wikimedia Commons audio collection. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation">Wiktionary Portuguese pronunciation appendix</a>.</p>
   </div>
 
@@ -626,35 +667,6 @@
 </div>
 
 <div class="print-footer">European Portuguese &middot; Session 21 / 24 &middot; Health, body, doctor and pharmacy, the imperative</div>
-
-
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>

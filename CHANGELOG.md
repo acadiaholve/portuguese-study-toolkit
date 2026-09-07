@@ -5,6 +5,15 @@ newest at the top.
 
 ## 2026-09-06
 
+### Session 21: conform and accuracy pass, print script retired
+
+- Ten answer keys moved out of their reveals to become sibling elements, and the retired beforeprint script removed. Verified by printing with every reveal closed.
+- Five aria-labeledby attributes repaired to aria-labelledby. The 4 September spelling sweep had shortened them, because the exclusion written for the practice tools was never carried across to the guides. Session 21 was the only guide affected.
+- Four BR pills removed from forms that are not Brazilian, and the legend's own worked example replaced with a genuinely Brazilian one. The voce card narrowed from a difference of country to a difference of register.
+- New section 04 on the SNS, the numero de utente and the farmacia de servico, the cultural note the Conform Brief assigns to this session by name. Self-check renumbered to 05.
+- Amber text recolored, focus states added, and the six practice tools linked. The tools note had named ciple-listening, a folder that does not exist; corrected to listening-trainer.
+- Pronunciation hints for tenha and venha given back their nasal vowel.
+
 ### Session 20: conform and accuracy pass, print script retired
 
 - The answer key moved out of its reveal to become a sibling `div.key`. The print
