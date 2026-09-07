@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend+Deca:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0F1C2E; --teal:#006060; --teal-bright:#00B4B4; --amber:#C85200;
-  --cream:#F6F2E9; --paper:#FBF9F4; --ink:#14202E; --muted:#5F6C7A;
-  --line:#DCD6C7; --radius:14px;
+  --navy:#0F1C2E; --teal:#006060; --teal-bright:#00B4B4;
+  --cream:#F6F2E9; --paper:#FBF9F4; --ink:#14202E; --muted:#4A5A66;
+  --line:#DCD6C7;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);
@@ -35,13 +35,13 @@ h3{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.08rem;
   border:1px solid var(--line);border-radius:16px;padding:20px;
   transition:transform .16s ease,border-color .16s ease}
 .tool p{margin-top:7px;font-size:.88rem;color:var(--muted);font-weight:300;line-height:1.45}
-.tool:hover{transform:translateY(-3px);border-color:var(--teal-bright)}
-.tool:focus-visible,.ses:focus-visible,footer a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tool:hover{transform:translateY(-3px);border-color:var(--teal)}
+.tool:focus-visible,.ses:focus-visible,.note a:focus-visible,footer a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .track{display:grid;gap:6px}
 .ses{display:flex;gap:14px;align-items:baseline;text-decoration:none;color:inherit;
   background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 15px;
   transition:border-color .14s ease}
-.ses:hover{border-color:var(--teal-bright)}
+.ses:hover{border-color:var(--teal)}
 .num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.78rem;
   letter-spacing:.06em;color:var(--teal);flex:none;width:56px}
 .stitle{font-size:.94rem}
@@ -49,6 +49,7 @@ h3{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.08rem;
   border:1px solid var(--line);border-left:3px solid var(--teal-bright);
   border-radius:0 10px 10px 0;font-size:.92rem;color:var(--muted);font-weight:300}
 .note strong{color:var(--navy);font-weight:600}
+.note a,footer a{color:var(--teal)}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
   font-size:.82rem;color:var(--muted);font-weight:300}
 footer b{color:var(--navy);font-weight:600}
@@ -246,11 +247,11 @@ footer b{color:var(--navy);font-weight:600}
   </div>
 
   <div class="note">
-    <strong>European Portuguese only.</strong> Where a form differs sharply from Brazilian usage, the guides and tools flag it with a BR tag. Forms are aligned to CEFR A1 and A2, not certified by CAPLE. No native European Portuguese speaker has reviewed these guides yet, so verify any uncertain phrase against a Portugal-specific source before relying on it. See <a href="CONTRIBUTORS.md" style="color:var(--teal)">CONTRIBUTORS</a> for how the work is divided and what has been checked.
+    <strong>European Portuguese only.</strong> Where a form differs sharply from Brazilian usage, the guides and tools flag it with a BR tag. Forms are aligned to CEFR A1 and A2, not certified by CAPLE. No native European Portuguese speaker has reviewed these guides yet, so verify any uncertain phrase against a Portugal-specific source before relying on it. See <a href="CONTRIBUTORS.md">CONTRIBUTORS</a> for how the work is divided and what has been checked.
   </div>
 
   <footer>
-    <p>Built by <b>Acadia and Alora Holve</b>. Published on GitHub Pages under the MIT license. See <a href="CONTRIBUTORS.md" style="color:var(--teal)">CONTRIBUTORS</a> for how the two of us divide the work, and <a href="CHANGELOG.md" style="color:var(--teal)">CHANGELOG</a> for the dated record of what was added when.</p>
+    <p>Built by <b>Acadia and Alora Holve</b>. Published on GitHub Pages under the MIT license. See <a href="CONTRIBUTORS.md">CONTRIBUTORS</a> for how the two of us divide the work, and <a href="CHANGELOG.md">CHANGELOG</a> for the dated record of what was added when.</p>
   </footer>
 </div>
 </body>

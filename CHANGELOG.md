@@ -5,6 +5,15 @@ newest at the top.
 
 ## 2026-09-06
 
+### Landing page: checklist D
+- First pass on `index.html` since the initial build.
+- Focus: added the note-block link, which had no focus style, and set the outline to 2px to match the guides.
+- Hover: session rows and tool cards now border in `--teal` at 6.61:1, replacing `--teal-bright` at 2.30:1, which was below the 3:1 interface threshold and was the only hover signal on the session rows.
+- `--muted` unified to `#4A5A66`, the value settled repository-wide in `0a90d85`.
+- Removed two unused custom properties, `--amber` and `--radius`.
+- Promoted three inline link colors to a `.note a, footer a` rule.
+- Shared stylesheet: deferred, it does not exist yet.
+- Verified: all 43 on-disk links resolve, and every color in the palette was measured for contrast.
 ### Tools: ruling 3a carried to the tools
 - Amber never colors text. 52 declarations across 16 files became teal #006060 (28) or navy #0F1C2E (24).
 - Navy where teal already carries a meaning in that file: wrong-answer states whose correct twin is teal or green, ser against estar, imperfeito against preterito, speaker A against speaker B, the low timer against the normal one, and the Brazilian markers .brz and .br-note.
