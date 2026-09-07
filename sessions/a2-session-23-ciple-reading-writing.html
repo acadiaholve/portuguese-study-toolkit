@@ -68,6 +68,9 @@
   }
   p{margin:.6em 0;}
   a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{
+    outline:2px solid var(--teal);outline-offset:2px;
+  }
 
   /* Inline cue classes */
   .pt{color:var(--teal);font-weight:600;}
@@ -75,7 +78,7 @@
   .hint{color:var(--muted);font-style:italic;}
   .brz{
     display:inline-block;
-    border:1px solid var(--amber);color:var(--amber);
+    border:1px solid var(--amber);color:var(--navy);
     border-radius:11px;padding:0 9px;font-size:.84em;font-weight:500;
     line-height:1.7;white-space:nowrap;
   }
@@ -132,7 +135,7 @@
     border-left:3px solid var(--line);padding:.15em 0 .15em 14px;
     margin:.5em 0;
   }
-  .ex .gloss{color:var(--muted);font-size:.94rem;}
+  .gloss{color:var(--muted);font-size:.94rem;}
 
   /* Pills (outlined) */
   .pill{
@@ -157,6 +160,13 @@
     font-family:"Space Grotesk",sans-serif;
   }
   details.answer[open]{padding-bottom:12px;}
+  div.key{
+    display:none;
+    border:1px solid var(--line);border-radius:6px;
+    padding:2px 16px 12px;margin:.7em 0;background:transparent;
+  }
+  details.answer[open] + div.key{display:block;}
+  .key-num{display:none;}
   .quiz-item{margin:.7em 0;}
   ol.q{padding-left:1.3em;}
   ol.q li{margin:.7em 0;}
@@ -188,9 +198,21 @@
     tr,.ex{page-break-inside:avoid;}
     h2,h3{page-break-after:avoid;}
     thead{display:table-header-group;}
-    details.answer{padding:0 13px;}
-    details.answer[open]{padding-bottom:8px;}
-    details.answer summary{display:none;}
+    /* Checklist A item 13. The answer key is a SIBLING div.key rather than the
+       reveal's own content, because a closed <details> cannot be opened by CSS in
+       any browser. On paper the reveal is hidden outright and the sibling key is
+       shown, so every key prints whether or not the reader opened it on screen.
+       This replaces the retired beforeprint script, removed in this same commit.
+       body div.key outranks the screen display:none rule on specificity. */
+    details.answer{display:none;}
+    body div.key{
+      display:block;border:1px solid var(--line);border-radius:6px;
+      padding:2px 13px 8px;margin:.5em 0;page-break-inside:avoid;
+    }
+    body .key-num{
+      display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;
+      color:var(--navy);margin:.35em 0 .15em;
+    }
     .ref-section { page-break-before: always; }
     .ref-hint{display:none;}
     a{color:var(--ink);text-decoration:none;}
@@ -206,7 +228,7 @@
        mechanism, which is a structural change and belongs to the shared stylesheet
        job. The document footer at the end of the guide still identifies the file on
        paper. */
-    footer.site{margin-top:1.4em;}
+    footer.site{margin-top:1.4em;page-break-before:avoid;break-before:avoid;}
   }
 </style>
 </head>
@@ -240,7 +262,7 @@
       <li><span class="swatch sw-teal"></span><span><span class="pt">teal word</span> = the Portuguese form to learn and use.</span></li>
       <li><span class="swatch sw-amber"></span><span><span class="brz">forma brasileira</span> = a Brazilian form to recognize but never write on the exam.</span></li>
       <li><span class="swatch sw-navy"></span><span>bold navy = an <span class="en">emphasized</span> English term.</span></li>
-      <li><span class="swatch sw-grey"></span><span><span class="hint">grey italic</span> = a pronunciation hint for an American English ear.</span></li>
+      <li><span class="swatch sw-grey"></span><span><span class="hint">gray italic</span> = a pronunciation hint for an American English ear.</span></li>
     </ul>
   </div>
 
@@ -265,7 +287,7 @@
       <tr><th>Instruction word</th><th>It tells you to</th><th>Hint</th></tr>
     </thead>
     <tbody>
-      <tr><td><span class="pt">Escreva uma mensagem</span></td><td>Write a message.</td><td class="hint">shkreh-vah oo-mah men-SAH-zhen</td></tr>
+      <tr><td><span class="pt">Escreva uma mensagem</span></td><td>Write a message.</td><td class="hint">shKREH-vah oo-mah men-SAH-zheng</td></tr>
       <tr><td><span class="pt">Responda</span></td><td>Reply, to the message or question.</td><td class="hint">rresh-PON-dah</td></tr>
       <tr><td><span class="pt">Informe / diga</span></td><td>Inform / tell, so include this information.</td><td class="hint">een-FOR-muh / DEE-gah</td></tr>
       <tr><td><span class="pt">Deve referir</span></td><td>You must mention these required points.</td><td class="hint">DEH-vuh rreh-feh-REER</td></tr>
@@ -392,7 +414,7 @@
   <div class="tbl-scroll">
   <table class="ref-table">
     <thead>
-      <tr><th>Write this (Portugal)</th><th>English</th><th>Hint</th><th>Avoid (Brazil)</th></tr>
+      <tr><th>Write this (Portugal)</th><th>English</th><th>Hint</th><th>Avoid (Brazil) or note</th></tr>
     </thead>
     <tbody>
       <tr><td><span class="pt">pequeno-almoço</span></td><td>breakfast</td><td class="hint">peh-KEH-noo al-MOH-soo</td><td><span class="brz">café da manhã</span></td></tr>
@@ -400,9 +422,9 @@
       <tr><td><span class="pt">comboio</span></td><td>train</td><td class="hint">kohm-BOY-oo</td><td><span class="brz">trem</span></td></tr>
       <tr><td><span class="pt">telemóvel</span></td><td>mobile phone</td><td class="hint">teh-leh-MO-vel</td><td><span class="brz">celular</span></td></tr>
       <tr><td><span class="pt">casa de banho</span></td><td>bathroom</td><td class="hint">KAH-zah duh BAH-nyoo</td><td><span class="brz">banheiro</span></td></tr>
-      <tr><td><span class="pt">ter de</span></td><td>to have to</td><td class="hint">tehr duh</td><td><span class="brz">ter que</span></td></tr>
+      <tr><td><span class="pt">ter de</span></td><td>to have to</td><td class="hint">tehr duh</td><td><em>ter que</em> is used in Portugal too, but it is the informal spoken form. Write <span class="pt">ter de</span> in both exam tasks.</td></tr>
       <tr><td><span class="pt">estou a comer</span></td><td>I am eating</td><td class="hint">shtoh ah koo-MEHR</td><td><span class="brz">estou comendo</span></td></tr>
-      <tr><td><span class="pt">se calhar</span></td><td>maybe / perhaps</td><td class="hint">suh kah-LYAR</td><td><span class="brz">talvez</span> (talvez exists in Portugal too, but se calhar is the natural spoken Portugal choice)</td></tr>
+      <tr><td><span class="pt">se calhar</span></td><td>maybe / perhaps</td><td class="hint">suh kah-LYAR</td><td><em>talvez</em> is ordinary European Portuguese, not a Brazilian form. <span class="pt">Se calhar</span> is simply the more natural spoken choice in Portugal.</td></tr>
     </tbody>
   </table>
   </div>
@@ -413,7 +435,7 @@
   <h3>Short task, worked. Prompt: write a message to a friend cancelling a coffee.</h3>
   <div class="card">
     <p class="pt" style="margin-top:.2em;">Olá, Rita! Desculpa, mas hoje não posso ir tomar café. Tenho de ficar em casa porque o meu filho está doente. Podemos combinar para quinta-feira? Diz-me se tens tempo. Um beijinho.</p>
-    <p class="gloss" style="color:var(--muted);font-size:.94rem;">Hi, Rita. Sorry, but today I cannot go for coffee. I have to stay home because my son is ill. Can we arrange for Thursday? Tell me if you have time. A kiss.</p>
+    <p class="gloss">Hi, Rita. Sorry, but today I cannot go for coffee. I have to stay home because my son is ill. Can we arrange for Thursday? Tell me if you have time. A kiss.</p>
     <p style="margin-bottom:.2em;"><strong>31 words.</strong> Inside the range. Informal throughout (<span class="pt">desculpa</span>, <span class="pt">diz-me</span>, <span class="pt">tens</span>). It does the three things the prompt needs: cancels, gives a reason, proposes a new time.</p>
   </div>
 
@@ -421,7 +443,7 @@
   <div class="card amber">
     <p class="pt" style="margin-top:.2em;">Exmo. Senhor Costa,<br>
     Escrevo para informar que o aquecedor do apartamento não funciona desde sexta-feira. A casa está muito fria e à noite é difícil dormir, sobretudo para as crianças. Já tentei ligá-lo várias vezes, mas não acende. Agradecia que enviasse alguém para o reparar ainda esta semana, se possível. Fico a aguardar a sua resposta. Com os melhores cumprimentos, Ana Marques.</p>
-    <p class="gloss" style="color:var(--muted);font-size:.94rem;">Dear Mr Costa, I am writing to inform you that the apartment heater has not worked since Friday. The house is very cold and at night it is hard to sleep, especially for the children. I have already tried to turn it on several times, but it does not light. I would be grateful if you would send someone to repair it this week, if possible. I look forward to your reply. With best regards, Ana Marques.</p>
+    <p class="gloss">Dear Mr Costa, I am writing to inform you that the apartment heater has not worked since Friday. The house is very cold and at night it is hard to sleep, especially for the children. I have already tried to turn it on several times, but it does not light. I would be grateful if you would send someone to repair it this week, if possible. I look forward to your reply. With best regards, Ana Marques.</p>
     <p style="margin-bottom:.2em;"><strong>62 words.</strong> Inside the range. Formal throughout: <span class="pt">Exmo. Senhor</span>, third-person verbs, <span class="pt">Com os melhores cumprimentos</span>. It opens with purpose, gives detail, makes a request, and closes formally.</p>
   </div>
 
@@ -454,6 +476,20 @@
     <p>Before you copy a written text onto the answer sheet, run six checks in order: every required point from the prompt is present; word count inside the range; one register held start to finish; no Brazilian forms; verbs agree with their subjects; accents and spelling on the words you were unsure of. Thirty seconds of checking saves more marks than another sentence would earn.</p>
   </div>
 
+  <h2>Part five. O dia do exame</h2>
+  <p>The exam is run by <strong>CAPLE</strong>, the certification centre of the University of Lisbon, and is sat at accredited centres in Portugal and abroad. Everything said to you at the desk arrives in the same formal register this session has been teaching, so the language of the room is the language of Part two. Read the exchange below and notice that every verb addressed to the candidate is third person singular, exactly the form your formal e-mail uses.</p>
+
+  <div class="ex">
+    <p class="pt">&mdash; Bom dia. Por favor, pode mostrar-me um documento de identifica&ccedil;&atilde;o?<br>
+    &mdash; Bom dia. Aqui est&aacute; o meu passaporte.<br>
+    &mdash; Obrigada. O senhor est&aacute; na sala dois. Deve entrar &agrave;s nove horas e deixar o telem&oacute;vel desligado na mochila.<br>
+    &mdash; Com certeza. Posso levar um l&aacute;pis e uma caneta?<br>
+    &mdash; Sim, deve trazer os dois. Preencha os seus dados na folha antes de come&ccedil;ar e responda a todas as perguntas a l&aacute;pis.</p>
+    <p class="gloss">Good morning. Please, can you show me an identity document? / Good morning. Here is my passport. / Thank you. You are in room two. You must go in at nine o'clock and leave your mobile phone switched off in your bag. / Certainly. May I take in a pencil and a pen? / Yes, you must bring both. Fill in your details on the sheet before you start and answer all the questions in pencil.</p>
+  </div>
+
+  <p>Three of the instruction words from the reference list above turn up spoken in that exchange: <span class="pt">deve</span>, <span class="pt">preencha</span> and <span class="pt">responda</span>. You meet them on the page and you hear them in the room, so learning them once serves both. Note also <span class="pt">telem&oacute;vel</span>, from the Brazilian-forms table, used by the invigilator without comment.</p>
+
   <h2>Self-check</h2>
   <p>Answer these the way the exam wants, then open each answer to compare. The writing items are the important ones. Do them with a pencil and count your words.</p>
 
@@ -469,40 +505,61 @@
 
   <details class="answer">
     <summary>Answer 1</summary>
-    <p>Check it harder. Distractors are deliberately built from the text's own words with the meaning changed. The correct option usually restates the text in different words, so heavy word overlap is a warning sign, not proof.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 1</p>
+    <p>Check it harder. Distractors are deliberately built from the text's own words with the meaning changed. The correct option usually restates the text in different words, so heavy word overlap is a warning sign, not proof.</p>
+  </div>
   <details class="answer">
     <summary>Answer 2</summary>
-    <p>Under 25 words is treated as an incomplete task, scored as a non-completion. Add a sentence to clear the floor, aiming for about 30 words. A single extra clause, such as a reason or a closing line, usually fixes it.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 2</p>
+    <p>Under 25 words is treated as an incomplete task, scored as a non-completion. Add a sentence to clear the floor, aiming for about 30 words. A single extra clause, such as a reason or a closing line, usually fixes it.</p>
+  </div>
   <details class="answer">
     <summary>Answer 3</summary>
-    <p>Formal register, because you are writing to an institution you do not know. Use <span class="pt">o senhor</span> / <span class="pt">a senhora</span> address and third-person singular verbs (<span class="pt">tem</span>, <span class="pt">pode</span>), with a formal sign-off such as <span class="pt">Com os melhores cumprimentos</span>.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 3</p>
+    <p>Formal register, because you are writing to an institution you do not know. Use <span class="pt">o senhor</span> / <span class="pt">a senhora</span> address and third-person singular verbs (<span class="pt">tem</span>, <span class="pt">pode</span>), with a formal sign-off such as <span class="pt">Com os melhores cumprimentos</span>.</p>
+  </div>
   <details class="answer">
     <summary>Answer 4</summary>
-    <p><span class="pt">Vou apanhar o autocarro depois do pequeno-almoço.</span> Three corrections: <span class="pt">apanhar</span> not <span class="brz">pegar</span> for catching transport, <span class="pt">autocarro</span> not <span class="brz">ônibus</span>, and <span class="pt">pequeno-almoço</span> not <span class="brz">café da manhã</span>.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 4</p>
+    <p><span class="pt">Vou apanhar o autocarro depois do pequeno-almoço.</span> Three corrections: <span class="pt">apanhar</span> not <span class="brz">pegar</span> for catching transport, <span class="pt">autocarro</span> not <span class="brz">ônibus</span>, and <span class="pt">pequeno-almoço</span> not <span class="brz">café da manhã</span>.</p>
+  </div>
   <details class="answer">
     <summary>Answer 5</summary>
-    <p>Three required points: where you are going, who you are going with, and what time you return. <span class="pt">Deve referir</span> means you must mention each one. Leaving out the return time means one of three required points is missing, so the task is scored as incomplete on that point no matter how good the Portuguese is. Underline all three in the prompt before writing, and tick each off before copying in pen.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 5</p>
+    <p>Three required points: where you are going, who you are going with, and what time you return. <span class="pt">Deve referir</span> means you must mention each one. Leaving out the return time means one of three required points is missing, so the task is scored as incomplete on that point no matter how good the Portuguese is. Underline all three in the prompt before writing, and tick each off before copying in pen.</p>
+  </div>
   <details class="answer">
     <summary>Answer 6</summary>
-    <p>A model at 29 words, informal, all three points present: <span class="pt">Olá, João! Queres vir jantar a minha casa no sábado à noite? Começamos por volta das oito horas. Vou fazer bacalhau. Diz-me se podes vir, por favor. Até já!</span> Check that yours is between 25 and 35 words, uses <span class="pt">tu</span> throughout, names the day, gives the time, and asks for a reply.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 6</p>
+    <p>A model at 29 words, informal, all three points present: <span class="pt">Olá, João! Queres vir jantar a minha casa no sábado à noite? Começamos por volta das oito horas. Vou fazer bacalhau. Diz-me se podes vir, por favor. Até já!</span> Check that yours is between 25 and 35 words, uses <span class="pt">tu</span> throughout, names the day, gives the time, and asks for a reply.</p>
+  </div>
   <details class="answer">
     <summary>Answer 7</summary>
-    <p>A model at 66 words, formal, all three points present: <span class="pt">Exmos. Senhores, Escrevo para pedir informações sobre o curso de nível A2. Gostaria de saber o preço do curso e também as datas de início para os próximos meses. Estou a preparar-me para o exame CIPLE este ano e preciso de atingir o nível A2 em breve. Poderiam ainda enviar-me o horário das aulas? Fico a aguardar a vossa resposta. Com os melhores cumprimentos, Ana Marques.</span> Check 60 to 80 words, formal register held throughout, and all three required points ticked off.</p>
   </details>
+  <div class="key">
+    <p class="key-num">Answer 7</p>
+    <p>A model at 66 words, formal, all three points present: <span class="pt">Exmos. Senhores, Escrevo para pedir informações sobre o curso de nível A2. Gostaria de saber o preço do curso e também as datas de início para os próximos meses. Estou a preparar-me para o exame CIPLE este ano e preciso de atingir o nível A2 em breve. Poderiam ainda enviar-me o horário das aulas? Fico a aguardar a vossa resposta. Com os melhores cumprimentos, Ana Marques.</span> Check 60 to 80 words, formal register held throughout, and all three required points ticked off.</p>
+  </div>
 
   <div class="tools-note">
     <h3>Practice tools for this session</h3>
-    <p>Drill this session with <strong>ciple-reading-writing</strong>, which trains the reading question types and both writing tasks against the word ranges and register rules. Pair it with <strong>situational-phrases</strong> for message and e-mail openings and closings, and <strong>ciple-listening</strong> as you move toward the full mock in Session 24.</p>
+    <p>Drill this session with <a href="../tools/reading-writing/">reading-writing</a>, which trains the reading question types and both writing tasks against the word ranges and register rules. Pair it with <a href="../tools/situational-phrases/">situational-phrases</a> for message and e-mail openings and closings, and <a href="../tools/listening-trainer/">listening-trainer</a> as you move toward the full mock in Session 24.</p>
   </div>
 
   <h3>How to hear any word in this guide</h3>
-  <p>The grey hints after each word are your core reading aid for pronunciation. To hear a word spoken, search the word together with "European Portuguese pronunciation". Good places to listen are <a href="https://forvo.com/languages/pt/" target="_blank" rel="noopener">Forvo</a> and the <a href="https://commons.wikimedia.org/wiki/Category:Portuguese_pronunciation" target="_blank" rel="noopener">Wikimedia Commons audio collection</a>. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" target="_blank" rel="noopener">Wiktionary Portuguese pronunciation appendix</a>.</p>
+  <p>The gray hints after each word are your core reading aid for pronunciation. To hear a word spoken, search the word together with "European Portuguese pronunciation". Good places to listen are <a href="https://forvo.com/languages/pt/" target="_blank" rel="noopener">Forvo</a> and the <a href="https://commons.wikimedia.org/wiki/Category:Portuguese_pronunciation" target="_blank" rel="noopener">Wikimedia Commons audio collection</a>. When both a Portugal and a Brazil recording appear, choose the Portugal voice. For phonetic symbols as a reading reference, see the <a href="https://en.wiktionary.org/wiki/Appendix:Portuguese_pronunciation" target="_blank" rel="noopener">Wiktionary Portuguese pronunciation appendix</a>.</p>
 
   <footer class="site">
     <span>Session 23 / 24 · European Portuguese · A2 toward CIPLE</span>
@@ -514,33 +571,6 @@
 <div class="print-footer">European Portuguese · Session 23 / 24 · CIPLE Reading and Writing, the two writing tasks</div>
 
 
-<script>
-/* Checklist A item 13. The answer keys are collapsed reveals, and a closed reveal
-   cannot be opened by CSS in any browser, so the keys printed blank. This opens
-   every key when a print begins and restores the reader's own state afterward. */
-(function () {
-  var opened = [];
-  function expand() {
-    opened = [];
-    var all = document.querySelectorAll("details");
-    for (var i = 0; i < all.length; i++) {
-      if (!all[i].open) { opened.push(all[i]); all[i].open = true; }
-    }
-  }
-  function restore() {
-    for (var i = 0; i < opened.length; i++) { opened[i].open = false; }
-    opened = [];
-  }
-  window.addEventListener("beforeprint", expand);
-  window.addEventListener("afterprint", restore);
-  if (window.matchMedia) {
-    var mq = window.matchMedia("print");
-    var onChange = function (e) { if (e.matches) { expand(); } else { restore(); } };
-    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
-    else if (mq.addListener) { mq.addListener(onChange); }
-  }
-})();
-</script>
 
 </body>
 </html>
