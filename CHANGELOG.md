@@ -3,9 +3,9 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
-## 2026-09-07
+## 2026-09-10
 
-Guides: tools heading unified
+### Guides: tools heading unified
 Open question 9 closed by census across all 24 guides: 12 distinct heading variants found, not the 3 on record.
 Renamed the practice-tools heading to "Practice tools for this session" in 12 guides. Heading levels unchanged.
 Held out: Sessions 5 and 11 have no tools heading, and Session 14 carries the heading with no tool links.
