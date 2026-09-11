@@ -5,6 +5,10 @@ newest at the top.
 
 ## 2026-09-10
 
+### Guides: tools heading placed in the outline
+Sessions 5 and 11: the practice-tools label is now an h3 reading "Practice tools for this session", with a .tools-note h3 rule so it sits in the box like the other guides' tools headings.
+Sessions 3, 8, 9, 12 and 13: removed the h2 stacked above the tools heading, so the tools h3 now follows "Test yourself", the Session 1 shape. The section labels above the box are unchanged. Session 14 is still held out.
+
 ### Guides: tools heading unified
 Open question 9 closed by census across all 24 guides: 12 distinct heading variants found, not the 3 on record.
 Renamed the practice-tools heading to "Practice tools for this session" in 12 guides. Heading levels unchanged.
