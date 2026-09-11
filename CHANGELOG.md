@@ -3,15 +3,23 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-09-11
+
+### Session 14: tools box linked and corrected
+The tools heading now reads "Practice tools for this session", the wording ruled for open question 9. It stays at h2, since the box follows the self-check rather than sitting inside it.
+The five tools the box named are now linked: verb-trainer, sentence-builder, situational-phrases, listening-trainer and ser-estar.
+Each description is cut to what the tool contains. Seven claims were false: sentence-builder has no é que or fronted prepositions, situational-phrases has no short answers, tu, o senhor or não é? tag, and listening-trainer has no é que.
+Added one sentence telling the learner that no tool yet drills the é que pattern, the choice between tu and o senhor, or the não é? tag, and that Part C of the self-check practices them.
+Measured: 1 file, 8 insertions, 7 deletions.
+
 ## 2026-09-10
 
 ### Guides: builder language removed from learner text
-Removed build-process text that students could see in ten guides: Sessions 3, 6, 7, 8, 9, 12, 15, 17, 18 and 22.
-Where a tools box tells the learner that no tool covers part of the session, that sentence stays. Tool specifications, chat references, the build note pointer and the gap labels are gone.
-Session 17: the "Flag: missing tool to build separately" section is removed whole, along with the tools box pointer to it.
-Session 9: the promise of a drill tool in the "What to lock in now" card is removed.
-Measured: 10 files, 10 insertions, 22 deletions.
-
+- Removed build-process text that students could see in ten guides: Sessions 3, 6, 7, 8, 9, 12, 15, 17, 18 and 22.
+- Where a tools box tells the learner that no tool covers part of the session, that sentence stays. Tool specifications, chat references, the build note pointer and the gap labels are gone.
+- Session 17: the "Flag: missing tool to build separately" section is removed whole, along with the tools box pointer to it.
+- Session 9: the promise of a drill tool in the "What to lock in now" card is removed.
+- Measured: 10 files, 10 insertions, 22 deletions.
 ### Guides: tools heading placed in the outline
 Sessions 5 and 11: the practice-tools label is now an h3 reading "Practice tools for this session", with a .tools-note h3 rule so it sits in the box like the other guides' tools headings.
 Sessions 3, 8, 9, 12 and 13: removed the h2 stacked above the tools heading, so the tools h3 now follows "Test yourself", the Session 1 shape. The section labels above the box are unchanged. Session 14 is still held out.
@@ -20,6 +28,65 @@ Sessions 3, 8, 9, 12 and 13: removed the h2 stacked above the tools heading, so 
 Open question 9 closed by census across all 24 guides: 12 distinct heading variants found, not the 3 on record.
 Renamed the practice-tools heading to "Practice tools for this session" in 12 guides. Heading levels unchanged.
 Held out: Sessions 5 and 11 have no tools heading, and Session 14 carries the heading with no tool links.
+
+## 2026-09-06
+
+### Guides: teal variable rename and gloss scope promotion
+- Renamed `--teal-deep` to `--teal` in Sessions 12 and 13. Both named `#006060`, which the other 22 guides already call `--teal`. Value-neutral, 50 tokens.
+- Promoted `.ex .gloss` to a bare `.gloss` rule in Sessions 11, 18, 19 and 20, so the gloss identity declarations apply to every gloss rather than only those inside an example block.
+- Removed one inline `style` workaround on a gloss element in Session 20, now redundant.
+- Session 22 left unchanged: its `.ex .gloss` declares `display: block` only, which is contextual layout rather than scoped identity.
+
+### Landing page: checklist D
+- First pass on `index.html` since the initial build.
+- Focus: added the note-block link, which had no focus style, and set the outline to 2px to match the guides.
+- Hover: session rows and tool cards now border in `--teal` at 6.61:1, replacing `--teal-bright` at 2.30:1, which was below the 3:1 interface threshold and was the only hover signal on the session rows.
+- `--muted` unified to `#4A5A66`, the value settled repository-wide in `0a90d85`.
+- Removed two unused custom properties, `--amber` and `--radius`.
+- Promoted three inline link colors to a `.note a, footer a` rule.
+- Shared stylesheet: deferred, it does not exist yet.
+- Verified: all 43 on-disk links resolve, and every color in the palette was measured for contrast.
+### Tools: ruling 3a carried to the tools
+- Amber never colors text. 52 declarations across 16 files became teal #006060 (28) or navy #0F1C2E (24).
+- Navy where teal already carries a meaning in that file: wrong-answer states whose correct twin is teal or green, ser against estar, imperfeito against preterito, speaker A against speaker B, the low timer against the normal one, and the Brazilian markers .brz and .br-note.
+- Eight of the 52 shared a line with a structural amber use and kept their borders and backgrounds. 24 uses of var(--amber) survive untouched.
+- The figure was 43 in the brief. Nine more colored text through --estar, --warn and --bad, which resolve to the same failing value.
+- No value changed. Both #B4640A and #C85200 fail the 4.5:1 text threshold on the light surface every tool has.
+
+### Convention: ah for the article a in pronunciation hints
+Settled as ah on the measured majority: Session 13 alone writes it sixteen times and no guide writes uh for the article.
+Thirteen strings swept: seven in tools/flashcards, five in tools/situational-phrases, one in Session 07, which wrote ah FREN-tuh duh and uh PEH on consecutive rows.
+Covers the preposition and the estar a construction as well as the article, which is what Session 13 already does with à direita.
+Anchored on whole pronunciation strings. The unstressed final -a inside a word stays uh, as in ROH-puh and KON-tuh.
+Step 5, item 5. This closes step 5.
+### Guides: print spacing repair and Session 11 consistency
+Session 04: .check wrapped all ten self-check items and carried page-break-inside:avoid, so a block taller than a page made Chrome abandon the rest of the current page. The avoid stays on .check li.
+Session 09: the same shape, with each .quiz-item a Part holding up to three question-and-answer pairs.
+Session 08: no wrapper bound a question to its answer at all. The pair is now bound on details.answer and .ans themselves.
+Sessions 04 and 08 also carried .quiz-item in a print rule and contain none. The inert selector is removed.
+Print containers no longer carry page-break-inside:avoid. The avoid stays on rows, legends, single-question wrappers and the question-and-answer pair, with orphans and widows guarding the containers that now break. Sessions 08, 09 and 13.
+Reference tables no longer force a fresh page. page-break-before:always cost a part-blank page before each one, three or four per guide. Sessions 04, 08, 09 and 13.
+Session 11: four tool links to the bare directory form, focus states from 3px to 2px.
+Verified by printing.
+
+### Tools: settle --muted at #4A5A66
+Six tool files moved to a single value: five from #6C7782 and verb-trainer/index.html from #7A8794.
+Accessibility repair rather than a consistency tidy. Every tool body is light, and both retired values fell under the 4.5:1 body-text threshold across 68 of 69 uses, which are color declarations.
+Step 5, item 3.
+
+### Tools: grey variable rename
+
+- Retired `--grey` in favor of `--muted`, per ruling 4. Completes the rename begun in the guides at `b0ad3fb`.
+- 66 tokens across 7 tool files. Scoped to `tools/` so that `CHANGELOG.md`, which records the rename, is not itself rewritten.
+- No declaration merged: no file defined both names, verified before the run.
+- Four values now sit behind `--muted` by design. The single value decision is the next step 5 item.
+
+### Tools: teal variable rename
+
+- Retired `--bright` and `--bright-teal` in favor of `--teal-bright`, per ruling 4 option A.
+- 80 tokens across 9 tool files. Value-neutral: all 16 definitions carried `#00B4B4` before and after.
+- No guide and no landing page token was touched; both measured at zero before the run.
+- Corrected the brief's count of 18 definitions in 18 files to the measured 16 in 16.
 
 ## 2026-09-07 — Session 24: conform and accuracy pass, print script retired
 
@@ -214,65 +281,6 @@ The `.ref-section` pattern is print-only in all 24 guides, so print is
 unchanged. Session 14's four top-level wrappers carry the opposite defect and
 are handled inside that guide's own conform commit.
 
-## 2026-09-06
-
-### Guides: teal variable rename and gloss scope promotion
-- Renamed `--teal-deep` to `--teal` in Sessions 12 and 13. Both named `#006060`, which the other 22 guides already call `--teal`. Value-neutral, 50 tokens.
-- Promoted `.ex .gloss` to a bare `.gloss` rule in Sessions 11, 18, 19 and 20, so the gloss identity declarations apply to every gloss rather than only those inside an example block.
-- Removed one inline `style` workaround on a gloss element in Session 20, now redundant.
-- Session 22 left unchanged: its `.ex .gloss` declares `display: block` only, which is contextual layout rather than scoped identity.
-
-### Landing page: checklist D
-- First pass on `index.html` since the initial build.
-- Focus: added the note-block link, which had no focus style, and set the outline to 2px to match the guides.
-- Hover: session rows and tool cards now border in `--teal` at 6.61:1, replacing `--teal-bright` at 2.30:1, which was below the 3:1 interface threshold and was the only hover signal on the session rows.
-- `--muted` unified to `#4A5A66`, the value settled repository-wide in `0a90d85`.
-- Removed two unused custom properties, `--amber` and `--radius`.
-- Promoted three inline link colors to a `.note a, footer a` rule.
-- Shared stylesheet: deferred, it does not exist yet.
-- Verified: all 43 on-disk links resolve, and every color in the palette was measured for contrast.
-### Tools: ruling 3a carried to the tools
-- Amber never colors text. 52 declarations across 16 files became teal #006060 (28) or navy #0F1C2E (24).
-- Navy where teal already carries a meaning in that file: wrong-answer states whose correct twin is teal or green, ser against estar, imperfeito against preterito, speaker A against speaker B, the low timer against the normal one, and the Brazilian markers .brz and .br-note.
-- Eight of the 52 shared a line with a structural amber use and kept their borders and backgrounds. 24 uses of var(--amber) survive untouched.
-- The figure was 43 in the brief. Nine more colored text through --estar, --warn and --bad, which resolve to the same failing value.
-- No value changed. Both #B4640A and #C85200 fail the 4.5:1 text threshold on the light surface every tool has.
-
-### Convention: ah for the article a in pronunciation hints
-Settled as ah on the measured majority: Session 13 alone writes it sixteen times and no guide writes uh for the article.
-Thirteen strings swept: seven in tools/flashcards, five in tools/situational-phrases, one in Session 07, which wrote ah FREN-tuh duh and uh PEH on consecutive rows.
-Covers the preposition and the estar a construction as well as the article, which is what Session 13 already does with à direita.
-Anchored on whole pronunciation strings. The unstressed final -a inside a word stays uh, as in ROH-puh and KON-tuh.
-Step 5, item 5. This closes step 5.
-### Guides: print spacing repair and Session 11 consistency
-Session 04: .check wrapped all ten self-check items and carried page-break-inside:avoid, so a block taller than a page made Chrome abandon the rest of the current page. The avoid stays on .check li.
-Session 09: the same shape, with each .quiz-item a Part holding up to three question-and-answer pairs.
-Session 08: no wrapper bound a question to its answer at all. The pair is now bound on details.answer and .ans themselves.
-Sessions 04 and 08 also carried .quiz-item in a print rule and contain none. The inert selector is removed.
-Print containers no longer carry page-break-inside:avoid. The avoid stays on rows, legends, single-question wrappers and the question-and-answer pair, with orphans and widows guarding the containers that now break. Sessions 08, 09 and 13.
-Reference tables no longer force a fresh page. page-break-before:always cost a part-blank page before each one, three or four per guide. Sessions 04, 08, 09 and 13.
-Session 11: four tool links to the bare directory form, focus states from 3px to 2px.
-Verified by printing.
-
-### Tools: settle --muted at #4A5A66
-Six tool files moved to a single value: five from #6C7782 and verb-trainer/index.html from #7A8794.
-Accessibility repair rather than a consistency tidy. Every tool body is light, and both retired values fell under the 4.5:1 body-text threshold across 68 of 69 uses, which are color declarations.
-Step 5, item 3.
-
-### Tools: grey variable rename
-
-- Retired `--grey` in favor of `--muted`, per ruling 4. Completes the rename begun in the guides at `b0ad3fb`.
-- 66 tokens across 7 tool files. Scoped to `tools/` so that `CHANGELOG.md`, which records the rename, is not itself rewritten.
-- No declaration merged: no file defined both names, verified before the run.
-- Four values now sit behind `--muted` by design. The single value decision is the next step 5 item.
-
-### Tools: teal variable rename
-
-- Retired `--bright` and `--bright-teal` in favor of `--teal-bright`, per ruling 4 option A.
-- 80 tokens across 9 tool files. Value-neutral: all 16 definitions carried `#00B4B4` before and after.
-- No guide and no landing page token was touched; both measured at zero before the run.
-- Corrected the brief's count of 18 definitions in 18 files to the measured 16 in 16.
-
 ## 2026-09-04
 
 ### Practice tools: British spellings to American
@@ -384,6 +392,8 @@ mechanism it worked around is gone.
   no longer depend on scripting to print.
 - Screen appearance is unchanged.
 
+## 2026-08-31
+
 ### Session 4 — numbers, days, months, dates, telling time
 
 - The answer keys now sit outside their reveals, as siblings. The print
@@ -401,6 +411,8 @@ mechanism it worked around is gone.
   border-top to none.
 - The print script is retired.
 - Screen appearance is unchanged.
+
+## 2026-08-31
 
 ### Session 2 — subject pronouns, ser and estar, countries and nationalities
 
