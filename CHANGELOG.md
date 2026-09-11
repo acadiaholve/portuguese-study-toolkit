@@ -5,6 +5,15 @@ newest at the top.
 
 ## 2026-09-11
 
+### Guides: seven false tool claims corrected
+Sessions 3, 7, 12, 17 and 18: seven sentences about what a tool drills were untrue, found by checking every tool file. Each tools box now says what a tool holds and, in one sentence, what no tool covers yet.
+Session 3: gender-agreement has a Plurals mode that drills words ending in a vowel, -r, -m or -al and all three -ão plurals. No tool yet drills the -z and -s endings, -el, -ol and -ul, or the -il split.
+Session 7: the prepositions drill holds the de, em, a and por contractions in its Contractions focus. The send to sentence-builder for num, numa and the com + pronoun set is removed, since it carries none of them.
+Session 12: gender-agreement carries none of o quarto, a cozinha or o frigorífico. The line now names casa and mesa, the two nouns from this guide it holds.
+Session 17: verb-trainer asks for levantamo-nos and levantámo-nos, so the reflexive nós drop is no longer listed as undrilled. The forward promise of a trainer is removed.
+Session 18: listening-trainer and sentence-builder carry no demonstratives, so both sends are removed. The box now links prepositions for the de and em contraction with the article, which this session extends.
+Measured: 5 files, 5 insertions, 5 deletions.
+
 ### Session 14: tools box linked and corrected
 The tools heading now reads "Practice tools for this session", the wording ruled for open question 9. It stays at h2, since the box follows the self-check rather than sitting inside it.
 The five tools the box named are now linked: verb-trainer, sentence-builder, situational-phrases, listening-trainer and ser-estar.
