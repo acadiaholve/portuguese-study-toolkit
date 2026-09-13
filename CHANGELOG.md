@@ -5,6 +5,14 @@ newest at the top.
 
 ## 2026-09-13
 
+### Flashcards: decks for the twelve vocabulary gaps
+Seven decks are new, for Sessions 1, 2, 4, 8, 10, 20 and 21, and two existing decks are extended. Five decks become twelve, and 25 cards become 130. Every card is taken from the reference tables of the guide it belongs to, so the tool teaches no form the course does not.
+Session 1 holds the twenty-six letter names, the time-of-day greetings and the how-are-you exchange. Session 2 holds the gendered nationality forms, Session 4 the days of the week, Session 8 the family words and the avô against avó pair, Session 10 the food, drink and café words, Session 20 the language of plans and intentions, and Session 21 the symptoms, the body parts and the pharmacy words.
+The Session 9 deck gains eight daily-routine phrases and is retitled Daily routine and how often. The Session 13 deck gains six direction answers and is retitled Transport and directions.
+Six gaps a deck cannot close stay open: the three comparatives points of Session 19, the simple future and the near future of Session 20, and hearing a routine spoken, which belongs to listening-trainer.
+The engine, the styles and the markup are untouched. Only the DECKS data block changes.
+Measured: 1 file, 121 insertions, 2 deletions.
+
 ### Guides: the verb-trainer workarounds removed from Sessions 8 and 15
 Session 8 told the learner to check têm against the conjugation-guide table, because the trainer did not check accents. It does now, so the line says têm has to be typed with its circumflex and points at the table as what to study before a round.
 Session 15 told the learner to set the scope chip to All, and warned that ficamos typed for ficámos would not be caught. All is now the default and the form is marked wrong, so both instructions are gone.
