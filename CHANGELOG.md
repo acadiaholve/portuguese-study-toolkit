@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-13
 
+### Guides: flashcards linked from every session with a deck
+Eleven guides now name flashcards in their tools box: Sessions 1, 2, 4, 8, 9, 10, 11, 13, 20, 21 and 22. Not one of them had ever linked it or mentioned it in any form, though its decks are keyed to their sessions. It was the only tool in the toolkit no guide reached.
+Nine of those boxes told the learner that no tool drills something a deck now holds. Sessions 1, 2, 4, 10 and 21 said it of the letter names and greetings, the nationality forms, the days of the week, the food and drink words, and the health vocabulary. Each of those sentences now names the deck and says what it holds.
+Four sentences keep a gap that the decks do not close. Session 8 keeps the three-way ser, estar, ter choice and the como é question split, and no longer calls the avô versus avó pair undrilled. Session 9 keeps pronoun placement and hearing a routine spoken. Session 13 keeps building a whole direction answer, because the deck holds the phrases and not the building. Session 20 keeps the simple future and the near future.
+Sessions 11 and 22 gain the link and a description of their deck. Neither carried a sentence that needed repair.
+Measured: 11 files, 22 insertions, 14 deletions.
+
 ### Flashcards: decks for the twelve vocabulary gaps
 Seven decks are new, for Sessions 1, 2, 4, 8, 10, 20 and 21, and two existing decks are extended. Five decks become twelve, and 25 cards become 130. Every card is taken from the reference tables of the guide it belongs to, so the tool teaches no form the course does not.
 Session 1 holds the twenty-six letter names, the time-of-day greetings and the how-are-you exchange. Session 2 holds the gendered nationality forms, Session 4 the days of the week, Session 8 the family words and the avô against avó pair, Session 10 the food, drink and café words, Session 20 the language of plans and intentions, and Session 21 the symptoms, the body parts and the pharmacy words.
