@@ -5,6 +5,15 @@ newest at the top.
 
 ## 2026-09-11
 
+### Guides: tool descriptions checked against every tool
+Sessions 1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 19, 20, 21, 22 and 23: every sentence in the guides that names a tool or says what a tool holds was checked against all 17 tool files, and 32 edits correct the untrue ones. Each tools box now says what a tool holds and, where a taught point has no tool, one sentence says so.
+Sends removed where the tool carries nothing for the point: situational-phrases from Sessions 2, 8, 9, 20 and 23; listening-trainer from Sessions 4, 9 and 21; sentence-builder from Sessions 19, 20 and 21; conjugation-guide from Sessions 21 and 22.
+Session 7: sentence-builder carries one contraction, so the line no longer says it makes them automatic. Session 12: sentence-builder carries no há, so the line now says it gives general word-order practice.
+Session 8: família has no nasal ending, so the pronunciation line names irmão alone. verb-trainer does not check accents, and the line about têm now says so.
+Session 15: verb-trainer drills the pretérito perfeito for twelve of this guide's irregular verbs, so the sentence saying no such drill exists is replaced. Session 16: the imperfeito forms are drilled in imperfect-past, not verb-trainer.
+Sessions 2 and 9 no longer say their tools drill exactly what the guide teaches. Sessions 4, 10 and 20 no longer say no new tool is needed, since each has a taught point no tool holds.
+Measured: 19 files, 37 insertions, 43 deletions.
+
 ### Guides: seven false tool claims corrected
 Sessions 3, 7, 12, 17 and 18: seven sentences about what a tool drills were untrue, found by checking every tool file. Each tools box now says what a tool holds and, in one sentence, what no tool covers yet.
 Session 3: gender-agreement has a Plurals mode that drills words ending in a vowel, -r, -m or -al and all three -ão plurals. No tool yet drills the -z and -s endings, -el, -ol and -ul, or the -il split.
