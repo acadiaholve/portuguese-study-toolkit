@@ -236,7 +236,8 @@
    and a `forms` object keyed by tense. Each tense lists the 6 forms in
    order: eu, tu, ele/ela/você, nós, eles/elas/vocês.
    The imperative uses tu and você forms only (see IMP keys).
-   Accents: type answers without accents and they still count (we strip).
+   Accents: answers are compared with their accents. An answer that is right
+   except for an accent is marked wrong, and the feedback names the accent.
    ===================================================================== */
 const PRONOUNS = ["eu","tu","ele/ela/você","nós","eles/elas/vocês"];
 
@@ -340,12 +341,15 @@ const TENSES = [
 
 /* ===================== ENGINE ===================== */
 const $ = id => document.getElementById(id);
-const norm = s => s.toLowerCase().trim()
+const norm = s => s.toLowerCase().trim().replace(/\s+/g," ");
+// bare() is for FEEDBACK ONLY, never for scoring. An answer that differs from
+// the target only in its accents is wrong, and the learner is told that the
+// accents are what was wrong.
+const bare = s => norm(s)
   .replace(/[áàâã]/g,"a").replace(/[éèê]/g,"e").replace(/[íì]/g,"i")
-  .replace(/[óòôõ]/g,"o").replace(/[úù]/g,"u").replace(/[ç]/g,"c")
-  .replace(/\s+/g," ");
+  .replace(/[óòôõ]/g,"o").replace(/[úù]/g,"u").replace(/[ç]/g,"c");
 
-let sel = { tenses:new Set(["present"]), groups:new Set(["all"]), len:10, maxSession:3 };
+let sel = { tenses:new Set(["present"]), groups:new Set(["all"]), len:10, maxSession:999 };
 let round=[], idx=0, score=0, missed=[];
 
 // build tense chips
@@ -387,9 +391,9 @@ const SCOPES=[
 SCOPES.filter(s=>s.key>=Math.min(3,maxAvailable)).forEach(s=>{
   const b=document.createElement("button");
   b.className="chip"; b.textContent=s.label;
-  const isDefault = s.key===3;
+  const isDefault = s.key===999;
   b.setAttribute("aria-pressed", isDefault?"true":"false");
-  if(isDefault) sel.maxSession=3;
+  if(isDefault) sel.maxSession=999;
   b.dataset.scope=s.key;
   b.onclick=()=>{
     $("scopeChips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
@@ -495,7 +499,10 @@ function check(){
     fb.className="feedback ok"; fb.innerHTML="Certo! ✓";
   } else {
     fb.className="feedback no";
-    fb.innerHTML=`Not quite — it is <span class="sol">${q.answer}</span>`;
+    const accentOnly = a.value.trim()!=="" && bare(a.value)===bare(q.answer);
+    fb.innerHTML = accentOnly
+      ? `Almost — check the accents: it is <span class="sol">${q.answer}</span>`
+      : `Not quite — it is <span class="sol">${q.answer}</span>`;
     missed.push(q);
   }
   // note for imperative politeness

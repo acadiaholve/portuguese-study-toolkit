@@ -3,6 +3,15 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-09-13
+
+### Verb trainer: accents checked, and every verb in scope on arrival
+The answer check no longer strips accents before comparing, so tem is no longer accepted for têm, nor falamos for falámos. An answer that is right except for its accents is still marked wrong, and the feedback now names the accents as the thing to look at rather than reading as an ordinary miss.
+The scope filter opens on All. The pressed chip on arrival was Sessions 1-3, which hid nine of the twenty-seven verbs until the learner changed it: poder, querer, dizer, saber, dever, ficar, precisar, and the imperative forms of falar and abrir that Sessions 21 and 22 send the learner here to drill.
+The chip labels still carry the trainer's own eight-session verb tags rather than the twenty-four session numbering of the course. Re-tagging the verb bank is a separate job, because the guides do not settle a session for about a third of the verbs.
+The instructions page no longer promises that accents are forgiven, and no longer describes the bank as holding Sessions 1 through 8.
+Measured: 2 files, 17 insertions, 10 deletions.
+
 ## 2026-09-11
 
 ### Guides: tool descriptions checked against every tool
