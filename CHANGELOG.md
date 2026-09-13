@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-13
 
+### Guides: British spellings replaced in learner text
+Nineteen British spellings in learner-visible text are now American, which is the standing rule for every document in this project. Eleven guides change. Every edit is matched on an explicit anchor rather than swept, because centre sits inside Portuguese and English words that must not change, and grey sits inside CSS class names that must not change either.
+Session 4 wrote Capitalise in the days-of-the-week note and capitalised in the months note. Session 23 wrote centre and centres in the CAPLE paragraph, and cancelling in the worked writing task.
+The pronunciation legend said grey italic in Sessions 1 through 10 and gray italic in Sessions 11 through 24. The fourteen instances in the first ten guides now read gray, which is what the other thirteen guides have always said. The class names that carry grey are untouched, since they are not learner-visible and renaming them would change styling rather than text.
+Only the twenty-four guides were screened. The tools and the landing page have never been screened against this rule.
+Measured: 11 files, 18 insertions, 18 deletions.
+
 ### Ser vs estar: Porto takes its article, and fixed places take ficar
 Estou em Porto is Estou no Porto in European Portuguese. Porto carries a definite article, so em contracts with it, the rule Session 3 introduces and Session 7 teaches in full. The sentence appeared twice, in the estar column of the Learn tab and as a drill item, and the drill item now names the contraction in its explanation.
 The location tip said that Portuguese uses estar even for things that do not move much, and that O hotel está na praça is common. Session 2 tells the learner that the fixed location of a place or building takes ficar, and Session 13 says to save está for where something is right now in a changeable sense. The tip now says what the guides say: ficar for a building or a town, estar for a person or a movable thing.
