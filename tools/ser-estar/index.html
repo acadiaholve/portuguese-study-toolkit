@@ -140,7 +140,7 @@
           <h3>estar</h3>
           <p class="gloss">the state / location</p>
           <ul>
-            <li><b>Location:</b> where something is right now. <i>Estou em Porto.</i></li>
+            <li><b>Location:</b> where something is right now. <i>Estou no Porto.</i></li>
             <li><b>Current state:</b> <i>Estou cansada.</i> (I am tired)</li>
             <li><b>Feelings / mood:</b> <i>Ela está feliz.</i></li>
             <li><b>Weather (with está):</b> <i>Está frio.</i></li>
@@ -149,7 +149,7 @@
           </ul>
         </div>
       </div>
-      <div class="tipbox"><b>Location exception worth knowing.</b> For <i>where</i> something is, Portuguese uses <span class="eform">estar</span> even for things that do not move much: <i>O hotel está na praça</i> is common, though <i>fica</i> (from ficar) is also used for permanent locations: <i>O hotel fica na praça.</i> Use estar for people and movable things; you will hear ficar for buildings and towns.</div>
+      <div class="tipbox"><b>Fixed places take a third verb.</b> For where a building or a town is, Portuguese uses <i>ficar</i>: <i>O hotel fica na praça</i>, <i>Lisboa fica em Portugal.</i> Keep <span class="eform">estar</span> for where a person or a movable thing is right now: <i>Estou no Porto</i>, <i>O comboio está na estação.</i> You will hear <i>fica</i> constantly when you ask for directions.</div>
     </div>
 
     <div class="card">
@@ -245,7 +245,7 @@ $("toDrill").onclick=()=>selectTab("drill");
    why: short reason. */
 const ITEMS=[
   {pt:["Eu ","","a Dana."], answer:"sou", other:"estou", verb:"ser", en:"I am Dana.", why:"Identity / who you are → ser."},
-  {pt:["","","em Porto."], answer:"Estou", other:"Sou", verb:"estar", en:"I am in Porto.", why:"Location right now → estar."},
+  {pt:["","","no Porto."], answer:"Estou", other:"Sou", verb:"estar", en:"I am in Porto.", why:"Location right now → estar. Porto carries an article, so em + o = no."},
   {pt:["Ela ","","cansada."], answer:"está", other:"é", verb:"estar", en:"She is tired.", why:"A current state → estar."},
   {pt:["Nós ","","americanos."], answer:"somos", other:"estamos", verb:"ser", en:"We are American.", why:"Origin / identity → ser."},
   {pt:["Hoje ","","segunda-feira."], answer:"é", other:"está", verb:"ser", en:"Today is Monday.", why:"Days and dates → ser."},
@@ -262,7 +262,7 @@ const ITEMS=[
   {pt:["A casa ","","grande."], answer:"é", other:"está", verb:"ser", en:"The house is big.", why:"A defining physical trait → ser."},
   {pt:["Ela ","","bonita hoje."], answer:"está", other:"é", verb:"estar", en:"She looks beautiful today.", why:"Today specifically → estar. (ser = beautiful always.)"},
   {pt:["Que horas ","","?"], answer:"são", other:"estão", verb:"ser", en:"What time is it?", why:"Telling time → ser."},
-  {pt:["O hotel ","","na praça."], answer:"está", other:"é", verb:"estar", en:"The hotel is on the square.", why:"Location → estar. (You may also hear fica here.)"},
+  {pt:["O comboio ","","na estação."], answer:"está", other:"é", verb:"estar", en:"The train is at the station.", why:"Where a movable thing is right now → estar. A building's fixed location takes fica."},
   {pt:["Nós ","","prontos."], answer:"estamos", other:"somos", verb:"estar", en:"We are ready.", why:"A current state → estar."},
 ];
 

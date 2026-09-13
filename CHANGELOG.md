@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-13
 
+### Ser vs estar: Porto takes its article, and fixed places take ficar
+Estou em Porto is Estou no Porto in European Portuguese. Porto carries a definite article, so em contracts with it, the rule Session 3 introduces and Session 7 teaches in full. The sentence appeared twice, in the estar column of the Learn tab and as a drill item, and the drill item now names the contraction in its explanation.
+The location tip said that Portuguese uses estar even for things that do not move much, and that O hotel está na praça is common. Session 2 tells the learner that the fixed location of a place or building takes ficar, and Session 13 says to save está for where something is right now in a changeable sense. The tip now says what the guides say: ficar for a building or a town, estar for a person or a movable thing.
+The drill item that asked for está in O hotel na praça is replaced by O comboio na estação, so no item now asks the learner to choose estar for the fixed location of a building. The drill still holds twenty items, and the engine, the styles and the markup are untouched.
+No guide documents or works around either error, so no guide sentence changes. Sessions 2, 8 and 14 are the three that link the tool, and each describes it as the choice between the two verbs, which stays true.
+Measured: 1 file, 4 insertions, 4 deletions.
+
 ### Guides: flashcards linked from every session with a deck
 Eleven guides now name flashcards in their tools box: Sessions 1, 2, 4, 8, 9, 10, 11, 13, 20, 21 and 22. Not one of them had ever linked it or mentioned it in any form, though its decks are keyed to their sessions. It was the only tool in the toolkit no guide reached.
 Nine of those boxes told the learner that no tool drills something a deck now holds. Sessions 1, 2, 4, 10 and 21 said it of the letter names and greetings, the nationality forms, the days of the week, the food and drink words, and the health vocabulary. Each of those sentences now names the deck and says what it holds.
