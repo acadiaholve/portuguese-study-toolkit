@@ -5,6 +5,14 @@ newest at the top.
 
 ## 2026-09-13
 
+### Prepositions: Porto takes its article, and the clock times contract
+Sou de Porto is Sou do Porto in European Portuguese. Porto carries a definite article, so de contracts with it, the rule Session 3 introduces and Session 7 teaches in full, and the same rule the ser vs estar tool was repaired for. The sentence appeared twice, in the lesson table and as a drill item. The drill item now offers de as the tempting wrong answer and names the contraction in its explanation.
+Two clock-time items assembled a as. The learner filled the blank in A loja abre ___ as nove and O filme é ___ as oito, and the accepted answer was a, so the finished sentence read a as nove. The tool's own contraction table gives a + as = às, its lesson example writes às três horas, and the first item's explanation already said às nove while marking a correct. Both items now put the article inside the blank, so the answer is às and a is one of the wrong choices.
+A third item had the same fault and was not in the brief. Paguei cinco euros ___ o livro accepted por, which assembles por o livro against the tool's own por + o = pelo. The item exists to drill por against para, and every item in that group offers exactly those two choices, so the sentence is re-cut to Paguei cinco euros por isto, which is the example the lesson table itself uses. The choice stays binary.
+The drill still holds twenty items, the three focus categories are unchanged, and the engine, the styles and the markup are untouched.
+No guide documents or works around any of the three errors, and the phrase de Porto appears in none of the twenty-four guides. Sessions 7, 12 and 18 link the tool and the landing page describes it in one line. Each describes the contractions and the por against para choice, which stays true.
+Measured: 1 file, 5 insertions, 5 deletions.
+
 ### Guides: British spellings replaced in learner text
 Nineteen British spellings in learner-visible text are now American, which is the standing rule for every document in this project. Eleven guides change. Every edit is matched on an explicit anchor rather than swept, because centre sits inside Portuguese and English words that must not change, and grey sits inside CSS class names that must not change either.
 Session 4 wrote Capitalise in the days-of-the-week note and capitalised in the months note. Session 23 wrote centre and centres in the CAPLE paragraph, and cancelling in the worked writing task.

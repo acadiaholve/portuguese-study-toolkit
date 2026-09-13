@@ -110,7 +110,7 @@
         <thead><tr><th>Word</th><th>Main jobs</th><th>Example</th></tr></thead>
         <tbody>
           <tr><td class="ptword">a</td><td>to (a destination); at (a time)</td><td>Vou <b>a</b> Lisboa. / <b>às</b> três horas.</td></tr>
-          <tr><td class="ptword">de</td><td>of; from (origin); by (means)</td><td>Sou <b>de</b> Porto. / <b>de</b> comboio.</td></tr>
+          <tr><td class="ptword">de</td><td>of; from (origin); by (means)</td><td>Sou <b>do</b> Porto. / <b>de</b> comboio.</td></tr>
           <tr><td class="ptword">em</td><td>in; on; at (a place)</td><td>Estou <b>em</b> casa. / <b>na</b> mesa.</td></tr>
           <tr><td class="ptword">para</td><td>for (purpose); to (toward, lasting)</td><td>Isto é <b>para</b> ti. / Vou <b>para</b> casa.</td></tr>
           <tr><td class="ptword">por</td><td>through; by; for (in exchange / duration)</td><td>Passo <b>pela</b> praça. / <b>por</b> uma semana.</td></tr>
@@ -274,7 +274,7 @@ const ITEMS=[
   {cat:"porpara", pt:["Isto é "," ti."], answer:"para", wrong:["por"], en:"This is for you.", why:"Recipient → para."},
   {cat:"porpara", pt:["Estudo "," aprender."], answer:"para", wrong:["por"], en:"I study (in order) to learn.", why:"Purpose / goal → para."},
   {cat:"porpara", pt:["Obrigada "," tudo."], answer:"por", wrong:["para"], en:"Thank you for everything.", why:"Cause / 'because of' → por."},
-  {cat:"porpara", pt:["Paguei cinco euros "," o livro."], answer:"por", wrong:["para"], en:"I paid five euros for the book.", why:"In exchange for → por."},
+  {cat:"porpara", pt:["Paguei cinco euros "," isto."], answer:"por", wrong:["para"], en:"I paid five euros for this.", why:"In exchange for → por."},
   {cat:"porpara", pt:["Vou "," casa."], answer:"para", wrong:["por"], en:"I am going home (heading there).", why:"Destination → para."},
   {cat:"porpara", pt:["Fico aqui "," uma semana."], answer:"por", wrong:["para"], en:"I am staying here for a week.", why:"Duration / a span → por."},
   {cat:"porpara", pt:["É "," amanhã."], answer:"para", wrong:["por"], en:"It is for tomorrow (deadline).", why:"Deadline → para."},
@@ -288,11 +288,11 @@ const ITEMS=[
   {cat:"contract", pt:["Venho "," Estados Unidos."], answer:"dos", wrong:["das","do","de"], en:"I come from the United States.", why:"de + os = dos."},
   {cat:"contract", pt:["As chaves estão "," carro."], answer:"no", wrong:["na","do","ao"], en:"The keys are in the car.", why:"em + o = no."},
   // basic single prepositions
-  {cat:"basic", pt:["Sou "," Porto."], answer:"de", wrong:["em","a","por"], en:"I am from Porto.", why:"Origin → de."},
+  {cat:"basic", pt:["Sou "," Porto."], answer:"do", wrong:["de","no","da"], en:"I am from Porto.", why:"Origin → de, and Porto carries its article: de + o = do."},
   {cat:"basic", pt:["Vou "," comboio."], answer:"de", wrong:["em","por","a"], en:"I go by train.", why:"Means of transport → de."},
-  {cat:"basic", pt:["A loja abre "," as nove."], answer:"a", wrong:["em","de","por"], en:"The shop opens at nine.", why:"Clock time → a (às nove)."},
+  {cat:"basic", pt:["A loja abre "," nove."], answer:"às", wrong:["a","ao","à"], en:"The shop opens at nine.", why:"Clock time → a, and the hours are feminine plural: a + as = às."},
   {cat:"basic", pt:["Trabalho "," segunda a sexta."], answer:"de", wrong:["a","por","em"], en:"I work from Monday to Friday.", why:"de … a range starts with de."},
-  {cat:"basic", pt:["O filme é "," as oito."], answer:"a", wrong:["em","de","por"], en:"The film is at eight.", why:"Clock time → a."},
+  {cat:"basic", pt:["O filme é "," oito."], answer:"às", wrong:["a","ao","à"], en:"The film is at eight.", why:"Clock time → às, never a as."},
 ];
 
 let focus=new Set(["porpara","contract","basic"]);
