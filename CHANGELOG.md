@@ -5,6 +5,15 @@ newest at the top.
 
 ## 2026-09-13
 
+### Tools: British spellings replaced in learner text
+Six British spellings in learner-visible text are now American, which is the standing rule for every document in this project. Three tool files change. Every edit is matched on its own full-line anchor rather than swept, and the token counts in each file are re-counted after the write, because the Portuguese word favor sits on the same lines as the English favour and must not move.
+The pronunciation tool glossed pneu as tyre in its vowel table. It now reads tire.
+The reading and writing tool described a task as asking for one clear favour, and the situational phrases tool wrote favour in four literal glosses of se faz favor. All five now read favor. The Portuguese favor on those same lines is untouched, twelve occurrences in the situational phrases tool and three in the reading and writing tool.
+The sixteen tool files were screened first for the three words added to this rule on 13 September, capitalise, capitalised, cancelling and grey in learner-visible prose. None of the three appears anywhere in them, and neither does colour, centre, practise, nor an -ise or -isation ending. The only colour token is the localStorage key. The two words repaired here were found by widening the search past the recorded word list.
+favour was already on that list, measured at six tokens across the repository on 24 August, and five of the six were still sitting in the tools. The residue check that closed the spelling campaign on 4 September reported nothing beyond the deliberate survivors, so its word list was narrower than the ruling it was checking. tyre was on no list at all, and the same search across the twenty-four guides and the landing page returns nothing, so this single token was the whole of it.
+The deliberate survivors are untouched: the six aria-labelledby attributes, the localStorage key pt_s11_shopping_clothing_colours_v2, and the class names that carry grey. The --grey CSS variable is already zero under tools, retired in favor of --muted at an earlier commit.
+Measured: 3 files, 6 insertions, 6 deletions.
+
 ### Prepositions: Porto takes its article, and the clock times contract
 Sou de Porto is Sou do Porto in European Portuguese. Porto carries a definite article, so de contracts with it, the rule Session 3 introduces and Session 7 teaches in full, and the same rule the ser vs estar tool was repaired for. The sentence appeared twice, in the lesson table and as a drill item. The drill item now offers de as the tempting wrong answer and names the contraction in its explanation.
 Two clock-time items assembled a as. The learner filled the blank in A loja abre ___ as nove and O filme é ___ as oito, and the accepted answer was a, so the finished sentence read a as nove. The tool's own contraction table gives a + as = às, its lesson example writes às três horas, and the first item's explanation already said às nove while marking a correct. Both items now put the article inside the blank, so the answer is às and a is one of the wrong choices.
