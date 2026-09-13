@@ -5,6 +5,12 @@ newest at the top.
 
 ## 2026-09-13
 
+### Guides: the verb-trainer workarounds removed from Sessions 8 and 15
+Session 8 told the learner to check têm against the conjugation-guide table, because the trainer did not check accents. It does now, so the line says têm has to be typed with its circumflex and points at the table as what to study before a round.
+Session 15 told the learner to set the scope chip to All, and warned that ficamos typed for ficámos would not be caught. All is now the default and the form is marked wrong, so both instructions are gone.
+Sessions 21 and 22 name the imperative verbs the trainer holds. Both sentences stay true under the opened scope, so neither guide is touched.
+Measured: 2 files, 2 insertions, 2 deletions.
+
 ### Verb trainer: accents checked, and every verb in scope on arrival
 The answer check no longer strips accents before comparing, so tem is no longer accepted for têm, nor falamos for falámos. An answer that is right except for its accents is still marked wrong, and the feedback now names the accents as the thing to look at rather than reading as an ordinary miss.
 The scope filter opens on All. The pressed chip on arrival was Sessions 1-3, which hid nine of the twenty-seven verbs until the learner changed it: poder, querer, dizer, saber, dever, ficar, precisar, and the imperative forms of falar and abrir that Sessions 21 and 22 send the learner here to drill.
