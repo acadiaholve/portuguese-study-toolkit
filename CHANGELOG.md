@@ -5,6 +5,17 @@ newest at the top.
 
 ## 2026-09-13
 
+### Verb trainer: the verb bank re-tagged to the course sessions
+Every one of the 27 verbs carried a session number from the trainer's own eight-session scheme, which matched nothing a learner could look up in the course. Not one tag survives the re-tag. The scope chips read Sessions 1-3, Up to 6 and Up to 8 for the same reason, so they named sessions that did not exist.
+A verb counts as introduced by the earliest guide that teaches it, meaning a conjugation table, or a reference row with a gloss and at least one drill item. Appearing inside an example sentence or a set phrase does not count. Session 2 states this rule about itself when it hands the learner Moro em and says the full present tense of morar arrives later.
+Measured against the twenty-four guides: ser and estar are introduced in Session 2. morar, trabalhar, comer and partir in Session 5. ter, ir, fazer, vir, ver, dar, poder and querer in Session 6. levantar-se in Session 9. apanhar and ficar in Session 13, which is the session Session 2 defers ficar to. saber and dizer in Session 15, in the irregular pretérito table, since neither present tense is taught anywhere in the course. falar and abrir in Session 21, where the imperative is taught, which is the only tense their entries hold.
+Six verbs are introduced by no session at all: ler, sair, dormir, dever, precisar and esperar. Each appears once or twice inside an example, a gloss in prose, or an exam instruction, and none has a paradigm, a reference row or a drill. They now carry session 99, which keeps them out of every numbered chip and inside All, and the helper line under the chips names them. The brief recorded a different six. apanhar has a vocabulary row, a trip-up tip about pegar and its own drill in Session 13, and morar is a named regular model in Session 5, so both are teachable. precisar and esperar are not, and neither was on the list.
+The chips become Up to 6, Up to 14, Up to 21 and All, holding 14, 17, 21 and 27 verbs. Session 14 closes the A1 half of the course and Session 21 is the last session that introduces a verb. All stays the default, as it has been since the scope defect was repaired.
+Start round did nothing at all when no verb matched the chosen tense and scope, silently. That combination was almost unreachable under the old tags and is easy to reach under the measured ones, because every imperative now sits at Session 21. Start now says that no verbs match yet.
+The instructions gain the two sentences the tagging contract was missing. The walk through the setup screen never mentioned the scope filter at all, and nothing said what to do with a verb the course has not introduced.
+No guide changes. All twenty-four were searched: not one names a chip label, and the twelve that describe the trainer name tenses or verbs instead. The landing page describes the filter as by how far you have studied, which stays true.
+Measured: 2 files, 36 insertions, 32 deletions.
+
 ### Tools: British spellings replaced in learner text
 Six British spellings in learner-visible text are now American, which is the standing rule for every document in this project. Three tool files change. Every edit is matched on its own full-line anchor rather than swept, and the token counts in each file are re-counted after the write, because the Portuguese word favor sits on the same lines as the English favour and must not move.
 The pronunciation tool glossed pneu as tyre in its vowel table. It now reads tire.

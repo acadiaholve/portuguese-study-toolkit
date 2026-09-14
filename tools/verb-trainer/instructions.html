@@ -61,6 +61,7 @@
   <ol>
     <li>On the setup screen, tap to choose your <b>tenses</b> (Present, Past, Imperative). You may pick more than one.</li>
     <li>Choose your <b>verb groups</b>. <b>All</b> covers everything. You may instead select any mix of Irregular, -ar, -er, and -ir.</li>
+    <li>Choose <b>how far you have studied</b>. Each chip covers every session up to that number, and <b>All</b> adds the six verbs no session introduces yet.</li>
     <li>Choose a <b>round length</b>: 10, 20, or All.</li>
     <li>Tap <b>Start round</b>.</li>
     <li>Each question shows a verb, its English meaning, the tense, and the pronoun. Type the correct form and press <b>Enter</b> or tap <b>Check</b>.</li>
@@ -99,11 +100,12 @@
   <h3>Template for a normal verb</h3>
   <pre><span class="c">// one verb = one block. group is "ar","er","ir", or "irregular".</span>
 <span class="c">// session = the lesson number where this verb was introduced.</span>
+<span class="c">// Use 99 when no session introduces it yet.</span>
 { <span class="k">inf</span>:<span class="s">"comprar"</span>, <span class="k">session</span>:<span class="k">9</span>, <span class="k">gloss</span>:<span class="s">"to buy"</span>, <span class="k">group</span>:<span class="s">"ar"</span>, <span class="k">forms</span>:{
     <span class="k">present</span>:[<span class="s">"compro"</span>,<span class="s">"compras"</span>,<span class="s">"compra"</span>,<span class="s">"compramos"</span>,<span class="s">"compram"</span>],
     <span class="k">preterite</span>:[<span class="s">"comprei"</span>,<span class="s">"compraste"</span>,<span class="s">"comprou"</span>,<span class="s">"comprámos"</span>,<span class="s">"compraram"</span>] } },</pre>
 
-  <p>Read each form line left to right as: <b>eu, tu, ele/ela/você, nós, eles/elas/vocês</b>. Five items, in quotes, separated by commas. The <span class="mono">session</span> number controls the "How far have you studied?" filter, so a learner can drill only the sessions they have reached.</p>
+  <p>Read each form line left to right as: <b>eu, tu, ele/ela/você, nós, eles/elas/vocês</b>. Five items, in quotes, separated by commas. The <span class="mono">session</span> number controls the "How far have you studied?" filter, so a learner can drill only the sessions they have reached. A verb that no session introduces carries <span class="mono">99</span>, which keeps it out of every numbered chip and inside <b>All</b>.</p>
 
   <h3>Template for an imperative verb</h3>
   <p>The imperative takes only <b>two</b> forms: the <i>tu</i> command and the polite <i>você</i> command. Add it just after the existing imperative examples.</p>

@@ -176,7 +176,7 @@
     <div class="field">
       <label>How far have you studied?</label>
       <div class="chips" id="scopeChips"></div>
-      <p class="sub" style="margin-top:8px">New to this? Start with the earliest sessions and add more as you learn them.</p>
+      <p class="sub" style="margin-top:8px">New to this? Start with the earliest sessions and add more as you learn them. All also holds six verbs no session introduces yet: ler, sair, dormir, dever, precisar and esperar.</p>
     </div>
     <div class="field">
       <label>Round length</label>
@@ -187,6 +187,7 @@
       </div>
     </div>
     <button class="start" id="startBtn">Start round</button>
+    <p class="sub hidden" id="poolMsg" style="margin-top:8px">No verbs match those choices yet. Widen how far you have studied, or choose another tense.</p>
   </section>
 
   <!-- QUIZ -->
@@ -243,93 +244,93 @@ const PRONOUNS = ["eu","tu","ele/ela/você","nós","eles/elas/vocês"];
 
 const VERBS = [
   // ---- regular -ar ----
-  { inf:"morar", session:1, gloss:"to live (reside)", group:"ar", forms:{
+  { inf:"morar", session:5, gloss:"to live (reside)", group:"ar", forms:{
       present:["moro","moras","mora","moramos","moram"],
       preterite:["morei","moraste","morou","morámos","moraram"] } },
-  { inf:"trabalhar", session:1, gloss:"to work", group:"ar", forms:{
+  { inf:"trabalhar", session:5, gloss:"to work", group:"ar", forms:{
       present:["trabalho","trabalhas","trabalha","trabalhamos","trabalham"],
       preterite:["trabalhei","trabalhaste","trabalhou","trabalhámos","trabalharam"] } },
-  { inf:"apanhar", session:3, gloss:"to catch / take (transport)", group:"ar", forms:{
+  { inf:"apanhar", session:13, gloss:"to catch / take (transport)", group:"ar", forms:{
       present:["apanho","apanhas","apanha","apanhamos","apanham"],
       preterite:["apanhei","apanhaste","apanhou","apanhámos","apanharam"] } },
 
   // ---- regular -er ----
-  { inf:"comer", session:1, gloss:"to eat", group:"er", forms:{
+  { inf:"comer", session:5, gloss:"to eat", group:"er", forms:{
       present:["como","comes","come","comemos","comem"],
       preterite:["comi","comeste","comeu","comemos","comeram"] } },
-  { inf:"levantar-se", session:2, gloss:"to get up", group:"ar", forms:{
+  { inf:"levantar-se", session:9, gloss:"to get up", group:"ar", forms:{
       present:["levanto-me","levantas-te","levanta-se","levantamo-nos","levantam-se"],
       preterite:["levantei-me","levantaste-te","levantou-se","levantámo-nos","levantaram-se"] } },
 
   // ---- regular -ir ----
-  { inf:"partir", session:3, gloss:"to leave / depart", group:"ir", forms:{
+  { inf:"partir", session:5, gloss:"to leave / depart", group:"ir", forms:{
       present:["parto","partes","parte","partimos","partem"],
       preterite:["parti","partiste","partiu","partimos","partiram"] } },
 
   // ---- irregular ----
-  { inf:"saber", session:8, gloss:"to know (a fact)", group:"irregular", forms:{
+  { inf:"saber", session:15, gloss:"to know (a fact)", group:"irregular", forms:{
       present:["sei","sabes","sabe","sabemos","sabem"],
       preterite:["soube","soubeste","soube","soubemos","souberam"] } },
-  { inf:"ser", session:1, gloss:"to be (permanent)", group:"irregular", forms:{
+  { inf:"ser", session:2, gloss:"to be (permanent)", group:"irregular", forms:{
       present:["sou","és","é","somos","são"],
       preterite:["fui","foste","foi","fomos","foram"] } },
-  { inf:"estar", session:1, gloss:"to be (state/location)", group:"irregular", forms:{
+  { inf:"estar", session:2, gloss:"to be (state/location)", group:"irregular", forms:{
       present:["estou","estás","está","estamos","estão"],
       preterite:["estive","estiveste","esteve","estivemos","estiveram"] } },
-  { inf:"ir", session:2, gloss:"to go", group:"irregular", forms:{
+  { inf:"ir", session:6, gloss:"to go", group:"irregular", forms:{
       present:["vou","vais","vai","vamos","vão"],
       preterite:["fui","foste","foi","fomos","foram"] } },
-  { inf:"ter", session:1, gloss:"to have", group:"irregular", forms:{
+  { inf:"ter", session:6, gloss:"to have", group:"irregular", forms:{
       present:["tenho","tens","tem","temos","têm"],
       preterite:["tive","tiveste","teve","tivemos","tiveram"] } },
-  { inf:"fazer", session:2, gloss:"to do / make", group:"irregular", forms:{
+  { inf:"fazer", session:6, gloss:"to do / make", group:"irregular", forms:{
       present:["faço","fazes","faz","fazemos","fazem"],
       preterite:["fiz","fizeste","fez","fizemos","fizeram"] } },
 
-  { inf:"vir", session:2, gloss:"to come", group:"irregular", forms:{
+  { inf:"vir", session:6, gloss:"to come", group:"irregular", forms:{
       present:["venho","vens","vem","vimos","vêm"],
       preterite:["vim","vieste","veio","viemos","vieram"] } },
-  { inf:"ver", session:2, gloss:"to see", group:"irregular", forms:{
+  { inf:"ver", session:6, gloss:"to see", group:"irregular", forms:{
       present:["vejo","vês","vê","vemos","veem"],
       preterite:["vi","viste","viu","vimos","viram"] } },
-  { inf:"ler", session:2, gloss:"to read", group:"irregular", forms:{
+  { inf:"ler", session:99, gloss:"to read", group:"irregular", forms:{
       present:["leio","lês","lê","lemos","leem"],
       preterite:["li","leste","leu","lemos","leram"] } },
-  { inf:"sair", session:2, gloss:"to leave / go out", group:"irregular", forms:{
+  { inf:"sair", session:99, gloss:"to leave / go out", group:"irregular", forms:{
       present:["saio","sais","sai","saímos","saem"],
       preterite:["saí","saíste","saiu","saímos","saíram"] } },
-  { inf:"dormir", session:2, gloss:"to sleep", group:"irregular", forms:{
+  { inf:"dormir", session:99, gloss:"to sleep", group:"irregular", forms:{
       present:["durmo","dormes","dorme","dormimos","dormem"],
       preterite:["dormi","dormiste","dormiu","dormimos","dormiram"] } },
-  { inf:"dar", session:2, gloss:"to give", group:"irregular", forms:{
+  { inf:"dar", session:6, gloss:"to give", group:"irregular", forms:{
       present:["dou","dás","dá","damos","dão"],
       preterite:["dei","deste","deu","demos","deram"] } },
-  { inf:"poder", session:7, gloss:"can / to be able to", group:"irregular", forms:{
+  { inf:"poder", session:6, gloss:"can / to be able to", group:"irregular", forms:{
       present:["posso","podes","pode","podemos","podem"],
       preterite:["pude","pudeste","pôde","pudemos","puderam"] } },
-  { inf:"querer", session:7, gloss:"to want", group:"irregular", forms:{
+  { inf:"querer", session:6, gloss:"to want", group:"irregular", forms:{
       present:["quero","queres","quer","queremos","querem"],
       preterite:["quis","quiseste","quis","quisemos","quiseram"] } },
-  { inf:"dizer", session:7, gloss:"to say / tell", group:"irregular", forms:{
+  { inf:"dizer", session:15, gloss:"to say / tell", group:"irregular", forms:{
       present:["digo","dizes","diz","dizemos","dizem"],
       preterite:["disse","disseste","disse","dissemos","disseram"] } },
-  { inf:"dever", session:7, gloss:"should / ought to", group:"er", forms:{
+  { inf:"dever", session:99, gloss:"should / ought to", group:"er", forms:{
       present:["devo","deves","deve","devemos","devem"],
       preterite:["devi","deveste","deveu","devemos","deveram"] } },
-  { inf:"ficar", session:7, gloss:"to stay / to fit, suit", group:"ar", forms:{
+  { inf:"ficar", session:13, gloss:"to stay / to fit, suit", group:"ar", forms:{
       present:["fico","ficas","fica","ficamos","ficam"],
       preterite:["fiquei","ficaste","ficou","ficámos","ficaram"] } },
-  { inf:"precisar", session:7, gloss:"to need (precisar de)", group:"ar", forms:{
+  { inf:"precisar", session:99, gloss:"to need (precisar de)", group:"ar", forms:{
       present:["preciso","precisas","precisa","precisamos","precisam"],
       preterite:["precisei","precisaste","precisou","precisámos","precisaram"] } },
 
   // ---- imperative (tu + você forms only) ----
   // forms.imperative = [tu, você]  e.g. "Fala!" / "Fale!"
-  { inf:"falar", session:8, gloss:"to speak", group:"ar", imperativeOnly:true, forms:{
+  { inf:"falar", session:21, gloss:"to speak", group:"ar", imperativeOnly:true, forms:{
       imperative:["fala","fale"] } },
-  { inf:"esperar", session:3, gloss:"to wait", group:"ar", imperativeOnly:true, forms:{
+  { inf:"esperar", session:99, gloss:"to wait", group:"ar", imperativeOnly:true, forms:{
       imperative:["espera","espere"] } },
-  { inf:"abrir", session:8, gloss:"to open", group:"ir", imperativeOnly:true, forms:{
+  { inf:"abrir", session:21, gloss:"to open", group:"ir", imperativeOnly:true, forms:{
       imperative:["abre","abra"] } },
 ];
 
@@ -382,9 +383,9 @@ GROUPS.forEach((g,i)=>{
 // build scope chips — "up to session N" plus All
 const maxAvailable = Math.max(...VERBS.map(v=>v.session||1));
 const SCOPES=[
-  {key:3,label:"Sessions 1–3"},
   {key:6,label:"Up to 6"},
-  {key:8,label:"Up to 8"},
+  {key:14,label:"Up to 14"},
+  {key:21,label:"Up to 21"},
   {key:999,label:"All"},
 ];
 // only show scope options that make sense for the current bank
@@ -459,7 +460,8 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 
 $("startBtn").onclick=()=>{
   let pool=shuffle(buildPool());
-  if(pool.length===0){return;}
+  if(pool.length===0){ $("poolMsg").classList.remove("hidden"); return; }
+  $("poolMsg").classList.add("hidden");
   if(sel.len>0) pool=pool.slice(0,sel.len);
   round=pool; idx=0; score=0; missed=[];
   $("setup").classList.add("hidden");
