@@ -5,6 +5,14 @@ newest at the top.
 
 ## 2026-09-16
 
+### Verb trainer: saber and dizer tagged to Session 6, and esperar to Session 21
+Session 6 now teaches the present tense of saber and dizer, and Session 21 now teaches the tu and polite commands of esperar, so three tags in the bank are stale. saber and dizer move from 15 to 6, which puts their present and past forms inside Up to 6 beside the other irregulars of that session. esperar moves from 99 to 21, beside falar and abrir, the other two verbs whose entries hold only the imperative.
+The helper line under the scope chips and the matching sentence in the setup walk-through both said five verbs no session introduces yet, and the helper line named esperar last among them. Both now say four, and the list drops to sair, dormir, dever and precisar. The 99 convention stands, and those four still reach the learner only through All.
+The chips print no counts, so nothing else on the screen moves. Counted from the session numbers in the built file, Up to 6 now holds 17 verbs, Up to 14 holds 20, Up to 21 holds 23, and All holds 27. Imperative with any chip below Up to 21 still finds no verbs, and Start says so.
+The example block in the instructions that shows esperar with all three tenses is a template for adding a verb and carries no session number, so it stays as written.
+This commit lands behind the guide commit. The tool asserts that a session introduced each verb, so the script refuses to write unless both guides in HEAD already hold the teaching and nothing under sessions or in the changelog is still uncommitted.
+Measured: 3 files, 13 insertions, 5 deletions.
+
 ### Guides: saber and dizer taught in Session 6, and esperar in Session 21
 Two content gaps are closed. The present tense of saber and dizer was taught in no guide, although both verbs enter the course in the Session 15 irregular pretérito table and the verb trainer asks for their present forms. The imperative of esperar appeared in no guide, although Sessions 21 and 22 both tell the learner that the trainer drills its commands.
 saber and dizer go into Session 6, which already holds the irregular present tense table, rather than into Session 15, which teaches a past tense and would arrive fourteen sessions after a learner first meets não sei in Session 1. The table gains the rows saber, sei, sabes, sabe, sabemos, sabem and dizer, digo, dizes, diz, dizemos, dizem, placed after dar. The look-alike box gains the two eu forms that break the pattern the way faço does, sei and digo. Self-check item 9 now asks for the eu forms of saber and dizer beside fazer and ler.
