@@ -5,6 +5,11 @@ newest at the top.
 
 ## 2026-09-16
 
+### Guides: Session 6 credits the conjugation guide with all eleven verbs
+The Session 6 tools box sent the learner to the conjugation guide for the first eight verbs only, ter to dar, because that tool had not been checked for ler, saber and dizer. It has now been read. Its irregular tab holds all three in a present and past table, all eleven verbs of the Session 6 table are there, and every present form matches the form the guide teaches. The sentence now credits the conjugation guide with all eleven, beside the verb trainer.
+The sentence was true before this change and said less than the tool holds, so this is a completeness repair rather than a correction. The tool does not change, so no tool commit follows.
+Measured: 2 files, 6 insertions, 1 deletion.
+
 ### Verb trainer: saber and dizer tagged to Session 6, and esperar to Session 21
 Session 6 now teaches the present tense of saber and dizer, and Session 21 now teaches the tu and polite commands of esperar, so three tags in the bank are stale. saber and dizer move from 15 to 6, which puts their present and past forms inside Up to 6 beside the other irregulars of that session. esperar moves from 99 to 21, beside falar and abrir, the other two verbs whose entries hold only the imperative.
 The helper line under the scope chips and the matching sentence in the setup walk-through both said five verbs no session introduces yet, and the helper line named esperar last among them. Both now say four, and the list drops to sair, dormir, dever and precisar. The 99 convention stands, and those four still reach the learner only through All.
