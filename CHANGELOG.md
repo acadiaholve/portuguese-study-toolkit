@@ -3,6 +3,18 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-09-16
+
+### Guides: saber and dizer taught in Session 6, and esperar in Session 21
+Two content gaps are closed. The present tense of saber and dizer was taught in no guide, although both verbs enter the course in the Session 15 irregular pretérito table and the verb trainer asks for their present forms. The imperative of esperar appeared in no guide, although Sessions 21 and 22 both tell the learner that the trainer drills its commands.
+saber and dizer go into Session 6, which already holds the irregular present tense table, rather than into Session 15, which teaches a past tense and would arrive fourteen sessions after a learner first meets não sei in Session 1. The table gains the rows saber, sei, sabes, sabe, sabemos, sabem and dizer, digo, dizes, diz, dizemos, dizem, placed after dar. The look-alike box gains the two eu forms that break the pattern the way faço does, sei and digo. Self-check item 9 now asks for the eu forms of saber and dizer beside fazer and ler.
+The opening sentence of that section named six verbs besides ter and ir and said the table held eight, which stopped being true when ler was added on 13 September. It now names all nine and says the table holds eleven.
+The Session 6 tools box said to practice the eight verbs with the verb trainer and the conjugation guide. The verb trainer holds the present tense of all eleven, so the sentence now says so. The conjugation guide was not re-read for this change, so the sentence credits it with the first eight only, ter to dar, which is what it was checked against before.
+esperar goes into Session 21. The polite command table gains the row esperar, espero, espere, with Espere um momento as its example. The paragraph on the informal command gains esperas to espera beside falar, comer and abrir. A new self-check item 11 asks for both commands in a waiting room. The tools box already named esperar among the trainer's imperatives, and that sentence is now backed by the guide.
+Example sentences that already used these forms stay as they are, among them Não sei in Session 1, Sabe onde fica in Session 13 and Diz-me in Sessions 10, 17 and 23. An example does not introduce a verb. Only a conjugation table, or a reference row with a gloss and at least one drill item, does.
+The verb trainer still tags saber and dizer as Session 15 and esperar as 99. Moving those three tags, and the two lines that name the verbs no session introduces, is a separate commit into the tool, and it lands after this one because the tool asserts something about the guides.
+Measured: 3 files, 26 insertions, 6 deletions.
+
 ## 2026-09-13
 
 ### Verb trainer: ler tagged to Session 6
