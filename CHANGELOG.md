@@ -3,6 +3,15 @@
 All notable changes to the European Portuguese Toolkit are recorded here,
 newest at the top.
 
+## 2026-09-17
+
+### Conjugation guide: the look-alike group renamed, and ir named in its note
+The irregular tab groups vir, ver and ler under a heading that read 'go' look-alikes. None of the three means to go. ir does, and it sits two groups above among the everyday workhorses, so the heading named a verb that is not in the group and is not on that part of the screen. The note under the heading made a different claim, that the three are easy to mix up with each other, which is the claim the three tables beneath it support.
+The heading now reads Easy to confuse (vir, ver, ler). That is the shape the stem-changer group beside it already uses: what the group is, then the verbs in it.
+What the old heading was reaching for is true of two of the three and worth keeping, so it moves into the note, where the learner reads it as prose rather than as a label. vai, vem and vê look alike, and so do vão, vêm and veem. The note now names ir and says where to find it. ler belongs with the other two through lê and leem rather than through any resemblance to ir.
+Nothing else in the tool changes. The five groups, the eleven verbs and every present and past form stand as they were. Session 6 teaches the same confusion from the guide side, in the box that keeps vem, vêm, veem and leem apart, and that box is untouched.
+Measured: 2 files, 10 insertions, 1 deletion.
+
 ## 2026-09-16
 
 ### Guides: Session 6 credits the conjugation guide with all eleven verbs
