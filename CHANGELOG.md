@@ -5,6 +5,13 @@ newest at the top.
 
 ## 2026-09-13
 
+### Verb trainer: ler tagged to Session 6
+Session 6 now teaches ler, with the full irregular present, a place in the look-alike box beside veem, and a drill item, so the tag of 99 the verb carried in the bank is stale. It moves to session 6, which puts it inside Up to 6 and every wider chip, beside ter, ir, fazer, poder, querer, ver, vir and dar.
+The helper line under the scope chips and the matching sentence in the setup walk-through both said six verbs no session introduces yet, and the helper line named ler first among them. Both now say five, and the list drops to sair, dormir, dever, precisar and esperar.
+The 99 convention itself stands and the instructions keep it. Five verbs still carry it, and each is still reachable only through All.
+This commit lands behind the guide commit rather than beside it. The tool asserts that a session introduced the verb, so the assertion cannot be published before the session holds the teaching. The script refuses to write unless the Session 6 guide in HEAD already teaches ler and nothing from that commit is still sitting uncommitted.
+Measured: 3 files, 10 insertions, 3 deletions.
+
 ### Guides: ler taught in Session 6, and Session 16 re-cut onto taught verbs
 The self-check in Session 16 asked the learner to produce forms of four verbs that no session teaches: cantar, jogar, ler and bater. A verb counts as introduced by the earliest guide that teaches it, meaning a conjugation table, or a reference row with a gloss and at least one drill item. An example sentence does not count. cantar appears nowhere else in the twenty-four guides. jogar has a single exposure line in the Session 4 table of day phrases. bater has one line of narrative prose in Session 15. ler has four example sentences and no paradigm anywhere.
 The reverse question had never been asked. Every self-check in all twenty-four guides was read and every verb form they demand was measured against the rule. Session 16 holds the only exercise in the repository that asks for a verb the course never taught, and it asks for four of them. The other five verbs the trainer carries as untaught, sair, dormir, dever, precisar and esperar, are demanded by no exercise anywhere. They appear as example sentences, as a gloss inside a Spanish-interference note, and as one fixed exam instruction, all of which the rule allows.
