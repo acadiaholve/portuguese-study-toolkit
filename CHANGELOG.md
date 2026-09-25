@@ -5,6 +5,14 @@ newest at the top.
 
 ## 2026-09-17
 
+### Guides: a cultural note for Session 6, and place names added to the Session 3 note
+Session 6 gains a cultural note on vou ali e ja venho, the sentence a person says stepping away from a counter or a table. It is built from the session's own present tense tables rather than placed beside them: vou comes from the ir table in section 2 and venho from the vir row of the eleven-verb reference table in section 3, so the note demonstrates the grammar the session has just taught.
+The point the note teaches is ja. Alone it means already, but in front of a present-tense verb of coming or going it points forward rather than back, so ja venho is I am coming right away and not I have already come. An English speaker reads already and takes the sentence as finished business. The note carries ja vou and ja esta as the same pattern, and closes on ali, which names no place and does no work beyond not far. Before this change ja appeared once in the whole guide, inside the saudade note, and was taught nowhere.
+Session 3 already held a cultural note on the article in front of a person's name. It covered names only. The article in front of a place name was covered nowhere: the threads section routes countries forward to Sessions 2 and 7, and city names were routed nowhere at all. The note gains a second card rather than a second note, and the section heading widens to match what it now holds.
+That card is built entirely from forms the toolkit already teaches. Sou do Porto is in this guide, Vou a Lisboa is in Session 6, and em Portugal is the contrast between them. The wider question of which cities and which countries take an article is not asserted, because it is a claim about Portuguese usage that no source in this repository supports. It goes to the native reader instead.
+Neither card changes any rule, table or exercise. No tool commit follows, since no tool asserts anything about either note.
+Measured: 3 files, 25 insertions, 1 deletion.
+
 ### Conjugation guide: the look-alike group renamed, and ir named in its note
 The irregular tab groups vir, ver and ler under a heading that read 'go' look-alikes. None of the three means to go. ir does, and it sits two groups above among the everyday workhorses, so the heading named a verb that is not in the group and is not on that part of the screen. The note under the heading made a different claim, that the three are easy to mix up with each other, which is the claim the three tables beneath it support.
 The heading now reads Easy to confuse (vir, ver, ler). That is the shape the stem-changer group beside it already uses: what the group is, then the verbs in it.
